@@ -134,7 +134,7 @@ func RegisterManagedServiceTools(server *mcp.Server, client *api.Client) {
 	mcp.AddTool(server, &mcp.Tool{
 		Name:        "delete_managed_service",
 		Description: "Delete a managed service by ID. This is destructive.",
-		Annotations: &mcp.ToolAnnotations{DestructiveHint: new(true)},
+		Annotations: &mcp.ToolAnnotations{DestructiveHint: new(true), IdempotentHint: true},
 	}, func(ctx context.Context, req *mcp.CallToolRequest, args ManagedServiceIdArgs) (*mcp.CallToolResult, any, error) {
 		if err := client.DeleteManagedService(args.ServiceId); err != nil {
 			return &mcp.CallToolResult{IsError: true}, nil, err

@@ -314,6 +314,11 @@ var _ = Describe("ManagedServiceTools", func() {
 			Expect(annotations["delete_managed_service"]).To(HaveField("DestructiveHint", HaveValue(BeTrue())))
 		})
 
+		// Deleting an ID that is already gone returns 404 and changes nothing, so a retry is safe.
+		It("marks delete_managed_service as idempotent", func() {
+			Expect(annotations["delete_managed_service"]).To(HaveField("IdempotentHint", BeTrue()))
+		})
+
 		It("marks update_managed_service as destructive because it replaces config and secrets", func() {
 			Expect(annotations["update_managed_service"]).To(HaveField("DestructiveHint", HaveValue(BeTrue())))
 		})
