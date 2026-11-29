@@ -92,7 +92,7 @@ func RegisterManagedServiceTools(server *mcp.Server, client *api.Client) {
 			"Not idempotent: if a call fails or times out, check list_managed_services before retrying to avoid creating a second service",
 		Annotations: &mcp.ToolAnnotations{DestructiveHint: new(false)},
 	}, func(ctx context.Context, req *mcp.CallToolRequest, args CreateManagedServiceArgs) (*mcp.CallToolResult, any, error) {
-		create := api.CreateManagedServiceArgs{
+		create := api.CreateManagedServiceRequest{
 			TeamId:   args.TeamId,
 			Name:     args.Name,
 			Provider: api.NewManagedServiceProviderRef(args.ProviderName, args.ProviderSchemaVersion),
@@ -113,7 +113,7 @@ func RegisterManagedServiceTools(server *mcp.Server, client *api.Client) {
 		Description: "Update a managed service (rename, pause/resume, change plan, config, secrets or version). Plan, config and secrets replace the stored values as a whole",
 		Annotations: &mcp.ToolAnnotations{DestructiveHint: new(true)},
 	}, func(ctx context.Context, req *mcp.CallToolRequest, args UpdateManagedServiceArgs) (*mcp.CallToolResult, any, error) {
-		update := api.UpdateManagedServiceArgs{
+		update := api.UpdateManagedServiceRequest{
 			Name:    args.Name,
 			Pause:   args.Pause,
 			Config:  args.Config,

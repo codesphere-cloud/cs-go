@@ -36,7 +36,7 @@ func (c *Client) ListManagedServiceProviders() ([]ManagedServiceProvider, error)
 }
 
 // CreateManagedService creates a new managed service.
-func (c *Client) CreateManagedService(args CreateManagedServiceArgs) (*ManagedService, error) {
+func (c *Client) CreateManagedService(args CreateManagedServiceRequest) (*ManagedService, error) {
 	svc, r, err := c.api.ManagedServicesAPI.ManagedServicesCreate(c.ctx).ManagedServicesCreateRequest(args).Execute()
 	if err != nil {
 		return nil, cserrors.FormatAPIError(r, err)
@@ -45,7 +45,7 @@ func (c *Client) CreateManagedService(args CreateManagedServiceArgs) (*ManagedSe
 }
 
 // UpdateManagedService updates an existing managed service.
-func (c *Client) UpdateManagedService(id string, args UpdateManagedServiceArgs) (*ManagedService, error) {
+func (c *Client) UpdateManagedService(id string, args UpdateManagedServiceRequest) (*ManagedService, error) {
 	svc, r, err := c.api.ManagedServicesAPI.ManagedServicesUpdate(c.ctx, id).ManagedServicesUpdateRequest(args).Execute()
 	if err != nil {
 		return nil, cserrors.FormatAPIError(r, err)

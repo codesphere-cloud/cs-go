@@ -146,7 +146,7 @@ var _ = Describe("ManagedServices", func() {
 				Run(func(r openapi_client.ApiManagedServicesCreateRequest) { req = r }).
 				Return(expected, nil, nil)
 
-			svc, err := client.CreateManagedService(api.CreateManagedServiceArgs{Name: "db1", TeamId: 1})
+			svc, err := client.CreateManagedService(api.CreateManagedServiceRequest{Name: "db1", TeamId: 1})
 
 			Expect(err).NotTo(HaveOccurred())
 			Expect(svc).To(Equal(expected))
@@ -157,7 +157,7 @@ var _ = Describe("ManagedServices", func() {
 		It("returns an error when creating a managed service fails", func() {
 			msApiMock.EXPECT().ManagedServicesCreateExecute(mock.Anything).Return(nil, nil, errors.New("boom"))
 
-			_, err := client.CreateManagedService(api.CreateManagedServiceArgs{Name: "db1", TeamId: 1})
+			_, err := client.CreateManagedService(api.CreateManagedServiceRequest{Name: "db1", TeamId: 1})
 
 			Expect(err).To(MatchError(ContainSubstring("boom")))
 		})
@@ -177,7 +177,7 @@ var _ = Describe("ManagedServices", func() {
 				Return(expected, nil, nil)
 
 			name := "renamed"
-			svc, err := client.UpdateManagedService("id-1", api.UpdateManagedServiceArgs{Name: &name})
+			svc, err := client.UpdateManagedService("id-1", api.UpdateManagedServiceRequest{Name: &name})
 
 			Expect(err).NotTo(HaveOccurred())
 			Expect(svc).To(Equal(expected))
@@ -187,7 +187,7 @@ var _ = Describe("ManagedServices", func() {
 		It("returns an error when updating a managed service fails", func() {
 			msApiMock.EXPECT().ManagedServicesUpdateExecute(mock.Anything).Return(nil, nil, errors.New("boom"))
 
-			_, err := client.UpdateManagedService("id-1", api.UpdateManagedServiceArgs{})
+			_, err := client.UpdateManagedService("id-1", api.UpdateManagedServiceRequest{})
 
 			Expect(err).To(MatchError(ContainSubstring("boom")))
 		})
