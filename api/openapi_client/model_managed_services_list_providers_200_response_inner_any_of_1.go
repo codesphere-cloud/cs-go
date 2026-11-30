@@ -560,7 +560,6 @@ func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) UnmarshalJSON(data 
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"name",
-		"version",
 		"schemaVersion",
 		"author",
 		"category",

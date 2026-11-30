@@ -5,6 +5,7 @@ package api_test
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"reflect"
 
@@ -250,6 +251,76 @@ var _ = Describe("ManagedServices", func() {
 			ref := api.NewManagedServiceProviderRef("postgres", "v1")
 
 			Expect(ref.Version).To(BeNil())
+		})
+	})
+
+	// The backend no longer returns provider.version. The mocks above return Go structs, so these
+	// specs decode real response JSON to cover the generated models' required-property checks.
+	Context("decoding API responses", func() {
+		It("decodes a managed service whose provider has only name and schemaVersion", func() {
+			body := `{
+				"id": "6f1c2a9e-3d4b-4f8a-9c1e-2b7d5e8f0a13",
+				"name": "db1",
+				"provider": {"name": "postgres", "schemaVersion": "v1"},
+				"backups": {"enabled": false, "entries": []},
+				"pause": false,
+				"plan": {"id": 2, "parameters": {"storage": 10}},
+				"createdAt": "2026-11-30T10:00:00Z",
+				"config": {"database": "app"},
+				"status": {"state": "running"}
+			}`
+			var svc api.ManagedService
+
+			Expect(json.Unmarshal([]byte(body), &svc)).To(Succeed())
+
+			Expect(svc.Provider.Name).To(Equal("postgres"))
+			Expect(svc.Provider.SchemaVersion).To(Equal("v1"))
+		})
+
+		It("decodes a landscape provider without a version", func() {
+			body := `{
+				"name": "postgres",
+				"schemaVersion": "v1",
+				"author": "Codesphere",
+				"category": "Database",
+				"description": "Managed PostgreSQL",
+				"displayName": "PostgreSQL",
+				"iconUrl": "https://example.com/postgres.svg",
+				"configSchema": {},
+				"detailsSchema": {},
+				"secretsSchema": {},
+				"plans": [{"id": 0, "name": "Small", "description": "Small instance", "parameters": {}}],
+				"backend": {"landscape": {"gitUrl": "https://example.com/ms-postgres.git"}}
+			}`
+			var provider api.ManagedServiceProvider
+
+			Expect(json.Unmarshal([]byte(body), &provider)).To(Succeed())
+
+			Expect(provider.ManagedServicesListProviders200ResponseInnerAnyOf).NotTo(BeNil())
+			Expect(provider.ManagedServicesListProviders200ResponseInnerAnyOf.SchemaVersion).To(Equal("v1"))
+		})
+
+		It("decodes an API provider without a version", func() {
+			body := `{
+				"name": "s3",
+				"schemaVersion": "v1",
+				"author": "Codesphere",
+				"category": "Storage",
+				"description": "Object storage",
+				"displayName": "S3",
+				"iconUrl": "https://example.com/s3.svg",
+				"configSchema": {},
+				"detailsSchema": {},
+				"secretsSchema": {},
+				"plans": [{"id": 0, "name": "Default", "description": "Default plan", "parameters": {}}],
+				"backend": {"api": {"endpoint": "https://example.com/provider"}}
+			}`
+			var provider api.ManagedServiceProvider
+
+			Expect(json.Unmarshal([]byte(body), &provider)).To(Succeed())
+
+			Expect(provider.ManagedServicesListProviders200ResponseInnerAnyOf1).NotTo(BeNil())
+			Expect(provider.ManagedServicesListProviders200ResponseInnerAnyOf1.SchemaVersion).To(Equal("v1"))
 		})
 	})
 })
