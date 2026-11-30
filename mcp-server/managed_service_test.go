@@ -56,13 +56,13 @@ var _ = Describe("ManagedServiceTools", func() {
 				Return(openapi_client.ApiManagedServicesListRequest{ApiService: msApiMock})
 		})
 
-		It("lists the managed services of a team without deleted ones by default", func() {
+		It("lists the managed services of a resource group without deleted ones by default", func() {
 			services := []api.ManagedService{*managedService("id-1", "db1"), *managedService("id-2", "db2")}
 			msApiMock.EXPECT().ManagedServicesListExecute(mock.Anything).
 				Run(func(r openapi_client.ApiManagedServicesListRequest) { req = r }).
 				Return(services, nil, nil)
 
-			res := callTool("list_managed_services", map[string]any{"teamId": 42})
+			res := callTool("list_managed_services", map[string]any{"resourceGroupId": 42})
 
 			Expect(res.IsError).To(BeFalse())
 			Expect(res.StructuredContent).To(HaveKeyWithValue("items", ConsistOf(
@@ -79,7 +79,7 @@ var _ = Describe("ManagedServiceTools", func() {
 				Run(func(r openapi_client.ApiManagedServicesListRequest) { req = r }).
 				Return(nil, nil, nil)
 
-			res := callTool("list_managed_services", map[string]any{"teamId": 42, "includeDeleted": true})
+			res := callTool("list_managed_services", map[string]any{"resourceGroupId": 42, "includeDeleted": true})
 
 			Expect(res.IsError).To(BeFalse())
 			Expect(requestField(req, "includeDeleted").Elem().Bool()).To(BeTrue())
@@ -88,7 +88,7 @@ var _ = Describe("ManagedServiceTools", func() {
 		It("returns an empty items list when the team has no managed services", func() {
 			msApiMock.EXPECT().ManagedServicesListExecute(mock.Anything).Return(nil, nil, nil)
 
-			res := callTool("list_managed_services", map[string]any{"teamId": 42})
+			res := callTool("list_managed_services", map[string]any{"resourceGroupId": 42})
 
 			Expect(res.IsError).To(BeFalse())
 			Expect(res.StructuredContent).To(HaveKeyWithValue("items", Equal([]any{})))
@@ -97,7 +97,7 @@ var _ = Describe("ManagedServiceTools", func() {
 		It("reports API errors as tool errors", func() {
 			msApiMock.EXPECT().ManagedServicesListExecute(mock.Anything).Return(nil, nil, errors.New("boom"))
 
-			res := callTool("list_managed_services", map[string]any{"teamId": 42})
+			res := callTool("list_managed_services", map[string]any{"resourceGroupId": 42})
 
 			Expect(res.IsError).To(BeTrue())
 			Expect(res.Content).To(ContainElement(HaveField("Text", ContainSubstring("boom"))))
@@ -151,7 +151,7 @@ var _ = Describe("ManagedServiceTools", func() {
 				Return(managedService("id-1", "db1"), nil, nil)
 
 			res := callTool("create_managed_service", map[string]any{
-				"teamId":                7,
+				"resourceGroupId":       7,
 				"name":                  "db1",
 				"providerName":          "postgres",
 				"providerSchemaVersion": "v1",
@@ -177,12 +177,12 @@ var _ = Describe("ManagedServiceTools", func() {
 		// The backend requires provider.schemaVersion, so the tool must not send a create without it.
 		It("rejects calls without a provider schema version", func() {
 			res := callTool("create_managed_service", map[string]any{
-				"teamId":       7,
-				"name":         "db1",
-				"providerName": "postgres",
-				"plan":         map[string]any{"id": 2, "parameters": map[string]any{}},
-				"config":       map[string]any{},
-				"secrets":      map[string]any{},
+				"resourceGroupId": 7,
+				"name":            "db1",
+				"providerName":    "postgres",
+				"plan":            map[string]any{"id": 2, "parameters": map[string]any{}},
+				"config":          map[string]any{},
+				"secrets":         map[string]any{},
 			})
 
 			Expect(res.IsError).To(BeTrue())
@@ -190,7 +190,7 @@ var _ = Describe("ManagedServiceTools", func() {
 		})
 
 		It("rejects calls without the required arguments", func() {
-			res := callTool("create_managed_service", map[string]any{"teamId": 7})
+			res := callTool("create_managed_service", map[string]any{"resourceGroupId": 7})
 
 			Expect(res.IsError).To(BeTrue())
 			Expect(res.Content).To(ContainElement(HaveField("Text", ContainSubstring("validating"))))
@@ -283,6 +283,29 @@ var _ = Describe("ManagedServiceTools", func() {
 
 			Expect(res.IsError).To(BeFalse())
 			Expect(res.StructuredContent).To(HaveKeyWithValue("id", "backup-1"))
+		})
+	})
+
+	// The tool arguments are a new public interface, so they use resource group naming instead of
+	// the legacy team naming, even though the generated client still sends team on the wire.
+	Context("resource group naming", func() {
+		var schemas map[string]any
+
+		BeforeEach(func() {
+			res, err := session.ListTools(context.Background(), nil)
+			Expect(err).NotTo(HaveOccurred())
+			schemas = map[string]any{}
+			for _, tool := range res.Tools {
+				schemas[tool.Name] = tool.InputSchema
+			}
+		})
+
+		It("takes resourceGroupId instead of teamId in list_managed_services", func() {
+			Expect(schemas["list_managed_services"]).To(HaveKeyWithValue("properties", And(HaveKey("resourceGroupId"), Not(HaveKey("teamId")))))
+		})
+
+		It("takes resourceGroupId instead of teamId in create_managed_service", func() {
+			Expect(schemas["create_managed_service"]).To(HaveKeyWithValue("properties", And(HaveKey("resourceGroupId"), Not(HaveKey("teamId")))))
 		})
 	})
 

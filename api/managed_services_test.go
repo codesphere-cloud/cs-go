@@ -37,7 +37,7 @@ var _ = Describe("ManagedServices", func() {
 				Return(openapi_client.ApiManagedServicesListRequest{ApiService: msApiMock})
 		})
 
-		It("lists managed services of a team", func() {
+		It("lists managed services of a resource group", func() {
 			expected := []api.ManagedService{{Id: "id-1", Name: "db1"}, {Id: "id-2", Name: "db2"}}
 			msApiMock.EXPECT().ManagedServicesListExecute(mock.Anything).
 				Run(func(r openapi_client.ApiManagedServicesListRequest) { req = r }).

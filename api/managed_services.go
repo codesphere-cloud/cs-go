@@ -7,9 +7,10 @@ import (
 	cserrors "github.com/codesphere-cloud/cs-go/api/errors"
 )
 
-// ListManagedServices lists managed services of a team.
-func (c *Client) ListManagedServices(teamId int, includeDeleted bool) ([]ManagedService, error) {
-	req := c.api.ManagedServicesAPI.ManagedServicesList(c.ctx).Team(teamId).IncludeDeleted(includeDeleted)
+// ListManagedServices lists managed services of a resource group. The generated client still sends
+// the legacy team query parameter, which the backend accepts as an alias for resourceGroup.
+func (c *Client) ListManagedServices(resourceGroupId int, includeDeleted bool) ([]ManagedService, error) {
+	req := c.api.ManagedServicesAPI.ManagedServicesList(c.ctx).Team(resourceGroupId).IncludeDeleted(includeDeleted)
 	services, r, err := req.Execute()
 	if err != nil {
 		return nil, cserrors.FormatAPIError(r, err)

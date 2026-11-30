@@ -11,8 +11,8 @@ import (
 )
 
 type ListManagedServicesArgs struct {
-	TeamId         int  `json:"teamId" jsonschema:"ID of the team to list managed services for"`
-	IncludeDeleted bool `json:"includeDeleted,omitempty" jsonschema:"Whether to include deleted managed services"`
+	ResourceGroupId int  `json:"resourceGroupId" jsonschema:"ID of the resource group to list managed services for"`
+	IncludeDeleted  bool `json:"includeDeleted,omitempty" jsonschema:"Whether to include deleted managed services"`
 }
 
 type ManagedServiceIdArgs struct {
@@ -25,7 +25,7 @@ type ManagedServicePlanArg struct {
 }
 
 type CreateManagedServiceArgs struct {
-	TeamId                int                    `json:"teamId" jsonschema:"ID of the team to create the managed service in"`
+	ResourceGroupId       int                    `json:"resourceGroupId" jsonschema:"ID of the resource group to create the managed service in"`
 	Name                  string                 `json:"name" jsonschema:"Name of the managed service"`
 	ProviderName          string                 `json:"providerName" jsonschema:"Provider name, e.g. postgres (name from list_managed_service_providers)"`
 	ProviderSchemaVersion string                 `json:"providerSchemaVersion" jsonschema:"Provider schema version, e.g. v1 (schemaVersion from list_managed_service_providers)"`
@@ -52,10 +52,10 @@ func (p ManagedServicePlanArg) toAPI() api.ManagedServicePlan {
 func RegisterManagedServiceTools(server *mcp.Server, client *api.Client) {
 	mcp.AddTool(server, &mcp.Tool{
 		Name:        "list_managed_services",
-		Description: "List managed services (e.g. databases, queues) of a team, including their provider, plan, config and status",
+		Description: "List managed services (e.g. databases, queues) of a resource group, including their provider, plan, config and status",
 		Annotations: &mcp.ToolAnnotations{ReadOnlyHint: true},
 	}, func(ctx context.Context, req *mcp.CallToolRequest, args ListManagedServicesArgs) (*mcp.CallToolResult, any, error) {
-		services, err := client.ListManagedServices(args.TeamId, args.IncludeDeleted)
+		services, err := client.ListManagedServices(args.ResourceGroupId, args.IncludeDeleted)
 		if err != nil {
 			return &mcp.CallToolResult{IsError: true}, nil, err
 		}
@@ -93,7 +93,8 @@ func RegisterManagedServiceTools(server *mcp.Server, client *api.Client) {
 		Annotations: &mcp.ToolAnnotations{DestructiveHint: new(false)},
 	}, func(ctx context.Context, req *mcp.CallToolRequest, args CreateManagedServiceArgs) (*mcp.CallToolResult, any, error) {
 		create := api.CreateManagedServiceRequest{
-			TeamId:   args.TeamId,
+			// The generated client still names the field teamId, which the backend accepts as a legacy alias.
+			TeamId:   args.ResourceGroupId,
 			Name:     args.Name,
 			Provider: api.NewManagedServiceProviderRef(args.ProviderName, args.ProviderSchemaVersion),
 			Plan:     args.Plan.toAPI(),
