@@ -69,7 +69,7 @@ func (c *DeleteWorkspaceCmd) DeleteWorkspace(client shared.Client, wsId int) err
 	}
 
 	if !*c.Opts.Confirmed {
-		log.Printf("Please confirm deletion of workspace '%s', ID %d, in team %d by entering its name:\n", workspace.Name, workspace.Id, workspace.TeamId)
+		log.Printf("Please confirm deletion of workspace '%s', ID %d, in team %d by entering its name:\n", workspace.Name, workspace.Id, workspace.ResourceGroupId)
 		confirmation := c.Prompt.InputPrompt("Confirmation delete")
 
 		if confirmation != workspace.Name {

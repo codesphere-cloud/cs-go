@@ -20,8 +20,10 @@ var _ MappedNullable = &ManagedServicesListProviders200ResponseInnerAnyOfCapabil
 
 // ManagedServicesListProviders200ResponseInnerAnyOfCapabilities struct for ManagedServicesListProviders200ResponseInnerAnyOfCapabilities
 type ManagedServicesListProviders200ResponseInnerAnyOfCapabilities struct {
-	Pause               *bool `json:"pause,omitempty"`
 	Backups             *bool `json:"backups,omitempty"`
+	ConfidentialCompute *bool `json:"confidentialCompute,omitempty"`
+	HighAvailability    *bool `json:"highAvailability,omitempty"`
+	Pause               *bool `json:"pause,omitempty"`
 	PointInTimeRecovery *bool `json:"pointInTimeRecovery,omitempty"`
 }
 
@@ -40,38 +42,6 @@ func NewManagedServicesListProviders200ResponseInnerAnyOfCapabilities() *Managed
 func NewManagedServicesListProviders200ResponseInnerAnyOfCapabilitiesWithDefaults() *ManagedServicesListProviders200ResponseInnerAnyOfCapabilities {
 	this := ManagedServicesListProviders200ResponseInnerAnyOfCapabilities{}
 	return &this
-}
-
-// GetPause returns the Pause field value if set, zero value otherwise.
-func (o *ManagedServicesListProviders200ResponseInnerAnyOfCapabilities) GetPause() bool {
-	if o == nil || IsNil(o.Pause) {
-		var ret bool
-		return ret
-	}
-	return *o.Pause
-}
-
-// GetPauseOk returns a tuple with the Pause field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ManagedServicesListProviders200ResponseInnerAnyOfCapabilities) GetPauseOk() (*bool, bool) {
-	if o == nil || IsNil(o.Pause) {
-		return nil, false
-	}
-	return o.Pause, true
-}
-
-// HasPause returns a boolean if a field has been set.
-func (o *ManagedServicesListProviders200ResponseInnerAnyOfCapabilities) HasPause() bool {
-	if o != nil && !IsNil(o.Pause) {
-		return true
-	}
-
-	return false
-}
-
-// SetPause gets a reference to the given bool and assigns it to the Pause field.
-func (o *ManagedServicesListProviders200ResponseInnerAnyOfCapabilities) SetPause(v bool) {
-	o.Pause = &v
 }
 
 // GetBackups returns the Backups field value if set, zero value otherwise.
@@ -104,6 +74,102 @@ func (o *ManagedServicesListProviders200ResponseInnerAnyOfCapabilities) HasBacku
 // SetBackups gets a reference to the given bool and assigns it to the Backups field.
 func (o *ManagedServicesListProviders200ResponseInnerAnyOfCapabilities) SetBackups(v bool) {
 	o.Backups = &v
+}
+
+// GetConfidentialCompute returns the ConfidentialCompute field value if set, zero value otherwise.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfCapabilities) GetConfidentialCompute() bool {
+	if o == nil || IsNil(o.ConfidentialCompute) {
+		var ret bool
+		return ret
+	}
+	return *o.ConfidentialCompute
+}
+
+// GetConfidentialComputeOk returns a tuple with the ConfidentialCompute field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfCapabilities) GetConfidentialComputeOk() (*bool, bool) {
+	if o == nil || IsNil(o.ConfidentialCompute) {
+		return nil, false
+	}
+	return o.ConfidentialCompute, true
+}
+
+// HasConfidentialCompute returns a boolean if a field has been set.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfCapabilities) HasConfidentialCompute() bool {
+	if o != nil && !IsNil(o.ConfidentialCompute) {
+		return true
+	}
+
+	return false
+}
+
+// SetConfidentialCompute gets a reference to the given bool and assigns it to the ConfidentialCompute field.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfCapabilities) SetConfidentialCompute(v bool) {
+	o.ConfidentialCompute = &v
+}
+
+// GetHighAvailability returns the HighAvailability field value if set, zero value otherwise.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfCapabilities) GetHighAvailability() bool {
+	if o == nil || IsNil(o.HighAvailability) {
+		var ret bool
+		return ret
+	}
+	return *o.HighAvailability
+}
+
+// GetHighAvailabilityOk returns a tuple with the HighAvailability field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfCapabilities) GetHighAvailabilityOk() (*bool, bool) {
+	if o == nil || IsNil(o.HighAvailability) {
+		return nil, false
+	}
+	return o.HighAvailability, true
+}
+
+// HasHighAvailability returns a boolean if a field has been set.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfCapabilities) HasHighAvailability() bool {
+	if o != nil && !IsNil(o.HighAvailability) {
+		return true
+	}
+
+	return false
+}
+
+// SetHighAvailability gets a reference to the given bool and assigns it to the HighAvailability field.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfCapabilities) SetHighAvailability(v bool) {
+	o.HighAvailability = &v
+}
+
+// GetPause returns the Pause field value if set, zero value otherwise.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfCapabilities) GetPause() bool {
+	if o == nil || IsNil(o.Pause) {
+		var ret bool
+		return ret
+	}
+	return *o.Pause
+}
+
+// GetPauseOk returns a tuple with the Pause field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfCapabilities) GetPauseOk() (*bool, bool) {
+	if o == nil || IsNil(o.Pause) {
+		return nil, false
+	}
+	return o.Pause, true
+}
+
+// HasPause returns a boolean if a field has been set.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfCapabilities) HasPause() bool {
+	if o != nil && !IsNil(o.Pause) {
+		return true
+	}
+
+	return false
+}
+
+// SetPause gets a reference to the given bool and assigns it to the Pause field.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfCapabilities) SetPause(v bool) {
+	o.Pause = &v
 }
 
 // GetPointInTimeRecovery returns the PointInTimeRecovery field value if set, zero value otherwise.
@@ -148,11 +214,17 @@ func (o ManagedServicesListProviders200ResponseInnerAnyOfCapabilities) MarshalJS
 
 func (o ManagedServicesListProviders200ResponseInnerAnyOfCapabilities) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Pause) {
-		toSerialize["pause"] = o.Pause
-	}
 	if !IsNil(o.Backups) {
 		toSerialize["backups"] = o.Backups
+	}
+	if !IsNil(o.ConfidentialCompute) {
+		toSerialize["confidentialCompute"] = o.ConfidentialCompute
+	}
+	if !IsNil(o.HighAvailability) {
+		toSerialize["highAvailability"] = o.HighAvailability
+	}
+	if !IsNil(o.Pause) {
+		toSerialize["pause"] = o.Pause
 	}
 	if !IsNil(o.PointInTimeRecovery) {
 		toSerialize["pointInTimeRecovery"] = o.PointInTimeRecovery

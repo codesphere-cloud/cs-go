@@ -14,57 +14,122 @@ package openapi_client
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
-// ManagedServicesCreateRequestBackups struct for ManagedServicesCreateRequestBackups
+// ManagedServicesCreateRequestBackups - struct for ManagedServicesCreateRequestBackups
 type ManagedServicesCreateRequestBackups struct {
-	ManagedServicesCreateRequestBackupsAnyOf  *ManagedServicesCreateRequestBackupsAnyOf
-	ManagedServicesCreateRequestBackupsAnyOf1 *ManagedServicesCreateRequestBackupsAnyOf1
+	ManagedServicesCreateRequestBackupsOneOf  *ManagedServicesCreateRequestBackupsOneOf
+	ManagedServicesCreateRequestBackupsOneOf1 *ManagedServicesCreateRequestBackupsOneOf1
 }
 
-// Unmarshal JSON data into any of the pointers in the struct
+// ManagedServicesCreateRequestBackupsOneOfAsManagedServicesCreateRequestBackups is a convenience function that returns ManagedServicesCreateRequestBackupsOneOf wrapped in ManagedServicesCreateRequestBackups
+func ManagedServicesCreateRequestBackupsOneOfAsManagedServicesCreateRequestBackups(v *ManagedServicesCreateRequestBackupsOneOf) ManagedServicesCreateRequestBackups {
+	return ManagedServicesCreateRequestBackups{
+		ManagedServicesCreateRequestBackupsOneOf: v,
+	}
+}
+
+// ManagedServicesCreateRequestBackupsOneOf1AsManagedServicesCreateRequestBackups is a convenience function that returns ManagedServicesCreateRequestBackupsOneOf1 wrapped in ManagedServicesCreateRequestBackups
+func ManagedServicesCreateRequestBackupsOneOf1AsManagedServicesCreateRequestBackups(v *ManagedServicesCreateRequestBackupsOneOf1) ManagedServicesCreateRequestBackups {
+	return ManagedServicesCreateRequestBackups{
+		ManagedServicesCreateRequestBackupsOneOf1: v,
+	}
+}
+
+// Unmarshal JSON data into one of the pointers in the struct
 func (dst *ManagedServicesCreateRequestBackups) UnmarshalJSON(data []byte) error {
 	var err error
-	// try to unmarshal JSON data into ManagedServicesCreateRequestBackupsAnyOf
-	err = json.Unmarshal(data, &dst.ManagedServicesCreateRequestBackupsAnyOf)
+	match := 0
+	// try to unmarshal data into ManagedServicesCreateRequestBackupsOneOf
+	err = newStrictDecoder(data).Decode(&dst.ManagedServicesCreateRequestBackupsOneOf)
 	if err == nil {
-		jsonManagedServicesCreateRequestBackupsAnyOf, _ := json.Marshal(dst.ManagedServicesCreateRequestBackupsAnyOf)
-		if string(jsonManagedServicesCreateRequestBackupsAnyOf) == "{}" { // empty struct
-			dst.ManagedServicesCreateRequestBackupsAnyOf = nil
+		jsonManagedServicesCreateRequestBackupsOneOf, _ := json.Marshal(dst.ManagedServicesCreateRequestBackupsOneOf)
+		if string(jsonManagedServicesCreateRequestBackupsOneOf) == "{}" { // empty struct
+			dst.ManagedServicesCreateRequestBackupsOneOf = nil
 		} else {
-			return nil // data stored in dst.ManagedServicesCreateRequestBackupsAnyOf, return on the first match
+			if err = validator.Validate(dst.ManagedServicesCreateRequestBackupsOneOf); err != nil {
+				dst.ManagedServicesCreateRequestBackupsOneOf = nil
+			} else {
+				match++
+			}
 		}
 	} else {
-		dst.ManagedServicesCreateRequestBackupsAnyOf = nil
+		dst.ManagedServicesCreateRequestBackupsOneOf = nil
 	}
 
-	// try to unmarshal JSON data into ManagedServicesCreateRequestBackupsAnyOf1
-	err = json.Unmarshal(data, &dst.ManagedServicesCreateRequestBackupsAnyOf1)
+	// try to unmarshal data into ManagedServicesCreateRequestBackupsOneOf1
+	err = newStrictDecoder(data).Decode(&dst.ManagedServicesCreateRequestBackupsOneOf1)
 	if err == nil {
-		jsonManagedServicesCreateRequestBackupsAnyOf1, _ := json.Marshal(dst.ManagedServicesCreateRequestBackupsAnyOf1)
-		if string(jsonManagedServicesCreateRequestBackupsAnyOf1) == "{}" { // empty struct
-			dst.ManagedServicesCreateRequestBackupsAnyOf1 = nil
+		jsonManagedServicesCreateRequestBackupsOneOf1, _ := json.Marshal(dst.ManagedServicesCreateRequestBackupsOneOf1)
+		if string(jsonManagedServicesCreateRequestBackupsOneOf1) == "{}" { // empty struct
+			dst.ManagedServicesCreateRequestBackupsOneOf1 = nil
 		} else {
-			return nil // data stored in dst.ManagedServicesCreateRequestBackupsAnyOf1, return on the first match
+			if err = validator.Validate(dst.ManagedServicesCreateRequestBackupsOneOf1); err != nil {
+				dst.ManagedServicesCreateRequestBackupsOneOf1 = nil
+			} else {
+				match++
+			}
 		}
 	} else {
-		dst.ManagedServicesCreateRequestBackupsAnyOf1 = nil
+		dst.ManagedServicesCreateRequestBackupsOneOf1 = nil
 	}
 
-	return fmt.Errorf("data failed to match schemas in anyOf(ManagedServicesCreateRequestBackups)")
+	if match > 1 { // more than 1 match
+		// reset to nil
+		dst.ManagedServicesCreateRequestBackupsOneOf = nil
+		dst.ManagedServicesCreateRequestBackupsOneOf1 = nil
+
+		return fmt.Errorf("data matches more than one schema in oneOf(ManagedServicesCreateRequestBackups)")
+	} else if match == 1 {
+		return nil // exactly one match
+	} else { // no match
+		return fmt.Errorf("data failed to match schemas in oneOf(ManagedServicesCreateRequestBackups)")
+	}
 }
 
 // Marshal data from the first non-nil pointers in the struct to JSON
 func (src ManagedServicesCreateRequestBackups) MarshalJSON() ([]byte, error) {
-	if src.ManagedServicesCreateRequestBackupsAnyOf != nil {
-		return json.Marshal(&src.ManagedServicesCreateRequestBackupsAnyOf)
+	if src.ManagedServicesCreateRequestBackupsOneOf != nil {
+		return json.Marshal(&src.ManagedServicesCreateRequestBackupsOneOf)
 	}
 
-	if src.ManagedServicesCreateRequestBackupsAnyOf1 != nil {
-		return json.Marshal(&src.ManagedServicesCreateRequestBackupsAnyOf1)
+	if src.ManagedServicesCreateRequestBackupsOneOf1 != nil {
+		return json.Marshal(&src.ManagedServicesCreateRequestBackupsOneOf1)
 	}
 
-	return nil, nil // no data in anyOf schemas
+	return nil, nil // no data in oneOf schemas
+}
+
+// Get the actual instance
+func (obj *ManagedServicesCreateRequestBackups) GetActualInstance() interface{} {
+	if obj == nil {
+		return nil
+	}
+	if obj.ManagedServicesCreateRequestBackupsOneOf != nil {
+		return obj.ManagedServicesCreateRequestBackupsOneOf
+	}
+
+	if obj.ManagedServicesCreateRequestBackupsOneOf1 != nil {
+		return obj.ManagedServicesCreateRequestBackupsOneOf1
+	}
+
+	// all schemas are nil
+	return nil
+}
+
+// Get the actual instance value
+func (obj ManagedServicesCreateRequestBackups) GetActualInstanceValue() interface{} {
+	if obj.ManagedServicesCreateRequestBackupsOneOf != nil {
+		return *obj.ManagedServicesCreateRequestBackupsOneOf
+	}
+
+	if obj.ManagedServicesCreateRequestBackupsOneOf1 != nil {
+		return *obj.ManagedServicesCreateRequestBackupsOneOf1
+	}
+
+	// all schemas are nil
+	return nil
 }
 
 type NullableManagedServicesCreateRequestBackups struct {

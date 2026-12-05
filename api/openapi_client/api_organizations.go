@@ -35,6 +35,20 @@ type OrganizationsAPI interface {
 	OrganizationsAddOrgMemberExecute(r ApiOrganizationsAddOrgMemberRequest) (*http.Response, error)
 
 	/*
+		OrganizationsAddRoleMapping addRoleMapping
+
+		Grant an IdP claim key/value pair one relation on one resource of the organization, replacing the relation it held there. A claim can be mapped to several resources.
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@param organizationId
+		@return ApiOrganizationsAddRoleMappingRequest
+	*/
+	OrganizationsAddRoleMapping(ctx context.Context, organizationId string) ApiOrganizationsAddRoleMappingRequest
+
+	// OrganizationsAddRoleMappingExecute executes the request
+	OrganizationsAddRoleMappingExecute(r ApiOrganizationsAddRoleMappingRequest) (*http.Response, error)
+
+	/*
 		OrganizationsChangeOrgRole changeOrgRole
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -46,6 +60,20 @@ type OrganizationsAPI interface {
 
 	// OrganizationsChangeOrgRoleExecute executes the request
 	OrganizationsChangeOrgRoleExecute(r ApiOrganizationsChangeOrgRoleRequest) (*http.Response, error)
+
+	/*
+		OrganizationsDeleteRoleMapping deleteRoleMapping
+
+		Remove a Role Mapping grant of your Organization.
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@param organizationId
+		@return ApiOrganizationsDeleteRoleMappingRequest
+	*/
+	OrganizationsDeleteRoleMapping(ctx context.Context, organizationId string) ApiOrganizationsDeleteRoleMappingRequest
+
+	// OrganizationsDeleteRoleMappingExecute executes the request
+	OrganizationsDeleteRoleMappingExecute(r ApiOrganizationsDeleteRoleMappingRequest) (*http.Response, error)
 
 	/*
 		OrganizationsListOrgMembers listOrgMembers
@@ -61,17 +89,17 @@ type OrganizationsAPI interface {
 	OrganizationsListOrgMembersExecute(r ApiOrganizationsListOrgMembersRequest) ([]OrganizationsListOrgMembers200ResponseInner, *http.Response, error)
 
 	/*
-		OrganizationsListOrgTeams listOrgTeams
+		OrganizationsListOrgResourceGroups listOrgResourceGroups
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param organizationId
-		@return ApiOrganizationsListOrgTeamsRequest
+		@return ApiOrganizationsListOrgResourceGroupsRequest
 	*/
-	OrganizationsListOrgTeams(ctx context.Context, organizationId string) ApiOrganizationsListOrgTeamsRequest
+	OrganizationsListOrgResourceGroups(ctx context.Context, organizationId string) ApiOrganizationsListOrgResourceGroupsRequest
 
-	// OrganizationsListOrgTeamsExecute executes the request
-	//  @return []OrganizationsListOrgTeams200ResponseInner
-	OrganizationsListOrgTeamsExecute(r ApiOrganizationsListOrgTeamsRequest) ([]OrganizationsListOrgTeams200ResponseInner, *http.Response, error)
+	// OrganizationsListOrgResourceGroupsExecute executes the request
+	//  @return []OrganizationsListOrgResourceGroups200ResponseInner
+	OrganizationsListOrgResourceGroupsExecute(r ApiOrganizationsListOrgResourceGroupsRequest) ([]OrganizationsListOrgResourceGroups200ResponseInner, *http.Response, error)
 
 	/*
 		OrganizationsListOrganizations listOrganizations
@@ -86,7 +114,42 @@ type OrganizationsAPI interface {
 	OrganizationsListOrganizationsExecute(r ApiOrganizationsListOrganizationsRequest) ([]ClustersListAllOrganizations200ResponseInner, *http.Response, error)
 
 	/*
+		OrganizationsListRoleMappings listRoleMappings
+
+		List every claim to permission grant of the organization
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@param organizationId
+		@return ApiOrganizationsListRoleMappingsRequest
+	*/
+	OrganizationsListRoleMappings(ctx context.Context, organizationId string) ApiOrganizationsListRoleMappingsRequest
+
+	// OrganizationsListRoleMappingsExecute executes the request
+	//  @return []OrganizationsListRoleMappings200ResponseInner
+	OrganizationsListRoleMappingsExecute(r ApiOrganizationsListRoleMappingsRequest) ([]OrganizationsListRoleMappings200ResponseInner, *http.Response, error)
+
+	/*
+		OrganizationsOrganizationIdTeamsGet listOrgResourceGroups
+
+		Deprecated: use GET /organizations/{organizationId}/resource-groups.
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@param organizationId
+		@return ApiOrganizationsOrganizationIdTeamsGetRequest
+
+		Deprecated
+	*/
+	OrganizationsOrganizationIdTeamsGet(ctx context.Context, organizationId string) ApiOrganizationsOrganizationIdTeamsGetRequest
+
+	// OrganizationsOrganizationIdTeamsGetExecute executes the request
+	//  @return []OrganizationsListOrgResourceGroups200ResponseInner
+	// Deprecated
+	OrganizationsOrganizationIdTeamsGetExecute(r ApiOrganizationsOrganizationIdTeamsGetRequest) ([]OrganizationsListOrgResourceGroups200ResponseInner, *http.Response, error)
+
+	/*
 		OrganizationsRemoveOrgMember removeOrgMember
+
+		Removes a member from the organization. Requires the owner role, except when removing yourself: any member may leave the organization they belong to.
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param organizationId
@@ -217,7 +280,128 @@ func (a *OrganizationsAPIService) OrganizationsAddOrgMemberExecute(r ApiOrganiza
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 409 {
-			var v DomainsUpdateDomain409Response
+			var v ClustersAddOrgMapping409Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarHTTPResponse, newErr
+	}
+
+	return localVarHTTPResponse, nil
+}
+
+type ApiOrganizationsAddRoleMappingRequest struct {
+	ctx                                context.Context
+	ApiService                         OrganizationsAPI
+	organizationId                     string
+	organizationsAddRoleMappingRequest *OrganizationsAddRoleMappingRequest
+}
+
+func (r ApiOrganizationsAddRoleMappingRequest) OrganizationsAddRoleMappingRequest(organizationsAddRoleMappingRequest OrganizationsAddRoleMappingRequest) ApiOrganizationsAddRoleMappingRequest {
+	r.organizationsAddRoleMappingRequest = &organizationsAddRoleMappingRequest
+	return r
+}
+
+func (r ApiOrganizationsAddRoleMappingRequest) Execute() (*http.Response, error) {
+	return r.ApiService.OrganizationsAddRoleMappingExecute(r)
+}
+
+/*
+OrganizationsAddRoleMapping addRoleMapping
+
+Grant an IdP claim key/value pair one relation on one resource of the organization, replacing the relation it held there. A claim can be mapped to several resources.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param organizationId
+	@return ApiOrganizationsAddRoleMappingRequest
+*/
+func (a *OrganizationsAPIService) OrganizationsAddRoleMapping(ctx context.Context, organizationId string) ApiOrganizationsAddRoleMappingRequest {
+	return ApiOrganizationsAddRoleMappingRequest{
+		ApiService:     a,
+		ctx:            ctx,
+		organizationId: organizationId,
+	}
+}
+
+// Execute executes the request
+func (a *OrganizationsAPIService) OrganizationsAddRoleMappingExecute(r ApiOrganizationsAddRoleMappingRequest) (*http.Response, error) {
+	var (
+		localVarHTTPMethod = http.MethodPost
+		localVarPostBody   interface{}
+		formFiles          []formFile
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OrganizationsAPIService.OrganizationsAddRoleMapping")
+	if err != nil {
+		return nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/organizations/{organizationId}/oidc-role-mappings"
+	localVarPath = strings.Replace(localVarPath, "{"+"organizationId"+"}", url.PathEscape(parameterValueToString(r.organizationId, "organizationId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.organizationsAddRoleMappingRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ClustersCreateOrganization400Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ClustersListAllOrganizations401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -354,7 +538,128 @@ func (a *OrganizationsAPIService) OrganizationsChangeOrgRoleExecute(r ApiOrganiz
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 409 {
-			var v DomainsUpdateDomain409Response
+			var v ClustersAddOrgMapping409Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarHTTPResponse, newErr
+	}
+
+	return localVarHTTPResponse, nil
+}
+
+type ApiOrganizationsDeleteRoleMappingRequest struct {
+	ctx                                context.Context
+	ApiService                         OrganizationsAPI
+	organizationId                     string
+	organizationsAddRoleMappingRequest *OrganizationsAddRoleMappingRequest
+}
+
+func (r ApiOrganizationsDeleteRoleMappingRequest) OrganizationsAddRoleMappingRequest(organizationsAddRoleMappingRequest OrganizationsAddRoleMappingRequest) ApiOrganizationsDeleteRoleMappingRequest {
+	r.organizationsAddRoleMappingRequest = &organizationsAddRoleMappingRequest
+	return r
+}
+
+func (r ApiOrganizationsDeleteRoleMappingRequest) Execute() (*http.Response, error) {
+	return r.ApiService.OrganizationsDeleteRoleMappingExecute(r)
+}
+
+/*
+OrganizationsDeleteRoleMapping deleteRoleMapping
+
+Remove a Role Mapping grant of your Organization.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param organizationId
+	@return ApiOrganizationsDeleteRoleMappingRequest
+*/
+func (a *OrganizationsAPIService) OrganizationsDeleteRoleMapping(ctx context.Context, organizationId string) ApiOrganizationsDeleteRoleMappingRequest {
+	return ApiOrganizationsDeleteRoleMappingRequest{
+		ApiService:     a,
+		ctx:            ctx,
+		organizationId: organizationId,
+	}
+}
+
+// Execute executes the request
+func (a *OrganizationsAPIService) OrganizationsDeleteRoleMappingExecute(r ApiOrganizationsDeleteRoleMappingRequest) (*http.Response, error) {
+	var (
+		localVarHTTPMethod = http.MethodDelete
+		localVarPostBody   interface{}
+		formFiles          []formFile
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OrganizationsAPIService.OrganizationsDeleteRoleMapping")
+	if err != nil {
+		return nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/organizations/{organizationId}/oidc-role-mappings"
+	localVarPath = strings.Replace(localVarPath, "{"+"organizationId"+"}", url.PathEscape(parameterValueToString(r.organizationId, "organizationId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.organizationsAddRoleMappingRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ClustersCreateOrganization400Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ClustersListAllOrganizations401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -492,25 +797,25 @@ func (a *OrganizationsAPIService) OrganizationsListOrgMembersExecute(r ApiOrgani
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiOrganizationsListOrgTeamsRequest struct {
+type ApiOrganizationsListOrgResourceGroupsRequest struct {
 	ctx            context.Context
 	ApiService     OrganizationsAPI
 	organizationId string
 }
 
-func (r ApiOrganizationsListOrgTeamsRequest) Execute() ([]OrganizationsListOrgTeams200ResponseInner, *http.Response, error) {
-	return r.ApiService.OrganizationsListOrgTeamsExecute(r)
+func (r ApiOrganizationsListOrgResourceGroupsRequest) Execute() ([]OrganizationsListOrgResourceGroups200ResponseInner, *http.Response, error) {
+	return r.ApiService.OrganizationsListOrgResourceGroupsExecute(r)
 }
 
 /*
-OrganizationsListOrgTeams listOrgTeams
+OrganizationsListOrgResourceGroups listOrgResourceGroups
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param organizationId
-	@return ApiOrganizationsListOrgTeamsRequest
+	@return ApiOrganizationsListOrgResourceGroupsRequest
 */
-func (a *OrganizationsAPIService) OrganizationsListOrgTeams(ctx context.Context, organizationId string) ApiOrganizationsListOrgTeamsRequest {
-	return ApiOrganizationsListOrgTeamsRequest{
+func (a *OrganizationsAPIService) OrganizationsListOrgResourceGroups(ctx context.Context, organizationId string) ApiOrganizationsListOrgResourceGroupsRequest {
+	return ApiOrganizationsListOrgResourceGroupsRequest{
 		ApiService:     a,
 		ctx:            ctx,
 		organizationId: organizationId,
@@ -519,21 +824,21 @@ func (a *OrganizationsAPIService) OrganizationsListOrgTeams(ctx context.Context,
 
 // Execute executes the request
 //
-//	@return []OrganizationsListOrgTeams200ResponseInner
-func (a *OrganizationsAPIService) OrganizationsListOrgTeamsExecute(r ApiOrganizationsListOrgTeamsRequest) ([]OrganizationsListOrgTeams200ResponseInner, *http.Response, error) {
+//	@return []OrganizationsListOrgResourceGroups200ResponseInner
+func (a *OrganizationsAPIService) OrganizationsListOrgResourceGroupsExecute(r ApiOrganizationsListOrgResourceGroupsRequest) ([]OrganizationsListOrgResourceGroups200ResponseInner, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue []OrganizationsListOrgTeams200ResponseInner
+		localVarReturnValue []OrganizationsListOrgResourceGroups200ResponseInner
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OrganizationsAPIService.OrganizationsListOrgTeams")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OrganizationsAPIService.OrganizationsListOrgResourceGroups")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/organizations/{organizationId}/teams"
+	localVarPath := localBasePath + "/organizations/{organizationId}/resource-groups"
 	localVarPath = strings.Replace(localVarPath, "{"+"organizationId"+"}", url.PathEscape(parameterValueToString(r.organizationId, "organizationId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -723,6 +1028,260 @@ func (a *OrganizationsAPIService) OrganizationsListOrganizationsExecute(r ApiOrg
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiOrganizationsListRoleMappingsRequest struct {
+	ctx            context.Context
+	ApiService     OrganizationsAPI
+	organizationId string
+}
+
+func (r ApiOrganizationsListRoleMappingsRequest) Execute() ([]OrganizationsListRoleMappings200ResponseInner, *http.Response, error) {
+	return r.ApiService.OrganizationsListRoleMappingsExecute(r)
+}
+
+/*
+OrganizationsListRoleMappings listRoleMappings
+
+List every claim to permission grant of the organization
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param organizationId
+	@return ApiOrganizationsListRoleMappingsRequest
+*/
+func (a *OrganizationsAPIService) OrganizationsListRoleMappings(ctx context.Context, organizationId string) ApiOrganizationsListRoleMappingsRequest {
+	return ApiOrganizationsListRoleMappingsRequest{
+		ApiService:     a,
+		ctx:            ctx,
+		organizationId: organizationId,
+	}
+}
+
+// Execute executes the request
+//
+//	@return []OrganizationsListRoleMappings200ResponseInner
+func (a *OrganizationsAPIService) OrganizationsListRoleMappingsExecute(r ApiOrganizationsListRoleMappingsRequest) ([]OrganizationsListRoleMappings200ResponseInner, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue []OrganizationsListRoleMappings200ResponseInner
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OrganizationsAPIService.OrganizationsListRoleMappings")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/organizations/{organizationId}/oidc-role-mappings"
+	localVarPath = strings.Replace(localVarPath, "{"+"organizationId"+"}", url.PathEscape(parameterValueToString(r.organizationId, "organizationId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ClustersCreateOrganization400Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ClustersListAllOrganizations401Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiOrganizationsOrganizationIdTeamsGetRequest struct {
+	ctx            context.Context
+	ApiService     OrganizationsAPI
+	organizationId string
+}
+
+func (r ApiOrganizationsOrganizationIdTeamsGetRequest) Execute() ([]OrganizationsListOrgResourceGroups200ResponseInner, *http.Response, error) {
+	return r.ApiService.OrganizationsOrganizationIdTeamsGetExecute(r)
+}
+
+/*
+OrganizationsOrganizationIdTeamsGet listOrgResourceGroups
+
+Deprecated: use GET /organizations/{organizationId}/resource-groups.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param organizationId
+	@return ApiOrganizationsOrganizationIdTeamsGetRequest
+
+Deprecated
+*/
+func (a *OrganizationsAPIService) OrganizationsOrganizationIdTeamsGet(ctx context.Context, organizationId string) ApiOrganizationsOrganizationIdTeamsGetRequest {
+	return ApiOrganizationsOrganizationIdTeamsGetRequest{
+		ApiService:     a,
+		ctx:            ctx,
+		organizationId: organizationId,
+	}
+}
+
+// Execute executes the request
+//
+//	@return []OrganizationsListOrgResourceGroups200ResponseInner
+//
+// Deprecated
+func (a *OrganizationsAPIService) OrganizationsOrganizationIdTeamsGetExecute(r ApiOrganizationsOrganizationIdTeamsGetRequest) ([]OrganizationsListOrgResourceGroups200ResponseInner, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue []OrganizationsListOrgResourceGroups200ResponseInner
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OrganizationsAPIService.OrganizationsOrganizationIdTeamsGet")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/organizations/{organizationId}/teams"
+	localVarPath = strings.Replace(localVarPath, "{"+"organizationId"+"}", url.PathEscape(parameterValueToString(r.organizationId, "organizationId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ClustersCreateOrganization400Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ClustersListAllOrganizations401Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiOrganizationsRemoveOrgMemberRequest struct {
 	ctx            context.Context
 	ApiService     OrganizationsAPI
@@ -736,6 +1295,8 @@ func (r ApiOrganizationsRemoveOrgMemberRequest) Execute() (*http.Response, error
 
 /*
 OrganizationsRemoveOrgMember removeOrgMember
+
+Removes a member from the organization. Requires the owner role, except when removing yourself: any member may leave the organization they belong to.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param organizationId
@@ -837,7 +1398,7 @@ func (a *OrganizationsAPIService) OrganizationsRemoveOrgMemberExecute(r ApiOrgan
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 409 {
-			var v DomainsUpdateDomain409Response
+			var v ClustersAddOrgMapping409Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()

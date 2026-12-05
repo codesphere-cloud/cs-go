@@ -178,7 +178,7 @@ func (a *SshAPIService) SshDeletePublicKeyExecute(r ApiSshDeletePublicKeyRequest
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v DomainsGetDomain404Response
+			var v ClustersAddOrgMapping404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -416,7 +416,7 @@ func (a *SshAPIService) SshUploadPublicKeyExecute(r ApiSshUploadPublicKeyRequest
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 409 {
-			var v DomainsUpdateDomain409Response
+			var v ClustersAddOrgMapping409Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()

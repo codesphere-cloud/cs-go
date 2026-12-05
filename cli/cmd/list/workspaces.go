@@ -64,7 +64,7 @@ func (l *ListWorkspacesCmd) RunE(_ *cobra.Command, args []string) (err error) {
 		if w.DevDomain != nil {
 			devDomain = *w.DevDomain
 		}
-		t.AppendRow(table.Row{w.TeamId, w.Id, w.Name, gitUrl, devDomain})
+		t.AppendRow(table.Row{w.ResourceGroupId, w.Id, w.Name, gitUrl, devDomain})
 	}
 	t.Render()
 

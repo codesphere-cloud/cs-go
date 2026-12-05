@@ -22,10 +22,10 @@ var _ MappedNullable = &ManagedServicesListProviders200ResponseInnerAnyOfPlansIn
 
 // ManagedServicesListProviders200ResponseInnerAnyOfPlansInner struct for ManagedServicesListProviders200ResponseInnerAnyOfPlansInner
 type ManagedServicesListProviders200ResponseInnerAnyOfPlansInner struct {
-	Id          int                                                                                   `json:"id"`
-	Name        string                                                                                `json:"name"`
-	Description string                                                                                `json:"description"`
-	Parameters  map[string]ManagedServicesListProviders200ResponseInnerAnyOfPlansInnerParametersValue `json:"parameters"`
+	Id          int                `json:"id"`
+	Parameters  map[string]float32 `json:"parameters"`
+	Description string             `json:"description"`
+	Name        string             `json:"name"`
 }
 
 type _ManagedServicesListProviders200ResponseInnerAnyOfPlansInner ManagedServicesListProviders200ResponseInnerAnyOfPlansInner
@@ -34,12 +34,12 @@ type _ManagedServicesListProviders200ResponseInnerAnyOfPlansInner ManagedService
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewManagedServicesListProviders200ResponseInnerAnyOfPlansInner(id int, name string, description string, parameters map[string]ManagedServicesListProviders200ResponseInnerAnyOfPlansInnerParametersValue) *ManagedServicesListProviders200ResponseInnerAnyOfPlansInner {
+func NewManagedServicesListProviders200ResponseInnerAnyOfPlansInner(id int, parameters map[string]float32, description string, name string) *ManagedServicesListProviders200ResponseInnerAnyOfPlansInner {
 	this := ManagedServicesListProviders200ResponseInnerAnyOfPlansInner{}
 	this.Id = id
-	this.Name = name
-	this.Description = description
 	this.Parameters = parameters
+	this.Description = description
+	this.Name = name
 	return &this
 }
 
@@ -75,28 +75,28 @@ func (o *ManagedServicesListProviders200ResponseInnerAnyOfPlansInner) SetId(v in
 	o.Id = v
 }
 
-// GetName returns the Name field value
-func (o *ManagedServicesListProviders200ResponseInnerAnyOfPlansInner) GetName() string {
+// GetParameters returns the Parameters field value
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfPlansInner) GetParameters() map[string]float32 {
 	if o == nil {
-		var ret string
+		var ret map[string]float32
 		return ret
 	}
 
-	return o.Name
+	return o.Parameters
 }
 
-// GetNameOk returns a tuple with the Name field value
+// GetParametersOk returns a tuple with the Parameters field value
 // and a boolean to check if the value has been set.
-func (o *ManagedServicesListProviders200ResponseInnerAnyOfPlansInner) GetNameOk() (*string, bool) {
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfPlansInner) GetParametersOk() (*map[string]float32, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Name, true
+	return &o.Parameters, true
 }
 
-// SetName sets field value
-func (o *ManagedServicesListProviders200ResponseInnerAnyOfPlansInner) SetName(v string) {
-	o.Name = v
+// SetParameters sets field value
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfPlansInner) SetParameters(v map[string]float32) {
+	o.Parameters = v
 }
 
 // GetDescription returns the Description field value
@@ -123,28 +123,28 @@ func (o *ManagedServicesListProviders200ResponseInnerAnyOfPlansInner) SetDescrip
 	o.Description = v
 }
 
-// GetParameters returns the Parameters field value
-func (o *ManagedServicesListProviders200ResponseInnerAnyOfPlansInner) GetParameters() map[string]ManagedServicesListProviders200ResponseInnerAnyOfPlansInnerParametersValue {
+// GetName returns the Name field value
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfPlansInner) GetName() string {
 	if o == nil {
-		var ret map[string]ManagedServicesListProviders200ResponseInnerAnyOfPlansInnerParametersValue
+		var ret string
 		return ret
 	}
 
-	return o.Parameters
+	return o.Name
 }
 
-// GetParametersOk returns a tuple with the Parameters field value
+// GetNameOk returns a tuple with the Name field value
 // and a boolean to check if the value has been set.
-func (o *ManagedServicesListProviders200ResponseInnerAnyOfPlansInner) GetParametersOk() (*map[string]ManagedServicesListProviders200ResponseInnerAnyOfPlansInnerParametersValue, bool) {
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfPlansInner) GetNameOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Parameters, true
+	return &o.Name, true
 }
 
-// SetParameters sets field value
-func (o *ManagedServicesListProviders200ResponseInnerAnyOfPlansInner) SetParameters(v map[string]ManagedServicesListProviders200ResponseInnerAnyOfPlansInnerParametersValue) {
-	o.Parameters = v
+// SetName sets field value
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfPlansInner) SetName(v string) {
+	o.Name = v
 }
 
 func (o ManagedServicesListProviders200ResponseInnerAnyOfPlansInner) MarshalJSON() ([]byte, error) {
@@ -158,9 +158,9 @@ func (o ManagedServicesListProviders200ResponseInnerAnyOfPlansInner) MarshalJSON
 func (o ManagedServicesListProviders200ResponseInnerAnyOfPlansInner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
-	toSerialize["name"] = o.Name
-	toSerialize["description"] = o.Description
 	toSerialize["parameters"] = o.Parameters
+	toSerialize["description"] = o.Description
+	toSerialize["name"] = o.Name
 	return toSerialize, nil
 }
 
@@ -170,9 +170,9 @@ func (o *ManagedServicesListProviders200ResponseInnerAnyOfPlansInner) UnmarshalJ
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"id",
-		"name",
-		"description",
 		"parameters",
+		"description",
+		"name",
 	}
 
 	allProperties := make(map[string]interface{})

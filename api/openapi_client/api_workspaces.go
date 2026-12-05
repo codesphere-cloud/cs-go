@@ -23,6 +23,20 @@ import (
 type WorkspacesAPI interface {
 
 	/*
+		WorkspacesChangeRoleAssignments changeRoleAssignments
+
+		Change the roles users are assigned on the workspace itself, as one transaction that either applies in full or not at all. Leaving a role out revokes what that user is assigned on the workspace; a role they inherit from the resource group stays in force
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@param workspaceId
+		@return ApiWorkspacesChangeRoleAssignmentsRequest
+	*/
+	WorkspacesChangeRoleAssignments(ctx context.Context, workspaceId int) ApiWorkspacesChangeRoleAssignmentsRequest
+
+	// WorkspacesChangeRoleAssignmentsExecute executes the request
+	WorkspacesChangeRoleAssignmentsExecute(r ApiWorkspacesChangeRoleAssignmentsRequest) (*http.Response, error)
+
+	/*
 		WorkspacesCreateWorkspace createWorkspace
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -196,13 +210,28 @@ type WorkspacesAPI interface {
 	WorkspacesListEnvVarsExecute(r ApiWorkspacesListEnvVarsRequest) ([]WorkspacesCreateWorkspaceRequestEnvInner, *http.Response, error)
 
 	/*
+		WorkspacesListRoleAssignments listRoleAssignments
+
+		List a workspace's direct role assignments. A user who only inherits a role from the resource group is not reported, as there is nothing to revoke on the workspace.
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@param workspaceId
+		@return ApiWorkspacesListRoleAssignmentsRequest
+	*/
+	WorkspacesListRoleAssignments(ctx context.Context, workspaceId int) ApiWorkspacesListRoleAssignmentsRequest
+
+	// WorkspacesListRoleAssignmentsExecute executes the request
+	//  @return []WorkspacesListRoleAssignments200ResponseInner
+	WorkspacesListRoleAssignmentsExecute(r ApiWorkspacesListRoleAssignmentsRequest) ([]WorkspacesListRoleAssignments200ResponseInner, *http.Response, error)
+
+	/*
 		WorkspacesListWorkspaces listWorkspaces
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-		@param teamId
+		@param resourceGroupId
 		@return ApiWorkspacesListWorkspacesRequest
 	*/
-	WorkspacesListWorkspaces(ctx context.Context, teamId int) ApiWorkspacesListWorkspacesRequest
+	WorkspacesListWorkspaces(ctx context.Context, resourceGroupId int) ApiWorkspacesListWorkspacesRequest
 
 	// WorkspacesListWorkspacesExecute executes the request
 	//  @return []WorkspacesGetWorkspace200Response
@@ -321,6 +350,20 @@ type WorkspacesAPI interface {
 	WorkspacesStartPipelineStage1Execute(r ApiWorkspacesStartPipelineStage1Request) (*http.Response, error)
 
 	/*
+		WorkspacesStartWorkspace startWorkspace
+
+		Triggers startup of the workspace IDE/cockpit without waiting for it to become ready. Set updateIfOutdated to true to also update an already started IDE/cockpit when its image or plan is outdated. The flag defaults to false. Requests for an already started workspace or one that is still deploying succeed without waiting. Use the workspace status endpoint to check readiness.
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@param workspaceId
+		@return ApiWorkspacesStartWorkspaceRequest
+	*/
+	WorkspacesStartWorkspace(ctx context.Context, workspaceId int) ApiWorkspacesStartWorkspaceRequest
+
+	// WorkspacesStartWorkspaceExecute executes the request
+	WorkspacesStartWorkspaceExecute(r ApiWorkspacesStartWorkspaceRequest) (*http.Response, error)
+
+	/*
 		WorkspacesStopPipelineStage stopPipelineStage
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -332,6 +375,24 @@ type WorkspacesAPI interface {
 
 	// WorkspacesStopPipelineStageExecute executes the request
 	WorkspacesStopPipelineStageExecute(r ApiWorkspacesStopPipelineStageRequest) (*http.Response, error)
+
+	/*
+		WorkspacesTeamTeamIdGet listWorkspaces
+
+		Deprecated: use GET /workspaces/resource-group/{resourceGroupId}.
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@param teamId
+		@return ApiWorkspacesTeamTeamIdGetRequest
+
+		Deprecated
+	*/
+	WorkspacesTeamTeamIdGet(ctx context.Context, teamId int) ApiWorkspacesTeamTeamIdGetRequest
+
+	// WorkspacesTeamTeamIdGetExecute executes the request
+	//  @return []WorkspacesGetWorkspace200Response
+	// Deprecated
+	WorkspacesTeamTeamIdGetExecute(r ApiWorkspacesTeamTeamIdGetRequest) ([]WorkspacesGetWorkspace200Response, *http.Response, error)
 
 	/*
 		WorkspacesTeardownLandscape teardownLandscape
@@ -360,6 +421,141 @@ type WorkspacesAPI interface {
 
 // WorkspacesAPIService WorkspacesAPI service
 type WorkspacesAPIService service
+
+type ApiWorkspacesChangeRoleAssignmentsRequest struct {
+	ctx                                    context.Context
+	ApiService                             WorkspacesAPI
+	workspaceId                            int
+	workspacesChangeRoleAssignmentsRequest *WorkspacesChangeRoleAssignmentsRequest
+}
+
+func (r ApiWorkspacesChangeRoleAssignmentsRequest) WorkspacesChangeRoleAssignmentsRequest(workspacesChangeRoleAssignmentsRequest WorkspacesChangeRoleAssignmentsRequest) ApiWorkspacesChangeRoleAssignmentsRequest {
+	r.workspacesChangeRoleAssignmentsRequest = &workspacesChangeRoleAssignmentsRequest
+	return r
+}
+
+func (r ApiWorkspacesChangeRoleAssignmentsRequest) Execute() (*http.Response, error) {
+	return r.ApiService.WorkspacesChangeRoleAssignmentsExecute(r)
+}
+
+/*
+WorkspacesChangeRoleAssignments changeRoleAssignments
+
+Change the roles users are assigned on the workspace itself, as one transaction that either applies in full or not at all. Leaving a role out revokes what that user is assigned on the workspace; a role they inherit from the resource group stays in force
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param workspaceId
+	@return ApiWorkspacesChangeRoleAssignmentsRequest
+*/
+func (a *WorkspacesAPIService) WorkspacesChangeRoleAssignments(ctx context.Context, workspaceId int) ApiWorkspacesChangeRoleAssignmentsRequest {
+	return ApiWorkspacesChangeRoleAssignmentsRequest{
+		ApiService:  a,
+		ctx:         ctx,
+		workspaceId: workspaceId,
+	}
+}
+
+// Execute executes the request
+func (a *WorkspacesAPIService) WorkspacesChangeRoleAssignmentsExecute(r ApiWorkspacesChangeRoleAssignmentsRequest) (*http.Response, error) {
+	var (
+		localVarHTTPMethod = http.MethodPatch
+		localVarPostBody   interface{}
+		formFiles          []formFile
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WorkspacesAPIService.WorkspacesChangeRoleAssignments")
+	if err != nil {
+		return nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/workspaces/{workspaceId}/role-assignments"
+	localVarPath = strings.Replace(localVarPath, "{"+"workspaceId"+"}", url.PathEscape(parameterValueToString(r.workspaceId, "workspaceId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.workspaceId < 0 {
+		return nil, reportError("workspaceId must be greater than 0")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.workspacesChangeRoleAssignmentsRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ClustersCreateOrganization400Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ClustersListAllOrganizations401Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ClustersAddOrgMapping404Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarHTTPResponse, newErr
+	}
+
+	return localVarHTTPResponse, nil
+}
 
 type ApiWorkspacesCreateWorkspaceRequest struct {
 	ctx                              context.Context
@@ -606,7 +802,7 @@ func (a *WorkspacesAPIService) WorkspacesDeleteEnvVarExecute(r ApiWorkspacesDele
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v DomainsGetDomain404Response
+			var v ClustersAddOrgMapping404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -731,7 +927,7 @@ func (a *WorkspacesAPIService) WorkspacesDeleteWorkspaceExecute(r ApiWorkspacesD
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v DomainsGetDomain404Response
+			var v ClustersAddOrgMapping404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -856,7 +1052,7 @@ func (a *WorkspacesAPIService) WorkspacesDeployLandscapeExecute(r ApiWorkspacesD
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v DomainsGetDomain404Response
+			var v ClustersAddOrgMapping404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -985,7 +1181,7 @@ func (a *WorkspacesAPIService) WorkspacesDeployLandscape1Execute(r ApiWorkspaces
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v DomainsGetDomain404Response
+			var v ClustersAddOrgMapping404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1123,7 +1319,7 @@ func (a *WorkspacesAPIService) WorkspacesExecuteCommandExecute(r ApiWorkspacesEx
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v DomainsGetDomain404Response
+			var v ClustersAddOrgMapping404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1260,7 +1456,7 @@ func (a *WorkspacesAPIService) WorkspacesGetWorkspaceExecute(r ApiWorkspacesGetW
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v DomainsGetDomain404Response
+			var v ClustersAddOrgMapping404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1397,7 +1593,7 @@ func (a *WorkspacesAPIService) WorkspacesGetWorkspaceStatusExecute(r ApiWorkspac
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v DomainsGetDomain404Response
+			var v ClustersAddOrgMapping404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1534,7 +1730,7 @@ func (a *WorkspacesAPIService) WorkspacesGitHeadExecute(r ApiWorkspacesGitHeadRe
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v DomainsGetDomain404Response
+			var v ClustersAddOrgMapping404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1678,7 +1874,7 @@ func (a *WorkspacesAPIService) WorkspacesGitPullExecute(r ApiWorkspacesGitPullRe
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v DomainsGetDomain404Response
+			var v ClustersAddOrgMapping404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1817,7 +2013,7 @@ func (a *WorkspacesAPIService) WorkspacesGitPull1Execute(r ApiWorkspacesGitPull1
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v DomainsGetDomain404Response
+			var v ClustersAddOrgMapping404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1960,7 +2156,7 @@ func (a *WorkspacesAPIService) WorkspacesGitPull2Execute(r ApiWorkspacesGitPull2
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v DomainsGetDomain404Response
+			var v ClustersAddOrgMapping404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2088,7 +2284,146 @@ func (a *WorkspacesAPIService) WorkspacesListEnvVarsExecute(r ApiWorkspacesListE
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v DomainsGetDomain404Response
+			var v ClustersAddOrgMapping404Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiWorkspacesListRoleAssignmentsRequest struct {
+	ctx         context.Context
+	ApiService  WorkspacesAPI
+	workspaceId int
+}
+
+func (r ApiWorkspacesListRoleAssignmentsRequest) Execute() ([]WorkspacesListRoleAssignments200ResponseInner, *http.Response, error) {
+	return r.ApiService.WorkspacesListRoleAssignmentsExecute(r)
+}
+
+/*
+WorkspacesListRoleAssignments listRoleAssignments
+
+List a workspace's direct role assignments. A user who only inherits a role from the resource group is not reported, as there is nothing to revoke on the workspace.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param workspaceId
+	@return ApiWorkspacesListRoleAssignmentsRequest
+*/
+func (a *WorkspacesAPIService) WorkspacesListRoleAssignments(ctx context.Context, workspaceId int) ApiWorkspacesListRoleAssignmentsRequest {
+	return ApiWorkspacesListRoleAssignmentsRequest{
+		ApiService:  a,
+		ctx:         ctx,
+		workspaceId: workspaceId,
+	}
+}
+
+// Execute executes the request
+//
+//	@return []WorkspacesListRoleAssignments200ResponseInner
+func (a *WorkspacesAPIService) WorkspacesListRoleAssignmentsExecute(r ApiWorkspacesListRoleAssignmentsRequest) ([]WorkspacesListRoleAssignments200ResponseInner, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue []WorkspacesListRoleAssignments200ResponseInner
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WorkspacesAPIService.WorkspacesListRoleAssignments")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/workspaces/{workspaceId}/role-assignments"
+	localVarPath = strings.Replace(localVarPath, "{"+"workspaceId"+"}", url.PathEscape(parameterValueToString(r.workspaceId, "workspaceId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.workspaceId < 0 {
+		return localVarReturnValue, nil, reportError("workspaceId must be greater than 0")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ClustersCreateOrganization400Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ClustersListAllOrganizations401Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ClustersAddOrgMapping404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2113,9 +2448,9 @@ func (a *WorkspacesAPIService) WorkspacesListEnvVarsExecute(r ApiWorkspacesListE
 }
 
 type ApiWorkspacesListWorkspacesRequest struct {
-	ctx        context.Context
-	ApiService WorkspacesAPI
-	teamId     int
+	ctx             context.Context
+	ApiService      WorkspacesAPI
+	resourceGroupId int
 }
 
 func (r ApiWorkspacesListWorkspacesRequest) Execute() ([]WorkspacesGetWorkspace200Response, *http.Response, error) {
@@ -2126,14 +2461,14 @@ func (r ApiWorkspacesListWorkspacesRequest) Execute() ([]WorkspacesGetWorkspace2
 WorkspacesListWorkspaces listWorkspaces
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param teamId
+	@param resourceGroupId
 	@return ApiWorkspacesListWorkspacesRequest
 */
-func (a *WorkspacesAPIService) WorkspacesListWorkspaces(ctx context.Context, teamId int) ApiWorkspacesListWorkspacesRequest {
+func (a *WorkspacesAPIService) WorkspacesListWorkspaces(ctx context.Context, resourceGroupId int) ApiWorkspacesListWorkspacesRequest {
 	return ApiWorkspacesListWorkspacesRequest{
-		ApiService: a,
-		ctx:        ctx,
-		teamId:     teamId,
+		ApiService:      a,
+		ctx:             ctx,
+		resourceGroupId: resourceGroupId,
 	}
 }
 
@@ -2153,14 +2488,14 @@ func (a *WorkspacesAPIService) WorkspacesListWorkspacesExecute(r ApiWorkspacesLi
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/workspaces/team/{teamId}"
-	localVarPath = strings.Replace(localVarPath, "{"+"teamId"+"}", url.PathEscape(parameterValueToString(r.teamId, "teamId")), -1)
+	localVarPath := localBasePath + "/workspaces/resource-group/{resourceGroupId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"resourceGroupId"+"}", url.PathEscape(parameterValueToString(r.resourceGroupId, "resourceGroupId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.teamId < 0 {
-		return localVarReturnValue, nil, reportError("teamId must be greater than 0")
+	if r.resourceGroupId < 0 {
+		return localVarReturnValue, nil, reportError("resourceGroupId must be greater than 0")
 	}
 
 	// to determine the Content-Type header
@@ -2473,7 +2808,7 @@ func (a *WorkspacesAPIService) WorkspacesPipelineStatusExecute(r ApiWorkspacesPi
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v DomainsGetDomain404Response
+			var v ClustersAddOrgMapping404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2731,7 +3066,7 @@ func (a *WorkspacesAPIService) WorkspacesScaleLandscapeServicesExecute(r ApiWork
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v DomainsGetDomain404Response
+			var v ClustersAddOrgMapping404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2980,7 +3315,7 @@ func (a *WorkspacesAPIService) WorkspacesSetEnvVarExecute(r ApiWorkspacesSetEnvV
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v DomainsGetDomain404Response
+			var v ClustersAddOrgMapping404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -3109,7 +3444,18 @@ func (a *WorkspacesAPIService) WorkspacesStartPipelineStageExecute(r ApiWorkspac
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v DomainsGetDomain404Response
+			var v ClustersAddOrgMapping404Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 409 {
+			var v ClustersAddOrgMapping409Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -3242,7 +3588,153 @@ func (a *WorkspacesAPIService) WorkspacesStartPipelineStage1Execute(r ApiWorkspa
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v DomainsGetDomain404Response
+			var v ClustersAddOrgMapping404Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 409 {
+			var v ClustersAddOrgMapping409Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarHTTPResponse, newErr
+	}
+
+	return localVarHTTPResponse, nil
+}
+
+type ApiWorkspacesStartWorkspaceRequest struct {
+	ctx                             context.Context
+	ApiService                      WorkspacesAPI
+	workspaceId                     int
+	workspacesStartWorkspaceRequest *WorkspacesStartWorkspaceRequest
+}
+
+func (r ApiWorkspacesStartWorkspaceRequest) WorkspacesStartWorkspaceRequest(workspacesStartWorkspaceRequest WorkspacesStartWorkspaceRequest) ApiWorkspacesStartWorkspaceRequest {
+	r.workspacesStartWorkspaceRequest = &workspacesStartWorkspaceRequest
+	return r
+}
+
+func (r ApiWorkspacesStartWorkspaceRequest) Execute() (*http.Response, error) {
+	return r.ApiService.WorkspacesStartWorkspaceExecute(r)
+}
+
+/*
+WorkspacesStartWorkspace startWorkspace
+
+Triggers startup of the workspace IDE/cockpit without waiting for it to become ready. Set updateIfOutdated to true to also update an already started IDE/cockpit when its image or plan is outdated. The flag defaults to false. Requests for an already started workspace or one that is still deploying succeed without waiting. Use the workspace status endpoint to check readiness.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param workspaceId
+	@return ApiWorkspacesStartWorkspaceRequest
+*/
+func (a *WorkspacesAPIService) WorkspacesStartWorkspace(ctx context.Context, workspaceId int) ApiWorkspacesStartWorkspaceRequest {
+	return ApiWorkspacesStartWorkspaceRequest{
+		ApiService:  a,
+		ctx:         ctx,
+		workspaceId: workspaceId,
+	}
+}
+
+// Execute executes the request
+func (a *WorkspacesAPIService) WorkspacesStartWorkspaceExecute(r ApiWorkspacesStartWorkspaceRequest) (*http.Response, error) {
+	var (
+		localVarHTTPMethod = http.MethodPost
+		localVarPostBody   interface{}
+		formFiles          []formFile
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WorkspacesAPIService.WorkspacesStartWorkspace")
+	if err != nil {
+		return nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/workspaces/{workspaceId}/start"
+	localVarPath = strings.Replace(localVarPath, "{"+"workspaceId"+"}", url.PathEscape(parameterValueToString(r.workspaceId, "workspaceId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.workspaceId < 0 {
+		return nil, reportError("workspaceId must be greater than 0")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.workspacesStartWorkspaceRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ClustersCreateOrganization400Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ClustersListAllOrganizations401Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ClustersAddOrgMapping404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -3371,7 +3863,7 @@ func (a *WorkspacesAPIService) WorkspacesStopPipelineStageExecute(r ApiWorkspace
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v DomainsGetDomain404Response
+			var v ClustersAddOrgMapping404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -3384,6 +3876,138 @@ func (a *WorkspacesAPIService) WorkspacesStopPipelineStageExecute(r ApiWorkspace
 	}
 
 	return localVarHTTPResponse, nil
+}
+
+type ApiWorkspacesTeamTeamIdGetRequest struct {
+	ctx        context.Context
+	ApiService WorkspacesAPI
+	teamId     int
+}
+
+func (r ApiWorkspacesTeamTeamIdGetRequest) Execute() ([]WorkspacesGetWorkspace200Response, *http.Response, error) {
+	return r.ApiService.WorkspacesTeamTeamIdGetExecute(r)
+}
+
+/*
+WorkspacesTeamTeamIdGet listWorkspaces
+
+Deprecated: use GET /workspaces/resource-group/{resourceGroupId}.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param teamId
+	@return ApiWorkspacesTeamTeamIdGetRequest
+
+Deprecated
+*/
+func (a *WorkspacesAPIService) WorkspacesTeamTeamIdGet(ctx context.Context, teamId int) ApiWorkspacesTeamTeamIdGetRequest {
+	return ApiWorkspacesTeamTeamIdGetRequest{
+		ApiService: a,
+		ctx:        ctx,
+		teamId:     teamId,
+	}
+}
+
+// Execute executes the request
+//
+//	@return []WorkspacesGetWorkspace200Response
+//
+// Deprecated
+func (a *WorkspacesAPIService) WorkspacesTeamTeamIdGetExecute(r ApiWorkspacesTeamTeamIdGetRequest) ([]WorkspacesGetWorkspace200Response, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue []WorkspacesGetWorkspace200Response
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WorkspacesAPIService.WorkspacesTeamTeamIdGet")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/workspaces/team/{teamId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"teamId"+"}", url.PathEscape(parameterValueToString(r.teamId, "teamId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.teamId < 0 {
+		return localVarReturnValue, nil, reportError("teamId must be greater than 0")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ClustersCreateOrganization400Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ClustersListAllOrganizations401Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
 type ApiWorkspacesTeardownLandscapeRequest struct {
@@ -3496,7 +4120,7 @@ func (a *WorkspacesAPIService) WorkspacesTeardownLandscapeExecute(r ApiWorkspace
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v DomainsGetDomain404Response
+			var v ClustersAddOrgMapping404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -3629,7 +4253,7 @@ func (a *WorkspacesAPIService) WorkspacesUpdateWorkspaceExecute(r ApiWorkspacesU
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v DomainsGetDomain404Response
+			var v ClustersAddOrgMapping404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()

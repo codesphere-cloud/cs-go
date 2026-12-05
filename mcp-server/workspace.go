@@ -150,14 +150,14 @@ func RegisterWorkspaceTools(server *mcp.Server, client *api.Client) {
 		Description: "Create a new workspace",
 	}, func(ctx context.Context, req *mcp.CallToolRequest, args CreateWorkspaceInput) (*mcp.CallToolResult, any, error) {
 		apiArgs := api.CreateWorkspaceArgs{
-			TeamId:        args.TeamId,
-			Name:          args.Name,
-			PlanId:        args.PlanId,
-			IsPrivateRepo: args.IsPrivateRepo,
-			Replicas:      args.Replicas,
-			BaseImage:     args.BaseImage,
-			GitUrl:        args.GitUrl,
-			InitialBranch: args.InitialBranch,
+			ResourceGroupId: args.TeamId,
+			Name:            args.Name,
+			PlanId:          args.PlanId,
+			IsPrivateRepo:   args.IsPrivateRepo,
+			Replicas:        args.Replicas,
+			BaseImage:       args.BaseImage,
+			GitUrl:          args.GitUrl,
+			InitialBranch:   args.InitialBranch,
 		}
 		workspace, err := client.CreateWorkspace(apiArgs)
 		if err != nil {

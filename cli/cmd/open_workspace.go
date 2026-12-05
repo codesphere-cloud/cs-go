@@ -61,7 +61,7 @@ func (cmd *OpenWorkspaceCmd) OpenWorkspace(browser Browser, client Client, wsId 
 
 	log.Printf("Opening workspace %d in Codesphere IDE\n", wsId)
 
-	err = browser.OpenIde(fmt.Sprintf("teams/%d/workspaces/%d", workspace.TeamId, wsId))
+	err = browser.OpenIde(fmt.Sprintf("teams/%d/workspaces/%d", workspace.ResourceGroupId, wsId))
 	if err != nil {
 		return fmt.Errorf("failed to open web browser: %w", err)
 	}

@@ -12,9 +12,7 @@ API version: 0.1.0
 package openapi_client
 
 import (
-	"bytes"
 	"encoding/json"
-	"fmt"
 )
 
 // checks if the ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue type satisfies the MappedNullable interface at compile time
@@ -22,22 +20,20 @@ var _ MappedNullable = &ManagedServicesListProviders200ResponseInnerAnyOfVersion
 
 // ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue struct for ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue
 type ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue struct {
-	GitRef      string  `json:"gitRef"`
-	CiProfile   string  `json:"ciProfile"`
 	AppVersion  *string `json:"appVersion,omitempty"`
 	Description *string `json:"description,omitempty"`
+	GitRef      *string `json:"gitRef,omitempty"`
+	// An OCI image tag
+	ArtifactTag *string `json:"artifactTag,omitempty"`
+	CiProfile   *string `json:"ciProfile,omitempty"`
 }
-
-type _ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue
 
 // NewManagedServicesListProviders200ResponseInnerAnyOfVersionsValue instantiates a new ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewManagedServicesListProviders200ResponseInnerAnyOfVersionsValue(gitRef string, ciProfile string) *ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue {
+func NewManagedServicesListProviders200ResponseInnerAnyOfVersionsValue() *ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue {
 	this := ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue{}
-	this.GitRef = gitRef
-	this.CiProfile = ciProfile
 	return &this
 }
 
@@ -47,54 +43,6 @@ func NewManagedServicesListProviders200ResponseInnerAnyOfVersionsValue(gitRef st
 func NewManagedServicesListProviders200ResponseInnerAnyOfVersionsValueWithDefaults() *ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue {
 	this := ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue{}
 	return &this
-}
-
-// GetGitRef returns the GitRef field value
-func (o *ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue) GetGitRef() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.GitRef
-}
-
-// GetGitRefOk returns a tuple with the GitRef field value
-// and a boolean to check if the value has been set.
-func (o *ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue) GetGitRefOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.GitRef, true
-}
-
-// SetGitRef sets field value
-func (o *ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue) SetGitRef(v string) {
-	o.GitRef = v
-}
-
-// GetCiProfile returns the CiProfile field value
-func (o *ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue) GetCiProfile() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.CiProfile
-}
-
-// GetCiProfileOk returns a tuple with the CiProfile field value
-// and a boolean to check if the value has been set.
-func (o *ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue) GetCiProfileOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.CiProfile, true
-}
-
-// SetCiProfile sets field value
-func (o *ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue) SetCiProfile(v string) {
-	o.CiProfile = v
 }
 
 // GetAppVersion returns the AppVersion field value if set, zero value otherwise.
@@ -161,6 +109,102 @@ func (o *ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue) SetDesc
 	o.Description = &v
 }
 
+// GetGitRef returns the GitRef field value if set, zero value otherwise.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue) GetGitRef() string {
+	if o == nil || IsNil(o.GitRef) {
+		var ret string
+		return ret
+	}
+	return *o.GitRef
+}
+
+// GetGitRefOk returns a tuple with the GitRef field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue) GetGitRefOk() (*string, bool) {
+	if o == nil || IsNil(o.GitRef) {
+		return nil, false
+	}
+	return o.GitRef, true
+}
+
+// HasGitRef returns a boolean if a field has been set.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue) HasGitRef() bool {
+	if o != nil && !IsNil(o.GitRef) {
+		return true
+	}
+
+	return false
+}
+
+// SetGitRef gets a reference to the given string and assigns it to the GitRef field.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue) SetGitRef(v string) {
+	o.GitRef = &v
+}
+
+// GetArtifactTag returns the ArtifactTag field value if set, zero value otherwise.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue) GetArtifactTag() string {
+	if o == nil || IsNil(o.ArtifactTag) {
+		var ret string
+		return ret
+	}
+	return *o.ArtifactTag
+}
+
+// GetArtifactTagOk returns a tuple with the ArtifactTag field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue) GetArtifactTagOk() (*string, bool) {
+	if o == nil || IsNil(o.ArtifactTag) {
+		return nil, false
+	}
+	return o.ArtifactTag, true
+}
+
+// HasArtifactTag returns a boolean if a field has been set.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue) HasArtifactTag() bool {
+	if o != nil && !IsNil(o.ArtifactTag) {
+		return true
+	}
+
+	return false
+}
+
+// SetArtifactTag gets a reference to the given string and assigns it to the ArtifactTag field.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue) SetArtifactTag(v string) {
+	o.ArtifactTag = &v
+}
+
+// GetCiProfile returns the CiProfile field value if set, zero value otherwise.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue) GetCiProfile() string {
+	if o == nil || IsNil(o.CiProfile) {
+		var ret string
+		return ret
+	}
+	return *o.CiProfile
+}
+
+// GetCiProfileOk returns a tuple with the CiProfile field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue) GetCiProfileOk() (*string, bool) {
+	if o == nil || IsNil(o.CiProfile) {
+		return nil, false
+	}
+	return o.CiProfile, true
+}
+
+// HasCiProfile returns a boolean if a field has been set.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue) HasCiProfile() bool {
+	if o != nil && !IsNil(o.CiProfile) {
+		return true
+	}
+
+	return false
+}
+
+// SetCiProfile gets a reference to the given string and assigns it to the CiProfile field.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue) SetCiProfile(v string) {
+	o.CiProfile = &v
+}
+
 func (o ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -171,53 +215,22 @@ func (o ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue) MarshalJ
 
 func (o ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["gitRef"] = o.GitRef
-	toSerialize["ciProfile"] = o.CiProfile
 	if !IsNil(o.AppVersion) {
 		toSerialize["appVersion"] = o.AppVersion
 	}
 	if !IsNil(o.Description) {
 		toSerialize["description"] = o.Description
 	}
+	if !IsNil(o.GitRef) {
+		toSerialize["gitRef"] = o.GitRef
+	}
+	if !IsNil(o.ArtifactTag) {
+		toSerialize["artifactTag"] = o.ArtifactTag
+	}
+	if !IsNil(o.CiProfile) {
+		toSerialize["ciProfile"] = o.CiProfile
+	}
 	return toSerialize, nil
-}
-
-func (o *ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"gitRef",
-		"ciProfile",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err
-	}
-
-	for _, requiredProperty := range requiredProperties {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
-		}
-	}
-
-	varManagedServicesListProviders200ResponseInnerAnyOfVersionsValue := _ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue{}
-
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	//decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varManagedServicesListProviders200ResponseInnerAnyOfVersionsValue)
-
-	if err != nil {
-		return err
-	}
-
-	*o = ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue(varManagedServicesListProviders200ResponseInnerAnyOfVersionsValue)
-
-	return err
 }
 
 type NullableManagedServicesListProviders200ResponseInnerAnyOfVersionsValue struct {
