@@ -24,18 +24,21 @@ var _ MappedNullable = &ManagedServicesList200ResponseInner{}
 // ManagedServicesList200ResponseInner struct for ManagedServicesList200ResponseInner
 type ManagedServicesList200ResponseInner struct {
 	// UUID
-	Id           string                                                 `json:"id"`
-	Provider     ManagedServicesList200ResponseInnerProvider            `json:"provider"`
-	Name         string                                                 `json:"name" validate:"regexp=^(?!\\\\s)[a-zA-Z0-9\\\\-_\\\\s]{0,126}[a-zA-Z0-9\\\\-_]$"`
-	Backups      ManagedServicesList200ResponseInnerBackups             `json:"backups"`
-	Pause        bool                                                   `json:"pause"`
-	Plan         ManagedServicesList200ResponseInnerPlan                `json:"plan"`
-	CreatedAt    time.Time                                              `json:"createdAt"`
-	Config       map[string]interface{}                                 `json:"config"`
-	RecentEvents []ManagedServicesList200ResponseInnerRecentEventsInner `json:"recentEvents,omitempty"`
-	Status       ManagedServicesList200ResponseInnerStatus              `json:"status"`
+	Id        string                                     `json:"id"`
+	Backups   ManagedServicesList200ResponseInnerBackups `json:"backups"`
+	CreatedAt time.Time                                  `json:"createdAt"`
+	Name      string                                     `json:"name" validate:"regexp=^(?!\\\\s)[a-zA-Z0-9\\\\-_\\\\s]{0,126}[a-zA-Z0-9\\\\-_]$"`
+	Plan      *ManagedServicesList200ResponseInnerPlan   `json:"plan,omitempty"`
+	Config    map[string]interface{}                     `json:"config"`
 	// A semantic version number
-	Version *string `json:"version,omitempty"`
+	Version                *string                                         `json:"version,omitempty"`
+	Pause                  bool                                            `json:"pause"`
+	Status                 ManagedServicesList200ResponseInnerStatus       `json:"status"`
+	RecentEvents           []map[string]interface{}                        `json:"recentEvents,omitempty"`
+	RecoverFrom            *ManagedServicesList200ResponseInnerRecoverFrom `json:"recoverFrom,omitempty"`
+	ConfidentialWorkloadId *string                                         `json:"confidentialWorkloadId,omitempty"`
+	VhsmAddress            *string                                         `json:"vhsmAddress,omitempty"`
+	Provider               ManagedServicesList200ResponseInnerProvider     `json:"provider"`
 }
 
 type _ManagedServicesList200ResponseInner ManagedServicesList200ResponseInner
@@ -44,17 +47,16 @@ type _ManagedServicesList200ResponseInner ManagedServicesList200ResponseInner
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewManagedServicesList200ResponseInner(id string, provider ManagedServicesList200ResponseInnerProvider, name string, backups ManagedServicesList200ResponseInnerBackups, pause bool, plan ManagedServicesList200ResponseInnerPlan, createdAt time.Time, config map[string]interface{}, status ManagedServicesList200ResponseInnerStatus) *ManagedServicesList200ResponseInner {
+func NewManagedServicesList200ResponseInner(id string, backups ManagedServicesList200ResponseInnerBackups, createdAt time.Time, name string, config map[string]interface{}, pause bool, status ManagedServicesList200ResponseInnerStatus, provider ManagedServicesList200ResponseInnerProvider) *ManagedServicesList200ResponseInner {
 	this := ManagedServicesList200ResponseInner{}
 	this.Id = id
-	this.Provider = provider
-	this.Name = name
 	this.Backups = backups
-	this.Pause = pause
-	this.Plan = plan
 	this.CreatedAt = createdAt
+	this.Name = name
 	this.Config = config
+	this.Pause = pause
 	this.Status = status
+	this.Provider = provider
 	return &this
 }
 
@@ -90,54 +92,6 @@ func (o *ManagedServicesList200ResponseInner) SetId(v string) {
 	o.Id = v
 }
 
-// GetProvider returns the Provider field value
-func (o *ManagedServicesList200ResponseInner) GetProvider() ManagedServicesList200ResponseInnerProvider {
-	if o == nil {
-		var ret ManagedServicesList200ResponseInnerProvider
-		return ret
-	}
-
-	return o.Provider
-}
-
-// GetProviderOk returns a tuple with the Provider field value
-// and a boolean to check if the value has been set.
-func (o *ManagedServicesList200ResponseInner) GetProviderOk() (*ManagedServicesList200ResponseInnerProvider, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Provider, true
-}
-
-// SetProvider sets field value
-func (o *ManagedServicesList200ResponseInner) SetProvider(v ManagedServicesList200ResponseInnerProvider) {
-	o.Provider = v
-}
-
-// GetName returns the Name field value
-func (o *ManagedServicesList200ResponseInner) GetName() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Name
-}
-
-// GetNameOk returns a tuple with the Name field value
-// and a boolean to check if the value has been set.
-func (o *ManagedServicesList200ResponseInner) GetNameOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Name, true
-}
-
-// SetName sets field value
-func (o *ManagedServicesList200ResponseInner) SetName(v string) {
-	o.Name = v
-}
-
 // GetBackups returns the Backups field value
 func (o *ManagedServicesList200ResponseInner) GetBackups() ManagedServicesList200ResponseInnerBackups {
 	if o == nil {
@@ -160,54 +114,6 @@ func (o *ManagedServicesList200ResponseInner) GetBackupsOk() (*ManagedServicesLi
 // SetBackups sets field value
 func (o *ManagedServicesList200ResponseInner) SetBackups(v ManagedServicesList200ResponseInnerBackups) {
 	o.Backups = v
-}
-
-// GetPause returns the Pause field value
-func (o *ManagedServicesList200ResponseInner) GetPause() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Pause
-}
-
-// GetPauseOk returns a tuple with the Pause field value
-// and a boolean to check if the value has been set.
-func (o *ManagedServicesList200ResponseInner) GetPauseOk() (*bool, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Pause, true
-}
-
-// SetPause sets field value
-func (o *ManagedServicesList200ResponseInner) SetPause(v bool) {
-	o.Pause = v
-}
-
-// GetPlan returns the Plan field value
-func (o *ManagedServicesList200ResponseInner) GetPlan() ManagedServicesList200ResponseInnerPlan {
-	if o == nil {
-		var ret ManagedServicesList200ResponseInnerPlan
-		return ret
-	}
-
-	return o.Plan
-}
-
-// GetPlanOk returns a tuple with the Plan field value
-// and a boolean to check if the value has been set.
-func (o *ManagedServicesList200ResponseInner) GetPlanOk() (*ManagedServicesList200ResponseInnerPlan, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Plan, true
-}
-
-// SetPlan sets field value
-func (o *ManagedServicesList200ResponseInner) SetPlan(v ManagedServicesList200ResponseInnerPlan) {
-	o.Plan = v
 }
 
 // GetCreatedAt returns the CreatedAt field value
@@ -234,6 +140,62 @@ func (o *ManagedServicesList200ResponseInner) SetCreatedAt(v time.Time) {
 	o.CreatedAt = v
 }
 
+// GetName returns the Name field value
+func (o *ManagedServicesList200ResponseInner) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesList200ResponseInner) GetNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *ManagedServicesList200ResponseInner) SetName(v string) {
+	o.Name = v
+}
+
+// GetPlan returns the Plan field value if set, zero value otherwise.
+func (o *ManagedServicesList200ResponseInner) GetPlan() ManagedServicesList200ResponseInnerPlan {
+	if o == nil || IsNil(o.Plan) {
+		var ret ManagedServicesList200ResponseInnerPlan
+		return ret
+	}
+	return *o.Plan
+}
+
+// GetPlanOk returns a tuple with the Plan field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesList200ResponseInner) GetPlanOk() (*ManagedServicesList200ResponseInnerPlan, bool) {
+	if o == nil || IsNil(o.Plan) {
+		return nil, false
+	}
+	return o.Plan, true
+}
+
+// HasPlan returns a boolean if a field has been set.
+func (o *ManagedServicesList200ResponseInner) HasPlan() bool {
+	if o != nil && !IsNil(o.Plan) {
+		return true
+	}
+
+	return false
+}
+
+// SetPlan gets a reference to the given ManagedServicesList200ResponseInnerPlan and assigns it to the Plan field.
+func (o *ManagedServicesList200ResponseInner) SetPlan(v ManagedServicesList200ResponseInnerPlan) {
+	o.Plan = &v
+}
+
 // GetConfig returns the Config field value
 func (o *ManagedServicesList200ResponseInner) GetConfig() map[string]interface{} {
 	if o == nil {
@@ -256,62 +218,6 @@ func (o *ManagedServicesList200ResponseInner) GetConfigOk() (map[string]interfac
 // SetConfig sets field value
 func (o *ManagedServicesList200ResponseInner) SetConfig(v map[string]interface{}) {
 	o.Config = v
-}
-
-// GetRecentEvents returns the RecentEvents field value if set, zero value otherwise.
-func (o *ManagedServicesList200ResponseInner) GetRecentEvents() []ManagedServicesList200ResponseInnerRecentEventsInner {
-	if o == nil || IsNil(o.RecentEvents) {
-		var ret []ManagedServicesList200ResponseInnerRecentEventsInner
-		return ret
-	}
-	return o.RecentEvents
-}
-
-// GetRecentEventsOk returns a tuple with the RecentEvents field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ManagedServicesList200ResponseInner) GetRecentEventsOk() ([]ManagedServicesList200ResponseInnerRecentEventsInner, bool) {
-	if o == nil || IsNil(o.RecentEvents) {
-		return nil, false
-	}
-	return o.RecentEvents, true
-}
-
-// HasRecentEvents returns a boolean if a field has been set.
-func (o *ManagedServicesList200ResponseInner) HasRecentEvents() bool {
-	if o != nil && !IsNil(o.RecentEvents) {
-		return true
-	}
-
-	return false
-}
-
-// SetRecentEvents gets a reference to the given []ManagedServicesList200ResponseInnerRecentEventsInner and assigns it to the RecentEvents field.
-func (o *ManagedServicesList200ResponseInner) SetRecentEvents(v []ManagedServicesList200ResponseInnerRecentEventsInner) {
-	o.RecentEvents = v
-}
-
-// GetStatus returns the Status field value
-func (o *ManagedServicesList200ResponseInner) GetStatus() ManagedServicesList200ResponseInnerStatus {
-	if o == nil {
-		var ret ManagedServicesList200ResponseInnerStatus
-		return ret
-	}
-
-	return o.Status
-}
-
-// GetStatusOk returns a tuple with the Status field value
-// and a boolean to check if the value has been set.
-func (o *ManagedServicesList200ResponseInner) GetStatusOk() (*ManagedServicesList200ResponseInnerStatus, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Status, true
-}
-
-// SetStatus sets field value
-func (o *ManagedServicesList200ResponseInner) SetStatus(v ManagedServicesList200ResponseInnerStatus) {
-	o.Status = v
 }
 
 // GetVersion returns the Version field value if set, zero value otherwise.
@@ -346,6 +252,206 @@ func (o *ManagedServicesList200ResponseInner) SetVersion(v string) {
 	o.Version = &v
 }
 
+// GetPause returns the Pause field value
+func (o *ManagedServicesList200ResponseInner) GetPause() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Pause
+}
+
+// GetPauseOk returns a tuple with the Pause field value
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesList200ResponseInner) GetPauseOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Pause, true
+}
+
+// SetPause sets field value
+func (o *ManagedServicesList200ResponseInner) SetPause(v bool) {
+	o.Pause = v
+}
+
+// GetStatus returns the Status field value
+func (o *ManagedServicesList200ResponseInner) GetStatus() ManagedServicesList200ResponseInnerStatus {
+	if o == nil {
+		var ret ManagedServicesList200ResponseInnerStatus
+		return ret
+	}
+
+	return o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesList200ResponseInner) GetStatusOk() (*ManagedServicesList200ResponseInnerStatus, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Status, true
+}
+
+// SetStatus sets field value
+func (o *ManagedServicesList200ResponseInner) SetStatus(v ManagedServicesList200ResponseInnerStatus) {
+	o.Status = v
+}
+
+// GetRecentEvents returns the RecentEvents field value if set, zero value otherwise.
+func (o *ManagedServicesList200ResponseInner) GetRecentEvents() []map[string]interface{} {
+	if o == nil || IsNil(o.RecentEvents) {
+		var ret []map[string]interface{}
+		return ret
+	}
+	return o.RecentEvents
+}
+
+// GetRecentEventsOk returns a tuple with the RecentEvents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesList200ResponseInner) GetRecentEventsOk() ([]map[string]interface{}, bool) {
+	if o == nil || IsNil(o.RecentEvents) {
+		return nil, false
+	}
+	return o.RecentEvents, true
+}
+
+// HasRecentEvents returns a boolean if a field has been set.
+func (o *ManagedServicesList200ResponseInner) HasRecentEvents() bool {
+	if o != nil && !IsNil(o.RecentEvents) {
+		return true
+	}
+
+	return false
+}
+
+// SetRecentEvents gets a reference to the given []map[string]interface{} and assigns it to the RecentEvents field.
+func (o *ManagedServicesList200ResponseInner) SetRecentEvents(v []map[string]interface{}) {
+	o.RecentEvents = v
+}
+
+// GetRecoverFrom returns the RecoverFrom field value if set, zero value otherwise.
+func (o *ManagedServicesList200ResponseInner) GetRecoverFrom() ManagedServicesList200ResponseInnerRecoverFrom {
+	if o == nil || IsNil(o.RecoverFrom) {
+		var ret ManagedServicesList200ResponseInnerRecoverFrom
+		return ret
+	}
+	return *o.RecoverFrom
+}
+
+// GetRecoverFromOk returns a tuple with the RecoverFrom field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesList200ResponseInner) GetRecoverFromOk() (*ManagedServicesList200ResponseInnerRecoverFrom, bool) {
+	if o == nil || IsNil(o.RecoverFrom) {
+		return nil, false
+	}
+	return o.RecoverFrom, true
+}
+
+// HasRecoverFrom returns a boolean if a field has been set.
+func (o *ManagedServicesList200ResponseInner) HasRecoverFrom() bool {
+	if o != nil && !IsNil(o.RecoverFrom) {
+		return true
+	}
+
+	return false
+}
+
+// SetRecoverFrom gets a reference to the given ManagedServicesList200ResponseInnerRecoverFrom and assigns it to the RecoverFrom field.
+func (o *ManagedServicesList200ResponseInner) SetRecoverFrom(v ManagedServicesList200ResponseInnerRecoverFrom) {
+	o.RecoverFrom = &v
+}
+
+// GetConfidentialWorkloadId returns the ConfidentialWorkloadId field value if set, zero value otherwise.
+func (o *ManagedServicesList200ResponseInner) GetConfidentialWorkloadId() string {
+	if o == nil || IsNil(o.ConfidentialWorkloadId) {
+		var ret string
+		return ret
+	}
+	return *o.ConfidentialWorkloadId
+}
+
+// GetConfidentialWorkloadIdOk returns a tuple with the ConfidentialWorkloadId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesList200ResponseInner) GetConfidentialWorkloadIdOk() (*string, bool) {
+	if o == nil || IsNil(o.ConfidentialWorkloadId) {
+		return nil, false
+	}
+	return o.ConfidentialWorkloadId, true
+}
+
+// HasConfidentialWorkloadId returns a boolean if a field has been set.
+func (o *ManagedServicesList200ResponseInner) HasConfidentialWorkloadId() bool {
+	if o != nil && !IsNil(o.ConfidentialWorkloadId) {
+		return true
+	}
+
+	return false
+}
+
+// SetConfidentialWorkloadId gets a reference to the given string and assigns it to the ConfidentialWorkloadId field.
+func (o *ManagedServicesList200ResponseInner) SetConfidentialWorkloadId(v string) {
+	o.ConfidentialWorkloadId = &v
+}
+
+// GetVhsmAddress returns the VhsmAddress field value if set, zero value otherwise.
+func (o *ManagedServicesList200ResponseInner) GetVhsmAddress() string {
+	if o == nil || IsNil(o.VhsmAddress) {
+		var ret string
+		return ret
+	}
+	return *o.VhsmAddress
+}
+
+// GetVhsmAddressOk returns a tuple with the VhsmAddress field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesList200ResponseInner) GetVhsmAddressOk() (*string, bool) {
+	if o == nil || IsNil(o.VhsmAddress) {
+		return nil, false
+	}
+	return o.VhsmAddress, true
+}
+
+// HasVhsmAddress returns a boolean if a field has been set.
+func (o *ManagedServicesList200ResponseInner) HasVhsmAddress() bool {
+	if o != nil && !IsNil(o.VhsmAddress) {
+		return true
+	}
+
+	return false
+}
+
+// SetVhsmAddress gets a reference to the given string and assigns it to the VhsmAddress field.
+func (o *ManagedServicesList200ResponseInner) SetVhsmAddress(v string) {
+	o.VhsmAddress = &v
+}
+
+// GetProvider returns the Provider field value
+func (o *ManagedServicesList200ResponseInner) GetProvider() ManagedServicesList200ResponseInnerProvider {
+	if o == nil {
+		var ret ManagedServicesList200ResponseInnerProvider
+		return ret
+	}
+
+	return o.Provider
+}
+
+// GetProviderOk returns a tuple with the Provider field value
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesList200ResponseInner) GetProviderOk() (*ManagedServicesList200ResponseInnerProvider, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Provider, true
+}
+
+// SetProvider sets field value
+func (o *ManagedServicesList200ResponseInner) SetProvider(v ManagedServicesList200ResponseInnerProvider) {
+	o.Provider = v
+}
+
 func (o ManagedServicesList200ResponseInner) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -357,20 +463,31 @@ func (o ManagedServicesList200ResponseInner) MarshalJSON() ([]byte, error) {
 func (o ManagedServicesList200ResponseInner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
-	toSerialize["provider"] = o.Provider
-	toSerialize["name"] = o.Name
 	toSerialize["backups"] = o.Backups
-	toSerialize["pause"] = o.Pause
-	toSerialize["plan"] = o.Plan
 	toSerialize["createdAt"] = o.CreatedAt
-	toSerialize["config"] = o.Config
-	if !IsNil(o.RecentEvents) {
-		toSerialize["recentEvents"] = o.RecentEvents
+	toSerialize["name"] = o.Name
+	if !IsNil(o.Plan) {
+		toSerialize["plan"] = o.Plan
 	}
-	toSerialize["status"] = o.Status
+	toSerialize["config"] = o.Config
 	if !IsNil(o.Version) {
 		toSerialize["version"] = o.Version
 	}
+	toSerialize["pause"] = o.Pause
+	toSerialize["status"] = o.Status
+	if !IsNil(o.RecentEvents) {
+		toSerialize["recentEvents"] = o.RecentEvents
+	}
+	if !IsNil(o.RecoverFrom) {
+		toSerialize["recoverFrom"] = o.RecoverFrom
+	}
+	if !IsNil(o.ConfidentialWorkloadId) {
+		toSerialize["confidentialWorkloadId"] = o.ConfidentialWorkloadId
+	}
+	if !IsNil(o.VhsmAddress) {
+		toSerialize["vhsmAddress"] = o.VhsmAddress
+	}
+	toSerialize["provider"] = o.Provider
 	return toSerialize, nil
 }
 
@@ -380,14 +497,13 @@ func (o *ManagedServicesList200ResponseInner) UnmarshalJSON(data []byte) (err er
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"id",
-		"provider",
-		"name",
 		"backups",
-		"pause",
-		"plan",
 		"createdAt",
+		"name",
 		"config",
+		"pause",
 		"status",
+		"provider",
 	}
 
 	allProperties := make(map[string]interface{})

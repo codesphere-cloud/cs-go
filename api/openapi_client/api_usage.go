@@ -29,11 +29,11 @@ type UsageAPI interface {
 		Returns Audit-Events for a specific Landscape Service.
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-		@param teamId
+		@param resourceGroupId
 		@param resourceId
 		@return ApiUsageGetLandscapeServiceEventsRequest
 	*/
-	UsageGetLandscapeServiceEvents(ctx context.Context, teamId int, resourceId string) ApiUsageGetLandscapeServiceEventsRequest
+	UsageGetLandscapeServiceEvents(ctx context.Context, resourceGroupId int, resourceId string) ApiUsageGetLandscapeServiceEventsRequest
 
 	// UsageGetLandscapeServiceEventsExecute executes the request
 	//  @return UsageGetLandscapeServiceEvents200Response
@@ -42,31 +42,68 @@ type UsageAPI interface {
 	/*
 		UsageGetUsageSummaryLandscape getUsageSummaryLandscape
 
-		Get the usage summary of all Landscape Services for a team over the specified time period.
+		Get the usage summary of all Landscape Services for a resource group over the specified time period.
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-		@param teamId
+		@param resourceGroupId
 		@return ApiUsageGetUsageSummaryLandscapeRequest
 	*/
-	UsageGetUsageSummaryLandscape(ctx context.Context, teamId int) ApiUsageGetUsageSummaryLandscapeRequest
+	UsageGetUsageSummaryLandscape(ctx context.Context, resourceGroupId int) ApiUsageGetUsageSummaryLandscapeRequest
 
 	// UsageGetUsageSummaryLandscapeExecute executes the request
 	//  @return UsageGetUsageSummaryLandscape200Response
 	UsageGetUsageSummaryLandscapeExecute(r ApiUsageGetUsageSummaryLandscapeRequest) (*UsageGetUsageSummaryLandscape200Response, *http.Response, error)
+
+	/*
+		UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGet getLandscapeServiceEvents
+
+		Deprecated: use GET /usage/resource-groups/{resourceGroupId}/resources/landscape-service/{resourceId}/events. Returns Audit-Events for a specific Landscape Service.
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@param teamId
+		@param resourceId
+		@return ApiUsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetRequest
+
+		Deprecated
+	*/
+	UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGet(ctx context.Context, teamId int, resourceId string) ApiUsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetRequest
+
+	// UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetExecute executes the request
+	//  @return UsageGetLandscapeServiceEvents200Response
+	// Deprecated
+	UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetExecute(r ApiUsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetRequest) (*UsageGetLandscapeServiceEvents200Response, *http.Response, error)
+
+	/*
+		UsageTeamsTeamIdResourcesLandscapeServiceSummaryGet getUsageSummaryLandscape
+
+		Deprecated: use GET /usage/resource-groups/{resourceGroupId}/resources/landscape-service/summary. Get the usage summary of all Landscape Services for a resource group over the specified time period.
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@param teamId
+		@return ApiUsageTeamsTeamIdResourcesLandscapeServiceSummaryGetRequest
+
+		Deprecated
+	*/
+	UsageTeamsTeamIdResourcesLandscapeServiceSummaryGet(ctx context.Context, teamId int) ApiUsageTeamsTeamIdResourcesLandscapeServiceSummaryGetRequest
+
+	// UsageTeamsTeamIdResourcesLandscapeServiceSummaryGetExecute executes the request
+	//  @return UsageGetUsageSummaryLandscape200Response
+	// Deprecated
+	UsageTeamsTeamIdResourcesLandscapeServiceSummaryGetExecute(r ApiUsageTeamsTeamIdResourcesLandscapeServiceSummaryGetRequest) (*UsageGetUsageSummaryLandscape200Response, *http.Response, error)
 }
 
 // UsageAPIService UsageAPI service
 type UsageAPIService service
 
 type ApiUsageGetLandscapeServiceEventsRequest struct {
-	ctx        context.Context
-	ApiService UsageAPI
-	teamId     int
-	resourceId string
-	beginDate  *time.Time
-	endDate    *time.Time
-	limit      *int
-	offset     *int
+	ctx             context.Context
+	ApiService      UsageAPI
+	resourceGroupId int
+	resourceId      string
+	beginDate       *time.Time
+	endDate         *time.Time
+	limit           *int
+	offset          *int
 }
 
 func (r ApiUsageGetLandscapeServiceEventsRequest) BeginDate(beginDate time.Time) ApiUsageGetLandscapeServiceEventsRequest {
@@ -99,16 +136,16 @@ UsageGetLandscapeServiceEvents getLandscapeServiceEvents
 Returns Audit-Events for a specific Landscape Service.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param teamId
+	@param resourceGroupId
 	@param resourceId
 	@return ApiUsageGetLandscapeServiceEventsRequest
 */
-func (a *UsageAPIService) UsageGetLandscapeServiceEvents(ctx context.Context, teamId int, resourceId string) ApiUsageGetLandscapeServiceEventsRequest {
+func (a *UsageAPIService) UsageGetLandscapeServiceEvents(ctx context.Context, resourceGroupId int, resourceId string) ApiUsageGetLandscapeServiceEventsRequest {
 	return ApiUsageGetLandscapeServiceEventsRequest{
-		ApiService: a,
-		ctx:        ctx,
-		teamId:     teamId,
-		resourceId: resourceId,
+		ApiService:      a,
+		ctx:             ctx,
+		resourceGroupId: resourceGroupId,
+		resourceId:      resourceId,
 	}
 }
 
@@ -124,6 +161,362 @@ func (a *UsageAPIService) UsageGetLandscapeServiceEventsExecute(r ApiUsageGetLan
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UsageAPIService.UsageGetLandscapeServiceEvents")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/usage/resource-groups/{resourceGroupId}/resources/landscape-service/{resourceId}/events"
+	localVarPath = strings.Replace(localVarPath, "{"+"resourceGroupId"+"}", url.PathEscape(parameterValueToString(r.resourceGroupId, "resourceGroupId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"resourceId"+"}", url.PathEscape(parameterValueToString(r.resourceId, "resourceId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.resourceGroupId < 0 {
+		return localVarReturnValue, nil, reportError("resourceGroupId must be greater than 0")
+	}
+	if r.beginDate == nil {
+		return localVarReturnValue, nil, reportError("beginDate is required and must be specified")
+	}
+	if r.endDate == nil {
+		return localVarReturnValue, nil, reportError("endDate is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "beginDate", r.beginDate, "form", "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "endDate", r.endDate, "form", "")
+	if r.limit != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
+	} else {
+		var defaultValue int = 25
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", defaultValue, "form", "")
+		r.limit = &defaultValue
+	}
+	if r.offset != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", r.offset, "form", "")
+	} else {
+		var defaultValue int = 0
+		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", defaultValue, "form", "")
+		r.offset = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ClustersCreateOrganization400Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ClustersListAllOrganizations401Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiUsageGetUsageSummaryLandscapeRequest struct {
+	ctx             context.Context
+	ApiService      UsageAPI
+	resourceGroupId int
+	beginDate       *time.Time
+	endDate         *time.Time
+	limit           *int
+	offset          *int
+}
+
+func (r ApiUsageGetUsageSummaryLandscapeRequest) BeginDate(beginDate time.Time) ApiUsageGetUsageSummaryLandscapeRequest {
+	r.beginDate = &beginDate
+	return r
+}
+
+func (r ApiUsageGetUsageSummaryLandscapeRequest) EndDate(endDate time.Time) ApiUsageGetUsageSummaryLandscapeRequest {
+	r.endDate = &endDate
+	return r
+}
+
+func (r ApiUsageGetUsageSummaryLandscapeRequest) Limit(limit int) ApiUsageGetUsageSummaryLandscapeRequest {
+	r.limit = &limit
+	return r
+}
+
+func (r ApiUsageGetUsageSummaryLandscapeRequest) Offset(offset int) ApiUsageGetUsageSummaryLandscapeRequest {
+	r.offset = &offset
+	return r
+}
+
+func (r ApiUsageGetUsageSummaryLandscapeRequest) Execute() (*UsageGetUsageSummaryLandscape200Response, *http.Response, error) {
+	return r.ApiService.UsageGetUsageSummaryLandscapeExecute(r)
+}
+
+/*
+UsageGetUsageSummaryLandscape getUsageSummaryLandscape
+
+Get the usage summary of all Landscape Services for a resource group over the specified time period.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param resourceGroupId
+	@return ApiUsageGetUsageSummaryLandscapeRequest
+*/
+func (a *UsageAPIService) UsageGetUsageSummaryLandscape(ctx context.Context, resourceGroupId int) ApiUsageGetUsageSummaryLandscapeRequest {
+	return ApiUsageGetUsageSummaryLandscapeRequest{
+		ApiService:      a,
+		ctx:             ctx,
+		resourceGroupId: resourceGroupId,
+	}
+}
+
+// Execute executes the request
+//
+//	@return UsageGetUsageSummaryLandscape200Response
+func (a *UsageAPIService) UsageGetUsageSummaryLandscapeExecute(r ApiUsageGetUsageSummaryLandscapeRequest) (*UsageGetUsageSummaryLandscape200Response, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *UsageGetUsageSummaryLandscape200Response
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UsageAPIService.UsageGetUsageSummaryLandscape")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/usage/resource-groups/{resourceGroupId}/resources/landscape-service/summary"
+	localVarPath = strings.Replace(localVarPath, "{"+"resourceGroupId"+"}", url.PathEscape(parameterValueToString(r.resourceGroupId, "resourceGroupId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.resourceGroupId < 0 {
+		return localVarReturnValue, nil, reportError("resourceGroupId must be greater than 0")
+	}
+	if r.beginDate == nil {
+		return localVarReturnValue, nil, reportError("beginDate is required and must be specified")
+	}
+	if r.endDate == nil {
+		return localVarReturnValue, nil, reportError("endDate is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "beginDate", r.beginDate, "form", "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "endDate", r.endDate, "form", "")
+	if r.limit != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
+	} else {
+		var defaultValue int = 25
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", defaultValue, "form", "")
+		r.limit = &defaultValue
+	}
+	if r.offset != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", r.offset, "form", "")
+	} else {
+		var defaultValue int = 0
+		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", defaultValue, "form", "")
+		r.offset = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ClustersCreateOrganization400Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ClustersListAllOrganizations401Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiUsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetRequest struct {
+	ctx        context.Context
+	ApiService UsageAPI
+	teamId     int
+	resourceId string
+	beginDate  *time.Time
+	endDate    *time.Time
+	limit      *int
+	offset     *int
+}
+
+func (r ApiUsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetRequest) BeginDate(beginDate time.Time) ApiUsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetRequest {
+	r.beginDate = &beginDate
+	return r
+}
+
+func (r ApiUsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetRequest) EndDate(endDate time.Time) ApiUsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetRequest {
+	r.endDate = &endDate
+	return r
+}
+
+func (r ApiUsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetRequest) Limit(limit int) ApiUsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetRequest {
+	r.limit = &limit
+	return r
+}
+
+func (r ApiUsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetRequest) Offset(offset int) ApiUsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetRequest {
+	r.offset = &offset
+	return r
+}
+
+func (r ApiUsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetRequest) Execute() (*UsageGetLandscapeServiceEvents200Response, *http.Response, error) {
+	return r.ApiService.UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetExecute(r)
+}
+
+/*
+UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGet getLandscapeServiceEvents
+
+Deprecated: use GET /usage/resource-groups/{resourceGroupId}/resources/landscape-service/{resourceId}/events. Returns Audit-Events for a specific Landscape Service.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param teamId
+	@param resourceId
+	@return ApiUsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetRequest
+
+Deprecated
+*/
+func (a *UsageAPIService) UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGet(ctx context.Context, teamId int, resourceId string) ApiUsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetRequest {
+	return ApiUsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetRequest{
+		ApiService: a,
+		ctx:        ctx,
+		teamId:     teamId,
+		resourceId: resourceId,
+	}
+}
+
+// Execute executes the request
+//
+//	@return UsageGetLandscapeServiceEvents200Response
+//
+// Deprecated
+func (a *UsageAPIService) UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetExecute(r ApiUsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetRequest) (*UsageGetLandscapeServiceEvents200Response, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *UsageGetLandscapeServiceEvents200Response
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UsageAPIService.UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGet")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -236,7 +629,7 @@ func (a *UsageAPIService) UsageGetLandscapeServiceEventsExecute(r ApiUsageGetLan
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiUsageGetUsageSummaryLandscapeRequest struct {
+type ApiUsageTeamsTeamIdResourcesLandscapeServiceSummaryGetRequest struct {
 	ctx        context.Context
 	ApiService UsageAPI
 	teamId     int
@@ -246,41 +639,43 @@ type ApiUsageGetUsageSummaryLandscapeRequest struct {
 	offset     *int
 }
 
-func (r ApiUsageGetUsageSummaryLandscapeRequest) BeginDate(beginDate time.Time) ApiUsageGetUsageSummaryLandscapeRequest {
+func (r ApiUsageTeamsTeamIdResourcesLandscapeServiceSummaryGetRequest) BeginDate(beginDate time.Time) ApiUsageTeamsTeamIdResourcesLandscapeServiceSummaryGetRequest {
 	r.beginDate = &beginDate
 	return r
 }
 
-func (r ApiUsageGetUsageSummaryLandscapeRequest) EndDate(endDate time.Time) ApiUsageGetUsageSummaryLandscapeRequest {
+func (r ApiUsageTeamsTeamIdResourcesLandscapeServiceSummaryGetRequest) EndDate(endDate time.Time) ApiUsageTeamsTeamIdResourcesLandscapeServiceSummaryGetRequest {
 	r.endDate = &endDate
 	return r
 }
 
-func (r ApiUsageGetUsageSummaryLandscapeRequest) Limit(limit int) ApiUsageGetUsageSummaryLandscapeRequest {
+func (r ApiUsageTeamsTeamIdResourcesLandscapeServiceSummaryGetRequest) Limit(limit int) ApiUsageTeamsTeamIdResourcesLandscapeServiceSummaryGetRequest {
 	r.limit = &limit
 	return r
 }
 
-func (r ApiUsageGetUsageSummaryLandscapeRequest) Offset(offset int) ApiUsageGetUsageSummaryLandscapeRequest {
+func (r ApiUsageTeamsTeamIdResourcesLandscapeServiceSummaryGetRequest) Offset(offset int) ApiUsageTeamsTeamIdResourcesLandscapeServiceSummaryGetRequest {
 	r.offset = &offset
 	return r
 }
 
-func (r ApiUsageGetUsageSummaryLandscapeRequest) Execute() (*UsageGetUsageSummaryLandscape200Response, *http.Response, error) {
-	return r.ApiService.UsageGetUsageSummaryLandscapeExecute(r)
+func (r ApiUsageTeamsTeamIdResourcesLandscapeServiceSummaryGetRequest) Execute() (*UsageGetUsageSummaryLandscape200Response, *http.Response, error) {
+	return r.ApiService.UsageTeamsTeamIdResourcesLandscapeServiceSummaryGetExecute(r)
 }
 
 /*
-UsageGetUsageSummaryLandscape getUsageSummaryLandscape
+UsageTeamsTeamIdResourcesLandscapeServiceSummaryGet getUsageSummaryLandscape
 
-Get the usage summary of all Landscape Services for a team over the specified time period.
+Deprecated: use GET /usage/resource-groups/{resourceGroupId}/resources/landscape-service/summary. Get the usage summary of all Landscape Services for a resource group over the specified time period.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param teamId
-	@return ApiUsageGetUsageSummaryLandscapeRequest
+	@return ApiUsageTeamsTeamIdResourcesLandscapeServiceSummaryGetRequest
+
+Deprecated
 */
-func (a *UsageAPIService) UsageGetUsageSummaryLandscape(ctx context.Context, teamId int) ApiUsageGetUsageSummaryLandscapeRequest {
-	return ApiUsageGetUsageSummaryLandscapeRequest{
+func (a *UsageAPIService) UsageTeamsTeamIdResourcesLandscapeServiceSummaryGet(ctx context.Context, teamId int) ApiUsageTeamsTeamIdResourcesLandscapeServiceSummaryGetRequest {
+	return ApiUsageTeamsTeamIdResourcesLandscapeServiceSummaryGetRequest{
 		ApiService: a,
 		ctx:        ctx,
 		teamId:     teamId,
@@ -290,7 +685,9 @@ func (a *UsageAPIService) UsageGetUsageSummaryLandscape(ctx context.Context, tea
 // Execute executes the request
 //
 //	@return UsageGetUsageSummaryLandscape200Response
-func (a *UsageAPIService) UsageGetUsageSummaryLandscapeExecute(r ApiUsageGetUsageSummaryLandscapeRequest) (*UsageGetUsageSummaryLandscape200Response, *http.Response, error) {
+//
+// Deprecated
+func (a *UsageAPIService) UsageTeamsTeamIdResourcesLandscapeServiceSummaryGetExecute(r ApiUsageTeamsTeamIdResourcesLandscapeServiceSummaryGetRequest) (*UsageGetUsageSummaryLandscape200Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
@@ -298,7 +695,7 @@ func (a *UsageAPIService) UsageGetUsageSummaryLandscapeExecute(r ApiUsageGetUsag
 		localVarReturnValue *UsageGetUsageSummaryLandscape200Response
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UsageAPIService.UsageGetUsageSummaryLandscape")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "UsageAPIService.UsageTeamsTeamIdResourcesLandscapeServiceSummaryGet")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}

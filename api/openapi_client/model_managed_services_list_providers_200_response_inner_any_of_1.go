@@ -15,6 +15,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"time"
 )
 
 // checks if the ManagedServicesListProviders200ResponseInnerAnyOf1 type satisfies the MappedNullable interface at compile time
@@ -22,26 +23,28 @@ var _ MappedNullable = &ManagedServicesListProviders200ResponseInnerAnyOf1{}
 
 // ManagedServicesListProviders200ResponseInnerAnyOf1 struct for ManagedServicesListProviders200ResponseInnerAnyOf1
 type ManagedServicesListProviders200ResponseInnerAnyOf1 struct {
-	Name          string                                                         `json:"name" validate:"regexp=^[a-z0-9-_]+$"`
-	Version       string                                                         `json:"version" validate:"regexp=^v[0-9][0-9a-z]*$"`
-	SchemaVersion string                                                         `json:"schemaVersion" validate:"regexp=^v[0-9][0-9a-z]*$"`
-	Scope         *string                                                        `json:"scope,omitempty"`
-	Author        string                                                         `json:"author"`
-	Backups       *ManagedServicesListProviders200ResponseInnerAnyOfBackups      `json:"backups,omitempty"`
-	Capabilities  *ManagedServicesListProviders200ResponseInnerAnyOfCapabilities `json:"capabilities,omitempty"`
-	Category      string                                                         `json:"category"`
-	Description   string                                                         `json:"description"`
-	DisplayName   string                                                         `json:"displayName"`
-	IconUrl       string                                                         `json:"iconUrl"`
+	Name         string                                                         `json:"name" validate:"regexp=^[a-z0-9-_]+$"`
+	Author       string                                                         `json:"author"`
+	Backups      *ManagedServicesListProviders200ResponseInnerAnyOfBackups      `json:"backups,omitempty"`
+	Capabilities *ManagedServicesListProviders200ResponseInnerAnyOfCapabilities `json:"capabilities,omitempty"`
+	Category     string                                                         `json:"category"`
 	// JSON Schema
 	ConfigSchema map[string]interface{} `json:"configSchema"`
 	// JSON Schema
 	DetailsSchema map[string]interface{} `json:"detailsSchema"`
 	// JSON Schema
-	SecretsSchema map[string]interface{}                                                     `json:"secretsSchema"`
-	Plans         []ManagedServicesListProviders200ResponseInnerAnyOfPlansInner              `json:"plans"`
-	Versions      *map[string]ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue `json:"versions,omitempty"`
-	Backend       ManagedServicesListProviders200ResponseInnerAnyOf1Backend                  `json:"backend"`
+	SecretsSchema      map[string]interface{}                                                               `json:"secretsSchema"`
+	Description        string                                                                               `json:"description"`
+	DisplayName        string                                                                               `json:"displayName"`
+	IconUrl            string                                                                               `json:"iconUrl"`
+	Labels             *map[string]string                                                                   `json:"labels,omitempty"`
+	Plans              []ManagedServicesListProviders200ResponseInnerAnyOfPlansInner                        `json:"plans,omitempty"`
+	ResourceParameters *map[string]ManagedServicesListProviders200ResponseInnerAnyOfResourceParametersValue `json:"resourceParameters,omitempty"`
+	SchemaVersion      string                                                                               `json:"schemaVersion" validate:"regexp=^v[0-9][0-9a-z]*$"`
+	Scope              *string                                                                              `json:"scope,omitempty"`
+	Backend            ManagedServicesListProviders200ResponseInnerAnyOf1Backend                            `json:"backend"`
+	Versions           *map[string]ManagedServicesListProviders200ResponseInnerAnyOf1VersionsValue          `json:"versions,omitempty"`
+	CreatedAt          *time.Time                                                                           `json:"createdAt,omitempty"`
 }
 
 type _ManagedServicesListProviders200ResponseInnerAnyOf1 ManagedServicesListProviders200ResponseInnerAnyOf1
@@ -50,20 +53,20 @@ type _ManagedServicesListProviders200ResponseInnerAnyOf1 ManagedServicesListProv
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewManagedServicesListProviders200ResponseInnerAnyOf1(name string, version string, schemaVersion string, author string, category string, description string, displayName string, iconUrl string, configSchema map[string]interface{}, detailsSchema map[string]interface{}, secretsSchema map[string]interface{}, plans []ManagedServicesListProviders200ResponseInnerAnyOfPlansInner, backend ManagedServicesListProviders200ResponseInnerAnyOf1Backend) *ManagedServicesListProviders200ResponseInnerAnyOf1 {
+func NewManagedServicesListProviders200ResponseInnerAnyOf1(name string, author string, category string, configSchema map[string]interface{}, detailsSchema map[string]interface{}, secretsSchema map[string]interface{}, description string, displayName string, iconUrl string, schemaVersion string, backend ManagedServicesListProviders200ResponseInnerAnyOf1Backend) *ManagedServicesListProviders200ResponseInnerAnyOf1 {
 	this := ManagedServicesListProviders200ResponseInnerAnyOf1{}
 	this.Name = name
-	this.Version = version
-	this.SchemaVersion = schemaVersion
 	this.Author = author
 	this.Category = category
-	this.Description = description
-	this.DisplayName = displayName
-	this.IconUrl = iconUrl
 	this.ConfigSchema = configSchema
 	this.DetailsSchema = detailsSchema
 	this.SecretsSchema = secretsSchema
-	this.Plans = plans
+	this.Description = description
+	this.DisplayName = displayName
+	this.IconUrl = iconUrl
+	this.SchemaVersion = schemaVersion
+	var scope string = "global"
+	this.Scope = &scope
 	this.Backend = backend
 	return &this
 }
@@ -73,6 +76,8 @@ func NewManagedServicesListProviders200ResponseInnerAnyOf1(name string, version 
 // but it doesn't guarantee that properties required by API are set
 func NewManagedServicesListProviders200ResponseInnerAnyOf1WithDefaults() *ManagedServicesListProviders200ResponseInnerAnyOf1 {
 	this := ManagedServicesListProviders200ResponseInnerAnyOf1{}
+	var scope string = "global"
+	this.Scope = &scope
 	return &this
 }
 
@@ -98,86 +103,6 @@ func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetNameOk() (*strin
 // SetName sets field value
 func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) SetName(v string) {
 	o.Name = v
-}
-
-// GetVersion returns the Version field value
-func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetVersion() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Version
-}
-
-// GetVersionOk returns a tuple with the Version field value
-// and a boolean to check if the value has been set.
-func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetVersionOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Version, true
-}
-
-// SetVersion sets field value
-func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) SetVersion(v string) {
-	o.Version = v
-}
-
-// GetSchemaVersion returns the SchemaVersion field value
-func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetSchemaVersion() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.SchemaVersion
-}
-
-// GetSchemaVersionOk returns a tuple with the SchemaVersion field value
-// and a boolean to check if the value has been set.
-func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetSchemaVersionOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.SchemaVersion, true
-}
-
-// SetSchemaVersion sets field value
-func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) SetSchemaVersion(v string) {
-	o.SchemaVersion = v
-}
-
-// GetScope returns the Scope field value if set, zero value otherwise.
-func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetScope() string {
-	if o == nil || IsNil(o.Scope) {
-		var ret string
-		return ret
-	}
-	return *o.Scope
-}
-
-// GetScopeOk returns a tuple with the Scope field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetScopeOk() (*string, bool) {
-	if o == nil || IsNil(o.Scope) {
-		return nil, false
-	}
-	return o.Scope, true
-}
-
-// HasScope returns a boolean if a field has been set.
-func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) HasScope() bool {
-	if o != nil && !IsNil(o.Scope) {
-		return true
-	}
-
-	return false
-}
-
-// SetScope gets a reference to the given string and assigns it to the Scope field.
-func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) SetScope(v string) {
-	o.Scope = &v
 }
 
 // GetAuthor returns the Author field value
@@ -292,78 +217,6 @@ func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) SetCategory(v strin
 	o.Category = v
 }
 
-// GetDescription returns the Description field value
-func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetDescription() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Description
-}
-
-// GetDescriptionOk returns a tuple with the Description field value
-// and a boolean to check if the value has been set.
-func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetDescriptionOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Description, true
-}
-
-// SetDescription sets field value
-func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) SetDescription(v string) {
-	o.Description = v
-}
-
-// GetDisplayName returns the DisplayName field value
-func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetDisplayName() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.DisplayName
-}
-
-// GetDisplayNameOk returns a tuple with the DisplayName field value
-// and a boolean to check if the value has been set.
-func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetDisplayNameOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.DisplayName, true
-}
-
-// SetDisplayName sets field value
-func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) SetDisplayName(v string) {
-	o.DisplayName = v
-}
-
-// GetIconUrl returns the IconUrl field value
-func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetIconUrl() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.IconUrl
-}
-
-// GetIconUrlOk returns a tuple with the IconUrl field value
-// and a boolean to check if the value has been set.
-func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetIconUrlOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.IconUrl, true
-}
-
-// SetIconUrl sets field value
-func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) SetIconUrl(v string) {
-	o.IconUrl = v
-}
-
 // GetConfigSchema returns the ConfigSchema field value
 func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetConfigSchema() map[string]interface{} {
 	if o == nil {
@@ -436,60 +289,228 @@ func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) SetSecretsSchema(v 
 	o.SecretsSchema = v
 }
 
-// GetPlans returns the Plans field value
-func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetPlans() []ManagedServicesListProviders200ResponseInnerAnyOfPlansInner {
+// GetDescription returns the Description field value
+func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetDescription() string {
 	if o == nil {
-		var ret []ManagedServicesListProviders200ResponseInnerAnyOfPlansInner
+		var ret string
 		return ret
 	}
 
-	return o.Plans
+	return o.Description
 }
 
-// GetPlansOk returns a tuple with the Plans field value
+// GetDescriptionOk returns a tuple with the Description field value
 // and a boolean to check if the value has been set.
-func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetPlansOk() ([]ManagedServicesListProviders200ResponseInnerAnyOfPlansInner, bool) {
+func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetDescriptionOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.Plans, true
+	return &o.Description, true
 }
 
-// SetPlans sets field value
-func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) SetPlans(v []ManagedServicesListProviders200ResponseInnerAnyOfPlansInner) {
-	o.Plans = v
+// SetDescription sets field value
+func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) SetDescription(v string) {
+	o.Description = v
 }
 
-// GetVersions returns the Versions field value if set, zero value otherwise.
-func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetVersions() map[string]ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue {
-	if o == nil || IsNil(o.Versions) {
-		var ret map[string]ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue
+// GetDisplayName returns the DisplayName field value
+func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetDisplayName() string {
+	if o == nil {
+		var ret string
 		return ret
 	}
-	return *o.Versions
+
+	return o.DisplayName
 }
 
-// GetVersionsOk returns a tuple with the Versions field value if set, nil otherwise
+// GetDisplayNameOk returns a tuple with the DisplayName field value
 // and a boolean to check if the value has been set.
-func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetVersionsOk() (*map[string]ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue, bool) {
-	if o == nil || IsNil(o.Versions) {
+func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetDisplayNameOk() (*string, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Versions, true
+	return &o.DisplayName, true
 }
 
-// HasVersions returns a boolean if a field has been set.
-func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) HasVersions() bool {
-	if o != nil && !IsNil(o.Versions) {
+// SetDisplayName sets field value
+func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) SetDisplayName(v string) {
+	o.DisplayName = v
+}
+
+// GetIconUrl returns the IconUrl field value
+func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetIconUrl() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.IconUrl
+}
+
+// GetIconUrlOk returns a tuple with the IconUrl field value
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetIconUrlOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.IconUrl, true
+}
+
+// SetIconUrl sets field value
+func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) SetIconUrl(v string) {
+	o.IconUrl = v
+}
+
+// GetLabels returns the Labels field value if set, zero value otherwise.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetLabels() map[string]string {
+	if o == nil || IsNil(o.Labels) {
+		var ret map[string]string
+		return ret
+	}
+	return *o.Labels
+}
+
+// GetLabelsOk returns a tuple with the Labels field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetLabelsOk() (*map[string]string, bool) {
+	if o == nil || IsNil(o.Labels) {
+		return nil, false
+	}
+	return o.Labels, true
+}
+
+// HasLabels returns a boolean if a field has been set.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) HasLabels() bool {
+	if o != nil && !IsNil(o.Labels) {
 		return true
 	}
 
 	return false
 }
 
-// SetVersions gets a reference to the given map[string]ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue and assigns it to the Versions field.
-func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) SetVersions(v map[string]ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue) {
-	o.Versions = &v
+// SetLabels gets a reference to the given map[string]string and assigns it to the Labels field.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) SetLabels(v map[string]string) {
+	o.Labels = &v
+}
+
+// GetPlans returns the Plans field value if set, zero value otherwise.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetPlans() []ManagedServicesListProviders200ResponseInnerAnyOfPlansInner {
+	if o == nil || IsNil(o.Plans) {
+		var ret []ManagedServicesListProviders200ResponseInnerAnyOfPlansInner
+		return ret
+	}
+	return o.Plans
+}
+
+// GetPlansOk returns a tuple with the Plans field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetPlansOk() ([]ManagedServicesListProviders200ResponseInnerAnyOfPlansInner, bool) {
+	if o == nil || IsNil(o.Plans) {
+		return nil, false
+	}
+	return o.Plans, true
+}
+
+// HasPlans returns a boolean if a field has been set.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) HasPlans() bool {
+	if o != nil && !IsNil(o.Plans) {
+		return true
+	}
+
+	return false
+}
+
+// SetPlans gets a reference to the given []ManagedServicesListProviders200ResponseInnerAnyOfPlansInner and assigns it to the Plans field.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) SetPlans(v []ManagedServicesListProviders200ResponseInnerAnyOfPlansInner) {
+	o.Plans = v
+}
+
+// GetResourceParameters returns the ResourceParameters field value if set, zero value otherwise.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetResourceParameters() map[string]ManagedServicesListProviders200ResponseInnerAnyOfResourceParametersValue {
+	if o == nil || IsNil(o.ResourceParameters) {
+		var ret map[string]ManagedServicesListProviders200ResponseInnerAnyOfResourceParametersValue
+		return ret
+	}
+	return *o.ResourceParameters
+}
+
+// GetResourceParametersOk returns a tuple with the ResourceParameters field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetResourceParametersOk() (*map[string]ManagedServicesListProviders200ResponseInnerAnyOfResourceParametersValue, bool) {
+	if o == nil || IsNil(o.ResourceParameters) {
+		return nil, false
+	}
+	return o.ResourceParameters, true
+}
+
+// HasResourceParameters returns a boolean if a field has been set.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) HasResourceParameters() bool {
+	if o != nil && !IsNil(o.ResourceParameters) {
+		return true
+	}
+
+	return false
+}
+
+// SetResourceParameters gets a reference to the given map[string]ManagedServicesListProviders200ResponseInnerAnyOfResourceParametersValue and assigns it to the ResourceParameters field.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) SetResourceParameters(v map[string]ManagedServicesListProviders200ResponseInnerAnyOfResourceParametersValue) {
+	o.ResourceParameters = &v
+}
+
+// GetSchemaVersion returns the SchemaVersion field value
+func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetSchemaVersion() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.SchemaVersion
+}
+
+// GetSchemaVersionOk returns a tuple with the SchemaVersion field value
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetSchemaVersionOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.SchemaVersion, true
+}
+
+// SetSchemaVersion sets field value
+func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) SetSchemaVersion(v string) {
+	o.SchemaVersion = v
+}
+
+// GetScope returns the Scope field value if set, zero value otherwise.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetScope() string {
+	if o == nil || IsNil(o.Scope) {
+		var ret string
+		return ret
+	}
+	return *o.Scope
+}
+
+// GetScopeOk returns a tuple with the Scope field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetScopeOk() (*string, bool) {
+	if o == nil || IsNil(o.Scope) {
+		return nil, false
+	}
+	return o.Scope, true
+}
+
+// HasScope returns a boolean if a field has been set.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) HasScope() bool {
+	if o != nil && !IsNil(o.Scope) {
+		return true
+	}
+
+	return false
+}
+
+// SetScope gets a reference to the given string and assigns it to the Scope field.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) SetScope(v string) {
+	o.Scope = &v
 }
 
 // GetBackend returns the Backend field value
@@ -516,6 +537,70 @@ func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) SetBackend(v Manage
 	o.Backend = v
 }
 
+// GetVersions returns the Versions field value if set, zero value otherwise.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetVersions() map[string]ManagedServicesListProviders200ResponseInnerAnyOf1VersionsValue {
+	if o == nil || IsNil(o.Versions) {
+		var ret map[string]ManagedServicesListProviders200ResponseInnerAnyOf1VersionsValue
+		return ret
+	}
+	return *o.Versions
+}
+
+// GetVersionsOk returns a tuple with the Versions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetVersionsOk() (*map[string]ManagedServicesListProviders200ResponseInnerAnyOf1VersionsValue, bool) {
+	if o == nil || IsNil(o.Versions) {
+		return nil, false
+	}
+	return o.Versions, true
+}
+
+// HasVersions returns a boolean if a field has been set.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) HasVersions() bool {
+	if o != nil && !IsNil(o.Versions) {
+		return true
+	}
+
+	return false
+}
+
+// SetVersions gets a reference to the given map[string]ManagedServicesListProviders200ResponseInnerAnyOf1VersionsValue and assigns it to the Versions field.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) SetVersions(v map[string]ManagedServicesListProviders200ResponseInnerAnyOf1VersionsValue) {
+	o.Versions = &v
+}
+
+// GetCreatedAt returns the CreatedAt field value if set, zero value otherwise.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetCreatedAt() time.Time {
+	if o == nil || IsNil(o.CreatedAt) {
+		var ret time.Time
+		return ret
+	}
+	return *o.CreatedAt
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) GetCreatedAtOk() (*time.Time, bool) {
+	if o == nil || IsNil(o.CreatedAt) {
+		return nil, false
+	}
+	return o.CreatedAt, true
+}
+
+// HasCreatedAt returns a boolean if a field has been set.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) HasCreatedAt() bool {
+	if o != nil && !IsNil(o.CreatedAt) {
+		return true
+	}
+
+	return false
+}
+
+// SetCreatedAt gets a reference to the given time.Time and assigns it to the CreatedAt field.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) SetCreatedAt(v time.Time) {
+	o.CreatedAt = &v
+}
+
 func (o ManagedServicesListProviders200ResponseInnerAnyOf1) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -527,11 +612,6 @@ func (o ManagedServicesListProviders200ResponseInnerAnyOf1) MarshalJSON() ([]byt
 func (o ManagedServicesListProviders200ResponseInnerAnyOf1) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["name"] = o.Name
-	toSerialize["version"] = o.Version
-	toSerialize["schemaVersion"] = o.SchemaVersion
-	if !IsNil(o.Scope) {
-		toSerialize["scope"] = o.Scope
-	}
 	toSerialize["author"] = o.Author
 	if !IsNil(o.Backups) {
 		toSerialize["backups"] = o.Backups
@@ -540,17 +620,32 @@ func (o ManagedServicesListProviders200ResponseInnerAnyOf1) ToMap() (map[string]
 		toSerialize["capabilities"] = o.Capabilities
 	}
 	toSerialize["category"] = o.Category
-	toSerialize["description"] = o.Description
-	toSerialize["displayName"] = o.DisplayName
-	toSerialize["iconUrl"] = o.IconUrl
 	toSerialize["configSchema"] = o.ConfigSchema
 	toSerialize["detailsSchema"] = o.DetailsSchema
 	toSerialize["secretsSchema"] = o.SecretsSchema
-	toSerialize["plans"] = o.Plans
+	toSerialize["description"] = o.Description
+	toSerialize["displayName"] = o.DisplayName
+	toSerialize["iconUrl"] = o.IconUrl
+	if !IsNil(o.Labels) {
+		toSerialize["labels"] = o.Labels
+	}
+	if !IsNil(o.Plans) {
+		toSerialize["plans"] = o.Plans
+	}
+	if !IsNil(o.ResourceParameters) {
+		toSerialize["resourceParameters"] = o.ResourceParameters
+	}
+	toSerialize["schemaVersion"] = o.SchemaVersion
+	if !IsNil(o.Scope) {
+		toSerialize["scope"] = o.Scope
+	}
+	toSerialize["backend"] = o.Backend
 	if !IsNil(o.Versions) {
 		toSerialize["versions"] = o.Versions
 	}
-	toSerialize["backend"] = o.Backend
+	if !IsNil(o.CreatedAt) {
+		toSerialize["createdAt"] = o.CreatedAt
+	}
 	return toSerialize, nil
 }
 
@@ -560,17 +655,15 @@ func (o *ManagedServicesListProviders200ResponseInnerAnyOf1) UnmarshalJSON(data 
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"name",
-		"version",
-		"schemaVersion",
 		"author",
 		"category",
-		"description",
-		"displayName",
-		"iconUrl",
 		"configSchema",
 		"detailsSchema",
 		"secretsSchema",
-		"plans",
+		"description",
+		"displayName",
+		"iconUrl",
+		"schemaVersion",
 		"backend",
 	}
 

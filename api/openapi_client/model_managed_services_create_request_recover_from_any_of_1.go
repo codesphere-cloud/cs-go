@@ -15,7 +15,6 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
-	"time"
 )
 
 // checks if the ManagedServicesCreateRequestRecoverFromAnyOf1 type satisfies the MappedNullable interface at compile time
@@ -24,10 +23,7 @@ var _ MappedNullable = &ManagedServicesCreateRequestRecoverFromAnyOf1{}
 // ManagedServicesCreateRequestRecoverFromAnyOf1 struct for ManagedServicesCreateRequestRecoverFromAnyOf1
 type ManagedServicesCreateRequestRecoverFromAnyOf1 struct {
 	// UUID
-	MsId    string                 `json:"msId"`
-	Time    time.Time              `json:"time"`
-	Config  map[string]interface{} `json:"config"`
-	Secrets map[string]interface{} `json:"secrets"`
+	Id string `json:"id"`
 }
 
 type _ManagedServicesCreateRequestRecoverFromAnyOf1 ManagedServicesCreateRequestRecoverFromAnyOf1
@@ -36,12 +32,9 @@ type _ManagedServicesCreateRequestRecoverFromAnyOf1 ManagedServicesCreateRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewManagedServicesCreateRequestRecoverFromAnyOf1(msId string, time time.Time, config map[string]interface{}, secrets map[string]interface{}) *ManagedServicesCreateRequestRecoverFromAnyOf1 {
+func NewManagedServicesCreateRequestRecoverFromAnyOf1(id string) *ManagedServicesCreateRequestRecoverFromAnyOf1 {
 	this := ManagedServicesCreateRequestRecoverFromAnyOf1{}
-	this.MsId = msId
-	this.Time = time
-	this.Config = config
-	this.Secrets = secrets
+	this.Id = id
 	return &this
 }
 
@@ -53,100 +46,28 @@ func NewManagedServicesCreateRequestRecoverFromAnyOf1WithDefaults() *ManagedServ
 	return &this
 }
 
-// GetMsId returns the MsId field value
-func (o *ManagedServicesCreateRequestRecoverFromAnyOf1) GetMsId() string {
+// GetId returns the Id field value
+func (o *ManagedServicesCreateRequestRecoverFromAnyOf1) GetId() string {
 	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return o.MsId
+	return o.Id
 }
 
-// GetMsIdOk returns a tuple with the MsId field value
+// GetIdOk returns a tuple with the Id field value
 // and a boolean to check if the value has been set.
-func (o *ManagedServicesCreateRequestRecoverFromAnyOf1) GetMsIdOk() (*string, bool) {
+func (o *ManagedServicesCreateRequestRecoverFromAnyOf1) GetIdOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.MsId, true
+	return &o.Id, true
 }
 
-// SetMsId sets field value
-func (o *ManagedServicesCreateRequestRecoverFromAnyOf1) SetMsId(v string) {
-	o.MsId = v
-}
-
-// GetTime returns the Time field value
-func (o *ManagedServicesCreateRequestRecoverFromAnyOf1) GetTime() time.Time {
-	if o == nil {
-		var ret time.Time
-		return ret
-	}
-
-	return o.Time
-}
-
-// GetTimeOk returns a tuple with the Time field value
-// and a boolean to check if the value has been set.
-func (o *ManagedServicesCreateRequestRecoverFromAnyOf1) GetTimeOk() (*time.Time, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Time, true
-}
-
-// SetTime sets field value
-func (o *ManagedServicesCreateRequestRecoverFromAnyOf1) SetTime(v time.Time) {
-	o.Time = v
-}
-
-// GetConfig returns the Config field value
-func (o *ManagedServicesCreateRequestRecoverFromAnyOf1) GetConfig() map[string]interface{} {
-	if o == nil {
-		var ret map[string]interface{}
-		return ret
-	}
-
-	return o.Config
-}
-
-// GetConfigOk returns a tuple with the Config field value
-// and a boolean to check if the value has been set.
-func (o *ManagedServicesCreateRequestRecoverFromAnyOf1) GetConfigOk() (map[string]interface{}, bool) {
-	if o == nil {
-		return map[string]interface{}{}, false
-	}
-	return o.Config, true
-}
-
-// SetConfig sets field value
-func (o *ManagedServicesCreateRequestRecoverFromAnyOf1) SetConfig(v map[string]interface{}) {
-	o.Config = v
-}
-
-// GetSecrets returns the Secrets field value
-func (o *ManagedServicesCreateRequestRecoverFromAnyOf1) GetSecrets() map[string]interface{} {
-	if o == nil {
-		var ret map[string]interface{}
-		return ret
-	}
-
-	return o.Secrets
-}
-
-// GetSecretsOk returns a tuple with the Secrets field value
-// and a boolean to check if the value has been set.
-func (o *ManagedServicesCreateRequestRecoverFromAnyOf1) GetSecretsOk() (map[string]interface{}, bool) {
-	if o == nil {
-		return map[string]interface{}{}, false
-	}
-	return o.Secrets, true
-}
-
-// SetSecrets sets field value
-func (o *ManagedServicesCreateRequestRecoverFromAnyOf1) SetSecrets(v map[string]interface{}) {
-	o.Secrets = v
+// SetId sets field value
+func (o *ManagedServicesCreateRequestRecoverFromAnyOf1) SetId(v string) {
+	o.Id = v
 }
 
 func (o ManagedServicesCreateRequestRecoverFromAnyOf1) MarshalJSON() ([]byte, error) {
@@ -159,10 +80,7 @@ func (o ManagedServicesCreateRequestRecoverFromAnyOf1) MarshalJSON() ([]byte, er
 
 func (o ManagedServicesCreateRequestRecoverFromAnyOf1) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["msId"] = o.MsId
-	toSerialize["time"] = o.Time
-	toSerialize["config"] = o.Config
-	toSerialize["secrets"] = o.Secrets
+	toSerialize["id"] = o.Id
 	return toSerialize, nil
 }
 
@@ -171,10 +89,7 @@ func (o *ManagedServicesCreateRequestRecoverFromAnyOf1) UnmarshalJSON(data []byt
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"msId",
-		"time",
-		"config",
-		"secrets",
+		"id",
 	}
 
 	allProperties := make(map[string]interface{})
