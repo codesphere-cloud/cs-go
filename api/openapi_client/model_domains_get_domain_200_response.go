@@ -22,8 +22,9 @@ var _ MappedNullable = &DomainsGetDomain200Response{}
 
 // DomainsGetDomain200Response struct for DomainsGetDomain200Response
 type DomainsGetDomain200Response struct {
-	TeamId                   int                                                 `json:"teamId"`
-	DataCenterId             int                                                 `json:"dataCenterId"`
+	ResourceGroupId int `json:"resourceGroupId"`
+	DataCenterId    int `json:"dataCenterId"`
+	// A map of paths to the ids of the workspaces serving that path.
 	Workspaces               map[string][]int                                    `json:"workspaces"`
 	Name                     string                                              `json:"name"`
 	CertificateRequestStatus DomainsGetDomain200ResponseCertificateRequestStatus `json:"certificateRequestStatus"`
@@ -40,9 +41,9 @@ type _DomainsGetDomain200Response DomainsGetDomain200Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewDomainsGetDomain200Response(teamId int, dataCenterId int, workspaces map[string][]int, name string, certificateRequestStatus DomainsGetDomain200ResponseCertificateRequestStatus, dnsEntries DomainsGetDomain200ResponseDnsEntries, domainVerificationStatus DomainsGetDomain200ResponseDomainVerificationStatus) *DomainsGetDomain200Response {
+func NewDomainsGetDomain200Response(resourceGroupId int, dataCenterId int, workspaces map[string][]int, name string, certificateRequestStatus DomainsGetDomain200ResponseCertificateRequestStatus, dnsEntries DomainsGetDomain200ResponseDnsEntries, domainVerificationStatus DomainsGetDomain200ResponseDomainVerificationStatus) *DomainsGetDomain200Response {
 	this := DomainsGetDomain200Response{}
-	this.TeamId = teamId
+	this.ResourceGroupId = resourceGroupId
 	this.DataCenterId = dataCenterId
 	this.Workspaces = workspaces
 	this.Name = name
@@ -60,28 +61,28 @@ func NewDomainsGetDomain200ResponseWithDefaults() *DomainsGetDomain200Response {
 	return &this
 }
 
-// GetTeamId returns the TeamId field value
-func (o *DomainsGetDomain200Response) GetTeamId() int {
+// GetResourceGroupId returns the ResourceGroupId field value
+func (o *DomainsGetDomain200Response) GetResourceGroupId() int {
 	if o == nil {
 		var ret int
 		return ret
 	}
 
-	return o.TeamId
+	return o.ResourceGroupId
 }
 
-// GetTeamIdOk returns a tuple with the TeamId field value
+// GetResourceGroupIdOk returns a tuple with the ResourceGroupId field value
 // and a boolean to check if the value has been set.
-func (o *DomainsGetDomain200Response) GetTeamIdOk() (*int, bool) {
+func (o *DomainsGetDomain200Response) GetResourceGroupIdOk() (*int, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.TeamId, true
+	return &o.ResourceGroupId, true
 }
 
-// SetTeamId sets field value
-func (o *DomainsGetDomain200Response) SetTeamId(v int) {
-	o.TeamId = v
+// SetResourceGroupId sets field value
+func (o *DomainsGetDomain200Response) SetResourceGroupId(v int) {
+	o.ResourceGroupId = v
 }
 
 // GetDataCenterId returns the DataCenterId field value
@@ -334,7 +335,7 @@ func (o DomainsGetDomain200Response) MarshalJSON() ([]byte, error) {
 
 func (o DomainsGetDomain200Response) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["teamId"] = o.TeamId
+	toSerialize["resourceGroupId"] = o.ResourceGroupId
 	toSerialize["dataCenterId"] = o.DataCenterId
 	toSerialize["workspaces"] = o.Workspaces
 	toSerialize["name"] = o.Name
@@ -358,7 +359,7 @@ func (o *DomainsGetDomain200Response) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"teamId",
+		"resourceGroupId",
 		"dataCenterId",
 		"workspaces",
 		"name",

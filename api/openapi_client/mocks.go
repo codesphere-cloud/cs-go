@@ -150,6 +150,119 @@ func (_c *MockClustersAPI_ClustersAddClusterAdminExecute_Call) RunAndReturn(run 
 	return _c
 }
 
+// ClustersAddOrgMapping provides a mock function for the type MockClustersAPI
+func (_mock *MockClustersAPI) ClustersAddOrgMapping(ctx context.Context) ApiClustersAddOrgMappingRequest {
+	ret := _mock.Called(ctx)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ClustersAddOrgMapping")
+	}
+
+	var r0 ApiClustersAddOrgMappingRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context) ApiClustersAddOrgMappingRequest); ok {
+		r0 = returnFunc(ctx)
+	} else {
+		r0 = ret.Get(0).(ApiClustersAddOrgMappingRequest)
+	}
+	return r0
+}
+
+// MockClustersAPI_ClustersAddOrgMapping_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ClustersAddOrgMapping'
+type MockClustersAPI_ClustersAddOrgMapping_Call struct {
+	*mock.Call
+}
+
+// ClustersAddOrgMapping is a helper method to define mock.On call
+//   - ctx context.Context
+func (_e *MockClustersAPI_Expecter) ClustersAddOrgMapping(ctx any) *MockClustersAPI_ClustersAddOrgMapping_Call {
+	return &MockClustersAPI_ClustersAddOrgMapping_Call{Call: _e.mock.On("ClustersAddOrgMapping", ctx)}
+}
+
+func (_c *MockClustersAPI_ClustersAddOrgMapping_Call) Run(run func(ctx context.Context)) *MockClustersAPI_ClustersAddOrgMapping_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockClustersAPI_ClustersAddOrgMapping_Call) Return(apiClustersAddOrgMappingRequest ApiClustersAddOrgMappingRequest) *MockClustersAPI_ClustersAddOrgMapping_Call {
+	_c.Call.Return(apiClustersAddOrgMappingRequest)
+	return _c
+}
+
+func (_c *MockClustersAPI_ClustersAddOrgMapping_Call) RunAndReturn(run func(ctx context.Context) ApiClustersAddOrgMappingRequest) *MockClustersAPI_ClustersAddOrgMapping_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ClustersAddOrgMappingExecute provides a mock function for the type MockClustersAPI
+func (_mock *MockClustersAPI) ClustersAddOrgMappingExecute(r ApiClustersAddOrgMappingRequest) (*http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ClustersAddOrgMappingExecute")
+	}
+
+	var r0 *http.Response
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(ApiClustersAddOrgMappingRequest) (*http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiClustersAddOrgMappingRequest) *http.Response); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiClustersAddOrgMappingRequest) error); ok {
+		r1 = returnFunc(r)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockClustersAPI_ClustersAddOrgMappingExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ClustersAddOrgMappingExecute'
+type MockClustersAPI_ClustersAddOrgMappingExecute_Call struct {
+	*mock.Call
+}
+
+// ClustersAddOrgMappingExecute is a helper method to define mock.On call
+//   - r ApiClustersAddOrgMappingRequest
+func (_e *MockClustersAPI_Expecter) ClustersAddOrgMappingExecute(r any) *MockClustersAPI_ClustersAddOrgMappingExecute_Call {
+	return &MockClustersAPI_ClustersAddOrgMappingExecute_Call{Call: _e.mock.On("ClustersAddOrgMappingExecute", r)}
+}
+
+func (_c *MockClustersAPI_ClustersAddOrgMappingExecute_Call) Run(run func(r ApiClustersAddOrgMappingRequest)) *MockClustersAPI_ClustersAddOrgMappingExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiClustersAddOrgMappingRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiClustersAddOrgMappingRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockClustersAPI_ClustersAddOrgMappingExecute_Call) Return(response *http.Response, err error) *MockClustersAPI_ClustersAddOrgMappingExecute_Call {
+	_c.Call.Return(response, err)
+	return _c
+}
+
+func (_c *MockClustersAPI_ClustersAddOrgMappingExecute_Call) RunAndReturn(run func(r ApiClustersAddOrgMappingRequest) (*http.Response, error)) *MockClustersAPI_ClustersAddOrgMappingExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // ClustersCreateOrganization provides a mock function for the type MockClustersAPI
 func (_mock *MockClustersAPI) ClustersCreateOrganization(ctx context.Context) ApiClustersCreateOrganizationRequest {
 	ret := _mock.Called(ctx)
@@ -267,6 +380,238 @@ func (_c *MockClustersAPI_ClustersCreateOrganizationExecute_Call) Return(cluster
 }
 
 func (_c *MockClustersAPI_ClustersCreateOrganizationExecute_Call) RunAndReturn(run func(r ApiClustersCreateOrganizationRequest) (*ClustersListAllOrganizations200ResponseInner, *http.Response, error)) *MockClustersAPI_ClustersCreateOrganizationExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ClustersDeleteOrgMapping provides a mock function for the type MockClustersAPI
+func (_mock *MockClustersAPI) ClustersDeleteOrgMapping(ctx context.Context) ApiClustersDeleteOrgMappingRequest {
+	ret := _mock.Called(ctx)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ClustersDeleteOrgMapping")
+	}
+
+	var r0 ApiClustersDeleteOrgMappingRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context) ApiClustersDeleteOrgMappingRequest); ok {
+		r0 = returnFunc(ctx)
+	} else {
+		r0 = ret.Get(0).(ApiClustersDeleteOrgMappingRequest)
+	}
+	return r0
+}
+
+// MockClustersAPI_ClustersDeleteOrgMapping_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ClustersDeleteOrgMapping'
+type MockClustersAPI_ClustersDeleteOrgMapping_Call struct {
+	*mock.Call
+}
+
+// ClustersDeleteOrgMapping is a helper method to define mock.On call
+//   - ctx context.Context
+func (_e *MockClustersAPI_Expecter) ClustersDeleteOrgMapping(ctx any) *MockClustersAPI_ClustersDeleteOrgMapping_Call {
+	return &MockClustersAPI_ClustersDeleteOrgMapping_Call{Call: _e.mock.On("ClustersDeleteOrgMapping", ctx)}
+}
+
+func (_c *MockClustersAPI_ClustersDeleteOrgMapping_Call) Run(run func(ctx context.Context)) *MockClustersAPI_ClustersDeleteOrgMapping_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockClustersAPI_ClustersDeleteOrgMapping_Call) Return(apiClustersDeleteOrgMappingRequest ApiClustersDeleteOrgMappingRequest) *MockClustersAPI_ClustersDeleteOrgMapping_Call {
+	_c.Call.Return(apiClustersDeleteOrgMappingRequest)
+	return _c
+}
+
+func (_c *MockClustersAPI_ClustersDeleteOrgMapping_Call) RunAndReturn(run func(ctx context.Context) ApiClustersDeleteOrgMappingRequest) *MockClustersAPI_ClustersDeleteOrgMapping_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ClustersDeleteOrgMappingExecute provides a mock function for the type MockClustersAPI
+func (_mock *MockClustersAPI) ClustersDeleteOrgMappingExecute(r ApiClustersDeleteOrgMappingRequest) (*http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ClustersDeleteOrgMappingExecute")
+	}
+
+	var r0 *http.Response
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(ApiClustersDeleteOrgMappingRequest) (*http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiClustersDeleteOrgMappingRequest) *http.Response); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiClustersDeleteOrgMappingRequest) error); ok {
+		r1 = returnFunc(r)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockClustersAPI_ClustersDeleteOrgMappingExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ClustersDeleteOrgMappingExecute'
+type MockClustersAPI_ClustersDeleteOrgMappingExecute_Call struct {
+	*mock.Call
+}
+
+// ClustersDeleteOrgMappingExecute is a helper method to define mock.On call
+//   - r ApiClustersDeleteOrgMappingRequest
+func (_e *MockClustersAPI_Expecter) ClustersDeleteOrgMappingExecute(r any) *MockClustersAPI_ClustersDeleteOrgMappingExecute_Call {
+	return &MockClustersAPI_ClustersDeleteOrgMappingExecute_Call{Call: _e.mock.On("ClustersDeleteOrgMappingExecute", r)}
+}
+
+func (_c *MockClustersAPI_ClustersDeleteOrgMappingExecute_Call) Run(run func(r ApiClustersDeleteOrgMappingRequest)) *MockClustersAPI_ClustersDeleteOrgMappingExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiClustersDeleteOrgMappingRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiClustersDeleteOrgMappingRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockClustersAPI_ClustersDeleteOrgMappingExecute_Call) Return(response *http.Response, err error) *MockClustersAPI_ClustersDeleteOrgMappingExecute_Call {
+	_c.Call.Return(response, err)
+	return _c
+}
+
+func (_c *MockClustersAPI_ClustersDeleteOrgMappingExecute_Call) RunAndReturn(run func(r ApiClustersDeleteOrgMappingRequest) (*http.Response, error)) *MockClustersAPI_ClustersDeleteOrgMappingExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ClustersDeleteOrganization provides a mock function for the type MockClustersAPI
+func (_mock *MockClustersAPI) ClustersDeleteOrganization(ctx context.Context, organizationId string) ApiClustersDeleteOrganizationRequest {
+	ret := _mock.Called(ctx, organizationId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ClustersDeleteOrganization")
+	}
+
+	var r0 ApiClustersDeleteOrganizationRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string) ApiClustersDeleteOrganizationRequest); ok {
+		r0 = returnFunc(ctx, organizationId)
+	} else {
+		r0 = ret.Get(0).(ApiClustersDeleteOrganizationRequest)
+	}
+	return r0
+}
+
+// MockClustersAPI_ClustersDeleteOrganization_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ClustersDeleteOrganization'
+type MockClustersAPI_ClustersDeleteOrganization_Call struct {
+	*mock.Call
+}
+
+// ClustersDeleteOrganization is a helper method to define mock.On call
+//   - ctx context.Context
+//   - organizationId string
+func (_e *MockClustersAPI_Expecter) ClustersDeleteOrganization(ctx any, organizationId any) *MockClustersAPI_ClustersDeleteOrganization_Call {
+	return &MockClustersAPI_ClustersDeleteOrganization_Call{Call: _e.mock.On("ClustersDeleteOrganization", ctx, organizationId)}
+}
+
+func (_c *MockClustersAPI_ClustersDeleteOrganization_Call) Run(run func(ctx context.Context, organizationId string)) *MockClustersAPI_ClustersDeleteOrganization_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockClustersAPI_ClustersDeleteOrganization_Call) Return(apiClustersDeleteOrganizationRequest ApiClustersDeleteOrganizationRequest) *MockClustersAPI_ClustersDeleteOrganization_Call {
+	_c.Call.Return(apiClustersDeleteOrganizationRequest)
+	return _c
+}
+
+func (_c *MockClustersAPI_ClustersDeleteOrganization_Call) RunAndReturn(run func(ctx context.Context, organizationId string) ApiClustersDeleteOrganizationRequest) *MockClustersAPI_ClustersDeleteOrganization_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ClustersDeleteOrganizationExecute provides a mock function for the type MockClustersAPI
+func (_mock *MockClustersAPI) ClustersDeleteOrganizationExecute(r ApiClustersDeleteOrganizationRequest) (*http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ClustersDeleteOrganizationExecute")
+	}
+
+	var r0 *http.Response
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(ApiClustersDeleteOrganizationRequest) (*http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiClustersDeleteOrganizationRequest) *http.Response); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiClustersDeleteOrganizationRequest) error); ok {
+		r1 = returnFunc(r)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockClustersAPI_ClustersDeleteOrganizationExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ClustersDeleteOrganizationExecute'
+type MockClustersAPI_ClustersDeleteOrganizationExecute_Call struct {
+	*mock.Call
+}
+
+// ClustersDeleteOrganizationExecute is a helper method to define mock.On call
+//   - r ApiClustersDeleteOrganizationRequest
+func (_e *MockClustersAPI_Expecter) ClustersDeleteOrganizationExecute(r any) *MockClustersAPI_ClustersDeleteOrganizationExecute_Call {
+	return &MockClustersAPI_ClustersDeleteOrganizationExecute_Call{Call: _e.mock.On("ClustersDeleteOrganizationExecute", r)}
+}
+
+func (_c *MockClustersAPI_ClustersDeleteOrganizationExecute_Call) Run(run func(r ApiClustersDeleteOrganizationRequest)) *MockClustersAPI_ClustersDeleteOrganizationExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiClustersDeleteOrganizationRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiClustersDeleteOrganizationRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockClustersAPI_ClustersDeleteOrganizationExecute_Call) Return(response *http.Response, err error) *MockClustersAPI_ClustersDeleteOrganizationExecute_Call {
+	_c.Call.Return(response, err)
+	return _c
+}
+
+func (_c *MockClustersAPI_ClustersDeleteOrganizationExecute_Call) RunAndReturn(run func(r ApiClustersDeleteOrganizationRequest) (*http.Response, error)) *MockClustersAPI_ClustersDeleteOrganizationExecute_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -392,6 +737,1178 @@ func (_c *MockClustersAPI_ClustersListAllOrganizationsExecute_Call) RunAndReturn
 	return _c
 }
 
+// ClustersListOrgMappings provides a mock function for the type MockClustersAPI
+func (_mock *MockClustersAPI) ClustersListOrgMappings(ctx context.Context) ApiClustersListOrgMappingsRequest {
+	ret := _mock.Called(ctx)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ClustersListOrgMappings")
+	}
+
+	var r0 ApiClustersListOrgMappingsRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context) ApiClustersListOrgMappingsRequest); ok {
+		r0 = returnFunc(ctx)
+	} else {
+		r0 = ret.Get(0).(ApiClustersListOrgMappingsRequest)
+	}
+	return r0
+}
+
+// MockClustersAPI_ClustersListOrgMappings_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ClustersListOrgMappings'
+type MockClustersAPI_ClustersListOrgMappings_Call struct {
+	*mock.Call
+}
+
+// ClustersListOrgMappings is a helper method to define mock.On call
+//   - ctx context.Context
+func (_e *MockClustersAPI_Expecter) ClustersListOrgMappings(ctx any) *MockClustersAPI_ClustersListOrgMappings_Call {
+	return &MockClustersAPI_ClustersListOrgMappings_Call{Call: _e.mock.On("ClustersListOrgMappings", ctx)}
+}
+
+func (_c *MockClustersAPI_ClustersListOrgMappings_Call) Run(run func(ctx context.Context)) *MockClustersAPI_ClustersListOrgMappings_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockClustersAPI_ClustersListOrgMappings_Call) Return(apiClustersListOrgMappingsRequest ApiClustersListOrgMappingsRequest) *MockClustersAPI_ClustersListOrgMappings_Call {
+	_c.Call.Return(apiClustersListOrgMappingsRequest)
+	return _c
+}
+
+func (_c *MockClustersAPI_ClustersListOrgMappings_Call) RunAndReturn(run func(ctx context.Context) ApiClustersListOrgMappingsRequest) *MockClustersAPI_ClustersListOrgMappings_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ClustersListOrgMappingsExecute provides a mock function for the type MockClustersAPI
+func (_mock *MockClustersAPI) ClustersListOrgMappingsExecute(r ApiClustersListOrgMappingsRequest) ([]ClustersListOrgMappings200ResponseInner, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ClustersListOrgMappingsExecute")
+	}
+
+	var r0 []ClustersListOrgMappings200ResponseInner
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiClustersListOrgMappingsRequest) ([]ClustersListOrgMappings200ResponseInner, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiClustersListOrgMappingsRequest) []ClustersListOrgMappings200ResponseInner); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]ClustersListOrgMappings200ResponseInner)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiClustersListOrgMappingsRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiClustersListOrgMappingsRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockClustersAPI_ClustersListOrgMappingsExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ClustersListOrgMappingsExecute'
+type MockClustersAPI_ClustersListOrgMappingsExecute_Call struct {
+	*mock.Call
+}
+
+// ClustersListOrgMappingsExecute is a helper method to define mock.On call
+//   - r ApiClustersListOrgMappingsRequest
+func (_e *MockClustersAPI_Expecter) ClustersListOrgMappingsExecute(r any) *MockClustersAPI_ClustersListOrgMappingsExecute_Call {
+	return &MockClustersAPI_ClustersListOrgMappingsExecute_Call{Call: _e.mock.On("ClustersListOrgMappingsExecute", r)}
+}
+
+func (_c *MockClustersAPI_ClustersListOrgMappingsExecute_Call) Run(run func(r ApiClustersListOrgMappingsRequest)) *MockClustersAPI_ClustersListOrgMappingsExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiClustersListOrgMappingsRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiClustersListOrgMappingsRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockClustersAPI_ClustersListOrgMappingsExecute_Call) Return(clustersListOrgMappings200ResponseInners []ClustersListOrgMappings200ResponseInner, response *http.Response, err error) *MockClustersAPI_ClustersListOrgMappingsExecute_Call {
+	_c.Call.Return(clustersListOrgMappings200ResponseInners, response, err)
+	return _c
+}
+
+func (_c *MockClustersAPI_ClustersListOrgMappingsExecute_Call) RunAndReturn(run func(r ApiClustersListOrgMappingsRequest) ([]ClustersListOrgMappings200ResponseInner, *http.Response, error)) *MockClustersAPI_ClustersListOrgMappingsExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// NewMockContainerRegistriesAPI creates a new instance of MockContainerRegistriesAPI. It also registers a testing interface on the mock and a cleanup function to assert the mocks expectations.
+// The first argument is typically a *testing.T value.
+func NewMockContainerRegistriesAPI(t interface {
+	mock.TestingT
+	Cleanup(func())
+}) *MockContainerRegistriesAPI {
+	mock := &MockContainerRegistriesAPI{}
+	mock.Mock.Test(t)
+
+	t.Cleanup(func() { mock.AssertExpectations(t) })
+
+	return mock
+}
+
+// MockContainerRegistriesAPI is an autogenerated mock type for the ContainerRegistriesAPI type
+type MockContainerRegistriesAPI struct {
+	mock.Mock
+}
+
+type MockContainerRegistriesAPI_Expecter struct {
+	mock *mock.Mock
+}
+
+func (_m *MockContainerRegistriesAPI) EXPECT() *MockContainerRegistriesAPI_Expecter {
+	return &MockContainerRegistriesAPI_Expecter{mock: &_m.Mock}
+}
+
+// ContainerRegistriesCreateRegistry provides a mock function for the type MockContainerRegistriesAPI
+func (_mock *MockContainerRegistriesAPI) ContainerRegistriesCreateRegistry(ctx context.Context, resourceGroupId int) ApiContainerRegistriesCreateRegistryRequest {
+	ret := _mock.Called(ctx, resourceGroupId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ContainerRegistriesCreateRegistry")
+	}
+
+	var r0 ApiContainerRegistriesCreateRegistryRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int) ApiContainerRegistriesCreateRegistryRequest); ok {
+		r0 = returnFunc(ctx, resourceGroupId)
+	} else {
+		r0 = ret.Get(0).(ApiContainerRegistriesCreateRegistryRequest)
+	}
+	return r0
+}
+
+// MockContainerRegistriesAPI_ContainerRegistriesCreateRegistry_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ContainerRegistriesCreateRegistry'
+type MockContainerRegistriesAPI_ContainerRegistriesCreateRegistry_Call struct {
+	*mock.Call
+}
+
+// ContainerRegistriesCreateRegistry is a helper method to define mock.On call
+//   - ctx context.Context
+//   - resourceGroupId int
+func (_e *MockContainerRegistriesAPI_Expecter) ContainerRegistriesCreateRegistry(ctx any, resourceGroupId any) *MockContainerRegistriesAPI_ContainerRegistriesCreateRegistry_Call {
+	return &MockContainerRegistriesAPI_ContainerRegistriesCreateRegistry_Call{Call: _e.mock.On("ContainerRegistriesCreateRegistry", ctx, resourceGroupId)}
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesCreateRegistry_Call) Run(run func(ctx context.Context, resourceGroupId int)) *MockContainerRegistriesAPI_ContainerRegistriesCreateRegistry_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesCreateRegistry_Call) Return(apiContainerRegistriesCreateRegistryRequest ApiContainerRegistriesCreateRegistryRequest) *MockContainerRegistriesAPI_ContainerRegistriesCreateRegistry_Call {
+	_c.Call.Return(apiContainerRegistriesCreateRegistryRequest)
+	return _c
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesCreateRegistry_Call) RunAndReturn(run func(ctx context.Context, resourceGroupId int) ApiContainerRegistriesCreateRegistryRequest) *MockContainerRegistriesAPI_ContainerRegistriesCreateRegistry_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ContainerRegistriesCreateRegistryExecute provides a mock function for the type MockContainerRegistriesAPI
+func (_mock *MockContainerRegistriesAPI) ContainerRegistriesCreateRegistryExecute(r ApiContainerRegistriesCreateRegistryRequest) (*ContainerRegistriesListRegistries200ResponseInner, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ContainerRegistriesCreateRegistryExecute")
+	}
+
+	var r0 *ContainerRegistriesListRegistries200ResponseInner
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiContainerRegistriesCreateRegistryRequest) (*ContainerRegistriesListRegistries200ResponseInner, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiContainerRegistriesCreateRegistryRequest) *ContainerRegistriesListRegistries200ResponseInner); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*ContainerRegistriesListRegistries200ResponseInner)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiContainerRegistriesCreateRegistryRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiContainerRegistriesCreateRegistryRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockContainerRegistriesAPI_ContainerRegistriesCreateRegistryExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ContainerRegistriesCreateRegistryExecute'
+type MockContainerRegistriesAPI_ContainerRegistriesCreateRegistryExecute_Call struct {
+	*mock.Call
+}
+
+// ContainerRegistriesCreateRegistryExecute is a helper method to define mock.On call
+//   - r ApiContainerRegistriesCreateRegistryRequest
+func (_e *MockContainerRegistriesAPI_Expecter) ContainerRegistriesCreateRegistryExecute(r any) *MockContainerRegistriesAPI_ContainerRegistriesCreateRegistryExecute_Call {
+	return &MockContainerRegistriesAPI_ContainerRegistriesCreateRegistryExecute_Call{Call: _e.mock.On("ContainerRegistriesCreateRegistryExecute", r)}
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesCreateRegistryExecute_Call) Run(run func(r ApiContainerRegistriesCreateRegistryRequest)) *MockContainerRegistriesAPI_ContainerRegistriesCreateRegistryExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiContainerRegistriesCreateRegistryRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiContainerRegistriesCreateRegistryRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesCreateRegistryExecute_Call) Return(containerRegistriesListRegistries200ResponseInner *ContainerRegistriesListRegistries200ResponseInner, response *http.Response, err error) *MockContainerRegistriesAPI_ContainerRegistriesCreateRegistryExecute_Call {
+	_c.Call.Return(containerRegistriesListRegistries200ResponseInner, response, err)
+	return _c
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesCreateRegistryExecute_Call) RunAndReturn(run func(r ApiContainerRegistriesCreateRegistryRequest) (*ContainerRegistriesListRegistries200ResponseInner, *http.Response, error)) *MockContainerRegistriesAPI_ContainerRegistriesCreateRegistryExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ContainerRegistriesDeleteRegistry provides a mock function for the type MockContainerRegistriesAPI
+func (_mock *MockContainerRegistriesAPI) ContainerRegistriesDeleteRegistry(ctx context.Context, resourceGroupId int, registryId string) ApiContainerRegistriesDeleteRegistryRequest {
+	ret := _mock.Called(ctx, resourceGroupId, registryId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ContainerRegistriesDeleteRegistry")
+	}
+
+	var r0 ApiContainerRegistriesDeleteRegistryRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int, string) ApiContainerRegistriesDeleteRegistryRequest); ok {
+		r0 = returnFunc(ctx, resourceGroupId, registryId)
+	} else {
+		r0 = ret.Get(0).(ApiContainerRegistriesDeleteRegistryRequest)
+	}
+	return r0
+}
+
+// MockContainerRegistriesAPI_ContainerRegistriesDeleteRegistry_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ContainerRegistriesDeleteRegistry'
+type MockContainerRegistriesAPI_ContainerRegistriesDeleteRegistry_Call struct {
+	*mock.Call
+}
+
+// ContainerRegistriesDeleteRegistry is a helper method to define mock.On call
+//   - ctx context.Context
+//   - resourceGroupId int
+//   - registryId string
+func (_e *MockContainerRegistriesAPI_Expecter) ContainerRegistriesDeleteRegistry(ctx any, resourceGroupId any, registryId any) *MockContainerRegistriesAPI_ContainerRegistriesDeleteRegistry_Call {
+	return &MockContainerRegistriesAPI_ContainerRegistriesDeleteRegistry_Call{Call: _e.mock.On("ContainerRegistriesDeleteRegistry", ctx, resourceGroupId, registryId)}
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesDeleteRegistry_Call) Run(run func(ctx context.Context, resourceGroupId int, registryId string)) *MockContainerRegistriesAPI_ContainerRegistriesDeleteRegistry_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		var arg2 string
+		if args[2] != nil {
+			arg2 = args[2].(string)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+		)
+	})
+	return _c
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesDeleteRegistry_Call) Return(apiContainerRegistriesDeleteRegistryRequest ApiContainerRegistriesDeleteRegistryRequest) *MockContainerRegistriesAPI_ContainerRegistriesDeleteRegistry_Call {
+	_c.Call.Return(apiContainerRegistriesDeleteRegistryRequest)
+	return _c
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesDeleteRegistry_Call) RunAndReturn(run func(ctx context.Context, resourceGroupId int, registryId string) ApiContainerRegistriesDeleteRegistryRequest) *MockContainerRegistriesAPI_ContainerRegistriesDeleteRegistry_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ContainerRegistriesDeleteRegistryExecute provides a mock function for the type MockContainerRegistriesAPI
+func (_mock *MockContainerRegistriesAPI) ContainerRegistriesDeleteRegistryExecute(r ApiContainerRegistriesDeleteRegistryRequest) (*http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ContainerRegistriesDeleteRegistryExecute")
+	}
+
+	var r0 *http.Response
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(ApiContainerRegistriesDeleteRegistryRequest) (*http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiContainerRegistriesDeleteRegistryRequest) *http.Response); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiContainerRegistriesDeleteRegistryRequest) error); ok {
+		r1 = returnFunc(r)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockContainerRegistriesAPI_ContainerRegistriesDeleteRegistryExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ContainerRegistriesDeleteRegistryExecute'
+type MockContainerRegistriesAPI_ContainerRegistriesDeleteRegistryExecute_Call struct {
+	*mock.Call
+}
+
+// ContainerRegistriesDeleteRegistryExecute is a helper method to define mock.On call
+//   - r ApiContainerRegistriesDeleteRegistryRequest
+func (_e *MockContainerRegistriesAPI_Expecter) ContainerRegistriesDeleteRegistryExecute(r any) *MockContainerRegistriesAPI_ContainerRegistriesDeleteRegistryExecute_Call {
+	return &MockContainerRegistriesAPI_ContainerRegistriesDeleteRegistryExecute_Call{Call: _e.mock.On("ContainerRegistriesDeleteRegistryExecute", r)}
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesDeleteRegistryExecute_Call) Run(run func(r ApiContainerRegistriesDeleteRegistryRequest)) *MockContainerRegistriesAPI_ContainerRegistriesDeleteRegistryExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiContainerRegistriesDeleteRegistryRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiContainerRegistriesDeleteRegistryRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesDeleteRegistryExecute_Call) Return(response *http.Response, err error) *MockContainerRegistriesAPI_ContainerRegistriesDeleteRegistryExecute_Call {
+	_c.Call.Return(response, err)
+	return _c
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesDeleteRegistryExecute_Call) RunAndReturn(run func(r ApiContainerRegistriesDeleteRegistryRequest) (*http.Response, error)) *MockContainerRegistriesAPI_ContainerRegistriesDeleteRegistryExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ContainerRegistriesListRegistries provides a mock function for the type MockContainerRegistriesAPI
+func (_mock *MockContainerRegistriesAPI) ContainerRegistriesListRegistries(ctx context.Context, resourceGroupId int) ApiContainerRegistriesListRegistriesRequest {
+	ret := _mock.Called(ctx, resourceGroupId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ContainerRegistriesListRegistries")
+	}
+
+	var r0 ApiContainerRegistriesListRegistriesRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int) ApiContainerRegistriesListRegistriesRequest); ok {
+		r0 = returnFunc(ctx, resourceGroupId)
+	} else {
+		r0 = ret.Get(0).(ApiContainerRegistriesListRegistriesRequest)
+	}
+	return r0
+}
+
+// MockContainerRegistriesAPI_ContainerRegistriesListRegistries_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ContainerRegistriesListRegistries'
+type MockContainerRegistriesAPI_ContainerRegistriesListRegistries_Call struct {
+	*mock.Call
+}
+
+// ContainerRegistriesListRegistries is a helper method to define mock.On call
+//   - ctx context.Context
+//   - resourceGroupId int
+func (_e *MockContainerRegistriesAPI_Expecter) ContainerRegistriesListRegistries(ctx any, resourceGroupId any) *MockContainerRegistriesAPI_ContainerRegistriesListRegistries_Call {
+	return &MockContainerRegistriesAPI_ContainerRegistriesListRegistries_Call{Call: _e.mock.On("ContainerRegistriesListRegistries", ctx, resourceGroupId)}
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesListRegistries_Call) Run(run func(ctx context.Context, resourceGroupId int)) *MockContainerRegistriesAPI_ContainerRegistriesListRegistries_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesListRegistries_Call) Return(apiContainerRegistriesListRegistriesRequest ApiContainerRegistriesListRegistriesRequest) *MockContainerRegistriesAPI_ContainerRegistriesListRegistries_Call {
+	_c.Call.Return(apiContainerRegistriesListRegistriesRequest)
+	return _c
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesListRegistries_Call) RunAndReturn(run func(ctx context.Context, resourceGroupId int) ApiContainerRegistriesListRegistriesRequest) *MockContainerRegistriesAPI_ContainerRegistriesListRegistries_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ContainerRegistriesListRegistriesExecute provides a mock function for the type MockContainerRegistriesAPI
+func (_mock *MockContainerRegistriesAPI) ContainerRegistriesListRegistriesExecute(r ApiContainerRegistriesListRegistriesRequest) ([]ContainerRegistriesListRegistries200ResponseInner, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ContainerRegistriesListRegistriesExecute")
+	}
+
+	var r0 []ContainerRegistriesListRegistries200ResponseInner
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiContainerRegistriesListRegistriesRequest) ([]ContainerRegistriesListRegistries200ResponseInner, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiContainerRegistriesListRegistriesRequest) []ContainerRegistriesListRegistries200ResponseInner); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]ContainerRegistriesListRegistries200ResponseInner)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiContainerRegistriesListRegistriesRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiContainerRegistriesListRegistriesRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockContainerRegistriesAPI_ContainerRegistriesListRegistriesExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ContainerRegistriesListRegistriesExecute'
+type MockContainerRegistriesAPI_ContainerRegistriesListRegistriesExecute_Call struct {
+	*mock.Call
+}
+
+// ContainerRegistriesListRegistriesExecute is a helper method to define mock.On call
+//   - r ApiContainerRegistriesListRegistriesRequest
+func (_e *MockContainerRegistriesAPI_Expecter) ContainerRegistriesListRegistriesExecute(r any) *MockContainerRegistriesAPI_ContainerRegistriesListRegistriesExecute_Call {
+	return &MockContainerRegistriesAPI_ContainerRegistriesListRegistriesExecute_Call{Call: _e.mock.On("ContainerRegistriesListRegistriesExecute", r)}
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesListRegistriesExecute_Call) Run(run func(r ApiContainerRegistriesListRegistriesRequest)) *MockContainerRegistriesAPI_ContainerRegistriesListRegistriesExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiContainerRegistriesListRegistriesRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiContainerRegistriesListRegistriesRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesListRegistriesExecute_Call) Return(containerRegistriesListRegistries200ResponseInners []ContainerRegistriesListRegistries200ResponseInner, response *http.Response, err error) *MockContainerRegistriesAPI_ContainerRegistriesListRegistriesExecute_Call {
+	_c.Call.Return(containerRegistriesListRegistries200ResponseInners, response, err)
+	return _c
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesListRegistriesExecute_Call) RunAndReturn(run func(r ApiContainerRegistriesListRegistriesRequest) ([]ContainerRegistriesListRegistries200ResponseInner, *http.Response, error)) *MockContainerRegistriesAPI_ContainerRegistriesListRegistriesExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ContainerRegistriesTeamsTeamIdGet provides a mock function for the type MockContainerRegistriesAPI
+func (_mock *MockContainerRegistriesAPI) ContainerRegistriesTeamsTeamIdGet(ctx context.Context, teamId int) ApiContainerRegistriesTeamsTeamIdGetRequest {
+	ret := _mock.Called(ctx, teamId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ContainerRegistriesTeamsTeamIdGet")
+	}
+
+	var r0 ApiContainerRegistriesTeamsTeamIdGetRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int) ApiContainerRegistriesTeamsTeamIdGetRequest); ok {
+		r0 = returnFunc(ctx, teamId)
+	} else {
+		r0 = ret.Get(0).(ApiContainerRegistriesTeamsTeamIdGetRequest)
+	}
+	return r0
+}
+
+// MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdGet_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ContainerRegistriesTeamsTeamIdGet'
+type MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdGet_Call struct {
+	*mock.Call
+}
+
+// ContainerRegistriesTeamsTeamIdGet is a helper method to define mock.On call
+//   - ctx context.Context
+//   - teamId int
+func (_e *MockContainerRegistriesAPI_Expecter) ContainerRegistriesTeamsTeamIdGet(ctx any, teamId any) *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdGet_Call {
+	return &MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdGet_Call{Call: _e.mock.On("ContainerRegistriesTeamsTeamIdGet", ctx, teamId)}
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdGet_Call) Run(run func(ctx context.Context, teamId int)) *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdGet_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdGet_Call) Return(apiContainerRegistriesTeamsTeamIdGetRequest ApiContainerRegistriesTeamsTeamIdGetRequest) *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdGet_Call {
+	_c.Call.Return(apiContainerRegistriesTeamsTeamIdGetRequest)
+	return _c
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdGet_Call) RunAndReturn(run func(ctx context.Context, teamId int) ApiContainerRegistriesTeamsTeamIdGetRequest) *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdGet_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ContainerRegistriesTeamsTeamIdGetExecute provides a mock function for the type MockContainerRegistriesAPI
+func (_mock *MockContainerRegistriesAPI) ContainerRegistriesTeamsTeamIdGetExecute(r ApiContainerRegistriesTeamsTeamIdGetRequest) ([]ContainerRegistriesListRegistries200ResponseInner, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ContainerRegistriesTeamsTeamIdGetExecute")
+	}
+
+	var r0 []ContainerRegistriesListRegistries200ResponseInner
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiContainerRegistriesTeamsTeamIdGetRequest) ([]ContainerRegistriesListRegistries200ResponseInner, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiContainerRegistriesTeamsTeamIdGetRequest) []ContainerRegistriesListRegistries200ResponseInner); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]ContainerRegistriesListRegistries200ResponseInner)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiContainerRegistriesTeamsTeamIdGetRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiContainerRegistriesTeamsTeamIdGetRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdGetExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ContainerRegistriesTeamsTeamIdGetExecute'
+type MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdGetExecute_Call struct {
+	*mock.Call
+}
+
+// ContainerRegistriesTeamsTeamIdGetExecute is a helper method to define mock.On call
+//   - r ApiContainerRegistriesTeamsTeamIdGetRequest
+func (_e *MockContainerRegistriesAPI_Expecter) ContainerRegistriesTeamsTeamIdGetExecute(r any) *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdGetExecute_Call {
+	return &MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdGetExecute_Call{Call: _e.mock.On("ContainerRegistriesTeamsTeamIdGetExecute", r)}
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdGetExecute_Call) Run(run func(r ApiContainerRegistriesTeamsTeamIdGetRequest)) *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdGetExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiContainerRegistriesTeamsTeamIdGetRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiContainerRegistriesTeamsTeamIdGetRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdGetExecute_Call) Return(containerRegistriesListRegistries200ResponseInners []ContainerRegistriesListRegistries200ResponseInner, response *http.Response, err error) *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdGetExecute_Call {
+	_c.Call.Return(containerRegistriesListRegistries200ResponseInners, response, err)
+	return _c
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdGetExecute_Call) RunAndReturn(run func(r ApiContainerRegistriesTeamsTeamIdGetRequest) ([]ContainerRegistriesListRegistries200ResponseInner, *http.Response, error)) *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdGetExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ContainerRegistriesTeamsTeamIdPost provides a mock function for the type MockContainerRegistriesAPI
+func (_mock *MockContainerRegistriesAPI) ContainerRegistriesTeamsTeamIdPost(ctx context.Context, teamId int) ApiContainerRegistriesTeamsTeamIdPostRequest {
+	ret := _mock.Called(ctx, teamId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ContainerRegistriesTeamsTeamIdPost")
+	}
+
+	var r0 ApiContainerRegistriesTeamsTeamIdPostRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int) ApiContainerRegistriesTeamsTeamIdPostRequest); ok {
+		r0 = returnFunc(ctx, teamId)
+	} else {
+		r0 = ret.Get(0).(ApiContainerRegistriesTeamsTeamIdPostRequest)
+	}
+	return r0
+}
+
+// MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdPost_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ContainerRegistriesTeamsTeamIdPost'
+type MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdPost_Call struct {
+	*mock.Call
+}
+
+// ContainerRegistriesTeamsTeamIdPost is a helper method to define mock.On call
+//   - ctx context.Context
+//   - teamId int
+func (_e *MockContainerRegistriesAPI_Expecter) ContainerRegistriesTeamsTeamIdPost(ctx any, teamId any) *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdPost_Call {
+	return &MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdPost_Call{Call: _e.mock.On("ContainerRegistriesTeamsTeamIdPost", ctx, teamId)}
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdPost_Call) Run(run func(ctx context.Context, teamId int)) *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdPost_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdPost_Call) Return(apiContainerRegistriesTeamsTeamIdPostRequest ApiContainerRegistriesTeamsTeamIdPostRequest) *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdPost_Call {
+	_c.Call.Return(apiContainerRegistriesTeamsTeamIdPostRequest)
+	return _c
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdPost_Call) RunAndReturn(run func(ctx context.Context, teamId int) ApiContainerRegistriesTeamsTeamIdPostRequest) *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdPost_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ContainerRegistriesTeamsTeamIdPostExecute provides a mock function for the type MockContainerRegistriesAPI
+func (_mock *MockContainerRegistriesAPI) ContainerRegistriesTeamsTeamIdPostExecute(r ApiContainerRegistriesTeamsTeamIdPostRequest) (*ContainerRegistriesListRegistries200ResponseInner, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ContainerRegistriesTeamsTeamIdPostExecute")
+	}
+
+	var r0 *ContainerRegistriesListRegistries200ResponseInner
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiContainerRegistriesTeamsTeamIdPostRequest) (*ContainerRegistriesListRegistries200ResponseInner, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiContainerRegistriesTeamsTeamIdPostRequest) *ContainerRegistriesListRegistries200ResponseInner); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*ContainerRegistriesListRegistries200ResponseInner)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiContainerRegistriesTeamsTeamIdPostRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiContainerRegistriesTeamsTeamIdPostRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdPostExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ContainerRegistriesTeamsTeamIdPostExecute'
+type MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdPostExecute_Call struct {
+	*mock.Call
+}
+
+// ContainerRegistriesTeamsTeamIdPostExecute is a helper method to define mock.On call
+//   - r ApiContainerRegistriesTeamsTeamIdPostRequest
+func (_e *MockContainerRegistriesAPI_Expecter) ContainerRegistriesTeamsTeamIdPostExecute(r any) *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdPostExecute_Call {
+	return &MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdPostExecute_Call{Call: _e.mock.On("ContainerRegistriesTeamsTeamIdPostExecute", r)}
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdPostExecute_Call) Run(run func(r ApiContainerRegistriesTeamsTeamIdPostRequest)) *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdPostExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiContainerRegistriesTeamsTeamIdPostRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiContainerRegistriesTeamsTeamIdPostRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdPostExecute_Call) Return(containerRegistriesListRegistries200ResponseInner *ContainerRegistriesListRegistries200ResponseInner, response *http.Response, err error) *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdPostExecute_Call {
+	_c.Call.Return(containerRegistriesListRegistries200ResponseInner, response, err)
+	return _c
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdPostExecute_Call) RunAndReturn(run func(r ApiContainerRegistriesTeamsTeamIdPostRequest) (*ContainerRegistriesListRegistries200ResponseInner, *http.Response, error)) *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdPostExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ContainerRegistriesTeamsTeamIdRegistryIdDelete provides a mock function for the type MockContainerRegistriesAPI
+func (_mock *MockContainerRegistriesAPI) ContainerRegistriesTeamsTeamIdRegistryIdDelete(ctx context.Context, teamId int, registryId string) ApiContainerRegistriesTeamsTeamIdRegistryIdDeleteRequest {
+	ret := _mock.Called(ctx, teamId, registryId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ContainerRegistriesTeamsTeamIdRegistryIdDelete")
+	}
+
+	var r0 ApiContainerRegistriesTeamsTeamIdRegistryIdDeleteRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int, string) ApiContainerRegistriesTeamsTeamIdRegistryIdDeleteRequest); ok {
+		r0 = returnFunc(ctx, teamId, registryId)
+	} else {
+		r0 = ret.Get(0).(ApiContainerRegistriesTeamsTeamIdRegistryIdDeleteRequest)
+	}
+	return r0
+}
+
+// MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdDelete_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ContainerRegistriesTeamsTeamIdRegistryIdDelete'
+type MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdDelete_Call struct {
+	*mock.Call
+}
+
+// ContainerRegistriesTeamsTeamIdRegistryIdDelete is a helper method to define mock.On call
+//   - ctx context.Context
+//   - teamId int
+//   - registryId string
+func (_e *MockContainerRegistriesAPI_Expecter) ContainerRegistriesTeamsTeamIdRegistryIdDelete(ctx any, teamId any, registryId any) *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdDelete_Call {
+	return &MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdDelete_Call{Call: _e.mock.On("ContainerRegistriesTeamsTeamIdRegistryIdDelete", ctx, teamId, registryId)}
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdDelete_Call) Run(run func(ctx context.Context, teamId int, registryId string)) *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdDelete_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		var arg2 string
+		if args[2] != nil {
+			arg2 = args[2].(string)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+		)
+	})
+	return _c
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdDelete_Call) Return(apiContainerRegistriesTeamsTeamIdRegistryIdDeleteRequest ApiContainerRegistriesTeamsTeamIdRegistryIdDeleteRequest) *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdDelete_Call {
+	_c.Call.Return(apiContainerRegistriesTeamsTeamIdRegistryIdDeleteRequest)
+	return _c
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdDelete_Call) RunAndReturn(run func(ctx context.Context, teamId int, registryId string) ApiContainerRegistriesTeamsTeamIdRegistryIdDeleteRequest) *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdDelete_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ContainerRegistriesTeamsTeamIdRegistryIdDeleteExecute provides a mock function for the type MockContainerRegistriesAPI
+func (_mock *MockContainerRegistriesAPI) ContainerRegistriesTeamsTeamIdRegistryIdDeleteExecute(r ApiContainerRegistriesTeamsTeamIdRegistryIdDeleteRequest) (*http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ContainerRegistriesTeamsTeamIdRegistryIdDeleteExecute")
+	}
+
+	var r0 *http.Response
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(ApiContainerRegistriesTeamsTeamIdRegistryIdDeleteRequest) (*http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiContainerRegistriesTeamsTeamIdRegistryIdDeleteRequest) *http.Response); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiContainerRegistriesTeamsTeamIdRegistryIdDeleteRequest) error); ok {
+		r1 = returnFunc(r)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdDeleteExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ContainerRegistriesTeamsTeamIdRegistryIdDeleteExecute'
+type MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdDeleteExecute_Call struct {
+	*mock.Call
+}
+
+// ContainerRegistriesTeamsTeamIdRegistryIdDeleteExecute is a helper method to define mock.On call
+//   - r ApiContainerRegistriesTeamsTeamIdRegistryIdDeleteRequest
+func (_e *MockContainerRegistriesAPI_Expecter) ContainerRegistriesTeamsTeamIdRegistryIdDeleteExecute(r any) *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdDeleteExecute_Call {
+	return &MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdDeleteExecute_Call{Call: _e.mock.On("ContainerRegistriesTeamsTeamIdRegistryIdDeleteExecute", r)}
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdDeleteExecute_Call) Run(run func(r ApiContainerRegistriesTeamsTeamIdRegistryIdDeleteRequest)) *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdDeleteExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiContainerRegistriesTeamsTeamIdRegistryIdDeleteRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiContainerRegistriesTeamsTeamIdRegistryIdDeleteRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdDeleteExecute_Call) Return(response *http.Response, err error) *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdDeleteExecute_Call {
+	_c.Call.Return(response, err)
+	return _c
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdDeleteExecute_Call) RunAndReturn(run func(r ApiContainerRegistriesTeamsTeamIdRegistryIdDeleteRequest) (*http.Response, error)) *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdDeleteExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ContainerRegistriesTeamsTeamIdRegistryIdPatch provides a mock function for the type MockContainerRegistriesAPI
+func (_mock *MockContainerRegistriesAPI) ContainerRegistriesTeamsTeamIdRegistryIdPatch(ctx context.Context, teamId int, registryId string) ApiContainerRegistriesTeamsTeamIdRegistryIdPatchRequest {
+	ret := _mock.Called(ctx, teamId, registryId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ContainerRegistriesTeamsTeamIdRegistryIdPatch")
+	}
+
+	var r0 ApiContainerRegistriesTeamsTeamIdRegistryIdPatchRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int, string) ApiContainerRegistriesTeamsTeamIdRegistryIdPatchRequest); ok {
+		r0 = returnFunc(ctx, teamId, registryId)
+	} else {
+		r0 = ret.Get(0).(ApiContainerRegistriesTeamsTeamIdRegistryIdPatchRequest)
+	}
+	return r0
+}
+
+// MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdPatch_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ContainerRegistriesTeamsTeamIdRegistryIdPatch'
+type MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdPatch_Call struct {
+	*mock.Call
+}
+
+// ContainerRegistriesTeamsTeamIdRegistryIdPatch is a helper method to define mock.On call
+//   - ctx context.Context
+//   - teamId int
+//   - registryId string
+func (_e *MockContainerRegistriesAPI_Expecter) ContainerRegistriesTeamsTeamIdRegistryIdPatch(ctx any, teamId any, registryId any) *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdPatch_Call {
+	return &MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdPatch_Call{Call: _e.mock.On("ContainerRegistriesTeamsTeamIdRegistryIdPatch", ctx, teamId, registryId)}
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdPatch_Call) Run(run func(ctx context.Context, teamId int, registryId string)) *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdPatch_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		var arg2 string
+		if args[2] != nil {
+			arg2 = args[2].(string)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+		)
+	})
+	return _c
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdPatch_Call) Return(apiContainerRegistriesTeamsTeamIdRegistryIdPatchRequest ApiContainerRegistriesTeamsTeamIdRegistryIdPatchRequest) *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdPatch_Call {
+	_c.Call.Return(apiContainerRegistriesTeamsTeamIdRegistryIdPatchRequest)
+	return _c
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdPatch_Call) RunAndReturn(run func(ctx context.Context, teamId int, registryId string) ApiContainerRegistriesTeamsTeamIdRegistryIdPatchRequest) *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdPatch_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ContainerRegistriesTeamsTeamIdRegistryIdPatchExecute provides a mock function for the type MockContainerRegistriesAPI
+func (_mock *MockContainerRegistriesAPI) ContainerRegistriesTeamsTeamIdRegistryIdPatchExecute(r ApiContainerRegistriesTeamsTeamIdRegistryIdPatchRequest) (*ContainerRegistriesListRegistries200ResponseInner, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ContainerRegistriesTeamsTeamIdRegistryIdPatchExecute")
+	}
+
+	var r0 *ContainerRegistriesListRegistries200ResponseInner
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiContainerRegistriesTeamsTeamIdRegistryIdPatchRequest) (*ContainerRegistriesListRegistries200ResponseInner, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiContainerRegistriesTeamsTeamIdRegistryIdPatchRequest) *ContainerRegistriesListRegistries200ResponseInner); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*ContainerRegistriesListRegistries200ResponseInner)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiContainerRegistriesTeamsTeamIdRegistryIdPatchRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiContainerRegistriesTeamsTeamIdRegistryIdPatchRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdPatchExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ContainerRegistriesTeamsTeamIdRegistryIdPatchExecute'
+type MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdPatchExecute_Call struct {
+	*mock.Call
+}
+
+// ContainerRegistriesTeamsTeamIdRegistryIdPatchExecute is a helper method to define mock.On call
+//   - r ApiContainerRegistriesTeamsTeamIdRegistryIdPatchRequest
+func (_e *MockContainerRegistriesAPI_Expecter) ContainerRegistriesTeamsTeamIdRegistryIdPatchExecute(r any) *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdPatchExecute_Call {
+	return &MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdPatchExecute_Call{Call: _e.mock.On("ContainerRegistriesTeamsTeamIdRegistryIdPatchExecute", r)}
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdPatchExecute_Call) Run(run func(r ApiContainerRegistriesTeamsTeamIdRegistryIdPatchRequest)) *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdPatchExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiContainerRegistriesTeamsTeamIdRegistryIdPatchRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiContainerRegistriesTeamsTeamIdRegistryIdPatchRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdPatchExecute_Call) Return(containerRegistriesListRegistries200ResponseInner *ContainerRegistriesListRegistries200ResponseInner, response *http.Response, err error) *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdPatchExecute_Call {
+	_c.Call.Return(containerRegistriesListRegistries200ResponseInner, response, err)
+	return _c
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdPatchExecute_Call) RunAndReturn(run func(r ApiContainerRegistriesTeamsTeamIdRegistryIdPatchRequest) (*ContainerRegistriesListRegistries200ResponseInner, *http.Response, error)) *MockContainerRegistriesAPI_ContainerRegistriesTeamsTeamIdRegistryIdPatchExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ContainerRegistriesUpdateRegistry provides a mock function for the type MockContainerRegistriesAPI
+func (_mock *MockContainerRegistriesAPI) ContainerRegistriesUpdateRegistry(ctx context.Context, resourceGroupId int, registryId string) ApiContainerRegistriesUpdateRegistryRequest {
+	ret := _mock.Called(ctx, resourceGroupId, registryId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ContainerRegistriesUpdateRegistry")
+	}
+
+	var r0 ApiContainerRegistriesUpdateRegistryRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int, string) ApiContainerRegistriesUpdateRegistryRequest); ok {
+		r0 = returnFunc(ctx, resourceGroupId, registryId)
+	} else {
+		r0 = ret.Get(0).(ApiContainerRegistriesUpdateRegistryRequest)
+	}
+	return r0
+}
+
+// MockContainerRegistriesAPI_ContainerRegistriesUpdateRegistry_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ContainerRegistriesUpdateRegistry'
+type MockContainerRegistriesAPI_ContainerRegistriesUpdateRegistry_Call struct {
+	*mock.Call
+}
+
+// ContainerRegistriesUpdateRegistry is a helper method to define mock.On call
+//   - ctx context.Context
+//   - resourceGroupId int
+//   - registryId string
+func (_e *MockContainerRegistriesAPI_Expecter) ContainerRegistriesUpdateRegistry(ctx any, resourceGroupId any, registryId any) *MockContainerRegistriesAPI_ContainerRegistriesUpdateRegistry_Call {
+	return &MockContainerRegistriesAPI_ContainerRegistriesUpdateRegistry_Call{Call: _e.mock.On("ContainerRegistriesUpdateRegistry", ctx, resourceGroupId, registryId)}
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesUpdateRegistry_Call) Run(run func(ctx context.Context, resourceGroupId int, registryId string)) *MockContainerRegistriesAPI_ContainerRegistriesUpdateRegistry_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		var arg2 string
+		if args[2] != nil {
+			arg2 = args[2].(string)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+		)
+	})
+	return _c
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesUpdateRegistry_Call) Return(apiContainerRegistriesUpdateRegistryRequest ApiContainerRegistriesUpdateRegistryRequest) *MockContainerRegistriesAPI_ContainerRegistriesUpdateRegistry_Call {
+	_c.Call.Return(apiContainerRegistriesUpdateRegistryRequest)
+	return _c
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesUpdateRegistry_Call) RunAndReturn(run func(ctx context.Context, resourceGroupId int, registryId string) ApiContainerRegistriesUpdateRegistryRequest) *MockContainerRegistriesAPI_ContainerRegistriesUpdateRegistry_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ContainerRegistriesUpdateRegistryExecute provides a mock function for the type MockContainerRegistriesAPI
+func (_mock *MockContainerRegistriesAPI) ContainerRegistriesUpdateRegistryExecute(r ApiContainerRegistriesUpdateRegistryRequest) (*ContainerRegistriesListRegistries200ResponseInner, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ContainerRegistriesUpdateRegistryExecute")
+	}
+
+	var r0 *ContainerRegistriesListRegistries200ResponseInner
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiContainerRegistriesUpdateRegistryRequest) (*ContainerRegistriesListRegistries200ResponseInner, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiContainerRegistriesUpdateRegistryRequest) *ContainerRegistriesListRegistries200ResponseInner); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*ContainerRegistriesListRegistries200ResponseInner)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiContainerRegistriesUpdateRegistryRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiContainerRegistriesUpdateRegistryRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockContainerRegistriesAPI_ContainerRegistriesUpdateRegistryExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ContainerRegistriesUpdateRegistryExecute'
+type MockContainerRegistriesAPI_ContainerRegistriesUpdateRegistryExecute_Call struct {
+	*mock.Call
+}
+
+// ContainerRegistriesUpdateRegistryExecute is a helper method to define mock.On call
+//   - r ApiContainerRegistriesUpdateRegistryRequest
+func (_e *MockContainerRegistriesAPI_Expecter) ContainerRegistriesUpdateRegistryExecute(r any) *MockContainerRegistriesAPI_ContainerRegistriesUpdateRegistryExecute_Call {
+	return &MockContainerRegistriesAPI_ContainerRegistriesUpdateRegistryExecute_Call{Call: _e.mock.On("ContainerRegistriesUpdateRegistryExecute", r)}
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesUpdateRegistryExecute_Call) Run(run func(r ApiContainerRegistriesUpdateRegistryRequest)) *MockContainerRegistriesAPI_ContainerRegistriesUpdateRegistryExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiContainerRegistriesUpdateRegistryRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiContainerRegistriesUpdateRegistryRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesUpdateRegistryExecute_Call) Return(containerRegistriesListRegistries200ResponseInner *ContainerRegistriesListRegistries200ResponseInner, response *http.Response, err error) *MockContainerRegistriesAPI_ContainerRegistriesUpdateRegistryExecute_Call {
+	_c.Call.Return(containerRegistriesListRegistries200ResponseInner, response, err)
+	return _c
+}
+
+func (_c *MockContainerRegistriesAPI_ContainerRegistriesUpdateRegistryExecute_Call) RunAndReturn(run func(r ApiContainerRegistriesUpdateRegistryRequest) (*ContainerRegistriesListRegistries200ResponseInner, *http.Response, error)) *MockContainerRegistriesAPI_ContainerRegistriesUpdateRegistryExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // NewMockDomainsAPI creates a new instance of MockDomainsAPI. It also registers a testing interface on the mock and a cleanup function to assert the mocks expectations.
 // The first argument is typically a *testing.T value.
 func NewMockDomainsAPI(t interface {
@@ -420,8 +1937,8 @@ func (_m *MockDomainsAPI) EXPECT() *MockDomainsAPI_Expecter {
 }
 
 // DomainsCreateDomain provides a mock function for the type MockDomainsAPI
-func (_mock *MockDomainsAPI) DomainsCreateDomain(ctx context.Context, teamId int, domainName string) ApiDomainsCreateDomainRequest {
-	ret := _mock.Called(ctx, teamId, domainName)
+func (_mock *MockDomainsAPI) DomainsCreateDomain(ctx context.Context, resourceGroupId int, domainName string) ApiDomainsCreateDomainRequest {
+	ret := _mock.Called(ctx, resourceGroupId, domainName)
 
 	if len(ret) == 0 {
 		panic("no return value specified for DomainsCreateDomain")
@@ -429,7 +1946,7 @@ func (_mock *MockDomainsAPI) DomainsCreateDomain(ctx context.Context, teamId int
 
 	var r0 ApiDomainsCreateDomainRequest
 	if returnFunc, ok := ret.Get(0).(func(context.Context, int, string) ApiDomainsCreateDomainRequest); ok {
-		r0 = returnFunc(ctx, teamId, domainName)
+		r0 = returnFunc(ctx, resourceGroupId, domainName)
 	} else {
 		r0 = ret.Get(0).(ApiDomainsCreateDomainRequest)
 	}
@@ -443,13 +1960,13 @@ type MockDomainsAPI_DomainsCreateDomain_Call struct {
 
 // DomainsCreateDomain is a helper method to define mock.On call
 //   - ctx context.Context
-//   - teamId int
+//   - resourceGroupId int
 //   - domainName string
-func (_e *MockDomainsAPI_Expecter) DomainsCreateDomain(ctx any, teamId any, domainName any) *MockDomainsAPI_DomainsCreateDomain_Call {
-	return &MockDomainsAPI_DomainsCreateDomain_Call{Call: _e.mock.On("DomainsCreateDomain", ctx, teamId, domainName)}
+func (_e *MockDomainsAPI_Expecter) DomainsCreateDomain(ctx any, resourceGroupId any, domainName any) *MockDomainsAPI_DomainsCreateDomain_Call {
+	return &MockDomainsAPI_DomainsCreateDomain_Call{Call: _e.mock.On("DomainsCreateDomain", ctx, resourceGroupId, domainName)}
 }
 
-func (_c *MockDomainsAPI_DomainsCreateDomain_Call) Run(run func(ctx context.Context, teamId int, domainName string)) *MockDomainsAPI_DomainsCreateDomain_Call {
+func (_c *MockDomainsAPI_DomainsCreateDomain_Call) Run(run func(ctx context.Context, resourceGroupId int, domainName string)) *MockDomainsAPI_DomainsCreateDomain_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -477,7 +1994,7 @@ func (_c *MockDomainsAPI_DomainsCreateDomain_Call) Return(apiDomainsCreateDomain
 	return _c
 }
 
-func (_c *MockDomainsAPI_DomainsCreateDomain_Call) RunAndReturn(run func(ctx context.Context, teamId int, domainName string) ApiDomainsCreateDomainRequest) *MockDomainsAPI_DomainsCreateDomain_Call {
+func (_c *MockDomainsAPI_DomainsCreateDomain_Call) RunAndReturn(run func(ctx context.Context, resourceGroupId int, domainName string) ApiDomainsCreateDomainRequest) *MockDomainsAPI_DomainsCreateDomain_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -553,8 +2070,8 @@ func (_c *MockDomainsAPI_DomainsCreateDomainExecute_Call) RunAndReturn(run func(
 }
 
 // DomainsDeleteDomain provides a mock function for the type MockDomainsAPI
-func (_mock *MockDomainsAPI) DomainsDeleteDomain(ctx context.Context, teamId int, domainName string) ApiDomainsDeleteDomainRequest {
-	ret := _mock.Called(ctx, teamId, domainName)
+func (_mock *MockDomainsAPI) DomainsDeleteDomain(ctx context.Context, resourceGroupId int, domainName string) ApiDomainsDeleteDomainRequest {
+	ret := _mock.Called(ctx, resourceGroupId, domainName)
 
 	if len(ret) == 0 {
 		panic("no return value specified for DomainsDeleteDomain")
@@ -562,7 +2079,7 @@ func (_mock *MockDomainsAPI) DomainsDeleteDomain(ctx context.Context, teamId int
 
 	var r0 ApiDomainsDeleteDomainRequest
 	if returnFunc, ok := ret.Get(0).(func(context.Context, int, string) ApiDomainsDeleteDomainRequest); ok {
-		r0 = returnFunc(ctx, teamId, domainName)
+		r0 = returnFunc(ctx, resourceGroupId, domainName)
 	} else {
 		r0 = ret.Get(0).(ApiDomainsDeleteDomainRequest)
 	}
@@ -576,13 +2093,13 @@ type MockDomainsAPI_DomainsDeleteDomain_Call struct {
 
 // DomainsDeleteDomain is a helper method to define mock.On call
 //   - ctx context.Context
-//   - teamId int
+//   - resourceGroupId int
 //   - domainName string
-func (_e *MockDomainsAPI_Expecter) DomainsDeleteDomain(ctx any, teamId any, domainName any) *MockDomainsAPI_DomainsDeleteDomain_Call {
-	return &MockDomainsAPI_DomainsDeleteDomain_Call{Call: _e.mock.On("DomainsDeleteDomain", ctx, teamId, domainName)}
+func (_e *MockDomainsAPI_Expecter) DomainsDeleteDomain(ctx any, resourceGroupId any, domainName any) *MockDomainsAPI_DomainsDeleteDomain_Call {
+	return &MockDomainsAPI_DomainsDeleteDomain_Call{Call: _e.mock.On("DomainsDeleteDomain", ctx, resourceGroupId, domainName)}
 }
 
-func (_c *MockDomainsAPI_DomainsDeleteDomain_Call) Run(run func(ctx context.Context, teamId int, domainName string)) *MockDomainsAPI_DomainsDeleteDomain_Call {
+func (_c *MockDomainsAPI_DomainsDeleteDomain_Call) Run(run func(ctx context.Context, resourceGroupId int, domainName string)) *MockDomainsAPI_DomainsDeleteDomain_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -610,7 +2127,7 @@ func (_c *MockDomainsAPI_DomainsDeleteDomain_Call) Return(apiDomainsDeleteDomain
 	return _c
 }
 
-func (_c *MockDomainsAPI_DomainsDeleteDomain_Call) RunAndReturn(run func(ctx context.Context, teamId int, domainName string) ApiDomainsDeleteDomainRequest) *MockDomainsAPI_DomainsDeleteDomain_Call {
+func (_c *MockDomainsAPI_DomainsDeleteDomain_Call) RunAndReturn(run func(ctx context.Context, resourceGroupId int, domainName string) ApiDomainsDeleteDomainRequest) *MockDomainsAPI_DomainsDeleteDomain_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -678,8 +2195,8 @@ func (_c *MockDomainsAPI_DomainsDeleteDomainExecute_Call) RunAndReturn(run func(
 }
 
 // DomainsGetDomain provides a mock function for the type MockDomainsAPI
-func (_mock *MockDomainsAPI) DomainsGetDomain(ctx context.Context, teamId int, domainName string) ApiDomainsGetDomainRequest {
-	ret := _mock.Called(ctx, teamId, domainName)
+func (_mock *MockDomainsAPI) DomainsGetDomain(ctx context.Context, resourceGroupId int, domainName string) ApiDomainsGetDomainRequest {
+	ret := _mock.Called(ctx, resourceGroupId, domainName)
 
 	if len(ret) == 0 {
 		panic("no return value specified for DomainsGetDomain")
@@ -687,7 +2204,7 @@ func (_mock *MockDomainsAPI) DomainsGetDomain(ctx context.Context, teamId int, d
 
 	var r0 ApiDomainsGetDomainRequest
 	if returnFunc, ok := ret.Get(0).(func(context.Context, int, string) ApiDomainsGetDomainRequest); ok {
-		r0 = returnFunc(ctx, teamId, domainName)
+		r0 = returnFunc(ctx, resourceGroupId, domainName)
 	} else {
 		r0 = ret.Get(0).(ApiDomainsGetDomainRequest)
 	}
@@ -701,13 +2218,13 @@ type MockDomainsAPI_DomainsGetDomain_Call struct {
 
 // DomainsGetDomain is a helper method to define mock.On call
 //   - ctx context.Context
-//   - teamId int
+//   - resourceGroupId int
 //   - domainName string
-func (_e *MockDomainsAPI_Expecter) DomainsGetDomain(ctx any, teamId any, domainName any) *MockDomainsAPI_DomainsGetDomain_Call {
-	return &MockDomainsAPI_DomainsGetDomain_Call{Call: _e.mock.On("DomainsGetDomain", ctx, teamId, domainName)}
+func (_e *MockDomainsAPI_Expecter) DomainsGetDomain(ctx any, resourceGroupId any, domainName any) *MockDomainsAPI_DomainsGetDomain_Call {
+	return &MockDomainsAPI_DomainsGetDomain_Call{Call: _e.mock.On("DomainsGetDomain", ctx, resourceGroupId, domainName)}
 }
 
-func (_c *MockDomainsAPI_DomainsGetDomain_Call) Run(run func(ctx context.Context, teamId int, domainName string)) *MockDomainsAPI_DomainsGetDomain_Call {
+func (_c *MockDomainsAPI_DomainsGetDomain_Call) Run(run func(ctx context.Context, resourceGroupId int, domainName string)) *MockDomainsAPI_DomainsGetDomain_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -735,7 +2252,7 @@ func (_c *MockDomainsAPI_DomainsGetDomain_Call) Return(apiDomainsGetDomainReques
 	return _c
 }
 
-func (_c *MockDomainsAPI_DomainsGetDomain_Call) RunAndReturn(run func(ctx context.Context, teamId int, domainName string) ApiDomainsGetDomainRequest) *MockDomainsAPI_DomainsGetDomain_Call {
+func (_c *MockDomainsAPI_DomainsGetDomain_Call) RunAndReturn(run func(ctx context.Context, resourceGroupId int, domainName string) ApiDomainsGetDomainRequest) *MockDomainsAPI_DomainsGetDomain_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -811,8 +2328,8 @@ func (_c *MockDomainsAPI_DomainsGetDomainExecute_Call) RunAndReturn(run func(r A
 }
 
 // DomainsListDomains provides a mock function for the type MockDomainsAPI
-func (_mock *MockDomainsAPI) DomainsListDomains(ctx context.Context, teamId int) ApiDomainsListDomainsRequest {
-	ret := _mock.Called(ctx, teamId)
+func (_mock *MockDomainsAPI) DomainsListDomains(ctx context.Context, resourceGroupId int) ApiDomainsListDomainsRequest {
+	ret := _mock.Called(ctx, resourceGroupId)
 
 	if len(ret) == 0 {
 		panic("no return value specified for DomainsListDomains")
@@ -820,7 +2337,7 @@ func (_mock *MockDomainsAPI) DomainsListDomains(ctx context.Context, teamId int)
 
 	var r0 ApiDomainsListDomainsRequest
 	if returnFunc, ok := ret.Get(0).(func(context.Context, int) ApiDomainsListDomainsRequest); ok {
-		r0 = returnFunc(ctx, teamId)
+		r0 = returnFunc(ctx, resourceGroupId)
 	} else {
 		r0 = ret.Get(0).(ApiDomainsListDomainsRequest)
 	}
@@ -834,12 +2351,12 @@ type MockDomainsAPI_DomainsListDomains_Call struct {
 
 // DomainsListDomains is a helper method to define mock.On call
 //   - ctx context.Context
-//   - teamId int
-func (_e *MockDomainsAPI_Expecter) DomainsListDomains(ctx any, teamId any) *MockDomainsAPI_DomainsListDomains_Call {
-	return &MockDomainsAPI_DomainsListDomains_Call{Call: _e.mock.On("DomainsListDomains", ctx, teamId)}
+//   - resourceGroupId int
+func (_e *MockDomainsAPI_Expecter) DomainsListDomains(ctx any, resourceGroupId any) *MockDomainsAPI_DomainsListDomains_Call {
+	return &MockDomainsAPI_DomainsListDomains_Call{Call: _e.mock.On("DomainsListDomains", ctx, resourceGroupId)}
 }
 
-func (_c *MockDomainsAPI_DomainsListDomains_Call) Run(run func(ctx context.Context, teamId int)) *MockDomainsAPI_DomainsListDomains_Call {
+func (_c *MockDomainsAPI_DomainsListDomains_Call) Run(run func(ctx context.Context, resourceGroupId int)) *MockDomainsAPI_DomainsListDomains_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -862,7 +2379,7 @@ func (_c *MockDomainsAPI_DomainsListDomains_Call) Return(apiDomainsListDomainsRe
 	return _c
 }
 
-func (_c *MockDomainsAPI_DomainsListDomains_Call) RunAndReturn(run func(ctx context.Context, teamId int) ApiDomainsListDomainsRequest) *MockDomainsAPI_DomainsListDomains_Call {
+func (_c *MockDomainsAPI_DomainsListDomains_Call) RunAndReturn(run func(ctx context.Context, resourceGroupId int) ApiDomainsListDomainsRequest) *MockDomainsAPI_DomainsListDomains_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -937,9 +2454,926 @@ func (_c *MockDomainsAPI_DomainsListDomainsExecute_Call) RunAndReturn(run func(r
 	return _c
 }
 
-// DomainsUpdateDomain provides a mock function for the type MockDomainsAPI
-func (_mock *MockDomainsAPI) DomainsUpdateDomain(ctx context.Context, teamId int, domainName string) ApiDomainsUpdateDomainRequest {
+// DomainsTeamTeamIdDomainDomainNameDelete provides a mock function for the type MockDomainsAPI
+func (_mock *MockDomainsAPI) DomainsTeamTeamIdDomainDomainNameDelete(ctx context.Context, teamId int, domainName string) ApiDomainsTeamTeamIdDomainDomainNameDeleteRequest {
 	ret := _mock.Called(ctx, teamId, domainName)
+
+	if len(ret) == 0 {
+		panic("no return value specified for DomainsTeamTeamIdDomainDomainNameDelete")
+	}
+
+	var r0 ApiDomainsTeamTeamIdDomainDomainNameDeleteRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int, string) ApiDomainsTeamTeamIdDomainDomainNameDeleteRequest); ok {
+		r0 = returnFunc(ctx, teamId, domainName)
+	} else {
+		r0 = ret.Get(0).(ApiDomainsTeamTeamIdDomainDomainNameDeleteRequest)
+	}
+	return r0
+}
+
+// MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameDelete_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DomainsTeamTeamIdDomainDomainNameDelete'
+type MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameDelete_Call struct {
+	*mock.Call
+}
+
+// DomainsTeamTeamIdDomainDomainNameDelete is a helper method to define mock.On call
+//   - ctx context.Context
+//   - teamId int
+//   - domainName string
+func (_e *MockDomainsAPI_Expecter) DomainsTeamTeamIdDomainDomainNameDelete(ctx any, teamId any, domainName any) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameDelete_Call {
+	return &MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameDelete_Call{Call: _e.mock.On("DomainsTeamTeamIdDomainDomainNameDelete", ctx, teamId, domainName)}
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameDelete_Call) Run(run func(ctx context.Context, teamId int, domainName string)) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameDelete_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		var arg2 string
+		if args[2] != nil {
+			arg2 = args[2].(string)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+		)
+	})
+	return _c
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameDelete_Call) Return(apiDomainsTeamTeamIdDomainDomainNameDeleteRequest ApiDomainsTeamTeamIdDomainDomainNameDeleteRequest) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameDelete_Call {
+	_c.Call.Return(apiDomainsTeamTeamIdDomainDomainNameDeleteRequest)
+	return _c
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameDelete_Call) RunAndReturn(run func(ctx context.Context, teamId int, domainName string) ApiDomainsTeamTeamIdDomainDomainNameDeleteRequest) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameDelete_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// DomainsTeamTeamIdDomainDomainNameDeleteExecute provides a mock function for the type MockDomainsAPI
+func (_mock *MockDomainsAPI) DomainsTeamTeamIdDomainDomainNameDeleteExecute(r ApiDomainsTeamTeamIdDomainDomainNameDeleteRequest) (*http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for DomainsTeamTeamIdDomainDomainNameDeleteExecute")
+	}
+
+	var r0 *http.Response
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(ApiDomainsTeamTeamIdDomainDomainNameDeleteRequest) (*http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiDomainsTeamTeamIdDomainDomainNameDeleteRequest) *http.Response); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiDomainsTeamTeamIdDomainDomainNameDeleteRequest) error); ok {
+		r1 = returnFunc(r)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameDeleteExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DomainsTeamTeamIdDomainDomainNameDeleteExecute'
+type MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameDeleteExecute_Call struct {
+	*mock.Call
+}
+
+// DomainsTeamTeamIdDomainDomainNameDeleteExecute is a helper method to define mock.On call
+//   - r ApiDomainsTeamTeamIdDomainDomainNameDeleteRequest
+func (_e *MockDomainsAPI_Expecter) DomainsTeamTeamIdDomainDomainNameDeleteExecute(r any) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameDeleteExecute_Call {
+	return &MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameDeleteExecute_Call{Call: _e.mock.On("DomainsTeamTeamIdDomainDomainNameDeleteExecute", r)}
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameDeleteExecute_Call) Run(run func(r ApiDomainsTeamTeamIdDomainDomainNameDeleteRequest)) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameDeleteExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiDomainsTeamTeamIdDomainDomainNameDeleteRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiDomainsTeamTeamIdDomainDomainNameDeleteRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameDeleteExecute_Call) Return(response *http.Response, err error) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameDeleteExecute_Call {
+	_c.Call.Return(response, err)
+	return _c
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameDeleteExecute_Call) RunAndReturn(run func(r ApiDomainsTeamTeamIdDomainDomainNameDeleteRequest) (*http.Response, error)) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameDeleteExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// DomainsTeamTeamIdDomainDomainNameGet provides a mock function for the type MockDomainsAPI
+func (_mock *MockDomainsAPI) DomainsTeamTeamIdDomainDomainNameGet(ctx context.Context, teamId int, domainName string) ApiDomainsTeamTeamIdDomainDomainNameGetRequest {
+	ret := _mock.Called(ctx, teamId, domainName)
+
+	if len(ret) == 0 {
+		panic("no return value specified for DomainsTeamTeamIdDomainDomainNameGet")
+	}
+
+	var r0 ApiDomainsTeamTeamIdDomainDomainNameGetRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int, string) ApiDomainsTeamTeamIdDomainDomainNameGetRequest); ok {
+		r0 = returnFunc(ctx, teamId, domainName)
+	} else {
+		r0 = ret.Get(0).(ApiDomainsTeamTeamIdDomainDomainNameGetRequest)
+	}
+	return r0
+}
+
+// MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameGet_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DomainsTeamTeamIdDomainDomainNameGet'
+type MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameGet_Call struct {
+	*mock.Call
+}
+
+// DomainsTeamTeamIdDomainDomainNameGet is a helper method to define mock.On call
+//   - ctx context.Context
+//   - teamId int
+//   - domainName string
+func (_e *MockDomainsAPI_Expecter) DomainsTeamTeamIdDomainDomainNameGet(ctx any, teamId any, domainName any) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameGet_Call {
+	return &MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameGet_Call{Call: _e.mock.On("DomainsTeamTeamIdDomainDomainNameGet", ctx, teamId, domainName)}
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameGet_Call) Run(run func(ctx context.Context, teamId int, domainName string)) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameGet_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		var arg2 string
+		if args[2] != nil {
+			arg2 = args[2].(string)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+		)
+	})
+	return _c
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameGet_Call) Return(apiDomainsTeamTeamIdDomainDomainNameGetRequest ApiDomainsTeamTeamIdDomainDomainNameGetRequest) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameGet_Call {
+	_c.Call.Return(apiDomainsTeamTeamIdDomainDomainNameGetRequest)
+	return _c
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameGet_Call) RunAndReturn(run func(ctx context.Context, teamId int, domainName string) ApiDomainsTeamTeamIdDomainDomainNameGetRequest) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameGet_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// DomainsTeamTeamIdDomainDomainNameGetExecute provides a mock function for the type MockDomainsAPI
+func (_mock *MockDomainsAPI) DomainsTeamTeamIdDomainDomainNameGetExecute(r ApiDomainsTeamTeamIdDomainDomainNameGetRequest) (*DomainsGetDomain200Response, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for DomainsTeamTeamIdDomainDomainNameGetExecute")
+	}
+
+	var r0 *DomainsGetDomain200Response
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiDomainsTeamTeamIdDomainDomainNameGetRequest) (*DomainsGetDomain200Response, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiDomainsTeamTeamIdDomainDomainNameGetRequest) *DomainsGetDomain200Response); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*DomainsGetDomain200Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiDomainsTeamTeamIdDomainDomainNameGetRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiDomainsTeamTeamIdDomainDomainNameGetRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameGetExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DomainsTeamTeamIdDomainDomainNameGetExecute'
+type MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameGetExecute_Call struct {
+	*mock.Call
+}
+
+// DomainsTeamTeamIdDomainDomainNameGetExecute is a helper method to define mock.On call
+//   - r ApiDomainsTeamTeamIdDomainDomainNameGetRequest
+func (_e *MockDomainsAPI_Expecter) DomainsTeamTeamIdDomainDomainNameGetExecute(r any) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameGetExecute_Call {
+	return &MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameGetExecute_Call{Call: _e.mock.On("DomainsTeamTeamIdDomainDomainNameGetExecute", r)}
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameGetExecute_Call) Run(run func(r ApiDomainsTeamTeamIdDomainDomainNameGetRequest)) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameGetExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiDomainsTeamTeamIdDomainDomainNameGetRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiDomainsTeamTeamIdDomainDomainNameGetRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameGetExecute_Call) Return(domainsGetDomain200Response *DomainsGetDomain200Response, response *http.Response, err error) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameGetExecute_Call {
+	_c.Call.Return(domainsGetDomain200Response, response, err)
+	return _c
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameGetExecute_Call) RunAndReturn(run func(r ApiDomainsTeamTeamIdDomainDomainNameGetRequest) (*DomainsGetDomain200Response, *http.Response, error)) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameGetExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// DomainsTeamTeamIdDomainDomainNamePatch provides a mock function for the type MockDomainsAPI
+func (_mock *MockDomainsAPI) DomainsTeamTeamIdDomainDomainNamePatch(ctx context.Context, teamId int, domainName string) ApiDomainsTeamTeamIdDomainDomainNamePatchRequest {
+	ret := _mock.Called(ctx, teamId, domainName)
+
+	if len(ret) == 0 {
+		panic("no return value specified for DomainsTeamTeamIdDomainDomainNamePatch")
+	}
+
+	var r0 ApiDomainsTeamTeamIdDomainDomainNamePatchRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int, string) ApiDomainsTeamTeamIdDomainDomainNamePatchRequest); ok {
+		r0 = returnFunc(ctx, teamId, domainName)
+	} else {
+		r0 = ret.Get(0).(ApiDomainsTeamTeamIdDomainDomainNamePatchRequest)
+	}
+	return r0
+}
+
+// MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePatch_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DomainsTeamTeamIdDomainDomainNamePatch'
+type MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePatch_Call struct {
+	*mock.Call
+}
+
+// DomainsTeamTeamIdDomainDomainNamePatch is a helper method to define mock.On call
+//   - ctx context.Context
+//   - teamId int
+//   - domainName string
+func (_e *MockDomainsAPI_Expecter) DomainsTeamTeamIdDomainDomainNamePatch(ctx any, teamId any, domainName any) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePatch_Call {
+	return &MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePatch_Call{Call: _e.mock.On("DomainsTeamTeamIdDomainDomainNamePatch", ctx, teamId, domainName)}
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePatch_Call) Run(run func(ctx context.Context, teamId int, domainName string)) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePatch_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		var arg2 string
+		if args[2] != nil {
+			arg2 = args[2].(string)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+		)
+	})
+	return _c
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePatch_Call) Return(apiDomainsTeamTeamIdDomainDomainNamePatchRequest ApiDomainsTeamTeamIdDomainDomainNamePatchRequest) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePatch_Call {
+	_c.Call.Return(apiDomainsTeamTeamIdDomainDomainNamePatchRequest)
+	return _c
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePatch_Call) RunAndReturn(run func(ctx context.Context, teamId int, domainName string) ApiDomainsTeamTeamIdDomainDomainNamePatchRequest) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePatch_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// DomainsTeamTeamIdDomainDomainNamePatchExecute provides a mock function for the type MockDomainsAPI
+func (_mock *MockDomainsAPI) DomainsTeamTeamIdDomainDomainNamePatchExecute(r ApiDomainsTeamTeamIdDomainDomainNamePatchRequest) (*DomainsGetDomain200Response, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for DomainsTeamTeamIdDomainDomainNamePatchExecute")
+	}
+
+	var r0 *DomainsGetDomain200Response
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiDomainsTeamTeamIdDomainDomainNamePatchRequest) (*DomainsGetDomain200Response, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiDomainsTeamTeamIdDomainDomainNamePatchRequest) *DomainsGetDomain200Response); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*DomainsGetDomain200Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiDomainsTeamTeamIdDomainDomainNamePatchRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiDomainsTeamTeamIdDomainDomainNamePatchRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePatchExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DomainsTeamTeamIdDomainDomainNamePatchExecute'
+type MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePatchExecute_Call struct {
+	*mock.Call
+}
+
+// DomainsTeamTeamIdDomainDomainNamePatchExecute is a helper method to define mock.On call
+//   - r ApiDomainsTeamTeamIdDomainDomainNamePatchRequest
+func (_e *MockDomainsAPI_Expecter) DomainsTeamTeamIdDomainDomainNamePatchExecute(r any) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePatchExecute_Call {
+	return &MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePatchExecute_Call{Call: _e.mock.On("DomainsTeamTeamIdDomainDomainNamePatchExecute", r)}
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePatchExecute_Call) Run(run func(r ApiDomainsTeamTeamIdDomainDomainNamePatchRequest)) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePatchExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiDomainsTeamTeamIdDomainDomainNamePatchRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiDomainsTeamTeamIdDomainDomainNamePatchRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePatchExecute_Call) Return(domainsGetDomain200Response *DomainsGetDomain200Response, response *http.Response, err error) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePatchExecute_Call {
+	_c.Call.Return(domainsGetDomain200Response, response, err)
+	return _c
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePatchExecute_Call) RunAndReturn(run func(r ApiDomainsTeamTeamIdDomainDomainNamePatchRequest) (*DomainsGetDomain200Response, *http.Response, error)) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePatchExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// DomainsTeamTeamIdDomainDomainNamePost provides a mock function for the type MockDomainsAPI
+func (_mock *MockDomainsAPI) DomainsTeamTeamIdDomainDomainNamePost(ctx context.Context, teamId int, domainName string) ApiDomainsTeamTeamIdDomainDomainNamePostRequest {
+	ret := _mock.Called(ctx, teamId, domainName)
+
+	if len(ret) == 0 {
+		panic("no return value specified for DomainsTeamTeamIdDomainDomainNamePost")
+	}
+
+	var r0 ApiDomainsTeamTeamIdDomainDomainNamePostRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int, string) ApiDomainsTeamTeamIdDomainDomainNamePostRequest); ok {
+		r0 = returnFunc(ctx, teamId, domainName)
+	} else {
+		r0 = ret.Get(0).(ApiDomainsTeamTeamIdDomainDomainNamePostRequest)
+	}
+	return r0
+}
+
+// MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePost_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DomainsTeamTeamIdDomainDomainNamePost'
+type MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePost_Call struct {
+	*mock.Call
+}
+
+// DomainsTeamTeamIdDomainDomainNamePost is a helper method to define mock.On call
+//   - ctx context.Context
+//   - teamId int
+//   - domainName string
+func (_e *MockDomainsAPI_Expecter) DomainsTeamTeamIdDomainDomainNamePost(ctx any, teamId any, domainName any) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePost_Call {
+	return &MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePost_Call{Call: _e.mock.On("DomainsTeamTeamIdDomainDomainNamePost", ctx, teamId, domainName)}
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePost_Call) Run(run func(ctx context.Context, teamId int, domainName string)) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePost_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		var arg2 string
+		if args[2] != nil {
+			arg2 = args[2].(string)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+		)
+	})
+	return _c
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePost_Call) Return(apiDomainsTeamTeamIdDomainDomainNamePostRequest ApiDomainsTeamTeamIdDomainDomainNamePostRequest) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePost_Call {
+	_c.Call.Return(apiDomainsTeamTeamIdDomainDomainNamePostRequest)
+	return _c
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePost_Call) RunAndReturn(run func(ctx context.Context, teamId int, domainName string) ApiDomainsTeamTeamIdDomainDomainNamePostRequest) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePost_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// DomainsTeamTeamIdDomainDomainNamePostExecute provides a mock function for the type MockDomainsAPI
+func (_mock *MockDomainsAPI) DomainsTeamTeamIdDomainDomainNamePostExecute(r ApiDomainsTeamTeamIdDomainDomainNamePostRequest) (*DomainsGetDomain200Response, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for DomainsTeamTeamIdDomainDomainNamePostExecute")
+	}
+
+	var r0 *DomainsGetDomain200Response
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiDomainsTeamTeamIdDomainDomainNamePostRequest) (*DomainsGetDomain200Response, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiDomainsTeamTeamIdDomainDomainNamePostRequest) *DomainsGetDomain200Response); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*DomainsGetDomain200Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiDomainsTeamTeamIdDomainDomainNamePostRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiDomainsTeamTeamIdDomainDomainNamePostRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePostExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DomainsTeamTeamIdDomainDomainNamePostExecute'
+type MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePostExecute_Call struct {
+	*mock.Call
+}
+
+// DomainsTeamTeamIdDomainDomainNamePostExecute is a helper method to define mock.On call
+//   - r ApiDomainsTeamTeamIdDomainDomainNamePostRequest
+func (_e *MockDomainsAPI_Expecter) DomainsTeamTeamIdDomainDomainNamePostExecute(r any) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePostExecute_Call {
+	return &MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePostExecute_Call{Call: _e.mock.On("DomainsTeamTeamIdDomainDomainNamePostExecute", r)}
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePostExecute_Call) Run(run func(r ApiDomainsTeamTeamIdDomainDomainNamePostRequest)) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePostExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiDomainsTeamTeamIdDomainDomainNamePostRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiDomainsTeamTeamIdDomainDomainNamePostRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePostExecute_Call) Return(domainsGetDomain200Response *DomainsGetDomain200Response, response *http.Response, err error) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePostExecute_Call {
+	_c.Call.Return(domainsGetDomain200Response, response, err)
+	return _c
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePostExecute_Call) RunAndReturn(run func(r ApiDomainsTeamTeamIdDomainDomainNamePostRequest) (*DomainsGetDomain200Response, *http.Response, error)) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNamePostExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// DomainsTeamTeamIdDomainDomainNameVerifyPost provides a mock function for the type MockDomainsAPI
+func (_mock *MockDomainsAPI) DomainsTeamTeamIdDomainDomainNameVerifyPost(ctx context.Context, teamId int, domainName string) ApiDomainsTeamTeamIdDomainDomainNameVerifyPostRequest {
+	ret := _mock.Called(ctx, teamId, domainName)
+
+	if len(ret) == 0 {
+		panic("no return value specified for DomainsTeamTeamIdDomainDomainNameVerifyPost")
+	}
+
+	var r0 ApiDomainsTeamTeamIdDomainDomainNameVerifyPostRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int, string) ApiDomainsTeamTeamIdDomainDomainNameVerifyPostRequest); ok {
+		r0 = returnFunc(ctx, teamId, domainName)
+	} else {
+		r0 = ret.Get(0).(ApiDomainsTeamTeamIdDomainDomainNameVerifyPostRequest)
+	}
+	return r0
+}
+
+// MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameVerifyPost_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DomainsTeamTeamIdDomainDomainNameVerifyPost'
+type MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameVerifyPost_Call struct {
+	*mock.Call
+}
+
+// DomainsTeamTeamIdDomainDomainNameVerifyPost is a helper method to define mock.On call
+//   - ctx context.Context
+//   - teamId int
+//   - domainName string
+func (_e *MockDomainsAPI_Expecter) DomainsTeamTeamIdDomainDomainNameVerifyPost(ctx any, teamId any, domainName any) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameVerifyPost_Call {
+	return &MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameVerifyPost_Call{Call: _e.mock.On("DomainsTeamTeamIdDomainDomainNameVerifyPost", ctx, teamId, domainName)}
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameVerifyPost_Call) Run(run func(ctx context.Context, teamId int, domainName string)) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameVerifyPost_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		var arg2 string
+		if args[2] != nil {
+			arg2 = args[2].(string)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+		)
+	})
+	return _c
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameVerifyPost_Call) Return(apiDomainsTeamTeamIdDomainDomainNameVerifyPostRequest ApiDomainsTeamTeamIdDomainDomainNameVerifyPostRequest) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameVerifyPost_Call {
+	_c.Call.Return(apiDomainsTeamTeamIdDomainDomainNameVerifyPostRequest)
+	return _c
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameVerifyPost_Call) RunAndReturn(run func(ctx context.Context, teamId int, domainName string) ApiDomainsTeamTeamIdDomainDomainNameVerifyPostRequest) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameVerifyPost_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// DomainsTeamTeamIdDomainDomainNameVerifyPostExecute provides a mock function for the type MockDomainsAPI
+func (_mock *MockDomainsAPI) DomainsTeamTeamIdDomainDomainNameVerifyPostExecute(r ApiDomainsTeamTeamIdDomainDomainNameVerifyPostRequest) (*DomainsGetDomain200ResponseDomainVerificationStatus, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for DomainsTeamTeamIdDomainDomainNameVerifyPostExecute")
+	}
+
+	var r0 *DomainsGetDomain200ResponseDomainVerificationStatus
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiDomainsTeamTeamIdDomainDomainNameVerifyPostRequest) (*DomainsGetDomain200ResponseDomainVerificationStatus, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiDomainsTeamTeamIdDomainDomainNameVerifyPostRequest) *DomainsGetDomain200ResponseDomainVerificationStatus); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*DomainsGetDomain200ResponseDomainVerificationStatus)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiDomainsTeamTeamIdDomainDomainNameVerifyPostRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiDomainsTeamTeamIdDomainDomainNameVerifyPostRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameVerifyPostExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DomainsTeamTeamIdDomainDomainNameVerifyPostExecute'
+type MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameVerifyPostExecute_Call struct {
+	*mock.Call
+}
+
+// DomainsTeamTeamIdDomainDomainNameVerifyPostExecute is a helper method to define mock.On call
+//   - r ApiDomainsTeamTeamIdDomainDomainNameVerifyPostRequest
+func (_e *MockDomainsAPI_Expecter) DomainsTeamTeamIdDomainDomainNameVerifyPostExecute(r any) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameVerifyPostExecute_Call {
+	return &MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameVerifyPostExecute_Call{Call: _e.mock.On("DomainsTeamTeamIdDomainDomainNameVerifyPostExecute", r)}
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameVerifyPostExecute_Call) Run(run func(r ApiDomainsTeamTeamIdDomainDomainNameVerifyPostRequest)) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameVerifyPostExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiDomainsTeamTeamIdDomainDomainNameVerifyPostRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiDomainsTeamTeamIdDomainDomainNameVerifyPostRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameVerifyPostExecute_Call) Return(domainsGetDomain200ResponseDomainVerificationStatus *DomainsGetDomain200ResponseDomainVerificationStatus, response *http.Response, err error) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameVerifyPostExecute_Call {
+	_c.Call.Return(domainsGetDomain200ResponseDomainVerificationStatus, response, err)
+	return _c
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameVerifyPostExecute_Call) RunAndReturn(run func(r ApiDomainsTeamTeamIdDomainDomainNameVerifyPostRequest) (*DomainsGetDomain200ResponseDomainVerificationStatus, *http.Response, error)) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameVerifyPostExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPut provides a mock function for the type MockDomainsAPI
+func (_mock *MockDomainsAPI) DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPut(ctx context.Context, teamId int, domainName string) ApiDomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutRequest {
+	ret := _mock.Called(ctx, teamId, domainName)
+
+	if len(ret) == 0 {
+		panic("no return value specified for DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPut")
+	}
+
+	var r0 ApiDomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int, string) ApiDomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutRequest); ok {
+		r0 = returnFunc(ctx, teamId, domainName)
+	} else {
+		r0 = ret.Get(0).(ApiDomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutRequest)
+	}
+	return r0
+}
+
+// MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPut_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPut'
+type MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPut_Call struct {
+	*mock.Call
+}
+
+// DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPut is a helper method to define mock.On call
+//   - ctx context.Context
+//   - teamId int
+//   - domainName string
+func (_e *MockDomainsAPI_Expecter) DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPut(ctx any, teamId any, domainName any) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPut_Call {
+	return &MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPut_Call{Call: _e.mock.On("DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPut", ctx, teamId, domainName)}
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPut_Call) Run(run func(ctx context.Context, teamId int, domainName string)) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPut_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		var arg2 string
+		if args[2] != nil {
+			arg2 = args[2].(string)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+		)
+	})
+	return _c
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPut_Call) Return(apiDomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutRequest ApiDomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutRequest) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPut_Call {
+	_c.Call.Return(apiDomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutRequest)
+	return _c
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPut_Call) RunAndReturn(run func(ctx context.Context, teamId int, domainName string) ApiDomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutRequest) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPut_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutExecute provides a mock function for the type MockDomainsAPI
+func (_mock *MockDomainsAPI) DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutExecute(r ApiDomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutRequest) (*DomainsGetDomain200Response, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutExecute")
+	}
+
+	var r0 *DomainsGetDomain200Response
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiDomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutRequest) (*DomainsGetDomain200Response, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiDomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutRequest) *DomainsGetDomain200Response); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*DomainsGetDomain200Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiDomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiDomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutExecute'
+type MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutExecute_Call struct {
+	*mock.Call
+}
+
+// DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutExecute is a helper method to define mock.On call
+//   - r ApiDomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutRequest
+func (_e *MockDomainsAPI_Expecter) DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutExecute(r any) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutExecute_Call {
+	return &MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutExecute_Call{Call: _e.mock.On("DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutExecute", r)}
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutExecute_Call) Run(run func(r ApiDomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutRequest)) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiDomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiDomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutExecute_Call) Return(domainsGetDomain200Response *DomainsGetDomain200Response, response *http.Response, err error) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutExecute_Call {
+	_c.Call.Return(domainsGetDomain200Response, response, err)
+	return _c
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutExecute_Call) RunAndReturn(run func(r ApiDomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutRequest) (*DomainsGetDomain200Response, *http.Response, error)) *MockDomainsAPI_DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// DomainsTeamTeamIdGet provides a mock function for the type MockDomainsAPI
+func (_mock *MockDomainsAPI) DomainsTeamTeamIdGet(ctx context.Context, teamId int) ApiDomainsTeamTeamIdGetRequest {
+	ret := _mock.Called(ctx, teamId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for DomainsTeamTeamIdGet")
+	}
+
+	var r0 ApiDomainsTeamTeamIdGetRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int) ApiDomainsTeamTeamIdGetRequest); ok {
+		r0 = returnFunc(ctx, teamId)
+	} else {
+		r0 = ret.Get(0).(ApiDomainsTeamTeamIdGetRequest)
+	}
+	return r0
+}
+
+// MockDomainsAPI_DomainsTeamTeamIdGet_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DomainsTeamTeamIdGet'
+type MockDomainsAPI_DomainsTeamTeamIdGet_Call struct {
+	*mock.Call
+}
+
+// DomainsTeamTeamIdGet is a helper method to define mock.On call
+//   - ctx context.Context
+//   - teamId int
+func (_e *MockDomainsAPI_Expecter) DomainsTeamTeamIdGet(ctx any, teamId any) *MockDomainsAPI_DomainsTeamTeamIdGet_Call {
+	return &MockDomainsAPI_DomainsTeamTeamIdGet_Call{Call: _e.mock.On("DomainsTeamTeamIdGet", ctx, teamId)}
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdGet_Call) Run(run func(ctx context.Context, teamId int)) *MockDomainsAPI_DomainsTeamTeamIdGet_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdGet_Call) Return(apiDomainsTeamTeamIdGetRequest ApiDomainsTeamTeamIdGetRequest) *MockDomainsAPI_DomainsTeamTeamIdGet_Call {
+	_c.Call.Return(apiDomainsTeamTeamIdGetRequest)
+	return _c
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdGet_Call) RunAndReturn(run func(ctx context.Context, teamId int) ApiDomainsTeamTeamIdGetRequest) *MockDomainsAPI_DomainsTeamTeamIdGet_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// DomainsTeamTeamIdGetExecute provides a mock function for the type MockDomainsAPI
+func (_mock *MockDomainsAPI) DomainsTeamTeamIdGetExecute(r ApiDomainsTeamTeamIdGetRequest) ([]DomainsGetDomain200Response, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for DomainsTeamTeamIdGetExecute")
+	}
+
+	var r0 []DomainsGetDomain200Response
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiDomainsTeamTeamIdGetRequest) ([]DomainsGetDomain200Response, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiDomainsTeamTeamIdGetRequest) []DomainsGetDomain200Response); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]DomainsGetDomain200Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiDomainsTeamTeamIdGetRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiDomainsTeamTeamIdGetRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockDomainsAPI_DomainsTeamTeamIdGetExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DomainsTeamTeamIdGetExecute'
+type MockDomainsAPI_DomainsTeamTeamIdGetExecute_Call struct {
+	*mock.Call
+}
+
+// DomainsTeamTeamIdGetExecute is a helper method to define mock.On call
+//   - r ApiDomainsTeamTeamIdGetRequest
+func (_e *MockDomainsAPI_Expecter) DomainsTeamTeamIdGetExecute(r any) *MockDomainsAPI_DomainsTeamTeamIdGetExecute_Call {
+	return &MockDomainsAPI_DomainsTeamTeamIdGetExecute_Call{Call: _e.mock.On("DomainsTeamTeamIdGetExecute", r)}
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdGetExecute_Call) Run(run func(r ApiDomainsTeamTeamIdGetRequest)) *MockDomainsAPI_DomainsTeamTeamIdGetExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiDomainsTeamTeamIdGetRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiDomainsTeamTeamIdGetRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdGetExecute_Call) Return(domainsGetDomain200Responses []DomainsGetDomain200Response, response *http.Response, err error) *MockDomainsAPI_DomainsTeamTeamIdGetExecute_Call {
+	_c.Call.Return(domainsGetDomain200Responses, response, err)
+	return _c
+}
+
+func (_c *MockDomainsAPI_DomainsTeamTeamIdGetExecute_Call) RunAndReturn(run func(r ApiDomainsTeamTeamIdGetRequest) ([]DomainsGetDomain200Response, *http.Response, error)) *MockDomainsAPI_DomainsTeamTeamIdGetExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// DomainsUpdateDomain provides a mock function for the type MockDomainsAPI
+func (_mock *MockDomainsAPI) DomainsUpdateDomain(ctx context.Context, resourceGroupId int, domainName string) ApiDomainsUpdateDomainRequest {
+	ret := _mock.Called(ctx, resourceGroupId, domainName)
 
 	if len(ret) == 0 {
 		panic("no return value specified for DomainsUpdateDomain")
@@ -947,7 +3381,7 @@ func (_mock *MockDomainsAPI) DomainsUpdateDomain(ctx context.Context, teamId int
 
 	var r0 ApiDomainsUpdateDomainRequest
 	if returnFunc, ok := ret.Get(0).(func(context.Context, int, string) ApiDomainsUpdateDomainRequest); ok {
-		r0 = returnFunc(ctx, teamId, domainName)
+		r0 = returnFunc(ctx, resourceGroupId, domainName)
 	} else {
 		r0 = ret.Get(0).(ApiDomainsUpdateDomainRequest)
 	}
@@ -961,13 +3395,13 @@ type MockDomainsAPI_DomainsUpdateDomain_Call struct {
 
 // DomainsUpdateDomain is a helper method to define mock.On call
 //   - ctx context.Context
-//   - teamId int
+//   - resourceGroupId int
 //   - domainName string
-func (_e *MockDomainsAPI_Expecter) DomainsUpdateDomain(ctx any, teamId any, domainName any) *MockDomainsAPI_DomainsUpdateDomain_Call {
-	return &MockDomainsAPI_DomainsUpdateDomain_Call{Call: _e.mock.On("DomainsUpdateDomain", ctx, teamId, domainName)}
+func (_e *MockDomainsAPI_Expecter) DomainsUpdateDomain(ctx any, resourceGroupId any, domainName any) *MockDomainsAPI_DomainsUpdateDomain_Call {
+	return &MockDomainsAPI_DomainsUpdateDomain_Call{Call: _e.mock.On("DomainsUpdateDomain", ctx, resourceGroupId, domainName)}
 }
 
-func (_c *MockDomainsAPI_DomainsUpdateDomain_Call) Run(run func(ctx context.Context, teamId int, domainName string)) *MockDomainsAPI_DomainsUpdateDomain_Call {
+func (_c *MockDomainsAPI_DomainsUpdateDomain_Call) Run(run func(ctx context.Context, resourceGroupId int, domainName string)) *MockDomainsAPI_DomainsUpdateDomain_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -995,7 +3429,7 @@ func (_c *MockDomainsAPI_DomainsUpdateDomain_Call) Return(apiDomainsUpdateDomain
 	return _c
 }
 
-func (_c *MockDomainsAPI_DomainsUpdateDomain_Call) RunAndReturn(run func(ctx context.Context, teamId int, domainName string) ApiDomainsUpdateDomainRequest) *MockDomainsAPI_DomainsUpdateDomain_Call {
+func (_c *MockDomainsAPI_DomainsUpdateDomain_Call) RunAndReturn(run func(ctx context.Context, resourceGroupId int, domainName string) ApiDomainsUpdateDomainRequest) *MockDomainsAPI_DomainsUpdateDomain_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -1071,8 +3505,8 @@ func (_c *MockDomainsAPI_DomainsUpdateDomainExecute_Call) RunAndReturn(run func(
 }
 
 // DomainsUpdateWorkspaceConnections provides a mock function for the type MockDomainsAPI
-func (_mock *MockDomainsAPI) DomainsUpdateWorkspaceConnections(ctx context.Context, teamId int, domainName string) ApiDomainsUpdateWorkspaceConnectionsRequest {
-	ret := _mock.Called(ctx, teamId, domainName)
+func (_mock *MockDomainsAPI) DomainsUpdateWorkspaceConnections(ctx context.Context, resourceGroupId int, domainName string) ApiDomainsUpdateWorkspaceConnectionsRequest {
+	ret := _mock.Called(ctx, resourceGroupId, domainName)
 
 	if len(ret) == 0 {
 		panic("no return value specified for DomainsUpdateWorkspaceConnections")
@@ -1080,7 +3514,7 @@ func (_mock *MockDomainsAPI) DomainsUpdateWorkspaceConnections(ctx context.Conte
 
 	var r0 ApiDomainsUpdateWorkspaceConnectionsRequest
 	if returnFunc, ok := ret.Get(0).(func(context.Context, int, string) ApiDomainsUpdateWorkspaceConnectionsRequest); ok {
-		r0 = returnFunc(ctx, teamId, domainName)
+		r0 = returnFunc(ctx, resourceGroupId, domainName)
 	} else {
 		r0 = ret.Get(0).(ApiDomainsUpdateWorkspaceConnectionsRequest)
 	}
@@ -1094,13 +3528,13 @@ type MockDomainsAPI_DomainsUpdateWorkspaceConnections_Call struct {
 
 // DomainsUpdateWorkspaceConnections is a helper method to define mock.On call
 //   - ctx context.Context
-//   - teamId int
+//   - resourceGroupId int
 //   - domainName string
-func (_e *MockDomainsAPI_Expecter) DomainsUpdateWorkspaceConnections(ctx any, teamId any, domainName any) *MockDomainsAPI_DomainsUpdateWorkspaceConnections_Call {
-	return &MockDomainsAPI_DomainsUpdateWorkspaceConnections_Call{Call: _e.mock.On("DomainsUpdateWorkspaceConnections", ctx, teamId, domainName)}
+func (_e *MockDomainsAPI_Expecter) DomainsUpdateWorkspaceConnections(ctx any, resourceGroupId any, domainName any) *MockDomainsAPI_DomainsUpdateWorkspaceConnections_Call {
+	return &MockDomainsAPI_DomainsUpdateWorkspaceConnections_Call{Call: _e.mock.On("DomainsUpdateWorkspaceConnections", ctx, resourceGroupId, domainName)}
 }
 
-func (_c *MockDomainsAPI_DomainsUpdateWorkspaceConnections_Call) Run(run func(ctx context.Context, teamId int, domainName string)) *MockDomainsAPI_DomainsUpdateWorkspaceConnections_Call {
+func (_c *MockDomainsAPI_DomainsUpdateWorkspaceConnections_Call) Run(run func(ctx context.Context, resourceGroupId int, domainName string)) *MockDomainsAPI_DomainsUpdateWorkspaceConnections_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -1128,7 +3562,7 @@ func (_c *MockDomainsAPI_DomainsUpdateWorkspaceConnections_Call) Return(apiDomai
 	return _c
 }
 
-func (_c *MockDomainsAPI_DomainsUpdateWorkspaceConnections_Call) RunAndReturn(run func(ctx context.Context, teamId int, domainName string) ApiDomainsUpdateWorkspaceConnectionsRequest) *MockDomainsAPI_DomainsUpdateWorkspaceConnections_Call {
+func (_c *MockDomainsAPI_DomainsUpdateWorkspaceConnections_Call) RunAndReturn(run func(ctx context.Context, resourceGroupId int, domainName string) ApiDomainsUpdateWorkspaceConnectionsRequest) *MockDomainsAPI_DomainsUpdateWorkspaceConnections_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -1204,8 +3638,8 @@ func (_c *MockDomainsAPI_DomainsUpdateWorkspaceConnectionsExecute_Call) RunAndRe
 }
 
 // DomainsVerifyDomain provides a mock function for the type MockDomainsAPI
-func (_mock *MockDomainsAPI) DomainsVerifyDomain(ctx context.Context, teamId int, domainName string) ApiDomainsVerifyDomainRequest {
-	ret := _mock.Called(ctx, teamId, domainName)
+func (_mock *MockDomainsAPI) DomainsVerifyDomain(ctx context.Context, resourceGroupId int, domainName string) ApiDomainsVerifyDomainRequest {
+	ret := _mock.Called(ctx, resourceGroupId, domainName)
 
 	if len(ret) == 0 {
 		panic("no return value specified for DomainsVerifyDomain")
@@ -1213,7 +3647,7 @@ func (_mock *MockDomainsAPI) DomainsVerifyDomain(ctx context.Context, teamId int
 
 	var r0 ApiDomainsVerifyDomainRequest
 	if returnFunc, ok := ret.Get(0).(func(context.Context, int, string) ApiDomainsVerifyDomainRequest); ok {
-		r0 = returnFunc(ctx, teamId, domainName)
+		r0 = returnFunc(ctx, resourceGroupId, domainName)
 	} else {
 		r0 = ret.Get(0).(ApiDomainsVerifyDomainRequest)
 	}
@@ -1227,13 +3661,13 @@ type MockDomainsAPI_DomainsVerifyDomain_Call struct {
 
 // DomainsVerifyDomain is a helper method to define mock.On call
 //   - ctx context.Context
-//   - teamId int
+//   - resourceGroupId int
 //   - domainName string
-func (_e *MockDomainsAPI_Expecter) DomainsVerifyDomain(ctx any, teamId any, domainName any) *MockDomainsAPI_DomainsVerifyDomain_Call {
-	return &MockDomainsAPI_DomainsVerifyDomain_Call{Call: _e.mock.On("DomainsVerifyDomain", ctx, teamId, domainName)}
+func (_e *MockDomainsAPI_Expecter) DomainsVerifyDomain(ctx any, resourceGroupId any, domainName any) *MockDomainsAPI_DomainsVerifyDomain_Call {
+	return &MockDomainsAPI_DomainsVerifyDomain_Call{Call: _e.mock.On("DomainsVerifyDomain", ctx, resourceGroupId, domainName)}
 }
 
-func (_c *MockDomainsAPI_DomainsVerifyDomain_Call) Run(run func(ctx context.Context, teamId int, domainName string)) *MockDomainsAPI_DomainsVerifyDomain_Call {
+func (_c *MockDomainsAPI_DomainsVerifyDomain_Call) Run(run func(ctx context.Context, resourceGroupId int, domainName string)) *MockDomainsAPI_DomainsVerifyDomain_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -1261,7 +3695,7 @@ func (_c *MockDomainsAPI_DomainsVerifyDomain_Call) Return(apiDomainsVerifyDomain
 	return _c
 }
 
-func (_c *MockDomainsAPI_DomainsVerifyDomain_Call) RunAndReturn(run func(ctx context.Context, teamId int, domainName string) ApiDomainsVerifyDomainRequest) *MockDomainsAPI_DomainsVerifyDomain_Call {
+func (_c *MockDomainsAPI_DomainsVerifyDomain_Call) RunAndReturn(run func(ctx context.Context, resourceGroupId int, domainName string) ApiDomainsVerifyDomainRequest) *MockDomainsAPI_DomainsVerifyDomain_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -1361,6 +3795,125 @@ type MockManagedServicesAPI_Expecter struct {
 
 func (_m *MockManagedServicesAPI) EXPECT() *MockManagedServicesAPI_Expecter {
 	return &MockManagedServicesAPI_Expecter{mock: &_m.Mock}
+}
+
+// ManagedServicesApplyMaintenance provides a mock function for the type MockManagedServicesAPI
+func (_mock *MockManagedServicesAPI) ManagedServicesApplyMaintenance(ctx context.Context, id string) ApiManagedServicesApplyMaintenanceRequest {
+	ret := _mock.Called(ctx, id)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ManagedServicesApplyMaintenance")
+	}
+
+	var r0 ApiManagedServicesApplyMaintenanceRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string) ApiManagedServicesApplyMaintenanceRequest); ok {
+		r0 = returnFunc(ctx, id)
+	} else {
+		r0 = ret.Get(0).(ApiManagedServicesApplyMaintenanceRequest)
+	}
+	return r0
+}
+
+// MockManagedServicesAPI_ManagedServicesApplyMaintenance_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ManagedServicesApplyMaintenance'
+type MockManagedServicesAPI_ManagedServicesApplyMaintenance_Call struct {
+	*mock.Call
+}
+
+// ManagedServicesApplyMaintenance is a helper method to define mock.On call
+//   - ctx context.Context
+//   - id string
+func (_e *MockManagedServicesAPI_Expecter) ManagedServicesApplyMaintenance(ctx any, id any) *MockManagedServicesAPI_ManagedServicesApplyMaintenance_Call {
+	return &MockManagedServicesAPI_ManagedServicesApplyMaintenance_Call{Call: _e.mock.On("ManagedServicesApplyMaintenance", ctx, id)}
+}
+
+func (_c *MockManagedServicesAPI_ManagedServicesApplyMaintenance_Call) Run(run func(ctx context.Context, id string)) *MockManagedServicesAPI_ManagedServicesApplyMaintenance_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockManagedServicesAPI_ManagedServicesApplyMaintenance_Call) Return(apiManagedServicesApplyMaintenanceRequest ApiManagedServicesApplyMaintenanceRequest) *MockManagedServicesAPI_ManagedServicesApplyMaintenance_Call {
+	_c.Call.Return(apiManagedServicesApplyMaintenanceRequest)
+	return _c
+}
+
+func (_c *MockManagedServicesAPI_ManagedServicesApplyMaintenance_Call) RunAndReturn(run func(ctx context.Context, id string) ApiManagedServicesApplyMaintenanceRequest) *MockManagedServicesAPI_ManagedServicesApplyMaintenance_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ManagedServicesApplyMaintenanceExecute provides a mock function for the type MockManagedServicesAPI
+func (_mock *MockManagedServicesAPI) ManagedServicesApplyMaintenanceExecute(r ApiManagedServicesApplyMaintenanceRequest) (*http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ManagedServicesApplyMaintenanceExecute")
+	}
+
+	var r0 *http.Response
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(ApiManagedServicesApplyMaintenanceRequest) (*http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiManagedServicesApplyMaintenanceRequest) *http.Response); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiManagedServicesApplyMaintenanceRequest) error); ok {
+		r1 = returnFunc(r)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockManagedServicesAPI_ManagedServicesApplyMaintenanceExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ManagedServicesApplyMaintenanceExecute'
+type MockManagedServicesAPI_ManagedServicesApplyMaintenanceExecute_Call struct {
+	*mock.Call
+}
+
+// ManagedServicesApplyMaintenanceExecute is a helper method to define mock.On call
+//   - r ApiManagedServicesApplyMaintenanceRequest
+func (_e *MockManagedServicesAPI_Expecter) ManagedServicesApplyMaintenanceExecute(r any) *MockManagedServicesAPI_ManagedServicesApplyMaintenanceExecute_Call {
+	return &MockManagedServicesAPI_ManagedServicesApplyMaintenanceExecute_Call{Call: _e.mock.On("ManagedServicesApplyMaintenanceExecute", r)}
+}
+
+func (_c *MockManagedServicesAPI_ManagedServicesApplyMaintenanceExecute_Call) Run(run func(r ApiManagedServicesApplyMaintenanceRequest)) *MockManagedServicesAPI_ManagedServicesApplyMaintenanceExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiManagedServicesApplyMaintenanceRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiManagedServicesApplyMaintenanceRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockManagedServicesAPI_ManagedServicesApplyMaintenanceExecute_Call) Return(response *http.Response, err error) *MockManagedServicesAPI_ManagedServicesApplyMaintenanceExecute_Call {
+	_c.Call.Return(response, err)
+	return _c
+}
+
+func (_c *MockManagedServicesAPI_ManagedServicesApplyMaintenanceExecute_Call) RunAndReturn(run func(r ApiManagedServicesApplyMaintenanceRequest) (*http.Response, error)) *MockManagedServicesAPI_ManagedServicesApplyMaintenanceExecute_Call {
+	_c.Call.Return(run)
+	return _c
 }
 
 // ManagedServicesCreate provides a mock function for the type MockManagedServicesAPI
@@ -1976,6 +4529,133 @@ func (_c *MockManagedServicesAPI_ManagedServicesGetDetailsExecute_Call) RunAndRe
 	return _c
 }
 
+// ManagedServicesGetMaintenance provides a mock function for the type MockManagedServicesAPI
+func (_mock *MockManagedServicesAPI) ManagedServicesGetMaintenance(ctx context.Context, id string) ApiManagedServicesGetMaintenanceRequest {
+	ret := _mock.Called(ctx, id)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ManagedServicesGetMaintenance")
+	}
+
+	var r0 ApiManagedServicesGetMaintenanceRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string) ApiManagedServicesGetMaintenanceRequest); ok {
+		r0 = returnFunc(ctx, id)
+	} else {
+		r0 = ret.Get(0).(ApiManagedServicesGetMaintenanceRequest)
+	}
+	return r0
+}
+
+// MockManagedServicesAPI_ManagedServicesGetMaintenance_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ManagedServicesGetMaintenance'
+type MockManagedServicesAPI_ManagedServicesGetMaintenance_Call struct {
+	*mock.Call
+}
+
+// ManagedServicesGetMaintenance is a helper method to define mock.On call
+//   - ctx context.Context
+//   - id string
+func (_e *MockManagedServicesAPI_Expecter) ManagedServicesGetMaintenance(ctx any, id any) *MockManagedServicesAPI_ManagedServicesGetMaintenance_Call {
+	return &MockManagedServicesAPI_ManagedServicesGetMaintenance_Call{Call: _e.mock.On("ManagedServicesGetMaintenance", ctx, id)}
+}
+
+func (_c *MockManagedServicesAPI_ManagedServicesGetMaintenance_Call) Run(run func(ctx context.Context, id string)) *MockManagedServicesAPI_ManagedServicesGetMaintenance_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockManagedServicesAPI_ManagedServicesGetMaintenance_Call) Return(apiManagedServicesGetMaintenanceRequest ApiManagedServicesGetMaintenanceRequest) *MockManagedServicesAPI_ManagedServicesGetMaintenance_Call {
+	_c.Call.Return(apiManagedServicesGetMaintenanceRequest)
+	return _c
+}
+
+func (_c *MockManagedServicesAPI_ManagedServicesGetMaintenance_Call) RunAndReturn(run func(ctx context.Context, id string) ApiManagedServicesGetMaintenanceRequest) *MockManagedServicesAPI_ManagedServicesGetMaintenance_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ManagedServicesGetMaintenanceExecute provides a mock function for the type MockManagedServicesAPI
+func (_mock *MockManagedServicesAPI) ManagedServicesGetMaintenanceExecute(r ApiManagedServicesGetMaintenanceRequest) ([]ManagedServicesGetMaintenance200ResponseInner, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ManagedServicesGetMaintenanceExecute")
+	}
+
+	var r0 []ManagedServicesGetMaintenance200ResponseInner
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiManagedServicesGetMaintenanceRequest) ([]ManagedServicesGetMaintenance200ResponseInner, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiManagedServicesGetMaintenanceRequest) []ManagedServicesGetMaintenance200ResponseInner); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]ManagedServicesGetMaintenance200ResponseInner)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiManagedServicesGetMaintenanceRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiManagedServicesGetMaintenanceRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockManagedServicesAPI_ManagedServicesGetMaintenanceExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ManagedServicesGetMaintenanceExecute'
+type MockManagedServicesAPI_ManagedServicesGetMaintenanceExecute_Call struct {
+	*mock.Call
+}
+
+// ManagedServicesGetMaintenanceExecute is a helper method to define mock.On call
+//   - r ApiManagedServicesGetMaintenanceRequest
+func (_e *MockManagedServicesAPI_Expecter) ManagedServicesGetMaintenanceExecute(r any) *MockManagedServicesAPI_ManagedServicesGetMaintenanceExecute_Call {
+	return &MockManagedServicesAPI_ManagedServicesGetMaintenanceExecute_Call{Call: _e.mock.On("ManagedServicesGetMaintenanceExecute", r)}
+}
+
+func (_c *MockManagedServicesAPI_ManagedServicesGetMaintenanceExecute_Call) Run(run func(r ApiManagedServicesGetMaintenanceRequest)) *MockManagedServicesAPI_ManagedServicesGetMaintenanceExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiManagedServicesGetMaintenanceRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiManagedServicesGetMaintenanceRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockManagedServicesAPI_ManagedServicesGetMaintenanceExecute_Call) Return(managedServicesGetMaintenance200ResponseInners []ManagedServicesGetMaintenance200ResponseInner, response *http.Response, err error) *MockManagedServicesAPI_ManagedServicesGetMaintenanceExecute_Call {
+	_c.Call.Return(managedServicesGetMaintenance200ResponseInners, response, err)
+	return _c
+}
+
+func (_c *MockManagedServicesAPI_ManagedServicesGetMaintenanceExecute_Call) RunAndReturn(run func(r ApiManagedServicesGetMaintenanceRequest) ([]ManagedServicesGetMaintenance200ResponseInner, *http.Response, error)) *MockManagedServicesAPI_ManagedServicesGetMaintenanceExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // ManagedServicesList provides a mock function for the type MockManagedServicesAPI
 func (_mock *MockManagedServicesAPI) ManagedServicesList(ctx context.Context) ApiManagedServicesListRequest {
 	ret := _mock.Called(ctx)
@@ -2276,24 +4956,24 @@ func (_c *MockManagedServicesAPI_ManagedServicesScheduleBackup_Call) RunAndRetur
 }
 
 // ManagedServicesScheduleBackupExecute provides a mock function for the type MockManagedServicesAPI
-func (_mock *MockManagedServicesAPI) ManagedServicesScheduleBackupExecute(r ApiManagedServicesScheduleBackupRequest) (*ManagedServicesList200ResponseInnerBackupsAnyOfEntriesInner, *http.Response, error) {
+func (_mock *MockManagedServicesAPI) ManagedServicesScheduleBackupExecute(r ApiManagedServicesScheduleBackupRequest) (*ManagedServicesList200ResponseInnerBackupsOneOfEntriesInner, *http.Response, error) {
 	ret := _mock.Called(r)
 
 	if len(ret) == 0 {
 		panic("no return value specified for ManagedServicesScheduleBackupExecute")
 	}
 
-	var r0 *ManagedServicesList200ResponseInnerBackupsAnyOfEntriesInner
+	var r0 *ManagedServicesList200ResponseInnerBackupsOneOfEntriesInner
 	var r1 *http.Response
 	var r2 error
-	if returnFunc, ok := ret.Get(0).(func(ApiManagedServicesScheduleBackupRequest) (*ManagedServicesList200ResponseInnerBackupsAnyOfEntriesInner, *http.Response, error)); ok {
+	if returnFunc, ok := ret.Get(0).(func(ApiManagedServicesScheduleBackupRequest) (*ManagedServicesList200ResponseInnerBackupsOneOfEntriesInner, *http.Response, error)); ok {
 		return returnFunc(r)
 	}
-	if returnFunc, ok := ret.Get(0).(func(ApiManagedServicesScheduleBackupRequest) *ManagedServicesList200ResponseInnerBackupsAnyOfEntriesInner); ok {
+	if returnFunc, ok := ret.Get(0).(func(ApiManagedServicesScheduleBackupRequest) *ManagedServicesList200ResponseInnerBackupsOneOfEntriesInner); ok {
 		r0 = returnFunc(r)
 	} else {
 		if ret.Get(0) != nil {
-			r0 = ret.Get(0).(*ManagedServicesList200ResponseInnerBackupsAnyOfEntriesInner)
+			r0 = ret.Get(0).(*ManagedServicesList200ResponseInnerBackupsOneOfEntriesInner)
 		}
 	}
 	if returnFunc, ok := ret.Get(1).(func(ApiManagedServicesScheduleBackupRequest) *http.Response); ok {
@@ -2335,12 +5015,12 @@ func (_c *MockManagedServicesAPI_ManagedServicesScheduleBackupExecute_Call) Run(
 	return _c
 }
 
-func (_c *MockManagedServicesAPI_ManagedServicesScheduleBackupExecute_Call) Return(managedServicesList200ResponseInnerBackupsAnyOfEntriesInner *ManagedServicesList200ResponseInnerBackupsAnyOfEntriesInner, response *http.Response, err error) *MockManagedServicesAPI_ManagedServicesScheduleBackupExecute_Call {
-	_c.Call.Return(managedServicesList200ResponseInnerBackupsAnyOfEntriesInner, response, err)
+func (_c *MockManagedServicesAPI_ManagedServicesScheduleBackupExecute_Call) Return(managedServicesList200ResponseInnerBackupsOneOfEntriesInner *ManagedServicesList200ResponseInnerBackupsOneOfEntriesInner, response *http.Response, err error) *MockManagedServicesAPI_ManagedServicesScheduleBackupExecute_Call {
+	_c.Call.Return(managedServicesList200ResponseInnerBackupsOneOfEntriesInner, response, err)
 	return _c
 }
 
-func (_c *MockManagedServicesAPI_ManagedServicesScheduleBackupExecute_Call) RunAndReturn(run func(r ApiManagedServicesScheduleBackupRequest) (*ManagedServicesList200ResponseInnerBackupsAnyOfEntriesInner, *http.Response, error)) *MockManagedServicesAPI_ManagedServicesScheduleBackupExecute_Call {
+func (_c *MockManagedServicesAPI_ManagedServicesScheduleBackupExecute_Call) RunAndReturn(run func(r ApiManagedServicesScheduleBackupRequest) (*ManagedServicesList200ResponseInnerBackupsOneOfEntriesInner, *http.Response, error)) *MockManagedServicesAPI_ManagedServicesScheduleBackupExecute_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -2536,24 +5216,24 @@ func (_c *MockManagedServicesAPI_ManagedServicesUpdateProvider_Call) RunAndRetur
 }
 
 // ManagedServicesUpdateProviderExecute provides a mock function for the type MockManagedServicesAPI
-func (_mock *MockManagedServicesAPI) ManagedServicesUpdateProviderExecute(r ApiManagedServicesUpdateProviderRequest) (*ManagedServicesListProviders200ResponseInnerAnyOf, *http.Response, error) {
+func (_mock *MockManagedServicesAPI) ManagedServicesUpdateProviderExecute(r ApiManagedServicesUpdateProviderRequest) (*ManagedServicesListProviders200ResponseInner, *http.Response, error) {
 	ret := _mock.Called(r)
 
 	if len(ret) == 0 {
 		panic("no return value specified for ManagedServicesUpdateProviderExecute")
 	}
 
-	var r0 *ManagedServicesListProviders200ResponseInnerAnyOf
+	var r0 *ManagedServicesListProviders200ResponseInner
 	var r1 *http.Response
 	var r2 error
-	if returnFunc, ok := ret.Get(0).(func(ApiManagedServicesUpdateProviderRequest) (*ManagedServicesListProviders200ResponseInnerAnyOf, *http.Response, error)); ok {
+	if returnFunc, ok := ret.Get(0).(func(ApiManagedServicesUpdateProviderRequest) (*ManagedServicesListProviders200ResponseInner, *http.Response, error)); ok {
 		return returnFunc(r)
 	}
-	if returnFunc, ok := ret.Get(0).(func(ApiManagedServicesUpdateProviderRequest) *ManagedServicesListProviders200ResponseInnerAnyOf); ok {
+	if returnFunc, ok := ret.Get(0).(func(ApiManagedServicesUpdateProviderRequest) *ManagedServicesListProviders200ResponseInner); ok {
 		r0 = returnFunc(r)
 	} else {
 		if ret.Get(0) != nil {
-			r0 = ret.Get(0).(*ManagedServicesListProviders200ResponseInnerAnyOf)
+			r0 = ret.Get(0).(*ManagedServicesListProviders200ResponseInner)
 		}
 	}
 	if returnFunc, ok := ret.Get(1).(func(ApiManagedServicesUpdateProviderRequest) *http.Response); ok {
@@ -2595,12 +5275,12 @@ func (_c *MockManagedServicesAPI_ManagedServicesUpdateProviderExecute_Call) Run(
 	return _c
 }
 
-func (_c *MockManagedServicesAPI_ManagedServicesUpdateProviderExecute_Call) Return(managedServicesListProviders200ResponseInnerAnyOf *ManagedServicesListProviders200ResponseInnerAnyOf, response *http.Response, err error) *MockManagedServicesAPI_ManagedServicesUpdateProviderExecute_Call {
-	_c.Call.Return(managedServicesListProviders200ResponseInnerAnyOf, response, err)
+func (_c *MockManagedServicesAPI_ManagedServicesUpdateProviderExecute_Call) Return(managedServicesListProviders200ResponseInner *ManagedServicesListProviders200ResponseInner, response *http.Response, err error) *MockManagedServicesAPI_ManagedServicesUpdateProviderExecute_Call {
+	_c.Call.Return(managedServicesListProviders200ResponseInner, response, err)
 	return _c
 }
 
-func (_c *MockManagedServicesAPI_ManagedServicesUpdateProviderExecute_Call) RunAndReturn(run func(r ApiManagedServicesUpdateProviderRequest) (*ManagedServicesListProviders200ResponseInnerAnyOf, *http.Response, error)) *MockManagedServicesAPI_ManagedServicesUpdateProviderExecute_Call {
+func (_c *MockManagedServicesAPI_ManagedServicesUpdateProviderExecute_Call) RunAndReturn(run func(r ApiManagedServicesUpdateProviderRequest) (*ManagedServicesListProviders200ResponseInner, *http.Response, error)) *MockManagedServicesAPI_ManagedServicesUpdateProviderExecute_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -2657,24 +5337,24 @@ func (_c *MockManagedServicesAPI_ManagedServicesUpsertProvider_Call) RunAndRetur
 }
 
 // ManagedServicesUpsertProviderExecute provides a mock function for the type MockManagedServicesAPI
-func (_mock *MockManagedServicesAPI) ManagedServicesUpsertProviderExecute(r ApiManagedServicesUpsertProviderRequest) (*ManagedServicesListProviders200ResponseInnerAnyOf, *http.Response, error) {
+func (_mock *MockManagedServicesAPI) ManagedServicesUpsertProviderExecute(r ApiManagedServicesUpsertProviderRequest) (*ManagedServicesListProviders200ResponseInner, *http.Response, error) {
 	ret := _mock.Called(r)
 
 	if len(ret) == 0 {
 		panic("no return value specified for ManagedServicesUpsertProviderExecute")
 	}
 
-	var r0 *ManagedServicesListProviders200ResponseInnerAnyOf
+	var r0 *ManagedServicesListProviders200ResponseInner
 	var r1 *http.Response
 	var r2 error
-	if returnFunc, ok := ret.Get(0).(func(ApiManagedServicesUpsertProviderRequest) (*ManagedServicesListProviders200ResponseInnerAnyOf, *http.Response, error)); ok {
+	if returnFunc, ok := ret.Get(0).(func(ApiManagedServicesUpsertProviderRequest) (*ManagedServicesListProviders200ResponseInner, *http.Response, error)); ok {
 		return returnFunc(r)
 	}
-	if returnFunc, ok := ret.Get(0).(func(ApiManagedServicesUpsertProviderRequest) *ManagedServicesListProviders200ResponseInnerAnyOf); ok {
+	if returnFunc, ok := ret.Get(0).(func(ApiManagedServicesUpsertProviderRequest) *ManagedServicesListProviders200ResponseInner); ok {
 		r0 = returnFunc(r)
 	} else {
 		if ret.Get(0) != nil {
-			r0 = ret.Get(0).(*ManagedServicesListProviders200ResponseInnerAnyOf)
+			r0 = ret.Get(0).(*ManagedServicesListProviders200ResponseInner)
 		}
 	}
 	if returnFunc, ok := ret.Get(1).(func(ApiManagedServicesUpsertProviderRequest) *http.Response); ok {
@@ -2716,12 +5396,12 @@ func (_c *MockManagedServicesAPI_ManagedServicesUpsertProviderExecute_Call) Run(
 	return _c
 }
 
-func (_c *MockManagedServicesAPI_ManagedServicesUpsertProviderExecute_Call) Return(managedServicesListProviders200ResponseInnerAnyOf *ManagedServicesListProviders200ResponseInnerAnyOf, response *http.Response, err error) *MockManagedServicesAPI_ManagedServicesUpsertProviderExecute_Call {
-	_c.Call.Return(managedServicesListProviders200ResponseInnerAnyOf, response, err)
+func (_c *MockManagedServicesAPI_ManagedServicesUpsertProviderExecute_Call) Return(managedServicesListProviders200ResponseInner *ManagedServicesListProviders200ResponseInner, response *http.Response, err error) *MockManagedServicesAPI_ManagedServicesUpsertProviderExecute_Call {
+	_c.Call.Return(managedServicesListProviders200ResponseInner, response, err)
 	return _c
 }
 
-func (_c *MockManagedServicesAPI_ManagedServicesUpsertProviderExecute_Call) RunAndReturn(run func(r ApiManagedServicesUpsertProviderRequest) (*ManagedServicesListProviders200ResponseInnerAnyOf, *http.Response, error)) *MockManagedServicesAPI_ManagedServicesUpsertProviderExecute_Call {
+func (_c *MockManagedServicesAPI_ManagedServicesUpsertProviderExecute_Call) RunAndReturn(run func(r ApiManagedServicesUpsertProviderRequest) (*ManagedServicesListProviders200ResponseInner, *http.Response, error)) *MockManagedServicesAPI_ManagedServicesUpsertProviderExecute_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -2870,6 +5550,127 @@ func (_c *MockMetadataAPI_MetadataGetDatacentersExecute_Call) Return(metadataGet
 }
 
 func (_c *MockMetadataAPI_MetadataGetDatacentersExecute_Call) RunAndReturn(run func(r ApiMetadataGetDatacentersRequest) ([]MetadataGetDatacenters200ResponseInner, *http.Response, error)) *MockMetadataAPI_MetadataGetDatacentersExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// MetadataGetGitProviders provides a mock function for the type MockMetadataAPI
+func (_mock *MockMetadataAPI) MetadataGetGitProviders(ctx context.Context) ApiMetadataGetGitProvidersRequest {
+	ret := _mock.Called(ctx)
+
+	if len(ret) == 0 {
+		panic("no return value specified for MetadataGetGitProviders")
+	}
+
+	var r0 ApiMetadataGetGitProvidersRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context) ApiMetadataGetGitProvidersRequest); ok {
+		r0 = returnFunc(ctx)
+	} else {
+		r0 = ret.Get(0).(ApiMetadataGetGitProvidersRequest)
+	}
+	return r0
+}
+
+// MockMetadataAPI_MetadataGetGitProviders_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'MetadataGetGitProviders'
+type MockMetadataAPI_MetadataGetGitProviders_Call struct {
+	*mock.Call
+}
+
+// MetadataGetGitProviders is a helper method to define mock.On call
+//   - ctx context.Context
+func (_e *MockMetadataAPI_Expecter) MetadataGetGitProviders(ctx any) *MockMetadataAPI_MetadataGetGitProviders_Call {
+	return &MockMetadataAPI_MetadataGetGitProviders_Call{Call: _e.mock.On("MetadataGetGitProviders", ctx)}
+}
+
+func (_c *MockMetadataAPI_MetadataGetGitProviders_Call) Run(run func(ctx context.Context)) *MockMetadataAPI_MetadataGetGitProviders_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockMetadataAPI_MetadataGetGitProviders_Call) Return(apiMetadataGetGitProvidersRequest ApiMetadataGetGitProvidersRequest) *MockMetadataAPI_MetadataGetGitProviders_Call {
+	_c.Call.Return(apiMetadataGetGitProvidersRequest)
+	return _c
+}
+
+func (_c *MockMetadataAPI_MetadataGetGitProviders_Call) RunAndReturn(run func(ctx context.Context) ApiMetadataGetGitProvidersRequest) *MockMetadataAPI_MetadataGetGitProviders_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// MetadataGetGitProvidersExecute provides a mock function for the type MockMetadataAPI
+func (_mock *MockMetadataAPI) MetadataGetGitProvidersExecute(r ApiMetadataGetGitProvidersRequest) ([]MetadataGetGitProviders200ResponseInner, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for MetadataGetGitProvidersExecute")
+	}
+
+	var r0 []MetadataGetGitProviders200ResponseInner
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiMetadataGetGitProvidersRequest) ([]MetadataGetGitProviders200ResponseInner, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiMetadataGetGitProvidersRequest) []MetadataGetGitProviders200ResponseInner); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]MetadataGetGitProviders200ResponseInner)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiMetadataGetGitProvidersRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiMetadataGetGitProvidersRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockMetadataAPI_MetadataGetGitProvidersExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'MetadataGetGitProvidersExecute'
+type MockMetadataAPI_MetadataGetGitProvidersExecute_Call struct {
+	*mock.Call
+}
+
+// MetadataGetGitProvidersExecute is a helper method to define mock.On call
+//   - r ApiMetadataGetGitProvidersRequest
+func (_e *MockMetadataAPI_Expecter) MetadataGetGitProvidersExecute(r any) *MockMetadataAPI_MetadataGetGitProvidersExecute_Call {
+	return &MockMetadataAPI_MetadataGetGitProvidersExecute_Call{Call: _e.mock.On("MetadataGetGitProvidersExecute", r)}
+}
+
+func (_c *MockMetadataAPI_MetadataGetGitProvidersExecute_Call) Run(run func(r ApiMetadataGetGitProvidersRequest)) *MockMetadataAPI_MetadataGetGitProvidersExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiMetadataGetGitProvidersRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiMetadataGetGitProvidersRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockMetadataAPI_MetadataGetGitProvidersExecute_Call) Return(metadataGetGitProviders200ResponseInners []MetadataGetGitProviders200ResponseInner, response *http.Response, err error) *MockMetadataAPI_MetadataGetGitProvidersExecute_Call {
+	_c.Call.Return(metadataGetGitProviders200ResponseInners, response, err)
+	return _c
+}
+
+func (_c *MockMetadataAPI_MetadataGetGitProvidersExecute_Call) RunAndReturn(run func(r ApiMetadataGetGitProvidersRequest) ([]MetadataGetGitProviders200ResponseInner, *http.Response, error)) *MockMetadataAPI_MetadataGetGitProvidersExecute_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -3262,6 +6063,125 @@ func (_c *MockOrganizationsAPI_OrganizationsAddOrgMemberExecute_Call) RunAndRetu
 	return _c
 }
 
+// OrganizationsAddRoleMapping provides a mock function for the type MockOrganizationsAPI
+func (_mock *MockOrganizationsAPI) OrganizationsAddRoleMapping(ctx context.Context, organizationId string) ApiOrganizationsAddRoleMappingRequest {
+	ret := _mock.Called(ctx, organizationId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for OrganizationsAddRoleMapping")
+	}
+
+	var r0 ApiOrganizationsAddRoleMappingRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string) ApiOrganizationsAddRoleMappingRequest); ok {
+		r0 = returnFunc(ctx, organizationId)
+	} else {
+		r0 = ret.Get(0).(ApiOrganizationsAddRoleMappingRequest)
+	}
+	return r0
+}
+
+// MockOrganizationsAPI_OrganizationsAddRoleMapping_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'OrganizationsAddRoleMapping'
+type MockOrganizationsAPI_OrganizationsAddRoleMapping_Call struct {
+	*mock.Call
+}
+
+// OrganizationsAddRoleMapping is a helper method to define mock.On call
+//   - ctx context.Context
+//   - organizationId string
+func (_e *MockOrganizationsAPI_Expecter) OrganizationsAddRoleMapping(ctx any, organizationId any) *MockOrganizationsAPI_OrganizationsAddRoleMapping_Call {
+	return &MockOrganizationsAPI_OrganizationsAddRoleMapping_Call{Call: _e.mock.On("OrganizationsAddRoleMapping", ctx, organizationId)}
+}
+
+func (_c *MockOrganizationsAPI_OrganizationsAddRoleMapping_Call) Run(run func(ctx context.Context, organizationId string)) *MockOrganizationsAPI_OrganizationsAddRoleMapping_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockOrganizationsAPI_OrganizationsAddRoleMapping_Call) Return(apiOrganizationsAddRoleMappingRequest ApiOrganizationsAddRoleMappingRequest) *MockOrganizationsAPI_OrganizationsAddRoleMapping_Call {
+	_c.Call.Return(apiOrganizationsAddRoleMappingRequest)
+	return _c
+}
+
+func (_c *MockOrganizationsAPI_OrganizationsAddRoleMapping_Call) RunAndReturn(run func(ctx context.Context, organizationId string) ApiOrganizationsAddRoleMappingRequest) *MockOrganizationsAPI_OrganizationsAddRoleMapping_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// OrganizationsAddRoleMappingExecute provides a mock function for the type MockOrganizationsAPI
+func (_mock *MockOrganizationsAPI) OrganizationsAddRoleMappingExecute(r ApiOrganizationsAddRoleMappingRequest) (*http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for OrganizationsAddRoleMappingExecute")
+	}
+
+	var r0 *http.Response
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(ApiOrganizationsAddRoleMappingRequest) (*http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiOrganizationsAddRoleMappingRequest) *http.Response); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiOrganizationsAddRoleMappingRequest) error); ok {
+		r1 = returnFunc(r)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockOrganizationsAPI_OrganizationsAddRoleMappingExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'OrganizationsAddRoleMappingExecute'
+type MockOrganizationsAPI_OrganizationsAddRoleMappingExecute_Call struct {
+	*mock.Call
+}
+
+// OrganizationsAddRoleMappingExecute is a helper method to define mock.On call
+//   - r ApiOrganizationsAddRoleMappingRequest
+func (_e *MockOrganizationsAPI_Expecter) OrganizationsAddRoleMappingExecute(r any) *MockOrganizationsAPI_OrganizationsAddRoleMappingExecute_Call {
+	return &MockOrganizationsAPI_OrganizationsAddRoleMappingExecute_Call{Call: _e.mock.On("OrganizationsAddRoleMappingExecute", r)}
+}
+
+func (_c *MockOrganizationsAPI_OrganizationsAddRoleMappingExecute_Call) Run(run func(r ApiOrganizationsAddRoleMappingRequest)) *MockOrganizationsAPI_OrganizationsAddRoleMappingExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiOrganizationsAddRoleMappingRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiOrganizationsAddRoleMappingRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockOrganizationsAPI_OrganizationsAddRoleMappingExecute_Call) Return(response *http.Response, err error) *MockOrganizationsAPI_OrganizationsAddRoleMappingExecute_Call {
+	_c.Call.Return(response, err)
+	return _c
+}
+
+func (_c *MockOrganizationsAPI_OrganizationsAddRoleMappingExecute_Call) RunAndReturn(run func(r ApiOrganizationsAddRoleMappingRequest) (*http.Response, error)) *MockOrganizationsAPI_OrganizationsAddRoleMappingExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // OrganizationsChangeOrgRole provides a mock function for the type MockOrganizationsAPI
 func (_mock *MockOrganizationsAPI) OrganizationsChangeOrgRole(ctx context.Context, organizationId string, userId int) ApiOrganizationsChangeOrgRoleRequest {
 	ret := _mock.Called(ctx, organizationId, userId)
@@ -3383,6 +6303,125 @@ func (_c *MockOrganizationsAPI_OrganizationsChangeOrgRoleExecute_Call) Return(re
 }
 
 func (_c *MockOrganizationsAPI_OrganizationsChangeOrgRoleExecute_Call) RunAndReturn(run func(r ApiOrganizationsChangeOrgRoleRequest) (*http.Response, error)) *MockOrganizationsAPI_OrganizationsChangeOrgRoleExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// OrganizationsDeleteRoleMapping provides a mock function for the type MockOrganizationsAPI
+func (_mock *MockOrganizationsAPI) OrganizationsDeleteRoleMapping(ctx context.Context, organizationId string) ApiOrganizationsDeleteRoleMappingRequest {
+	ret := _mock.Called(ctx, organizationId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for OrganizationsDeleteRoleMapping")
+	}
+
+	var r0 ApiOrganizationsDeleteRoleMappingRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string) ApiOrganizationsDeleteRoleMappingRequest); ok {
+		r0 = returnFunc(ctx, organizationId)
+	} else {
+		r0 = ret.Get(0).(ApiOrganizationsDeleteRoleMappingRequest)
+	}
+	return r0
+}
+
+// MockOrganizationsAPI_OrganizationsDeleteRoleMapping_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'OrganizationsDeleteRoleMapping'
+type MockOrganizationsAPI_OrganizationsDeleteRoleMapping_Call struct {
+	*mock.Call
+}
+
+// OrganizationsDeleteRoleMapping is a helper method to define mock.On call
+//   - ctx context.Context
+//   - organizationId string
+func (_e *MockOrganizationsAPI_Expecter) OrganizationsDeleteRoleMapping(ctx any, organizationId any) *MockOrganizationsAPI_OrganizationsDeleteRoleMapping_Call {
+	return &MockOrganizationsAPI_OrganizationsDeleteRoleMapping_Call{Call: _e.mock.On("OrganizationsDeleteRoleMapping", ctx, organizationId)}
+}
+
+func (_c *MockOrganizationsAPI_OrganizationsDeleteRoleMapping_Call) Run(run func(ctx context.Context, organizationId string)) *MockOrganizationsAPI_OrganizationsDeleteRoleMapping_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockOrganizationsAPI_OrganizationsDeleteRoleMapping_Call) Return(apiOrganizationsDeleteRoleMappingRequest ApiOrganizationsDeleteRoleMappingRequest) *MockOrganizationsAPI_OrganizationsDeleteRoleMapping_Call {
+	_c.Call.Return(apiOrganizationsDeleteRoleMappingRequest)
+	return _c
+}
+
+func (_c *MockOrganizationsAPI_OrganizationsDeleteRoleMapping_Call) RunAndReturn(run func(ctx context.Context, organizationId string) ApiOrganizationsDeleteRoleMappingRequest) *MockOrganizationsAPI_OrganizationsDeleteRoleMapping_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// OrganizationsDeleteRoleMappingExecute provides a mock function for the type MockOrganizationsAPI
+func (_mock *MockOrganizationsAPI) OrganizationsDeleteRoleMappingExecute(r ApiOrganizationsDeleteRoleMappingRequest) (*http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for OrganizationsDeleteRoleMappingExecute")
+	}
+
+	var r0 *http.Response
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(ApiOrganizationsDeleteRoleMappingRequest) (*http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiOrganizationsDeleteRoleMappingRequest) *http.Response); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiOrganizationsDeleteRoleMappingRequest) error); ok {
+		r1 = returnFunc(r)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockOrganizationsAPI_OrganizationsDeleteRoleMappingExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'OrganizationsDeleteRoleMappingExecute'
+type MockOrganizationsAPI_OrganizationsDeleteRoleMappingExecute_Call struct {
+	*mock.Call
+}
+
+// OrganizationsDeleteRoleMappingExecute is a helper method to define mock.On call
+//   - r ApiOrganizationsDeleteRoleMappingRequest
+func (_e *MockOrganizationsAPI_Expecter) OrganizationsDeleteRoleMappingExecute(r any) *MockOrganizationsAPI_OrganizationsDeleteRoleMappingExecute_Call {
+	return &MockOrganizationsAPI_OrganizationsDeleteRoleMappingExecute_Call{Call: _e.mock.On("OrganizationsDeleteRoleMappingExecute", r)}
+}
+
+func (_c *MockOrganizationsAPI_OrganizationsDeleteRoleMappingExecute_Call) Run(run func(r ApiOrganizationsDeleteRoleMappingRequest)) *MockOrganizationsAPI_OrganizationsDeleteRoleMappingExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiOrganizationsDeleteRoleMappingRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiOrganizationsDeleteRoleMappingRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockOrganizationsAPI_OrganizationsDeleteRoleMappingExecute_Call) Return(response *http.Response, err error) *MockOrganizationsAPI_OrganizationsDeleteRoleMappingExecute_Call {
+	_c.Call.Return(response, err)
+	return _c
+}
+
+func (_c *MockOrganizationsAPI_OrganizationsDeleteRoleMappingExecute_Call) RunAndReturn(run func(r ApiOrganizationsDeleteRoleMappingRequest) (*http.Response, error)) *MockOrganizationsAPI_OrganizationsDeleteRoleMappingExecute_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -3514,36 +6553,36 @@ func (_c *MockOrganizationsAPI_OrganizationsListOrgMembersExecute_Call) RunAndRe
 	return _c
 }
 
-// OrganizationsListOrgTeams provides a mock function for the type MockOrganizationsAPI
-func (_mock *MockOrganizationsAPI) OrganizationsListOrgTeams(ctx context.Context, organizationId string) ApiOrganizationsListOrgTeamsRequest {
+// OrganizationsListOrgResourceGroups provides a mock function for the type MockOrganizationsAPI
+func (_mock *MockOrganizationsAPI) OrganizationsListOrgResourceGroups(ctx context.Context, organizationId string) ApiOrganizationsListOrgResourceGroupsRequest {
 	ret := _mock.Called(ctx, organizationId)
 
 	if len(ret) == 0 {
-		panic("no return value specified for OrganizationsListOrgTeams")
+		panic("no return value specified for OrganizationsListOrgResourceGroups")
 	}
 
-	var r0 ApiOrganizationsListOrgTeamsRequest
-	if returnFunc, ok := ret.Get(0).(func(context.Context, string) ApiOrganizationsListOrgTeamsRequest); ok {
+	var r0 ApiOrganizationsListOrgResourceGroupsRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string) ApiOrganizationsListOrgResourceGroupsRequest); ok {
 		r0 = returnFunc(ctx, organizationId)
 	} else {
-		r0 = ret.Get(0).(ApiOrganizationsListOrgTeamsRequest)
+		r0 = ret.Get(0).(ApiOrganizationsListOrgResourceGroupsRequest)
 	}
 	return r0
 }
 
-// MockOrganizationsAPI_OrganizationsListOrgTeams_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'OrganizationsListOrgTeams'
-type MockOrganizationsAPI_OrganizationsListOrgTeams_Call struct {
+// MockOrganizationsAPI_OrganizationsListOrgResourceGroups_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'OrganizationsListOrgResourceGroups'
+type MockOrganizationsAPI_OrganizationsListOrgResourceGroups_Call struct {
 	*mock.Call
 }
 
-// OrganizationsListOrgTeams is a helper method to define mock.On call
+// OrganizationsListOrgResourceGroups is a helper method to define mock.On call
 //   - ctx context.Context
 //   - organizationId string
-func (_e *MockOrganizationsAPI_Expecter) OrganizationsListOrgTeams(ctx any, organizationId any) *MockOrganizationsAPI_OrganizationsListOrgTeams_Call {
-	return &MockOrganizationsAPI_OrganizationsListOrgTeams_Call{Call: _e.mock.On("OrganizationsListOrgTeams", ctx, organizationId)}
+func (_e *MockOrganizationsAPI_Expecter) OrganizationsListOrgResourceGroups(ctx any, organizationId any) *MockOrganizationsAPI_OrganizationsListOrgResourceGroups_Call {
+	return &MockOrganizationsAPI_OrganizationsListOrgResourceGroups_Call{Call: _e.mock.On("OrganizationsListOrgResourceGroups", ctx, organizationId)}
 }
 
-func (_c *MockOrganizationsAPI_OrganizationsListOrgTeams_Call) Run(run func(ctx context.Context, organizationId string)) *MockOrganizationsAPI_OrganizationsListOrgTeams_Call {
+func (_c *MockOrganizationsAPI_OrganizationsListOrgResourceGroups_Call) Run(run func(ctx context.Context, organizationId string)) *MockOrganizationsAPI_OrganizationsListOrgResourceGroups_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -3561,45 +6600,45 @@ func (_c *MockOrganizationsAPI_OrganizationsListOrgTeams_Call) Run(run func(ctx 
 	return _c
 }
 
-func (_c *MockOrganizationsAPI_OrganizationsListOrgTeams_Call) Return(apiOrganizationsListOrgTeamsRequest ApiOrganizationsListOrgTeamsRequest) *MockOrganizationsAPI_OrganizationsListOrgTeams_Call {
-	_c.Call.Return(apiOrganizationsListOrgTeamsRequest)
+func (_c *MockOrganizationsAPI_OrganizationsListOrgResourceGroups_Call) Return(apiOrganizationsListOrgResourceGroupsRequest ApiOrganizationsListOrgResourceGroupsRequest) *MockOrganizationsAPI_OrganizationsListOrgResourceGroups_Call {
+	_c.Call.Return(apiOrganizationsListOrgResourceGroupsRequest)
 	return _c
 }
 
-func (_c *MockOrganizationsAPI_OrganizationsListOrgTeams_Call) RunAndReturn(run func(ctx context.Context, organizationId string) ApiOrganizationsListOrgTeamsRequest) *MockOrganizationsAPI_OrganizationsListOrgTeams_Call {
+func (_c *MockOrganizationsAPI_OrganizationsListOrgResourceGroups_Call) RunAndReturn(run func(ctx context.Context, organizationId string) ApiOrganizationsListOrgResourceGroupsRequest) *MockOrganizationsAPI_OrganizationsListOrgResourceGroups_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
-// OrganizationsListOrgTeamsExecute provides a mock function for the type MockOrganizationsAPI
-func (_mock *MockOrganizationsAPI) OrganizationsListOrgTeamsExecute(r ApiOrganizationsListOrgTeamsRequest) ([]OrganizationsListOrgTeams200ResponseInner, *http.Response, error) {
+// OrganizationsListOrgResourceGroupsExecute provides a mock function for the type MockOrganizationsAPI
+func (_mock *MockOrganizationsAPI) OrganizationsListOrgResourceGroupsExecute(r ApiOrganizationsListOrgResourceGroupsRequest) ([]OrganizationsListOrgResourceGroups200ResponseInner, *http.Response, error) {
 	ret := _mock.Called(r)
 
 	if len(ret) == 0 {
-		panic("no return value specified for OrganizationsListOrgTeamsExecute")
+		panic("no return value specified for OrganizationsListOrgResourceGroupsExecute")
 	}
 
-	var r0 []OrganizationsListOrgTeams200ResponseInner
+	var r0 []OrganizationsListOrgResourceGroups200ResponseInner
 	var r1 *http.Response
 	var r2 error
-	if returnFunc, ok := ret.Get(0).(func(ApiOrganizationsListOrgTeamsRequest) ([]OrganizationsListOrgTeams200ResponseInner, *http.Response, error)); ok {
+	if returnFunc, ok := ret.Get(0).(func(ApiOrganizationsListOrgResourceGroupsRequest) ([]OrganizationsListOrgResourceGroups200ResponseInner, *http.Response, error)); ok {
 		return returnFunc(r)
 	}
-	if returnFunc, ok := ret.Get(0).(func(ApiOrganizationsListOrgTeamsRequest) []OrganizationsListOrgTeams200ResponseInner); ok {
+	if returnFunc, ok := ret.Get(0).(func(ApiOrganizationsListOrgResourceGroupsRequest) []OrganizationsListOrgResourceGroups200ResponseInner); ok {
 		r0 = returnFunc(r)
 	} else {
 		if ret.Get(0) != nil {
-			r0 = ret.Get(0).([]OrganizationsListOrgTeams200ResponseInner)
+			r0 = ret.Get(0).([]OrganizationsListOrgResourceGroups200ResponseInner)
 		}
 	}
-	if returnFunc, ok := ret.Get(1).(func(ApiOrganizationsListOrgTeamsRequest) *http.Response); ok {
+	if returnFunc, ok := ret.Get(1).(func(ApiOrganizationsListOrgResourceGroupsRequest) *http.Response); ok {
 		r1 = returnFunc(r)
 	} else {
 		if ret.Get(1) != nil {
 			r1 = ret.Get(1).(*http.Response)
 		}
 	}
-	if returnFunc, ok := ret.Get(2).(func(ApiOrganizationsListOrgTeamsRequest) error); ok {
+	if returnFunc, ok := ret.Get(2).(func(ApiOrganizationsListOrgResourceGroupsRequest) error); ok {
 		r2 = returnFunc(r)
 	} else {
 		r2 = ret.Error(2)
@@ -3607,22 +6646,22 @@ func (_mock *MockOrganizationsAPI) OrganizationsListOrgTeamsExecute(r ApiOrganiz
 	return r0, r1, r2
 }
 
-// MockOrganizationsAPI_OrganizationsListOrgTeamsExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'OrganizationsListOrgTeamsExecute'
-type MockOrganizationsAPI_OrganizationsListOrgTeamsExecute_Call struct {
+// MockOrganizationsAPI_OrganizationsListOrgResourceGroupsExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'OrganizationsListOrgResourceGroupsExecute'
+type MockOrganizationsAPI_OrganizationsListOrgResourceGroupsExecute_Call struct {
 	*mock.Call
 }
 
-// OrganizationsListOrgTeamsExecute is a helper method to define mock.On call
-//   - r ApiOrganizationsListOrgTeamsRequest
-func (_e *MockOrganizationsAPI_Expecter) OrganizationsListOrgTeamsExecute(r any) *MockOrganizationsAPI_OrganizationsListOrgTeamsExecute_Call {
-	return &MockOrganizationsAPI_OrganizationsListOrgTeamsExecute_Call{Call: _e.mock.On("OrganizationsListOrgTeamsExecute", r)}
+// OrganizationsListOrgResourceGroupsExecute is a helper method to define mock.On call
+//   - r ApiOrganizationsListOrgResourceGroupsRequest
+func (_e *MockOrganizationsAPI_Expecter) OrganizationsListOrgResourceGroupsExecute(r any) *MockOrganizationsAPI_OrganizationsListOrgResourceGroupsExecute_Call {
+	return &MockOrganizationsAPI_OrganizationsListOrgResourceGroupsExecute_Call{Call: _e.mock.On("OrganizationsListOrgResourceGroupsExecute", r)}
 }
 
-func (_c *MockOrganizationsAPI_OrganizationsListOrgTeamsExecute_Call) Run(run func(r ApiOrganizationsListOrgTeamsRequest)) *MockOrganizationsAPI_OrganizationsListOrgTeamsExecute_Call {
+func (_c *MockOrganizationsAPI_OrganizationsListOrgResourceGroupsExecute_Call) Run(run func(r ApiOrganizationsListOrgResourceGroupsRequest)) *MockOrganizationsAPI_OrganizationsListOrgResourceGroupsExecute_Call {
 	_c.Call.Run(func(args mock.Arguments) {
-		var arg0 ApiOrganizationsListOrgTeamsRequest
+		var arg0 ApiOrganizationsListOrgResourceGroupsRequest
 		if args[0] != nil {
-			arg0 = args[0].(ApiOrganizationsListOrgTeamsRequest)
+			arg0 = args[0].(ApiOrganizationsListOrgResourceGroupsRequest)
 		}
 		run(
 			arg0,
@@ -3631,12 +6670,12 @@ func (_c *MockOrganizationsAPI_OrganizationsListOrgTeamsExecute_Call) Run(run fu
 	return _c
 }
 
-func (_c *MockOrganizationsAPI_OrganizationsListOrgTeamsExecute_Call) Return(organizationsListOrgTeams200ResponseInners []OrganizationsListOrgTeams200ResponseInner, response *http.Response, err error) *MockOrganizationsAPI_OrganizationsListOrgTeamsExecute_Call {
-	_c.Call.Return(organizationsListOrgTeams200ResponseInners, response, err)
+func (_c *MockOrganizationsAPI_OrganizationsListOrgResourceGroupsExecute_Call) Return(organizationsListOrgResourceGroups200ResponseInners []OrganizationsListOrgResourceGroups200ResponseInner, response *http.Response, err error) *MockOrganizationsAPI_OrganizationsListOrgResourceGroupsExecute_Call {
+	_c.Call.Return(organizationsListOrgResourceGroups200ResponseInners, response, err)
 	return _c
 }
 
-func (_c *MockOrganizationsAPI_OrganizationsListOrgTeamsExecute_Call) RunAndReturn(run func(r ApiOrganizationsListOrgTeamsRequest) ([]OrganizationsListOrgTeams200ResponseInner, *http.Response, error)) *MockOrganizationsAPI_OrganizationsListOrgTeamsExecute_Call {
+func (_c *MockOrganizationsAPI_OrganizationsListOrgResourceGroupsExecute_Call) RunAndReturn(run func(r ApiOrganizationsListOrgResourceGroupsRequest) ([]OrganizationsListOrgResourceGroups200ResponseInner, *http.Response, error)) *MockOrganizationsAPI_OrganizationsListOrgResourceGroupsExecute_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -3762,6 +6801,260 @@ func (_c *MockOrganizationsAPI_OrganizationsListOrganizationsExecute_Call) RunAn
 	return _c
 }
 
+// OrganizationsListRoleMappings provides a mock function for the type MockOrganizationsAPI
+func (_mock *MockOrganizationsAPI) OrganizationsListRoleMappings(ctx context.Context, organizationId string) ApiOrganizationsListRoleMappingsRequest {
+	ret := _mock.Called(ctx, organizationId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for OrganizationsListRoleMappings")
+	}
+
+	var r0 ApiOrganizationsListRoleMappingsRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string) ApiOrganizationsListRoleMappingsRequest); ok {
+		r0 = returnFunc(ctx, organizationId)
+	} else {
+		r0 = ret.Get(0).(ApiOrganizationsListRoleMappingsRequest)
+	}
+	return r0
+}
+
+// MockOrganizationsAPI_OrganizationsListRoleMappings_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'OrganizationsListRoleMappings'
+type MockOrganizationsAPI_OrganizationsListRoleMappings_Call struct {
+	*mock.Call
+}
+
+// OrganizationsListRoleMappings is a helper method to define mock.On call
+//   - ctx context.Context
+//   - organizationId string
+func (_e *MockOrganizationsAPI_Expecter) OrganizationsListRoleMappings(ctx any, organizationId any) *MockOrganizationsAPI_OrganizationsListRoleMappings_Call {
+	return &MockOrganizationsAPI_OrganizationsListRoleMappings_Call{Call: _e.mock.On("OrganizationsListRoleMappings", ctx, organizationId)}
+}
+
+func (_c *MockOrganizationsAPI_OrganizationsListRoleMappings_Call) Run(run func(ctx context.Context, organizationId string)) *MockOrganizationsAPI_OrganizationsListRoleMappings_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockOrganizationsAPI_OrganizationsListRoleMappings_Call) Return(apiOrganizationsListRoleMappingsRequest ApiOrganizationsListRoleMappingsRequest) *MockOrganizationsAPI_OrganizationsListRoleMappings_Call {
+	_c.Call.Return(apiOrganizationsListRoleMappingsRequest)
+	return _c
+}
+
+func (_c *MockOrganizationsAPI_OrganizationsListRoleMappings_Call) RunAndReturn(run func(ctx context.Context, organizationId string) ApiOrganizationsListRoleMappingsRequest) *MockOrganizationsAPI_OrganizationsListRoleMappings_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// OrganizationsListRoleMappingsExecute provides a mock function for the type MockOrganizationsAPI
+func (_mock *MockOrganizationsAPI) OrganizationsListRoleMappingsExecute(r ApiOrganizationsListRoleMappingsRequest) ([]OrganizationsListRoleMappings200ResponseInner, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for OrganizationsListRoleMappingsExecute")
+	}
+
+	var r0 []OrganizationsListRoleMappings200ResponseInner
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiOrganizationsListRoleMappingsRequest) ([]OrganizationsListRoleMappings200ResponseInner, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiOrganizationsListRoleMappingsRequest) []OrganizationsListRoleMappings200ResponseInner); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]OrganizationsListRoleMappings200ResponseInner)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiOrganizationsListRoleMappingsRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiOrganizationsListRoleMappingsRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockOrganizationsAPI_OrganizationsListRoleMappingsExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'OrganizationsListRoleMappingsExecute'
+type MockOrganizationsAPI_OrganizationsListRoleMappingsExecute_Call struct {
+	*mock.Call
+}
+
+// OrganizationsListRoleMappingsExecute is a helper method to define mock.On call
+//   - r ApiOrganizationsListRoleMappingsRequest
+func (_e *MockOrganizationsAPI_Expecter) OrganizationsListRoleMappingsExecute(r any) *MockOrganizationsAPI_OrganizationsListRoleMappingsExecute_Call {
+	return &MockOrganizationsAPI_OrganizationsListRoleMappingsExecute_Call{Call: _e.mock.On("OrganizationsListRoleMappingsExecute", r)}
+}
+
+func (_c *MockOrganizationsAPI_OrganizationsListRoleMappingsExecute_Call) Run(run func(r ApiOrganizationsListRoleMappingsRequest)) *MockOrganizationsAPI_OrganizationsListRoleMappingsExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiOrganizationsListRoleMappingsRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiOrganizationsListRoleMappingsRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockOrganizationsAPI_OrganizationsListRoleMappingsExecute_Call) Return(organizationsListRoleMappings200ResponseInners []OrganizationsListRoleMappings200ResponseInner, response *http.Response, err error) *MockOrganizationsAPI_OrganizationsListRoleMappingsExecute_Call {
+	_c.Call.Return(organizationsListRoleMappings200ResponseInners, response, err)
+	return _c
+}
+
+func (_c *MockOrganizationsAPI_OrganizationsListRoleMappingsExecute_Call) RunAndReturn(run func(r ApiOrganizationsListRoleMappingsRequest) ([]OrganizationsListRoleMappings200ResponseInner, *http.Response, error)) *MockOrganizationsAPI_OrganizationsListRoleMappingsExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// OrganizationsOrganizationIdTeamsGet provides a mock function for the type MockOrganizationsAPI
+func (_mock *MockOrganizationsAPI) OrganizationsOrganizationIdTeamsGet(ctx context.Context, organizationId string) ApiOrganizationsOrganizationIdTeamsGetRequest {
+	ret := _mock.Called(ctx, organizationId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for OrganizationsOrganizationIdTeamsGet")
+	}
+
+	var r0 ApiOrganizationsOrganizationIdTeamsGetRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string) ApiOrganizationsOrganizationIdTeamsGetRequest); ok {
+		r0 = returnFunc(ctx, organizationId)
+	} else {
+		r0 = ret.Get(0).(ApiOrganizationsOrganizationIdTeamsGetRequest)
+	}
+	return r0
+}
+
+// MockOrganizationsAPI_OrganizationsOrganizationIdTeamsGet_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'OrganizationsOrganizationIdTeamsGet'
+type MockOrganizationsAPI_OrganizationsOrganizationIdTeamsGet_Call struct {
+	*mock.Call
+}
+
+// OrganizationsOrganizationIdTeamsGet is a helper method to define mock.On call
+//   - ctx context.Context
+//   - organizationId string
+func (_e *MockOrganizationsAPI_Expecter) OrganizationsOrganizationIdTeamsGet(ctx any, organizationId any) *MockOrganizationsAPI_OrganizationsOrganizationIdTeamsGet_Call {
+	return &MockOrganizationsAPI_OrganizationsOrganizationIdTeamsGet_Call{Call: _e.mock.On("OrganizationsOrganizationIdTeamsGet", ctx, organizationId)}
+}
+
+func (_c *MockOrganizationsAPI_OrganizationsOrganizationIdTeamsGet_Call) Run(run func(ctx context.Context, organizationId string)) *MockOrganizationsAPI_OrganizationsOrganizationIdTeamsGet_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockOrganizationsAPI_OrganizationsOrganizationIdTeamsGet_Call) Return(apiOrganizationsOrganizationIdTeamsGetRequest ApiOrganizationsOrganizationIdTeamsGetRequest) *MockOrganizationsAPI_OrganizationsOrganizationIdTeamsGet_Call {
+	_c.Call.Return(apiOrganizationsOrganizationIdTeamsGetRequest)
+	return _c
+}
+
+func (_c *MockOrganizationsAPI_OrganizationsOrganizationIdTeamsGet_Call) RunAndReturn(run func(ctx context.Context, organizationId string) ApiOrganizationsOrganizationIdTeamsGetRequest) *MockOrganizationsAPI_OrganizationsOrganizationIdTeamsGet_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// OrganizationsOrganizationIdTeamsGetExecute provides a mock function for the type MockOrganizationsAPI
+func (_mock *MockOrganizationsAPI) OrganizationsOrganizationIdTeamsGetExecute(r ApiOrganizationsOrganizationIdTeamsGetRequest) ([]OrganizationsListOrgResourceGroups200ResponseInner, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for OrganizationsOrganizationIdTeamsGetExecute")
+	}
+
+	var r0 []OrganizationsListOrgResourceGroups200ResponseInner
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiOrganizationsOrganizationIdTeamsGetRequest) ([]OrganizationsListOrgResourceGroups200ResponseInner, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiOrganizationsOrganizationIdTeamsGetRequest) []OrganizationsListOrgResourceGroups200ResponseInner); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]OrganizationsListOrgResourceGroups200ResponseInner)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiOrganizationsOrganizationIdTeamsGetRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiOrganizationsOrganizationIdTeamsGetRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockOrganizationsAPI_OrganizationsOrganizationIdTeamsGetExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'OrganizationsOrganizationIdTeamsGetExecute'
+type MockOrganizationsAPI_OrganizationsOrganizationIdTeamsGetExecute_Call struct {
+	*mock.Call
+}
+
+// OrganizationsOrganizationIdTeamsGetExecute is a helper method to define mock.On call
+//   - r ApiOrganizationsOrganizationIdTeamsGetRequest
+func (_e *MockOrganizationsAPI_Expecter) OrganizationsOrganizationIdTeamsGetExecute(r any) *MockOrganizationsAPI_OrganizationsOrganizationIdTeamsGetExecute_Call {
+	return &MockOrganizationsAPI_OrganizationsOrganizationIdTeamsGetExecute_Call{Call: _e.mock.On("OrganizationsOrganizationIdTeamsGetExecute", r)}
+}
+
+func (_c *MockOrganizationsAPI_OrganizationsOrganizationIdTeamsGetExecute_Call) Run(run func(r ApiOrganizationsOrganizationIdTeamsGetRequest)) *MockOrganizationsAPI_OrganizationsOrganizationIdTeamsGetExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiOrganizationsOrganizationIdTeamsGetRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiOrganizationsOrganizationIdTeamsGetRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockOrganizationsAPI_OrganizationsOrganizationIdTeamsGetExecute_Call) Return(organizationsListOrgResourceGroups200ResponseInners []OrganizationsListOrgResourceGroups200ResponseInner, response *http.Response, err error) *MockOrganizationsAPI_OrganizationsOrganizationIdTeamsGetExecute_Call {
+	_c.Call.Return(organizationsListOrgResourceGroups200ResponseInners, response, err)
+	return _c
+}
+
+func (_c *MockOrganizationsAPI_OrganizationsOrganizationIdTeamsGetExecute_Call) RunAndReturn(run func(r ApiOrganizationsOrganizationIdTeamsGetRequest) ([]OrganizationsListOrgResourceGroups200ResponseInner, *http.Response, error)) *MockOrganizationsAPI_OrganizationsOrganizationIdTeamsGetExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // OrganizationsRemoveOrgMember provides a mock function for the type MockOrganizationsAPI
 func (_mock *MockOrganizationsAPI) OrganizationsRemoveOrgMember(ctx context.Context, organizationId string, userId int) ApiOrganizationsRemoveOrgMemberRequest {
 	ret := _mock.Called(ctx, organizationId, userId)
@@ -3883,6 +7176,1136 @@ func (_c *MockOrganizationsAPI_OrganizationsRemoveOrgMemberExecute_Call) Return(
 }
 
 func (_c *MockOrganizationsAPI_OrganizationsRemoveOrgMemberExecute_Call) RunAndReturn(run func(r ApiOrganizationsRemoveOrgMemberRequest) (*http.Response, error)) *MockOrganizationsAPI_OrganizationsRemoveOrgMemberExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// NewMockResourceGroupsAPI creates a new instance of MockResourceGroupsAPI. It also registers a testing interface on the mock and a cleanup function to assert the mocks expectations.
+// The first argument is typically a *testing.T value.
+func NewMockResourceGroupsAPI(t interface {
+	mock.TestingT
+	Cleanup(func())
+}) *MockResourceGroupsAPI {
+	mock := &MockResourceGroupsAPI{}
+	mock.Mock.Test(t)
+
+	t.Cleanup(func() { mock.AssertExpectations(t) })
+
+	return mock
+}
+
+// MockResourceGroupsAPI is an autogenerated mock type for the ResourceGroupsAPI type
+type MockResourceGroupsAPI struct {
+	mock.Mock
+}
+
+type MockResourceGroupsAPI_Expecter struct {
+	mock *mock.Mock
+}
+
+func (_m *MockResourceGroupsAPI) EXPECT() *MockResourceGroupsAPI_Expecter {
+	return &MockResourceGroupsAPI_Expecter{mock: &_m.Mock}
+}
+
+// ResourceGroupsChangeRole provides a mock function for the type MockResourceGroupsAPI
+func (_mock *MockResourceGroupsAPI) ResourceGroupsChangeRole(ctx context.Context, resourceGroupId int, userId int) ApiResourceGroupsChangeRoleRequest {
+	ret := _mock.Called(ctx, resourceGroupId, userId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ResourceGroupsChangeRole")
+	}
+
+	var r0 ApiResourceGroupsChangeRoleRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int, int) ApiResourceGroupsChangeRoleRequest); ok {
+		r0 = returnFunc(ctx, resourceGroupId, userId)
+	} else {
+		r0 = ret.Get(0).(ApiResourceGroupsChangeRoleRequest)
+	}
+	return r0
+}
+
+// MockResourceGroupsAPI_ResourceGroupsChangeRole_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ResourceGroupsChangeRole'
+type MockResourceGroupsAPI_ResourceGroupsChangeRole_Call struct {
+	*mock.Call
+}
+
+// ResourceGroupsChangeRole is a helper method to define mock.On call
+//   - ctx context.Context
+//   - resourceGroupId int
+//   - userId int
+func (_e *MockResourceGroupsAPI_Expecter) ResourceGroupsChangeRole(ctx any, resourceGroupId any, userId any) *MockResourceGroupsAPI_ResourceGroupsChangeRole_Call {
+	return &MockResourceGroupsAPI_ResourceGroupsChangeRole_Call{Call: _e.mock.On("ResourceGroupsChangeRole", ctx, resourceGroupId, userId)}
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsChangeRole_Call) Run(run func(ctx context.Context, resourceGroupId int, userId int)) *MockResourceGroupsAPI_ResourceGroupsChangeRole_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		var arg2 int
+		if args[2] != nil {
+			arg2 = args[2].(int)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+		)
+	})
+	return _c
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsChangeRole_Call) Return(apiResourceGroupsChangeRoleRequest ApiResourceGroupsChangeRoleRequest) *MockResourceGroupsAPI_ResourceGroupsChangeRole_Call {
+	_c.Call.Return(apiResourceGroupsChangeRoleRequest)
+	return _c
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsChangeRole_Call) RunAndReturn(run func(ctx context.Context, resourceGroupId int, userId int) ApiResourceGroupsChangeRoleRequest) *MockResourceGroupsAPI_ResourceGroupsChangeRole_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ResourceGroupsChangeRoleExecute provides a mock function for the type MockResourceGroupsAPI
+func (_mock *MockResourceGroupsAPI) ResourceGroupsChangeRoleExecute(r ApiResourceGroupsChangeRoleRequest) (*http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ResourceGroupsChangeRoleExecute")
+	}
+
+	var r0 *http.Response
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(ApiResourceGroupsChangeRoleRequest) (*http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiResourceGroupsChangeRoleRequest) *http.Response); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiResourceGroupsChangeRoleRequest) error); ok {
+		r1 = returnFunc(r)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockResourceGroupsAPI_ResourceGroupsChangeRoleExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ResourceGroupsChangeRoleExecute'
+type MockResourceGroupsAPI_ResourceGroupsChangeRoleExecute_Call struct {
+	*mock.Call
+}
+
+// ResourceGroupsChangeRoleExecute is a helper method to define mock.On call
+//   - r ApiResourceGroupsChangeRoleRequest
+func (_e *MockResourceGroupsAPI_Expecter) ResourceGroupsChangeRoleExecute(r any) *MockResourceGroupsAPI_ResourceGroupsChangeRoleExecute_Call {
+	return &MockResourceGroupsAPI_ResourceGroupsChangeRoleExecute_Call{Call: _e.mock.On("ResourceGroupsChangeRoleExecute", r)}
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsChangeRoleExecute_Call) Run(run func(r ApiResourceGroupsChangeRoleRequest)) *MockResourceGroupsAPI_ResourceGroupsChangeRoleExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiResourceGroupsChangeRoleRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiResourceGroupsChangeRoleRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsChangeRoleExecute_Call) Return(response *http.Response, err error) *MockResourceGroupsAPI_ResourceGroupsChangeRoleExecute_Call {
+	_c.Call.Return(response, err)
+	return _c
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsChangeRoleExecute_Call) RunAndReturn(run func(r ApiResourceGroupsChangeRoleRequest) (*http.Response, error)) *MockResourceGroupsAPI_ResourceGroupsChangeRoleExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ResourceGroupsCreateResourceGroup provides a mock function for the type MockResourceGroupsAPI
+func (_mock *MockResourceGroupsAPI) ResourceGroupsCreateResourceGroup(ctx context.Context) ApiResourceGroupsCreateResourceGroupRequest {
+	ret := _mock.Called(ctx)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ResourceGroupsCreateResourceGroup")
+	}
+
+	var r0 ApiResourceGroupsCreateResourceGroupRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context) ApiResourceGroupsCreateResourceGroupRequest); ok {
+		r0 = returnFunc(ctx)
+	} else {
+		r0 = ret.Get(0).(ApiResourceGroupsCreateResourceGroupRequest)
+	}
+	return r0
+}
+
+// MockResourceGroupsAPI_ResourceGroupsCreateResourceGroup_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ResourceGroupsCreateResourceGroup'
+type MockResourceGroupsAPI_ResourceGroupsCreateResourceGroup_Call struct {
+	*mock.Call
+}
+
+// ResourceGroupsCreateResourceGroup is a helper method to define mock.On call
+//   - ctx context.Context
+func (_e *MockResourceGroupsAPI_Expecter) ResourceGroupsCreateResourceGroup(ctx any) *MockResourceGroupsAPI_ResourceGroupsCreateResourceGroup_Call {
+	return &MockResourceGroupsAPI_ResourceGroupsCreateResourceGroup_Call{Call: _e.mock.On("ResourceGroupsCreateResourceGroup", ctx)}
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsCreateResourceGroup_Call) Run(run func(ctx context.Context)) *MockResourceGroupsAPI_ResourceGroupsCreateResourceGroup_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsCreateResourceGroup_Call) Return(apiResourceGroupsCreateResourceGroupRequest ApiResourceGroupsCreateResourceGroupRequest) *MockResourceGroupsAPI_ResourceGroupsCreateResourceGroup_Call {
+	_c.Call.Return(apiResourceGroupsCreateResourceGroupRequest)
+	return _c
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsCreateResourceGroup_Call) RunAndReturn(run func(ctx context.Context) ApiResourceGroupsCreateResourceGroupRequest) *MockResourceGroupsAPI_ResourceGroupsCreateResourceGroup_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ResourceGroupsCreateResourceGroupExecute provides a mock function for the type MockResourceGroupsAPI
+func (_mock *MockResourceGroupsAPI) ResourceGroupsCreateResourceGroupExecute(r ApiResourceGroupsCreateResourceGroupRequest) (*ResourceGroupsGetResourceGroup200Response, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ResourceGroupsCreateResourceGroupExecute")
+	}
+
+	var r0 *ResourceGroupsGetResourceGroup200Response
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiResourceGroupsCreateResourceGroupRequest) (*ResourceGroupsGetResourceGroup200Response, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiResourceGroupsCreateResourceGroupRequest) *ResourceGroupsGetResourceGroup200Response); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*ResourceGroupsGetResourceGroup200Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiResourceGroupsCreateResourceGroupRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiResourceGroupsCreateResourceGroupRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockResourceGroupsAPI_ResourceGroupsCreateResourceGroupExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ResourceGroupsCreateResourceGroupExecute'
+type MockResourceGroupsAPI_ResourceGroupsCreateResourceGroupExecute_Call struct {
+	*mock.Call
+}
+
+// ResourceGroupsCreateResourceGroupExecute is a helper method to define mock.On call
+//   - r ApiResourceGroupsCreateResourceGroupRequest
+func (_e *MockResourceGroupsAPI_Expecter) ResourceGroupsCreateResourceGroupExecute(r any) *MockResourceGroupsAPI_ResourceGroupsCreateResourceGroupExecute_Call {
+	return &MockResourceGroupsAPI_ResourceGroupsCreateResourceGroupExecute_Call{Call: _e.mock.On("ResourceGroupsCreateResourceGroupExecute", r)}
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsCreateResourceGroupExecute_Call) Run(run func(r ApiResourceGroupsCreateResourceGroupRequest)) *MockResourceGroupsAPI_ResourceGroupsCreateResourceGroupExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiResourceGroupsCreateResourceGroupRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiResourceGroupsCreateResourceGroupRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsCreateResourceGroupExecute_Call) Return(resourceGroupsGetResourceGroup200Response *ResourceGroupsGetResourceGroup200Response, response *http.Response, err error) *MockResourceGroupsAPI_ResourceGroupsCreateResourceGroupExecute_Call {
+	_c.Call.Return(resourceGroupsGetResourceGroup200Response, response, err)
+	return _c
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsCreateResourceGroupExecute_Call) RunAndReturn(run func(r ApiResourceGroupsCreateResourceGroupRequest) (*ResourceGroupsGetResourceGroup200Response, *http.Response, error)) *MockResourceGroupsAPI_ResourceGroupsCreateResourceGroupExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ResourceGroupsDeleteResourceGroup provides a mock function for the type MockResourceGroupsAPI
+func (_mock *MockResourceGroupsAPI) ResourceGroupsDeleteResourceGroup(ctx context.Context, resourceGroupId int) ApiResourceGroupsDeleteResourceGroupRequest {
+	ret := _mock.Called(ctx, resourceGroupId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ResourceGroupsDeleteResourceGroup")
+	}
+
+	var r0 ApiResourceGroupsDeleteResourceGroupRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int) ApiResourceGroupsDeleteResourceGroupRequest); ok {
+		r0 = returnFunc(ctx, resourceGroupId)
+	} else {
+		r0 = ret.Get(0).(ApiResourceGroupsDeleteResourceGroupRequest)
+	}
+	return r0
+}
+
+// MockResourceGroupsAPI_ResourceGroupsDeleteResourceGroup_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ResourceGroupsDeleteResourceGroup'
+type MockResourceGroupsAPI_ResourceGroupsDeleteResourceGroup_Call struct {
+	*mock.Call
+}
+
+// ResourceGroupsDeleteResourceGroup is a helper method to define mock.On call
+//   - ctx context.Context
+//   - resourceGroupId int
+func (_e *MockResourceGroupsAPI_Expecter) ResourceGroupsDeleteResourceGroup(ctx any, resourceGroupId any) *MockResourceGroupsAPI_ResourceGroupsDeleteResourceGroup_Call {
+	return &MockResourceGroupsAPI_ResourceGroupsDeleteResourceGroup_Call{Call: _e.mock.On("ResourceGroupsDeleteResourceGroup", ctx, resourceGroupId)}
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsDeleteResourceGroup_Call) Run(run func(ctx context.Context, resourceGroupId int)) *MockResourceGroupsAPI_ResourceGroupsDeleteResourceGroup_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsDeleteResourceGroup_Call) Return(apiResourceGroupsDeleteResourceGroupRequest ApiResourceGroupsDeleteResourceGroupRequest) *MockResourceGroupsAPI_ResourceGroupsDeleteResourceGroup_Call {
+	_c.Call.Return(apiResourceGroupsDeleteResourceGroupRequest)
+	return _c
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsDeleteResourceGroup_Call) RunAndReturn(run func(ctx context.Context, resourceGroupId int) ApiResourceGroupsDeleteResourceGroupRequest) *MockResourceGroupsAPI_ResourceGroupsDeleteResourceGroup_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ResourceGroupsDeleteResourceGroupExecute provides a mock function for the type MockResourceGroupsAPI
+func (_mock *MockResourceGroupsAPI) ResourceGroupsDeleteResourceGroupExecute(r ApiResourceGroupsDeleteResourceGroupRequest) (*http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ResourceGroupsDeleteResourceGroupExecute")
+	}
+
+	var r0 *http.Response
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(ApiResourceGroupsDeleteResourceGroupRequest) (*http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiResourceGroupsDeleteResourceGroupRequest) *http.Response); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiResourceGroupsDeleteResourceGroupRequest) error); ok {
+		r1 = returnFunc(r)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockResourceGroupsAPI_ResourceGroupsDeleteResourceGroupExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ResourceGroupsDeleteResourceGroupExecute'
+type MockResourceGroupsAPI_ResourceGroupsDeleteResourceGroupExecute_Call struct {
+	*mock.Call
+}
+
+// ResourceGroupsDeleteResourceGroupExecute is a helper method to define mock.On call
+//   - r ApiResourceGroupsDeleteResourceGroupRequest
+func (_e *MockResourceGroupsAPI_Expecter) ResourceGroupsDeleteResourceGroupExecute(r any) *MockResourceGroupsAPI_ResourceGroupsDeleteResourceGroupExecute_Call {
+	return &MockResourceGroupsAPI_ResourceGroupsDeleteResourceGroupExecute_Call{Call: _e.mock.On("ResourceGroupsDeleteResourceGroupExecute", r)}
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsDeleteResourceGroupExecute_Call) Run(run func(r ApiResourceGroupsDeleteResourceGroupRequest)) *MockResourceGroupsAPI_ResourceGroupsDeleteResourceGroupExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiResourceGroupsDeleteResourceGroupRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiResourceGroupsDeleteResourceGroupRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsDeleteResourceGroupExecute_Call) Return(response *http.Response, err error) *MockResourceGroupsAPI_ResourceGroupsDeleteResourceGroupExecute_Call {
+	_c.Call.Return(response, err)
+	return _c
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsDeleteResourceGroupExecute_Call) RunAndReturn(run func(r ApiResourceGroupsDeleteResourceGroupRequest) (*http.Response, error)) *MockResourceGroupsAPI_ResourceGroupsDeleteResourceGroupExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ResourceGroupsGetResourceGroup provides a mock function for the type MockResourceGroupsAPI
+func (_mock *MockResourceGroupsAPI) ResourceGroupsGetResourceGroup(ctx context.Context, resourceGroupId int) ApiResourceGroupsGetResourceGroupRequest {
+	ret := _mock.Called(ctx, resourceGroupId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ResourceGroupsGetResourceGroup")
+	}
+
+	var r0 ApiResourceGroupsGetResourceGroupRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int) ApiResourceGroupsGetResourceGroupRequest); ok {
+		r0 = returnFunc(ctx, resourceGroupId)
+	} else {
+		r0 = ret.Get(0).(ApiResourceGroupsGetResourceGroupRequest)
+	}
+	return r0
+}
+
+// MockResourceGroupsAPI_ResourceGroupsGetResourceGroup_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ResourceGroupsGetResourceGroup'
+type MockResourceGroupsAPI_ResourceGroupsGetResourceGroup_Call struct {
+	*mock.Call
+}
+
+// ResourceGroupsGetResourceGroup is a helper method to define mock.On call
+//   - ctx context.Context
+//   - resourceGroupId int
+func (_e *MockResourceGroupsAPI_Expecter) ResourceGroupsGetResourceGroup(ctx any, resourceGroupId any) *MockResourceGroupsAPI_ResourceGroupsGetResourceGroup_Call {
+	return &MockResourceGroupsAPI_ResourceGroupsGetResourceGroup_Call{Call: _e.mock.On("ResourceGroupsGetResourceGroup", ctx, resourceGroupId)}
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsGetResourceGroup_Call) Run(run func(ctx context.Context, resourceGroupId int)) *MockResourceGroupsAPI_ResourceGroupsGetResourceGroup_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsGetResourceGroup_Call) Return(apiResourceGroupsGetResourceGroupRequest ApiResourceGroupsGetResourceGroupRequest) *MockResourceGroupsAPI_ResourceGroupsGetResourceGroup_Call {
+	_c.Call.Return(apiResourceGroupsGetResourceGroupRequest)
+	return _c
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsGetResourceGroup_Call) RunAndReturn(run func(ctx context.Context, resourceGroupId int) ApiResourceGroupsGetResourceGroupRequest) *MockResourceGroupsAPI_ResourceGroupsGetResourceGroup_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ResourceGroupsGetResourceGroupExecute provides a mock function for the type MockResourceGroupsAPI
+func (_mock *MockResourceGroupsAPI) ResourceGroupsGetResourceGroupExecute(r ApiResourceGroupsGetResourceGroupRequest) (*ResourceGroupsGetResourceGroup200Response, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ResourceGroupsGetResourceGroupExecute")
+	}
+
+	var r0 *ResourceGroupsGetResourceGroup200Response
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiResourceGroupsGetResourceGroupRequest) (*ResourceGroupsGetResourceGroup200Response, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiResourceGroupsGetResourceGroupRequest) *ResourceGroupsGetResourceGroup200Response); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*ResourceGroupsGetResourceGroup200Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiResourceGroupsGetResourceGroupRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiResourceGroupsGetResourceGroupRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockResourceGroupsAPI_ResourceGroupsGetResourceGroupExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ResourceGroupsGetResourceGroupExecute'
+type MockResourceGroupsAPI_ResourceGroupsGetResourceGroupExecute_Call struct {
+	*mock.Call
+}
+
+// ResourceGroupsGetResourceGroupExecute is a helper method to define mock.On call
+//   - r ApiResourceGroupsGetResourceGroupRequest
+func (_e *MockResourceGroupsAPI_Expecter) ResourceGroupsGetResourceGroupExecute(r any) *MockResourceGroupsAPI_ResourceGroupsGetResourceGroupExecute_Call {
+	return &MockResourceGroupsAPI_ResourceGroupsGetResourceGroupExecute_Call{Call: _e.mock.On("ResourceGroupsGetResourceGroupExecute", r)}
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsGetResourceGroupExecute_Call) Run(run func(r ApiResourceGroupsGetResourceGroupRequest)) *MockResourceGroupsAPI_ResourceGroupsGetResourceGroupExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiResourceGroupsGetResourceGroupRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiResourceGroupsGetResourceGroupRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsGetResourceGroupExecute_Call) Return(resourceGroupsGetResourceGroup200Response *ResourceGroupsGetResourceGroup200Response, response *http.Response, err error) *MockResourceGroupsAPI_ResourceGroupsGetResourceGroupExecute_Call {
+	_c.Call.Return(resourceGroupsGetResourceGroup200Response, response, err)
+	return _c
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsGetResourceGroupExecute_Call) RunAndReturn(run func(r ApiResourceGroupsGetResourceGroupRequest) (*ResourceGroupsGetResourceGroup200Response, *http.Response, error)) *MockResourceGroupsAPI_ResourceGroupsGetResourceGroupExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ResourceGroupsInviteMember provides a mock function for the type MockResourceGroupsAPI
+func (_mock *MockResourceGroupsAPI) ResourceGroupsInviteMember(ctx context.Context, resourceGroupId int) ApiResourceGroupsInviteMemberRequest {
+	ret := _mock.Called(ctx, resourceGroupId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ResourceGroupsInviteMember")
+	}
+
+	var r0 ApiResourceGroupsInviteMemberRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int) ApiResourceGroupsInviteMemberRequest); ok {
+		r0 = returnFunc(ctx, resourceGroupId)
+	} else {
+		r0 = ret.Get(0).(ApiResourceGroupsInviteMemberRequest)
+	}
+	return r0
+}
+
+// MockResourceGroupsAPI_ResourceGroupsInviteMember_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ResourceGroupsInviteMember'
+type MockResourceGroupsAPI_ResourceGroupsInviteMember_Call struct {
+	*mock.Call
+}
+
+// ResourceGroupsInviteMember is a helper method to define mock.On call
+//   - ctx context.Context
+//   - resourceGroupId int
+func (_e *MockResourceGroupsAPI_Expecter) ResourceGroupsInviteMember(ctx any, resourceGroupId any) *MockResourceGroupsAPI_ResourceGroupsInviteMember_Call {
+	return &MockResourceGroupsAPI_ResourceGroupsInviteMember_Call{Call: _e.mock.On("ResourceGroupsInviteMember", ctx, resourceGroupId)}
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsInviteMember_Call) Run(run func(ctx context.Context, resourceGroupId int)) *MockResourceGroupsAPI_ResourceGroupsInviteMember_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsInviteMember_Call) Return(apiResourceGroupsInviteMemberRequest ApiResourceGroupsInviteMemberRequest) *MockResourceGroupsAPI_ResourceGroupsInviteMember_Call {
+	_c.Call.Return(apiResourceGroupsInviteMemberRequest)
+	return _c
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsInviteMember_Call) RunAndReturn(run func(ctx context.Context, resourceGroupId int) ApiResourceGroupsInviteMemberRequest) *MockResourceGroupsAPI_ResourceGroupsInviteMember_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ResourceGroupsInviteMemberExecute provides a mock function for the type MockResourceGroupsAPI
+func (_mock *MockResourceGroupsAPI) ResourceGroupsInviteMemberExecute(r ApiResourceGroupsInviteMemberRequest) (*http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ResourceGroupsInviteMemberExecute")
+	}
+
+	var r0 *http.Response
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(ApiResourceGroupsInviteMemberRequest) (*http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiResourceGroupsInviteMemberRequest) *http.Response); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiResourceGroupsInviteMemberRequest) error); ok {
+		r1 = returnFunc(r)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockResourceGroupsAPI_ResourceGroupsInviteMemberExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ResourceGroupsInviteMemberExecute'
+type MockResourceGroupsAPI_ResourceGroupsInviteMemberExecute_Call struct {
+	*mock.Call
+}
+
+// ResourceGroupsInviteMemberExecute is a helper method to define mock.On call
+//   - r ApiResourceGroupsInviteMemberRequest
+func (_e *MockResourceGroupsAPI_Expecter) ResourceGroupsInviteMemberExecute(r any) *MockResourceGroupsAPI_ResourceGroupsInviteMemberExecute_Call {
+	return &MockResourceGroupsAPI_ResourceGroupsInviteMemberExecute_Call{Call: _e.mock.On("ResourceGroupsInviteMemberExecute", r)}
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsInviteMemberExecute_Call) Run(run func(r ApiResourceGroupsInviteMemberRequest)) *MockResourceGroupsAPI_ResourceGroupsInviteMemberExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiResourceGroupsInviteMemberRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiResourceGroupsInviteMemberRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsInviteMemberExecute_Call) Return(response *http.Response, err error) *MockResourceGroupsAPI_ResourceGroupsInviteMemberExecute_Call {
+	_c.Call.Return(response, err)
+	return _c
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsInviteMemberExecute_Call) RunAndReturn(run func(r ApiResourceGroupsInviteMemberRequest) (*http.Response, error)) *MockResourceGroupsAPI_ResourceGroupsInviteMemberExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ResourceGroupsListMembers provides a mock function for the type MockResourceGroupsAPI
+func (_mock *MockResourceGroupsAPI) ResourceGroupsListMembers(ctx context.Context, resourceGroupId int) ApiResourceGroupsListMembersRequest {
+	ret := _mock.Called(ctx, resourceGroupId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ResourceGroupsListMembers")
+	}
+
+	var r0 ApiResourceGroupsListMembersRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int) ApiResourceGroupsListMembersRequest); ok {
+		r0 = returnFunc(ctx, resourceGroupId)
+	} else {
+		r0 = ret.Get(0).(ApiResourceGroupsListMembersRequest)
+	}
+	return r0
+}
+
+// MockResourceGroupsAPI_ResourceGroupsListMembers_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ResourceGroupsListMembers'
+type MockResourceGroupsAPI_ResourceGroupsListMembers_Call struct {
+	*mock.Call
+}
+
+// ResourceGroupsListMembers is a helper method to define mock.On call
+//   - ctx context.Context
+//   - resourceGroupId int
+func (_e *MockResourceGroupsAPI_Expecter) ResourceGroupsListMembers(ctx any, resourceGroupId any) *MockResourceGroupsAPI_ResourceGroupsListMembers_Call {
+	return &MockResourceGroupsAPI_ResourceGroupsListMembers_Call{Call: _e.mock.On("ResourceGroupsListMembers", ctx, resourceGroupId)}
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsListMembers_Call) Run(run func(ctx context.Context, resourceGroupId int)) *MockResourceGroupsAPI_ResourceGroupsListMembers_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsListMembers_Call) Return(apiResourceGroupsListMembersRequest ApiResourceGroupsListMembersRequest) *MockResourceGroupsAPI_ResourceGroupsListMembers_Call {
+	_c.Call.Return(apiResourceGroupsListMembersRequest)
+	return _c
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsListMembers_Call) RunAndReturn(run func(ctx context.Context, resourceGroupId int) ApiResourceGroupsListMembersRequest) *MockResourceGroupsAPI_ResourceGroupsListMembers_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ResourceGroupsListMembersExecute provides a mock function for the type MockResourceGroupsAPI
+func (_mock *MockResourceGroupsAPI) ResourceGroupsListMembersExecute(r ApiResourceGroupsListMembersRequest) ([]ResourceGroupsListMembers200ResponseInner, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ResourceGroupsListMembersExecute")
+	}
+
+	var r0 []ResourceGroupsListMembers200ResponseInner
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiResourceGroupsListMembersRequest) ([]ResourceGroupsListMembers200ResponseInner, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiResourceGroupsListMembersRequest) []ResourceGroupsListMembers200ResponseInner); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]ResourceGroupsListMembers200ResponseInner)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiResourceGroupsListMembersRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiResourceGroupsListMembersRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockResourceGroupsAPI_ResourceGroupsListMembersExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ResourceGroupsListMembersExecute'
+type MockResourceGroupsAPI_ResourceGroupsListMembersExecute_Call struct {
+	*mock.Call
+}
+
+// ResourceGroupsListMembersExecute is a helper method to define mock.On call
+//   - r ApiResourceGroupsListMembersRequest
+func (_e *MockResourceGroupsAPI_Expecter) ResourceGroupsListMembersExecute(r any) *MockResourceGroupsAPI_ResourceGroupsListMembersExecute_Call {
+	return &MockResourceGroupsAPI_ResourceGroupsListMembersExecute_Call{Call: _e.mock.On("ResourceGroupsListMembersExecute", r)}
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsListMembersExecute_Call) Run(run func(r ApiResourceGroupsListMembersRequest)) *MockResourceGroupsAPI_ResourceGroupsListMembersExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiResourceGroupsListMembersRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiResourceGroupsListMembersRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsListMembersExecute_Call) Return(resourceGroupsListMembers200ResponseInners []ResourceGroupsListMembers200ResponseInner, response *http.Response, err error) *MockResourceGroupsAPI_ResourceGroupsListMembersExecute_Call {
+	_c.Call.Return(resourceGroupsListMembers200ResponseInners, response, err)
+	return _c
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsListMembersExecute_Call) RunAndReturn(run func(r ApiResourceGroupsListMembersRequest) ([]ResourceGroupsListMembers200ResponseInner, *http.Response, error)) *MockResourceGroupsAPI_ResourceGroupsListMembersExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ResourceGroupsListResourceGroups provides a mock function for the type MockResourceGroupsAPI
+func (_mock *MockResourceGroupsAPI) ResourceGroupsListResourceGroups(ctx context.Context) ApiResourceGroupsListResourceGroupsRequest {
+	ret := _mock.Called(ctx)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ResourceGroupsListResourceGroups")
+	}
+
+	var r0 ApiResourceGroupsListResourceGroupsRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context) ApiResourceGroupsListResourceGroupsRequest); ok {
+		r0 = returnFunc(ctx)
+	} else {
+		r0 = ret.Get(0).(ApiResourceGroupsListResourceGroupsRequest)
+	}
+	return r0
+}
+
+// MockResourceGroupsAPI_ResourceGroupsListResourceGroups_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ResourceGroupsListResourceGroups'
+type MockResourceGroupsAPI_ResourceGroupsListResourceGroups_Call struct {
+	*mock.Call
+}
+
+// ResourceGroupsListResourceGroups is a helper method to define mock.On call
+//   - ctx context.Context
+func (_e *MockResourceGroupsAPI_Expecter) ResourceGroupsListResourceGroups(ctx any) *MockResourceGroupsAPI_ResourceGroupsListResourceGroups_Call {
+	return &MockResourceGroupsAPI_ResourceGroupsListResourceGroups_Call{Call: _e.mock.On("ResourceGroupsListResourceGroups", ctx)}
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsListResourceGroups_Call) Run(run func(ctx context.Context)) *MockResourceGroupsAPI_ResourceGroupsListResourceGroups_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsListResourceGroups_Call) Return(apiResourceGroupsListResourceGroupsRequest ApiResourceGroupsListResourceGroupsRequest) *MockResourceGroupsAPI_ResourceGroupsListResourceGroups_Call {
+	_c.Call.Return(apiResourceGroupsListResourceGroupsRequest)
+	return _c
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsListResourceGroups_Call) RunAndReturn(run func(ctx context.Context) ApiResourceGroupsListResourceGroupsRequest) *MockResourceGroupsAPI_ResourceGroupsListResourceGroups_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ResourceGroupsListResourceGroupsExecute provides a mock function for the type MockResourceGroupsAPI
+func (_mock *MockResourceGroupsAPI) ResourceGroupsListResourceGroupsExecute(r ApiResourceGroupsListResourceGroupsRequest) ([]ResourceGroupsListResourceGroups200ResponseInner, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ResourceGroupsListResourceGroupsExecute")
+	}
+
+	var r0 []ResourceGroupsListResourceGroups200ResponseInner
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiResourceGroupsListResourceGroupsRequest) ([]ResourceGroupsListResourceGroups200ResponseInner, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiResourceGroupsListResourceGroupsRequest) []ResourceGroupsListResourceGroups200ResponseInner); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]ResourceGroupsListResourceGroups200ResponseInner)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiResourceGroupsListResourceGroupsRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiResourceGroupsListResourceGroupsRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockResourceGroupsAPI_ResourceGroupsListResourceGroupsExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ResourceGroupsListResourceGroupsExecute'
+type MockResourceGroupsAPI_ResourceGroupsListResourceGroupsExecute_Call struct {
+	*mock.Call
+}
+
+// ResourceGroupsListResourceGroupsExecute is a helper method to define mock.On call
+//   - r ApiResourceGroupsListResourceGroupsRequest
+func (_e *MockResourceGroupsAPI_Expecter) ResourceGroupsListResourceGroupsExecute(r any) *MockResourceGroupsAPI_ResourceGroupsListResourceGroupsExecute_Call {
+	return &MockResourceGroupsAPI_ResourceGroupsListResourceGroupsExecute_Call{Call: _e.mock.On("ResourceGroupsListResourceGroupsExecute", r)}
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsListResourceGroupsExecute_Call) Run(run func(r ApiResourceGroupsListResourceGroupsRequest)) *MockResourceGroupsAPI_ResourceGroupsListResourceGroupsExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiResourceGroupsListResourceGroupsRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiResourceGroupsListResourceGroupsRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsListResourceGroupsExecute_Call) Return(resourceGroupsListResourceGroups200ResponseInners []ResourceGroupsListResourceGroups200ResponseInner, response *http.Response, err error) *MockResourceGroupsAPI_ResourceGroupsListResourceGroupsExecute_Call {
+	_c.Call.Return(resourceGroupsListResourceGroups200ResponseInners, response, err)
+	return _c
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsListResourceGroupsExecute_Call) RunAndReturn(run func(r ApiResourceGroupsListResourceGroupsRequest) ([]ResourceGroupsListResourceGroups200ResponseInner, *http.Response, error)) *MockResourceGroupsAPI_ResourceGroupsListResourceGroupsExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ResourceGroupsMigrateResourceGroupToOrg provides a mock function for the type MockResourceGroupsAPI
+func (_mock *MockResourceGroupsAPI) ResourceGroupsMigrateResourceGroupToOrg(ctx context.Context, resourceGroupId int) ApiResourceGroupsMigrateResourceGroupToOrgRequest {
+	ret := _mock.Called(ctx, resourceGroupId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ResourceGroupsMigrateResourceGroupToOrg")
+	}
+
+	var r0 ApiResourceGroupsMigrateResourceGroupToOrgRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int) ApiResourceGroupsMigrateResourceGroupToOrgRequest); ok {
+		r0 = returnFunc(ctx, resourceGroupId)
+	} else {
+		r0 = ret.Get(0).(ApiResourceGroupsMigrateResourceGroupToOrgRequest)
+	}
+	return r0
+}
+
+// MockResourceGroupsAPI_ResourceGroupsMigrateResourceGroupToOrg_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ResourceGroupsMigrateResourceGroupToOrg'
+type MockResourceGroupsAPI_ResourceGroupsMigrateResourceGroupToOrg_Call struct {
+	*mock.Call
+}
+
+// ResourceGroupsMigrateResourceGroupToOrg is a helper method to define mock.On call
+//   - ctx context.Context
+//   - resourceGroupId int
+func (_e *MockResourceGroupsAPI_Expecter) ResourceGroupsMigrateResourceGroupToOrg(ctx any, resourceGroupId any) *MockResourceGroupsAPI_ResourceGroupsMigrateResourceGroupToOrg_Call {
+	return &MockResourceGroupsAPI_ResourceGroupsMigrateResourceGroupToOrg_Call{Call: _e.mock.On("ResourceGroupsMigrateResourceGroupToOrg", ctx, resourceGroupId)}
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsMigrateResourceGroupToOrg_Call) Run(run func(ctx context.Context, resourceGroupId int)) *MockResourceGroupsAPI_ResourceGroupsMigrateResourceGroupToOrg_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsMigrateResourceGroupToOrg_Call) Return(apiResourceGroupsMigrateResourceGroupToOrgRequest ApiResourceGroupsMigrateResourceGroupToOrgRequest) *MockResourceGroupsAPI_ResourceGroupsMigrateResourceGroupToOrg_Call {
+	_c.Call.Return(apiResourceGroupsMigrateResourceGroupToOrgRequest)
+	return _c
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsMigrateResourceGroupToOrg_Call) RunAndReturn(run func(ctx context.Context, resourceGroupId int) ApiResourceGroupsMigrateResourceGroupToOrgRequest) *MockResourceGroupsAPI_ResourceGroupsMigrateResourceGroupToOrg_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ResourceGroupsMigrateResourceGroupToOrgExecute provides a mock function for the type MockResourceGroupsAPI
+func (_mock *MockResourceGroupsAPI) ResourceGroupsMigrateResourceGroupToOrgExecute(r ApiResourceGroupsMigrateResourceGroupToOrgRequest) (*http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ResourceGroupsMigrateResourceGroupToOrgExecute")
+	}
+
+	var r0 *http.Response
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(ApiResourceGroupsMigrateResourceGroupToOrgRequest) (*http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiResourceGroupsMigrateResourceGroupToOrgRequest) *http.Response); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiResourceGroupsMigrateResourceGroupToOrgRequest) error); ok {
+		r1 = returnFunc(r)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockResourceGroupsAPI_ResourceGroupsMigrateResourceGroupToOrgExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ResourceGroupsMigrateResourceGroupToOrgExecute'
+type MockResourceGroupsAPI_ResourceGroupsMigrateResourceGroupToOrgExecute_Call struct {
+	*mock.Call
+}
+
+// ResourceGroupsMigrateResourceGroupToOrgExecute is a helper method to define mock.On call
+//   - r ApiResourceGroupsMigrateResourceGroupToOrgRequest
+func (_e *MockResourceGroupsAPI_Expecter) ResourceGroupsMigrateResourceGroupToOrgExecute(r any) *MockResourceGroupsAPI_ResourceGroupsMigrateResourceGroupToOrgExecute_Call {
+	return &MockResourceGroupsAPI_ResourceGroupsMigrateResourceGroupToOrgExecute_Call{Call: _e.mock.On("ResourceGroupsMigrateResourceGroupToOrgExecute", r)}
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsMigrateResourceGroupToOrgExecute_Call) Run(run func(r ApiResourceGroupsMigrateResourceGroupToOrgRequest)) *MockResourceGroupsAPI_ResourceGroupsMigrateResourceGroupToOrgExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiResourceGroupsMigrateResourceGroupToOrgRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiResourceGroupsMigrateResourceGroupToOrgRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsMigrateResourceGroupToOrgExecute_Call) Return(response *http.Response, err error) *MockResourceGroupsAPI_ResourceGroupsMigrateResourceGroupToOrgExecute_Call {
+	_c.Call.Return(response, err)
+	return _c
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsMigrateResourceGroupToOrgExecute_Call) RunAndReturn(run func(r ApiResourceGroupsMigrateResourceGroupToOrgRequest) (*http.Response, error)) *MockResourceGroupsAPI_ResourceGroupsMigrateResourceGroupToOrgExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ResourceGroupsRemoveMember provides a mock function for the type MockResourceGroupsAPI
+func (_mock *MockResourceGroupsAPI) ResourceGroupsRemoveMember(ctx context.Context, resourceGroupId int, userId int) ApiResourceGroupsRemoveMemberRequest {
+	ret := _mock.Called(ctx, resourceGroupId, userId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ResourceGroupsRemoveMember")
+	}
+
+	var r0 ApiResourceGroupsRemoveMemberRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int, int) ApiResourceGroupsRemoveMemberRequest); ok {
+		r0 = returnFunc(ctx, resourceGroupId, userId)
+	} else {
+		r0 = ret.Get(0).(ApiResourceGroupsRemoveMemberRequest)
+	}
+	return r0
+}
+
+// MockResourceGroupsAPI_ResourceGroupsRemoveMember_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ResourceGroupsRemoveMember'
+type MockResourceGroupsAPI_ResourceGroupsRemoveMember_Call struct {
+	*mock.Call
+}
+
+// ResourceGroupsRemoveMember is a helper method to define mock.On call
+//   - ctx context.Context
+//   - resourceGroupId int
+//   - userId int
+func (_e *MockResourceGroupsAPI_Expecter) ResourceGroupsRemoveMember(ctx any, resourceGroupId any, userId any) *MockResourceGroupsAPI_ResourceGroupsRemoveMember_Call {
+	return &MockResourceGroupsAPI_ResourceGroupsRemoveMember_Call{Call: _e.mock.On("ResourceGroupsRemoveMember", ctx, resourceGroupId, userId)}
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsRemoveMember_Call) Run(run func(ctx context.Context, resourceGroupId int, userId int)) *MockResourceGroupsAPI_ResourceGroupsRemoveMember_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		var arg2 int
+		if args[2] != nil {
+			arg2 = args[2].(int)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+		)
+	})
+	return _c
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsRemoveMember_Call) Return(apiResourceGroupsRemoveMemberRequest ApiResourceGroupsRemoveMemberRequest) *MockResourceGroupsAPI_ResourceGroupsRemoveMember_Call {
+	_c.Call.Return(apiResourceGroupsRemoveMemberRequest)
+	return _c
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsRemoveMember_Call) RunAndReturn(run func(ctx context.Context, resourceGroupId int, userId int) ApiResourceGroupsRemoveMemberRequest) *MockResourceGroupsAPI_ResourceGroupsRemoveMember_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ResourceGroupsRemoveMemberExecute provides a mock function for the type MockResourceGroupsAPI
+func (_mock *MockResourceGroupsAPI) ResourceGroupsRemoveMemberExecute(r ApiResourceGroupsRemoveMemberRequest) (*http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ResourceGroupsRemoveMemberExecute")
+	}
+
+	var r0 *http.Response
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(ApiResourceGroupsRemoveMemberRequest) (*http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiResourceGroupsRemoveMemberRequest) *http.Response); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiResourceGroupsRemoveMemberRequest) error); ok {
+		r1 = returnFunc(r)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockResourceGroupsAPI_ResourceGroupsRemoveMemberExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ResourceGroupsRemoveMemberExecute'
+type MockResourceGroupsAPI_ResourceGroupsRemoveMemberExecute_Call struct {
+	*mock.Call
+}
+
+// ResourceGroupsRemoveMemberExecute is a helper method to define mock.On call
+//   - r ApiResourceGroupsRemoveMemberRequest
+func (_e *MockResourceGroupsAPI_Expecter) ResourceGroupsRemoveMemberExecute(r any) *MockResourceGroupsAPI_ResourceGroupsRemoveMemberExecute_Call {
+	return &MockResourceGroupsAPI_ResourceGroupsRemoveMemberExecute_Call{Call: _e.mock.On("ResourceGroupsRemoveMemberExecute", r)}
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsRemoveMemberExecute_Call) Run(run func(r ApiResourceGroupsRemoveMemberRequest)) *MockResourceGroupsAPI_ResourceGroupsRemoveMemberExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiResourceGroupsRemoveMemberRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiResourceGroupsRemoveMemberRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsRemoveMemberExecute_Call) Return(response *http.Response, err error) *MockResourceGroupsAPI_ResourceGroupsRemoveMemberExecute_Call {
+	_c.Call.Return(response, err)
+	return _c
+}
+
+func (_c *MockResourceGroupsAPI_ResourceGroupsRemoveMemberExecute_Call) RunAndReturn(run func(r ApiResourceGroupsRemoveMemberRequest) (*http.Response, error)) *MockResourceGroupsAPI_ResourceGroupsRemoveMemberExecute_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -4261,6 +8684,281 @@ func (_c *MockSshAPI_SshUploadPublicKeyExecute_Call) RunAndReturn(run func(r Api
 	return _c
 }
 
+// NewMockStaticBuildsAPI creates a new instance of MockStaticBuildsAPI. It also registers a testing interface on the mock and a cleanup function to assert the mocks expectations.
+// The first argument is typically a *testing.T value.
+func NewMockStaticBuildsAPI(t interface {
+	mock.TestingT
+	Cleanup(func())
+}) *MockStaticBuildsAPI {
+	mock := &MockStaticBuildsAPI{}
+	mock.Mock.Test(t)
+
+	t.Cleanup(func() { mock.AssertExpectations(t) })
+
+	return mock
+}
+
+// MockStaticBuildsAPI is an autogenerated mock type for the StaticBuildsAPI type
+type MockStaticBuildsAPI struct {
+	mock.Mock
+}
+
+type MockStaticBuildsAPI_Expecter struct {
+	mock *mock.Mock
+}
+
+func (_m *MockStaticBuildsAPI) EXPECT() *MockStaticBuildsAPI_Expecter {
+	return &MockStaticBuildsAPI_Expecter{mock: &_m.Mock}
+}
+
+// StaticBuildsCreateStaticBuild provides a mock function for the type MockStaticBuildsAPI
+func (_mock *MockStaticBuildsAPI) StaticBuildsCreateStaticBuild(ctx context.Context) ApiStaticBuildsCreateStaticBuildRequest {
+	ret := _mock.Called(ctx)
+
+	if len(ret) == 0 {
+		panic("no return value specified for StaticBuildsCreateStaticBuild")
+	}
+
+	var r0 ApiStaticBuildsCreateStaticBuildRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context) ApiStaticBuildsCreateStaticBuildRequest); ok {
+		r0 = returnFunc(ctx)
+	} else {
+		r0 = ret.Get(0).(ApiStaticBuildsCreateStaticBuildRequest)
+	}
+	return r0
+}
+
+// MockStaticBuildsAPI_StaticBuildsCreateStaticBuild_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'StaticBuildsCreateStaticBuild'
+type MockStaticBuildsAPI_StaticBuildsCreateStaticBuild_Call struct {
+	*mock.Call
+}
+
+// StaticBuildsCreateStaticBuild is a helper method to define mock.On call
+//   - ctx context.Context
+func (_e *MockStaticBuildsAPI_Expecter) StaticBuildsCreateStaticBuild(ctx any) *MockStaticBuildsAPI_StaticBuildsCreateStaticBuild_Call {
+	return &MockStaticBuildsAPI_StaticBuildsCreateStaticBuild_Call{Call: _e.mock.On("StaticBuildsCreateStaticBuild", ctx)}
+}
+
+func (_c *MockStaticBuildsAPI_StaticBuildsCreateStaticBuild_Call) Run(run func(ctx context.Context)) *MockStaticBuildsAPI_StaticBuildsCreateStaticBuild_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockStaticBuildsAPI_StaticBuildsCreateStaticBuild_Call) Return(apiStaticBuildsCreateStaticBuildRequest ApiStaticBuildsCreateStaticBuildRequest) *MockStaticBuildsAPI_StaticBuildsCreateStaticBuild_Call {
+	_c.Call.Return(apiStaticBuildsCreateStaticBuildRequest)
+	return _c
+}
+
+func (_c *MockStaticBuildsAPI_StaticBuildsCreateStaticBuild_Call) RunAndReturn(run func(ctx context.Context) ApiStaticBuildsCreateStaticBuildRequest) *MockStaticBuildsAPI_StaticBuildsCreateStaticBuild_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// StaticBuildsCreateStaticBuildExecute provides a mock function for the type MockStaticBuildsAPI
+func (_mock *MockStaticBuildsAPI) StaticBuildsCreateStaticBuildExecute(r ApiStaticBuildsCreateStaticBuildRequest) (*StaticBuildsCreateStaticBuild200Response, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for StaticBuildsCreateStaticBuildExecute")
+	}
+
+	var r0 *StaticBuildsCreateStaticBuild200Response
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiStaticBuildsCreateStaticBuildRequest) (*StaticBuildsCreateStaticBuild200Response, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiStaticBuildsCreateStaticBuildRequest) *StaticBuildsCreateStaticBuild200Response); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*StaticBuildsCreateStaticBuild200Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiStaticBuildsCreateStaticBuildRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiStaticBuildsCreateStaticBuildRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockStaticBuildsAPI_StaticBuildsCreateStaticBuildExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'StaticBuildsCreateStaticBuildExecute'
+type MockStaticBuildsAPI_StaticBuildsCreateStaticBuildExecute_Call struct {
+	*mock.Call
+}
+
+// StaticBuildsCreateStaticBuildExecute is a helper method to define mock.On call
+//   - r ApiStaticBuildsCreateStaticBuildRequest
+func (_e *MockStaticBuildsAPI_Expecter) StaticBuildsCreateStaticBuildExecute(r any) *MockStaticBuildsAPI_StaticBuildsCreateStaticBuildExecute_Call {
+	return &MockStaticBuildsAPI_StaticBuildsCreateStaticBuildExecute_Call{Call: _e.mock.On("StaticBuildsCreateStaticBuildExecute", r)}
+}
+
+func (_c *MockStaticBuildsAPI_StaticBuildsCreateStaticBuildExecute_Call) Run(run func(r ApiStaticBuildsCreateStaticBuildRequest)) *MockStaticBuildsAPI_StaticBuildsCreateStaticBuildExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiStaticBuildsCreateStaticBuildRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiStaticBuildsCreateStaticBuildRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockStaticBuildsAPI_StaticBuildsCreateStaticBuildExecute_Call) Return(staticBuildsCreateStaticBuild200Response *StaticBuildsCreateStaticBuild200Response, response *http.Response, err error) *MockStaticBuildsAPI_StaticBuildsCreateStaticBuildExecute_Call {
+	_c.Call.Return(staticBuildsCreateStaticBuild200Response, response, err)
+	return _c
+}
+
+func (_c *MockStaticBuildsAPI_StaticBuildsCreateStaticBuildExecute_Call) RunAndReturn(run func(r ApiStaticBuildsCreateStaticBuildRequest) (*StaticBuildsCreateStaticBuild200Response, *http.Response, error)) *MockStaticBuildsAPI_StaticBuildsCreateStaticBuildExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// StaticBuildsEvents provides a mock function for the type MockStaticBuildsAPI
+func (_mock *MockStaticBuildsAPI) StaticBuildsEvents(ctx context.Context, conversionId string) ApiStaticBuildsEventsRequest {
+	ret := _mock.Called(ctx, conversionId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for StaticBuildsEvents")
+	}
+
+	var r0 ApiStaticBuildsEventsRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string) ApiStaticBuildsEventsRequest); ok {
+		r0 = returnFunc(ctx, conversionId)
+	} else {
+		r0 = ret.Get(0).(ApiStaticBuildsEventsRequest)
+	}
+	return r0
+}
+
+// MockStaticBuildsAPI_StaticBuildsEvents_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'StaticBuildsEvents'
+type MockStaticBuildsAPI_StaticBuildsEvents_Call struct {
+	*mock.Call
+}
+
+// StaticBuildsEvents is a helper method to define mock.On call
+//   - ctx context.Context
+//   - conversionId string
+func (_e *MockStaticBuildsAPI_Expecter) StaticBuildsEvents(ctx any, conversionId any) *MockStaticBuildsAPI_StaticBuildsEvents_Call {
+	return &MockStaticBuildsAPI_StaticBuildsEvents_Call{Call: _e.mock.On("StaticBuildsEvents", ctx, conversionId)}
+}
+
+func (_c *MockStaticBuildsAPI_StaticBuildsEvents_Call) Run(run func(ctx context.Context, conversionId string)) *MockStaticBuildsAPI_StaticBuildsEvents_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockStaticBuildsAPI_StaticBuildsEvents_Call) Return(apiStaticBuildsEventsRequest ApiStaticBuildsEventsRequest) *MockStaticBuildsAPI_StaticBuildsEvents_Call {
+	_c.Call.Return(apiStaticBuildsEventsRequest)
+	return _c
+}
+
+func (_c *MockStaticBuildsAPI_StaticBuildsEvents_Call) RunAndReturn(run func(ctx context.Context, conversionId string) ApiStaticBuildsEventsRequest) *MockStaticBuildsAPI_StaticBuildsEvents_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// StaticBuildsEventsExecute provides a mock function for the type MockStaticBuildsAPI
+func (_mock *MockStaticBuildsAPI) StaticBuildsEventsExecute(r ApiStaticBuildsEventsRequest) (*StaticBuildsEvents200Response, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for StaticBuildsEventsExecute")
+	}
+
+	var r0 *StaticBuildsEvents200Response
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiStaticBuildsEventsRequest) (*StaticBuildsEvents200Response, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiStaticBuildsEventsRequest) *StaticBuildsEvents200Response); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*StaticBuildsEvents200Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiStaticBuildsEventsRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiStaticBuildsEventsRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockStaticBuildsAPI_StaticBuildsEventsExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'StaticBuildsEventsExecute'
+type MockStaticBuildsAPI_StaticBuildsEventsExecute_Call struct {
+	*mock.Call
+}
+
+// StaticBuildsEventsExecute is a helper method to define mock.On call
+//   - r ApiStaticBuildsEventsRequest
+func (_e *MockStaticBuildsAPI_Expecter) StaticBuildsEventsExecute(r any) *MockStaticBuildsAPI_StaticBuildsEventsExecute_Call {
+	return &MockStaticBuildsAPI_StaticBuildsEventsExecute_Call{Call: _e.mock.On("StaticBuildsEventsExecute", r)}
+}
+
+func (_c *MockStaticBuildsAPI_StaticBuildsEventsExecute_Call) Run(run func(r ApiStaticBuildsEventsRequest)) *MockStaticBuildsAPI_StaticBuildsEventsExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiStaticBuildsEventsRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiStaticBuildsEventsRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockStaticBuildsAPI_StaticBuildsEventsExecute_Call) Return(staticBuildsEvents200Response *StaticBuildsEvents200Response, response *http.Response, err error) *MockStaticBuildsAPI_StaticBuildsEventsExecute_Call {
+	_c.Call.Return(staticBuildsEvents200Response, response, err)
+	return _c
+}
+
+func (_c *MockStaticBuildsAPI_StaticBuildsEventsExecute_Call) RunAndReturn(run func(r ApiStaticBuildsEventsRequest) (*StaticBuildsEvents200Response, *http.Response, error)) *MockStaticBuildsAPI_StaticBuildsEventsExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // NewMockTeamsAPI creates a new instance of MockTeamsAPI. It also registers a testing interface on the mock and a cleanup function to assert the mocks expectations.
 // The first argument is typically a *testing.T value.
 func NewMockTeamsAPI(t interface {
@@ -4288,37 +8986,771 @@ func (_m *MockTeamsAPI) EXPECT() *MockTeamsAPI_Expecter {
 	return &MockTeamsAPI_Expecter{mock: &_m.Mock}
 }
 
-// TeamsChangeRole provides a mock function for the type MockTeamsAPI
-func (_mock *MockTeamsAPI) TeamsChangeRole(ctx context.Context, teamId int, userId int) ApiTeamsChangeRoleRequest {
-	ret := _mock.Called(ctx, teamId, userId)
+// TeamsGet provides a mock function for the type MockTeamsAPI
+func (_mock *MockTeamsAPI) TeamsGet(ctx context.Context) ApiTeamsGetRequest {
+	ret := _mock.Called(ctx)
 
 	if len(ret) == 0 {
-		panic("no return value specified for TeamsChangeRole")
+		panic("no return value specified for TeamsGet")
 	}
 
-	var r0 ApiTeamsChangeRoleRequest
-	if returnFunc, ok := ret.Get(0).(func(context.Context, int, int) ApiTeamsChangeRoleRequest); ok {
-		r0 = returnFunc(ctx, teamId, userId)
+	var r0 ApiTeamsGetRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context) ApiTeamsGetRequest); ok {
+		r0 = returnFunc(ctx)
 	} else {
-		r0 = ret.Get(0).(ApiTeamsChangeRoleRequest)
+		r0 = ret.Get(0).(ApiTeamsGetRequest)
 	}
 	return r0
 }
 
-// MockTeamsAPI_TeamsChangeRole_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'TeamsChangeRole'
-type MockTeamsAPI_TeamsChangeRole_Call struct {
+// MockTeamsAPI_TeamsGet_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'TeamsGet'
+type MockTeamsAPI_TeamsGet_Call struct {
 	*mock.Call
 }
 
-// TeamsChangeRole is a helper method to define mock.On call
+// TeamsGet is a helper method to define mock.On call
+//   - ctx context.Context
+func (_e *MockTeamsAPI_Expecter) TeamsGet(ctx any) *MockTeamsAPI_TeamsGet_Call {
+	return &MockTeamsAPI_TeamsGet_Call{Call: _e.mock.On("TeamsGet", ctx)}
+}
+
+func (_c *MockTeamsAPI_TeamsGet_Call) Run(run func(ctx context.Context)) *MockTeamsAPI_TeamsGet_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockTeamsAPI_TeamsGet_Call) Return(apiTeamsGetRequest ApiTeamsGetRequest) *MockTeamsAPI_TeamsGet_Call {
+	_c.Call.Return(apiTeamsGetRequest)
+	return _c
+}
+
+func (_c *MockTeamsAPI_TeamsGet_Call) RunAndReturn(run func(ctx context.Context) ApiTeamsGetRequest) *MockTeamsAPI_TeamsGet_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// TeamsGetExecute provides a mock function for the type MockTeamsAPI
+func (_mock *MockTeamsAPI) TeamsGetExecute(r ApiTeamsGetRequest) ([]ResourceGroupsListResourceGroups200ResponseInner, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for TeamsGetExecute")
+	}
+
+	var r0 []ResourceGroupsListResourceGroups200ResponseInner
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiTeamsGetRequest) ([]ResourceGroupsListResourceGroups200ResponseInner, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiTeamsGetRequest) []ResourceGroupsListResourceGroups200ResponseInner); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]ResourceGroupsListResourceGroups200ResponseInner)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiTeamsGetRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiTeamsGetRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockTeamsAPI_TeamsGetExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'TeamsGetExecute'
+type MockTeamsAPI_TeamsGetExecute_Call struct {
+	*mock.Call
+}
+
+// TeamsGetExecute is a helper method to define mock.On call
+//   - r ApiTeamsGetRequest
+func (_e *MockTeamsAPI_Expecter) TeamsGetExecute(r any) *MockTeamsAPI_TeamsGetExecute_Call {
+	return &MockTeamsAPI_TeamsGetExecute_Call{Call: _e.mock.On("TeamsGetExecute", r)}
+}
+
+func (_c *MockTeamsAPI_TeamsGetExecute_Call) Run(run func(r ApiTeamsGetRequest)) *MockTeamsAPI_TeamsGetExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiTeamsGetRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiTeamsGetRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockTeamsAPI_TeamsGetExecute_Call) Return(resourceGroupsListResourceGroups200ResponseInners []ResourceGroupsListResourceGroups200ResponseInner, response *http.Response, err error) *MockTeamsAPI_TeamsGetExecute_Call {
+	_c.Call.Return(resourceGroupsListResourceGroups200ResponseInners, response, err)
+	return _c
+}
+
+func (_c *MockTeamsAPI_TeamsGetExecute_Call) RunAndReturn(run func(r ApiTeamsGetRequest) ([]ResourceGroupsListResourceGroups200ResponseInner, *http.Response, error)) *MockTeamsAPI_TeamsGetExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// TeamsPost provides a mock function for the type MockTeamsAPI
+func (_mock *MockTeamsAPI) TeamsPost(ctx context.Context) ApiTeamsPostRequest {
+	ret := _mock.Called(ctx)
+
+	if len(ret) == 0 {
+		panic("no return value specified for TeamsPost")
+	}
+
+	var r0 ApiTeamsPostRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context) ApiTeamsPostRequest); ok {
+		r0 = returnFunc(ctx)
+	} else {
+		r0 = ret.Get(0).(ApiTeamsPostRequest)
+	}
+	return r0
+}
+
+// MockTeamsAPI_TeamsPost_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'TeamsPost'
+type MockTeamsAPI_TeamsPost_Call struct {
+	*mock.Call
+}
+
+// TeamsPost is a helper method to define mock.On call
+//   - ctx context.Context
+func (_e *MockTeamsAPI_Expecter) TeamsPost(ctx any) *MockTeamsAPI_TeamsPost_Call {
+	return &MockTeamsAPI_TeamsPost_Call{Call: _e.mock.On("TeamsPost", ctx)}
+}
+
+func (_c *MockTeamsAPI_TeamsPost_Call) Run(run func(ctx context.Context)) *MockTeamsAPI_TeamsPost_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockTeamsAPI_TeamsPost_Call) Return(apiTeamsPostRequest ApiTeamsPostRequest) *MockTeamsAPI_TeamsPost_Call {
+	_c.Call.Return(apiTeamsPostRequest)
+	return _c
+}
+
+func (_c *MockTeamsAPI_TeamsPost_Call) RunAndReturn(run func(ctx context.Context) ApiTeamsPostRequest) *MockTeamsAPI_TeamsPost_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// TeamsPostExecute provides a mock function for the type MockTeamsAPI
+func (_mock *MockTeamsAPI) TeamsPostExecute(r ApiTeamsPostRequest) (*ResourceGroupsGetResourceGroup200Response, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for TeamsPostExecute")
+	}
+
+	var r0 *ResourceGroupsGetResourceGroup200Response
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiTeamsPostRequest) (*ResourceGroupsGetResourceGroup200Response, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiTeamsPostRequest) *ResourceGroupsGetResourceGroup200Response); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*ResourceGroupsGetResourceGroup200Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiTeamsPostRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiTeamsPostRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockTeamsAPI_TeamsPostExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'TeamsPostExecute'
+type MockTeamsAPI_TeamsPostExecute_Call struct {
+	*mock.Call
+}
+
+// TeamsPostExecute is a helper method to define mock.On call
+//   - r ApiTeamsPostRequest
+func (_e *MockTeamsAPI_Expecter) TeamsPostExecute(r any) *MockTeamsAPI_TeamsPostExecute_Call {
+	return &MockTeamsAPI_TeamsPostExecute_Call{Call: _e.mock.On("TeamsPostExecute", r)}
+}
+
+func (_c *MockTeamsAPI_TeamsPostExecute_Call) Run(run func(r ApiTeamsPostRequest)) *MockTeamsAPI_TeamsPostExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiTeamsPostRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiTeamsPostRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockTeamsAPI_TeamsPostExecute_Call) Return(resourceGroupsGetResourceGroup200Response *ResourceGroupsGetResourceGroup200Response, response *http.Response, err error) *MockTeamsAPI_TeamsPostExecute_Call {
+	_c.Call.Return(resourceGroupsGetResourceGroup200Response, response, err)
+	return _c
+}
+
+func (_c *MockTeamsAPI_TeamsPostExecute_Call) RunAndReturn(run func(r ApiTeamsPostRequest) (*ResourceGroupsGetResourceGroup200Response, *http.Response, error)) *MockTeamsAPI_TeamsPostExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// TeamsTeamIdDelete provides a mock function for the type MockTeamsAPI
+func (_mock *MockTeamsAPI) TeamsTeamIdDelete(ctx context.Context, teamId int) ApiTeamsTeamIdDeleteRequest {
+	ret := _mock.Called(ctx, teamId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for TeamsTeamIdDelete")
+	}
+
+	var r0 ApiTeamsTeamIdDeleteRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int) ApiTeamsTeamIdDeleteRequest); ok {
+		r0 = returnFunc(ctx, teamId)
+	} else {
+		r0 = ret.Get(0).(ApiTeamsTeamIdDeleteRequest)
+	}
+	return r0
+}
+
+// MockTeamsAPI_TeamsTeamIdDelete_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'TeamsTeamIdDelete'
+type MockTeamsAPI_TeamsTeamIdDelete_Call struct {
+	*mock.Call
+}
+
+// TeamsTeamIdDelete is a helper method to define mock.On call
+//   - ctx context.Context
+//   - teamId int
+func (_e *MockTeamsAPI_Expecter) TeamsTeamIdDelete(ctx any, teamId any) *MockTeamsAPI_TeamsTeamIdDelete_Call {
+	return &MockTeamsAPI_TeamsTeamIdDelete_Call{Call: _e.mock.On("TeamsTeamIdDelete", ctx, teamId)}
+}
+
+func (_c *MockTeamsAPI_TeamsTeamIdDelete_Call) Run(run func(ctx context.Context, teamId int)) *MockTeamsAPI_TeamsTeamIdDelete_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockTeamsAPI_TeamsTeamIdDelete_Call) Return(apiTeamsTeamIdDeleteRequest ApiTeamsTeamIdDeleteRequest) *MockTeamsAPI_TeamsTeamIdDelete_Call {
+	_c.Call.Return(apiTeamsTeamIdDeleteRequest)
+	return _c
+}
+
+func (_c *MockTeamsAPI_TeamsTeamIdDelete_Call) RunAndReturn(run func(ctx context.Context, teamId int) ApiTeamsTeamIdDeleteRequest) *MockTeamsAPI_TeamsTeamIdDelete_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// TeamsTeamIdDeleteExecute provides a mock function for the type MockTeamsAPI
+func (_mock *MockTeamsAPI) TeamsTeamIdDeleteExecute(r ApiTeamsTeamIdDeleteRequest) (*http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for TeamsTeamIdDeleteExecute")
+	}
+
+	var r0 *http.Response
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(ApiTeamsTeamIdDeleteRequest) (*http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiTeamsTeamIdDeleteRequest) *http.Response); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiTeamsTeamIdDeleteRequest) error); ok {
+		r1 = returnFunc(r)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockTeamsAPI_TeamsTeamIdDeleteExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'TeamsTeamIdDeleteExecute'
+type MockTeamsAPI_TeamsTeamIdDeleteExecute_Call struct {
+	*mock.Call
+}
+
+// TeamsTeamIdDeleteExecute is a helper method to define mock.On call
+//   - r ApiTeamsTeamIdDeleteRequest
+func (_e *MockTeamsAPI_Expecter) TeamsTeamIdDeleteExecute(r any) *MockTeamsAPI_TeamsTeamIdDeleteExecute_Call {
+	return &MockTeamsAPI_TeamsTeamIdDeleteExecute_Call{Call: _e.mock.On("TeamsTeamIdDeleteExecute", r)}
+}
+
+func (_c *MockTeamsAPI_TeamsTeamIdDeleteExecute_Call) Run(run func(r ApiTeamsTeamIdDeleteRequest)) *MockTeamsAPI_TeamsTeamIdDeleteExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiTeamsTeamIdDeleteRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiTeamsTeamIdDeleteRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockTeamsAPI_TeamsTeamIdDeleteExecute_Call) Return(response *http.Response, err error) *MockTeamsAPI_TeamsTeamIdDeleteExecute_Call {
+	_c.Call.Return(response, err)
+	return _c
+}
+
+func (_c *MockTeamsAPI_TeamsTeamIdDeleteExecute_Call) RunAndReturn(run func(r ApiTeamsTeamIdDeleteRequest) (*http.Response, error)) *MockTeamsAPI_TeamsTeamIdDeleteExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// TeamsTeamIdGet provides a mock function for the type MockTeamsAPI
+func (_mock *MockTeamsAPI) TeamsTeamIdGet(ctx context.Context, teamId int) ApiTeamsTeamIdGetRequest {
+	ret := _mock.Called(ctx, teamId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for TeamsTeamIdGet")
+	}
+
+	var r0 ApiTeamsTeamIdGetRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int) ApiTeamsTeamIdGetRequest); ok {
+		r0 = returnFunc(ctx, teamId)
+	} else {
+		r0 = ret.Get(0).(ApiTeamsTeamIdGetRequest)
+	}
+	return r0
+}
+
+// MockTeamsAPI_TeamsTeamIdGet_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'TeamsTeamIdGet'
+type MockTeamsAPI_TeamsTeamIdGet_Call struct {
+	*mock.Call
+}
+
+// TeamsTeamIdGet is a helper method to define mock.On call
+//   - ctx context.Context
+//   - teamId int
+func (_e *MockTeamsAPI_Expecter) TeamsTeamIdGet(ctx any, teamId any) *MockTeamsAPI_TeamsTeamIdGet_Call {
+	return &MockTeamsAPI_TeamsTeamIdGet_Call{Call: _e.mock.On("TeamsTeamIdGet", ctx, teamId)}
+}
+
+func (_c *MockTeamsAPI_TeamsTeamIdGet_Call) Run(run func(ctx context.Context, teamId int)) *MockTeamsAPI_TeamsTeamIdGet_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockTeamsAPI_TeamsTeamIdGet_Call) Return(apiTeamsTeamIdGetRequest ApiTeamsTeamIdGetRequest) *MockTeamsAPI_TeamsTeamIdGet_Call {
+	_c.Call.Return(apiTeamsTeamIdGetRequest)
+	return _c
+}
+
+func (_c *MockTeamsAPI_TeamsTeamIdGet_Call) RunAndReturn(run func(ctx context.Context, teamId int) ApiTeamsTeamIdGetRequest) *MockTeamsAPI_TeamsTeamIdGet_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// TeamsTeamIdGetExecute provides a mock function for the type MockTeamsAPI
+func (_mock *MockTeamsAPI) TeamsTeamIdGetExecute(r ApiTeamsTeamIdGetRequest) (*ResourceGroupsGetResourceGroup200Response, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for TeamsTeamIdGetExecute")
+	}
+
+	var r0 *ResourceGroupsGetResourceGroup200Response
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiTeamsTeamIdGetRequest) (*ResourceGroupsGetResourceGroup200Response, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiTeamsTeamIdGetRequest) *ResourceGroupsGetResourceGroup200Response); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*ResourceGroupsGetResourceGroup200Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiTeamsTeamIdGetRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiTeamsTeamIdGetRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockTeamsAPI_TeamsTeamIdGetExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'TeamsTeamIdGetExecute'
+type MockTeamsAPI_TeamsTeamIdGetExecute_Call struct {
+	*mock.Call
+}
+
+// TeamsTeamIdGetExecute is a helper method to define mock.On call
+//   - r ApiTeamsTeamIdGetRequest
+func (_e *MockTeamsAPI_Expecter) TeamsTeamIdGetExecute(r any) *MockTeamsAPI_TeamsTeamIdGetExecute_Call {
+	return &MockTeamsAPI_TeamsTeamIdGetExecute_Call{Call: _e.mock.On("TeamsTeamIdGetExecute", r)}
+}
+
+func (_c *MockTeamsAPI_TeamsTeamIdGetExecute_Call) Run(run func(r ApiTeamsTeamIdGetRequest)) *MockTeamsAPI_TeamsTeamIdGetExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiTeamsTeamIdGetRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiTeamsTeamIdGetRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockTeamsAPI_TeamsTeamIdGetExecute_Call) Return(resourceGroupsGetResourceGroup200Response *ResourceGroupsGetResourceGroup200Response, response *http.Response, err error) *MockTeamsAPI_TeamsTeamIdGetExecute_Call {
+	_c.Call.Return(resourceGroupsGetResourceGroup200Response, response, err)
+	return _c
+}
+
+func (_c *MockTeamsAPI_TeamsTeamIdGetExecute_Call) RunAndReturn(run func(r ApiTeamsTeamIdGetRequest) (*ResourceGroupsGetResourceGroup200Response, *http.Response, error)) *MockTeamsAPI_TeamsTeamIdGetExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// TeamsTeamIdMembersGet provides a mock function for the type MockTeamsAPI
+func (_mock *MockTeamsAPI) TeamsTeamIdMembersGet(ctx context.Context, teamId int) ApiTeamsTeamIdMembersGetRequest {
+	ret := _mock.Called(ctx, teamId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for TeamsTeamIdMembersGet")
+	}
+
+	var r0 ApiTeamsTeamIdMembersGetRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int) ApiTeamsTeamIdMembersGetRequest); ok {
+		r0 = returnFunc(ctx, teamId)
+	} else {
+		r0 = ret.Get(0).(ApiTeamsTeamIdMembersGetRequest)
+	}
+	return r0
+}
+
+// MockTeamsAPI_TeamsTeamIdMembersGet_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'TeamsTeamIdMembersGet'
+type MockTeamsAPI_TeamsTeamIdMembersGet_Call struct {
+	*mock.Call
+}
+
+// TeamsTeamIdMembersGet is a helper method to define mock.On call
+//   - ctx context.Context
+//   - teamId int
+func (_e *MockTeamsAPI_Expecter) TeamsTeamIdMembersGet(ctx any, teamId any) *MockTeamsAPI_TeamsTeamIdMembersGet_Call {
+	return &MockTeamsAPI_TeamsTeamIdMembersGet_Call{Call: _e.mock.On("TeamsTeamIdMembersGet", ctx, teamId)}
+}
+
+func (_c *MockTeamsAPI_TeamsTeamIdMembersGet_Call) Run(run func(ctx context.Context, teamId int)) *MockTeamsAPI_TeamsTeamIdMembersGet_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockTeamsAPI_TeamsTeamIdMembersGet_Call) Return(apiTeamsTeamIdMembersGetRequest ApiTeamsTeamIdMembersGetRequest) *MockTeamsAPI_TeamsTeamIdMembersGet_Call {
+	_c.Call.Return(apiTeamsTeamIdMembersGetRequest)
+	return _c
+}
+
+func (_c *MockTeamsAPI_TeamsTeamIdMembersGet_Call) RunAndReturn(run func(ctx context.Context, teamId int) ApiTeamsTeamIdMembersGetRequest) *MockTeamsAPI_TeamsTeamIdMembersGet_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// TeamsTeamIdMembersGetExecute provides a mock function for the type MockTeamsAPI
+func (_mock *MockTeamsAPI) TeamsTeamIdMembersGetExecute(r ApiTeamsTeamIdMembersGetRequest) ([]ResourceGroupsListMembers200ResponseInner, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for TeamsTeamIdMembersGetExecute")
+	}
+
+	var r0 []ResourceGroupsListMembers200ResponseInner
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiTeamsTeamIdMembersGetRequest) ([]ResourceGroupsListMembers200ResponseInner, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiTeamsTeamIdMembersGetRequest) []ResourceGroupsListMembers200ResponseInner); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]ResourceGroupsListMembers200ResponseInner)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiTeamsTeamIdMembersGetRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiTeamsTeamIdMembersGetRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockTeamsAPI_TeamsTeamIdMembersGetExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'TeamsTeamIdMembersGetExecute'
+type MockTeamsAPI_TeamsTeamIdMembersGetExecute_Call struct {
+	*mock.Call
+}
+
+// TeamsTeamIdMembersGetExecute is a helper method to define mock.On call
+//   - r ApiTeamsTeamIdMembersGetRequest
+func (_e *MockTeamsAPI_Expecter) TeamsTeamIdMembersGetExecute(r any) *MockTeamsAPI_TeamsTeamIdMembersGetExecute_Call {
+	return &MockTeamsAPI_TeamsTeamIdMembersGetExecute_Call{Call: _e.mock.On("TeamsTeamIdMembersGetExecute", r)}
+}
+
+func (_c *MockTeamsAPI_TeamsTeamIdMembersGetExecute_Call) Run(run func(r ApiTeamsTeamIdMembersGetRequest)) *MockTeamsAPI_TeamsTeamIdMembersGetExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiTeamsTeamIdMembersGetRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiTeamsTeamIdMembersGetRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockTeamsAPI_TeamsTeamIdMembersGetExecute_Call) Return(resourceGroupsListMembers200ResponseInners []ResourceGroupsListMembers200ResponseInner, response *http.Response, err error) *MockTeamsAPI_TeamsTeamIdMembersGetExecute_Call {
+	_c.Call.Return(resourceGroupsListMembers200ResponseInners, response, err)
+	return _c
+}
+
+func (_c *MockTeamsAPI_TeamsTeamIdMembersGetExecute_Call) RunAndReturn(run func(r ApiTeamsTeamIdMembersGetRequest) ([]ResourceGroupsListMembers200ResponseInner, *http.Response, error)) *MockTeamsAPI_TeamsTeamIdMembersGetExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// TeamsTeamIdMembersPost provides a mock function for the type MockTeamsAPI
+func (_mock *MockTeamsAPI) TeamsTeamIdMembersPost(ctx context.Context, teamId int) ApiTeamsTeamIdMembersPostRequest {
+	ret := _mock.Called(ctx, teamId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for TeamsTeamIdMembersPost")
+	}
+
+	var r0 ApiTeamsTeamIdMembersPostRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int) ApiTeamsTeamIdMembersPostRequest); ok {
+		r0 = returnFunc(ctx, teamId)
+	} else {
+		r0 = ret.Get(0).(ApiTeamsTeamIdMembersPostRequest)
+	}
+	return r0
+}
+
+// MockTeamsAPI_TeamsTeamIdMembersPost_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'TeamsTeamIdMembersPost'
+type MockTeamsAPI_TeamsTeamIdMembersPost_Call struct {
+	*mock.Call
+}
+
+// TeamsTeamIdMembersPost is a helper method to define mock.On call
+//   - ctx context.Context
+//   - teamId int
+func (_e *MockTeamsAPI_Expecter) TeamsTeamIdMembersPost(ctx any, teamId any) *MockTeamsAPI_TeamsTeamIdMembersPost_Call {
+	return &MockTeamsAPI_TeamsTeamIdMembersPost_Call{Call: _e.mock.On("TeamsTeamIdMembersPost", ctx, teamId)}
+}
+
+func (_c *MockTeamsAPI_TeamsTeamIdMembersPost_Call) Run(run func(ctx context.Context, teamId int)) *MockTeamsAPI_TeamsTeamIdMembersPost_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockTeamsAPI_TeamsTeamIdMembersPost_Call) Return(apiTeamsTeamIdMembersPostRequest ApiTeamsTeamIdMembersPostRequest) *MockTeamsAPI_TeamsTeamIdMembersPost_Call {
+	_c.Call.Return(apiTeamsTeamIdMembersPostRequest)
+	return _c
+}
+
+func (_c *MockTeamsAPI_TeamsTeamIdMembersPost_Call) RunAndReturn(run func(ctx context.Context, teamId int) ApiTeamsTeamIdMembersPostRequest) *MockTeamsAPI_TeamsTeamIdMembersPost_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// TeamsTeamIdMembersPostExecute provides a mock function for the type MockTeamsAPI
+func (_mock *MockTeamsAPI) TeamsTeamIdMembersPostExecute(r ApiTeamsTeamIdMembersPostRequest) (*http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for TeamsTeamIdMembersPostExecute")
+	}
+
+	var r0 *http.Response
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(ApiTeamsTeamIdMembersPostRequest) (*http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiTeamsTeamIdMembersPostRequest) *http.Response); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiTeamsTeamIdMembersPostRequest) error); ok {
+		r1 = returnFunc(r)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockTeamsAPI_TeamsTeamIdMembersPostExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'TeamsTeamIdMembersPostExecute'
+type MockTeamsAPI_TeamsTeamIdMembersPostExecute_Call struct {
+	*mock.Call
+}
+
+// TeamsTeamIdMembersPostExecute is a helper method to define mock.On call
+//   - r ApiTeamsTeamIdMembersPostRequest
+func (_e *MockTeamsAPI_Expecter) TeamsTeamIdMembersPostExecute(r any) *MockTeamsAPI_TeamsTeamIdMembersPostExecute_Call {
+	return &MockTeamsAPI_TeamsTeamIdMembersPostExecute_Call{Call: _e.mock.On("TeamsTeamIdMembersPostExecute", r)}
+}
+
+func (_c *MockTeamsAPI_TeamsTeamIdMembersPostExecute_Call) Run(run func(r ApiTeamsTeamIdMembersPostRequest)) *MockTeamsAPI_TeamsTeamIdMembersPostExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiTeamsTeamIdMembersPostRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiTeamsTeamIdMembersPostRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockTeamsAPI_TeamsTeamIdMembersPostExecute_Call) Return(response *http.Response, err error) *MockTeamsAPI_TeamsTeamIdMembersPostExecute_Call {
+	_c.Call.Return(response, err)
+	return _c
+}
+
+func (_c *MockTeamsAPI_TeamsTeamIdMembersPostExecute_Call) RunAndReturn(run func(r ApiTeamsTeamIdMembersPostRequest) (*http.Response, error)) *MockTeamsAPI_TeamsTeamIdMembersPostExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// TeamsTeamIdMembersUserIdDelete provides a mock function for the type MockTeamsAPI
+func (_mock *MockTeamsAPI) TeamsTeamIdMembersUserIdDelete(ctx context.Context, teamId int, userId int) ApiTeamsTeamIdMembersUserIdDeleteRequest {
+	ret := _mock.Called(ctx, teamId, userId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for TeamsTeamIdMembersUserIdDelete")
+	}
+
+	var r0 ApiTeamsTeamIdMembersUserIdDeleteRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int, int) ApiTeamsTeamIdMembersUserIdDeleteRequest); ok {
+		r0 = returnFunc(ctx, teamId, userId)
+	} else {
+		r0 = ret.Get(0).(ApiTeamsTeamIdMembersUserIdDeleteRequest)
+	}
+	return r0
+}
+
+// MockTeamsAPI_TeamsTeamIdMembersUserIdDelete_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'TeamsTeamIdMembersUserIdDelete'
+type MockTeamsAPI_TeamsTeamIdMembersUserIdDelete_Call struct {
+	*mock.Call
+}
+
+// TeamsTeamIdMembersUserIdDelete is a helper method to define mock.On call
 //   - ctx context.Context
 //   - teamId int
 //   - userId int
-func (_e *MockTeamsAPI_Expecter) TeamsChangeRole(ctx any, teamId any, userId any) *MockTeamsAPI_TeamsChangeRole_Call {
-	return &MockTeamsAPI_TeamsChangeRole_Call{Call: _e.mock.On("TeamsChangeRole", ctx, teamId, userId)}
+func (_e *MockTeamsAPI_Expecter) TeamsTeamIdMembersUserIdDelete(ctx any, teamId any, userId any) *MockTeamsAPI_TeamsTeamIdMembersUserIdDelete_Call {
+	return &MockTeamsAPI_TeamsTeamIdMembersUserIdDelete_Call{Call: _e.mock.On("TeamsTeamIdMembersUserIdDelete", ctx, teamId, userId)}
 }
 
-func (_c *MockTeamsAPI_TeamsChangeRole_Call) Run(run func(ctx context.Context, teamId int, userId int)) *MockTeamsAPI_TeamsChangeRole_Call {
+func (_c *MockTeamsAPI_TeamsTeamIdMembersUserIdDelete_Call) Run(run func(ctx context.Context, teamId int, userId int)) *MockTeamsAPI_TeamsTeamIdMembersUserIdDelete_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -4341,37 +9773,37 @@ func (_c *MockTeamsAPI_TeamsChangeRole_Call) Run(run func(ctx context.Context, t
 	return _c
 }
 
-func (_c *MockTeamsAPI_TeamsChangeRole_Call) Return(apiTeamsChangeRoleRequest ApiTeamsChangeRoleRequest) *MockTeamsAPI_TeamsChangeRole_Call {
-	_c.Call.Return(apiTeamsChangeRoleRequest)
+func (_c *MockTeamsAPI_TeamsTeamIdMembersUserIdDelete_Call) Return(apiTeamsTeamIdMembersUserIdDeleteRequest ApiTeamsTeamIdMembersUserIdDeleteRequest) *MockTeamsAPI_TeamsTeamIdMembersUserIdDelete_Call {
+	_c.Call.Return(apiTeamsTeamIdMembersUserIdDeleteRequest)
 	return _c
 }
 
-func (_c *MockTeamsAPI_TeamsChangeRole_Call) RunAndReturn(run func(ctx context.Context, teamId int, userId int) ApiTeamsChangeRoleRequest) *MockTeamsAPI_TeamsChangeRole_Call {
+func (_c *MockTeamsAPI_TeamsTeamIdMembersUserIdDelete_Call) RunAndReturn(run func(ctx context.Context, teamId int, userId int) ApiTeamsTeamIdMembersUserIdDeleteRequest) *MockTeamsAPI_TeamsTeamIdMembersUserIdDelete_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
-// TeamsChangeRoleExecute provides a mock function for the type MockTeamsAPI
-func (_mock *MockTeamsAPI) TeamsChangeRoleExecute(r ApiTeamsChangeRoleRequest) (*http.Response, error) {
+// TeamsTeamIdMembersUserIdDeleteExecute provides a mock function for the type MockTeamsAPI
+func (_mock *MockTeamsAPI) TeamsTeamIdMembersUserIdDeleteExecute(r ApiTeamsTeamIdMembersUserIdDeleteRequest) (*http.Response, error) {
 	ret := _mock.Called(r)
 
 	if len(ret) == 0 {
-		panic("no return value specified for TeamsChangeRoleExecute")
+		panic("no return value specified for TeamsTeamIdMembersUserIdDeleteExecute")
 	}
 
 	var r0 *http.Response
 	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(ApiTeamsChangeRoleRequest) (*http.Response, error)); ok {
+	if returnFunc, ok := ret.Get(0).(func(ApiTeamsTeamIdMembersUserIdDeleteRequest) (*http.Response, error)); ok {
 		return returnFunc(r)
 	}
-	if returnFunc, ok := ret.Get(0).(func(ApiTeamsChangeRoleRequest) *http.Response); ok {
+	if returnFunc, ok := ret.Get(0).(func(ApiTeamsTeamIdMembersUserIdDeleteRequest) *http.Response); ok {
 		r0 = returnFunc(r)
 	} else {
 		if ret.Get(0) != nil {
 			r0 = ret.Get(0).(*http.Response)
 		}
 	}
-	if returnFunc, ok := ret.Get(1).(func(ApiTeamsChangeRoleRequest) error); ok {
+	if returnFunc, ok := ret.Get(1).(func(ApiTeamsTeamIdMembersUserIdDeleteRequest) error); ok {
 		r1 = returnFunc(r)
 	} else {
 		r1 = ret.Error(1)
@@ -4379,22 +9811,22 @@ func (_mock *MockTeamsAPI) TeamsChangeRoleExecute(r ApiTeamsChangeRoleRequest) (
 	return r0, r1
 }
 
-// MockTeamsAPI_TeamsChangeRoleExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'TeamsChangeRoleExecute'
-type MockTeamsAPI_TeamsChangeRoleExecute_Call struct {
+// MockTeamsAPI_TeamsTeamIdMembersUserIdDeleteExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'TeamsTeamIdMembersUserIdDeleteExecute'
+type MockTeamsAPI_TeamsTeamIdMembersUserIdDeleteExecute_Call struct {
 	*mock.Call
 }
 
-// TeamsChangeRoleExecute is a helper method to define mock.On call
-//   - r ApiTeamsChangeRoleRequest
-func (_e *MockTeamsAPI_Expecter) TeamsChangeRoleExecute(r any) *MockTeamsAPI_TeamsChangeRoleExecute_Call {
-	return &MockTeamsAPI_TeamsChangeRoleExecute_Call{Call: _e.mock.On("TeamsChangeRoleExecute", r)}
+// TeamsTeamIdMembersUserIdDeleteExecute is a helper method to define mock.On call
+//   - r ApiTeamsTeamIdMembersUserIdDeleteRequest
+func (_e *MockTeamsAPI_Expecter) TeamsTeamIdMembersUserIdDeleteExecute(r any) *MockTeamsAPI_TeamsTeamIdMembersUserIdDeleteExecute_Call {
+	return &MockTeamsAPI_TeamsTeamIdMembersUserIdDeleteExecute_Call{Call: _e.mock.On("TeamsTeamIdMembersUserIdDeleteExecute", r)}
 }
 
-func (_c *MockTeamsAPI_TeamsChangeRoleExecute_Call) Run(run func(r ApiTeamsChangeRoleRequest)) *MockTeamsAPI_TeamsChangeRoleExecute_Call {
+func (_c *MockTeamsAPI_TeamsTeamIdMembersUserIdDeleteExecute_Call) Run(run func(r ApiTeamsTeamIdMembersUserIdDeleteRequest)) *MockTeamsAPI_TeamsTeamIdMembersUserIdDeleteExecute_Call {
 	_c.Call.Run(func(args mock.Arguments) {
-		var arg0 ApiTeamsChangeRoleRequest
+		var arg0 ApiTeamsTeamIdMembersUserIdDeleteRequest
 		if args[0] != nil {
-			arg0 = args[0].(ApiTeamsChangeRoleRequest)
+			arg0 = args[0].(ApiTeamsTeamIdMembersUserIdDeleteRequest)
 		}
 		run(
 			arg0,
@@ -4403,900 +9835,47 @@ func (_c *MockTeamsAPI_TeamsChangeRoleExecute_Call) Run(run func(r ApiTeamsChang
 	return _c
 }
 
-func (_c *MockTeamsAPI_TeamsChangeRoleExecute_Call) Return(response *http.Response, err error) *MockTeamsAPI_TeamsChangeRoleExecute_Call {
+func (_c *MockTeamsAPI_TeamsTeamIdMembersUserIdDeleteExecute_Call) Return(response *http.Response, err error) *MockTeamsAPI_TeamsTeamIdMembersUserIdDeleteExecute_Call {
 	_c.Call.Return(response, err)
 	return _c
 }
 
-func (_c *MockTeamsAPI_TeamsChangeRoleExecute_Call) RunAndReturn(run func(r ApiTeamsChangeRoleRequest) (*http.Response, error)) *MockTeamsAPI_TeamsChangeRoleExecute_Call {
+func (_c *MockTeamsAPI_TeamsTeamIdMembersUserIdDeleteExecute_Call) RunAndReturn(run func(r ApiTeamsTeamIdMembersUserIdDeleteRequest) (*http.Response, error)) *MockTeamsAPI_TeamsTeamIdMembersUserIdDeleteExecute_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
-// TeamsCreateTeam provides a mock function for the type MockTeamsAPI
-func (_mock *MockTeamsAPI) TeamsCreateTeam(ctx context.Context) ApiTeamsCreateTeamRequest {
-	ret := _mock.Called(ctx)
-
-	if len(ret) == 0 {
-		panic("no return value specified for TeamsCreateTeam")
-	}
-
-	var r0 ApiTeamsCreateTeamRequest
-	if returnFunc, ok := ret.Get(0).(func(context.Context) ApiTeamsCreateTeamRequest); ok {
-		r0 = returnFunc(ctx)
-	} else {
-		r0 = ret.Get(0).(ApiTeamsCreateTeamRequest)
-	}
-	return r0
-}
-
-// MockTeamsAPI_TeamsCreateTeam_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'TeamsCreateTeam'
-type MockTeamsAPI_TeamsCreateTeam_Call struct {
-	*mock.Call
-}
-
-// TeamsCreateTeam is a helper method to define mock.On call
-//   - ctx context.Context
-func (_e *MockTeamsAPI_Expecter) TeamsCreateTeam(ctx any) *MockTeamsAPI_TeamsCreateTeam_Call {
-	return &MockTeamsAPI_TeamsCreateTeam_Call{Call: _e.mock.On("TeamsCreateTeam", ctx)}
-}
-
-func (_c *MockTeamsAPI_TeamsCreateTeam_Call) Run(run func(ctx context.Context)) *MockTeamsAPI_TeamsCreateTeam_Call {
-	_c.Call.Run(func(args mock.Arguments) {
-		var arg0 context.Context
-		if args[0] != nil {
-			arg0 = args[0].(context.Context)
-		}
-		run(
-			arg0,
-		)
-	})
-	return _c
-}
-
-func (_c *MockTeamsAPI_TeamsCreateTeam_Call) Return(apiTeamsCreateTeamRequest ApiTeamsCreateTeamRequest) *MockTeamsAPI_TeamsCreateTeam_Call {
-	_c.Call.Return(apiTeamsCreateTeamRequest)
-	return _c
-}
-
-func (_c *MockTeamsAPI_TeamsCreateTeam_Call) RunAndReturn(run func(ctx context.Context) ApiTeamsCreateTeamRequest) *MockTeamsAPI_TeamsCreateTeam_Call {
-	_c.Call.Return(run)
-	return _c
-}
-
-// TeamsCreateTeamExecute provides a mock function for the type MockTeamsAPI
-func (_mock *MockTeamsAPI) TeamsCreateTeamExecute(r ApiTeamsCreateTeamRequest) (*TeamsGetTeam200Response, *http.Response, error) {
-	ret := _mock.Called(r)
-
-	if len(ret) == 0 {
-		panic("no return value specified for TeamsCreateTeamExecute")
-	}
-
-	var r0 *TeamsGetTeam200Response
-	var r1 *http.Response
-	var r2 error
-	if returnFunc, ok := ret.Get(0).(func(ApiTeamsCreateTeamRequest) (*TeamsGetTeam200Response, *http.Response, error)); ok {
-		return returnFunc(r)
-	}
-	if returnFunc, ok := ret.Get(0).(func(ApiTeamsCreateTeamRequest) *TeamsGetTeam200Response); ok {
-		r0 = returnFunc(r)
-	} else {
-		if ret.Get(0) != nil {
-			r0 = ret.Get(0).(*TeamsGetTeam200Response)
-		}
-	}
-	if returnFunc, ok := ret.Get(1).(func(ApiTeamsCreateTeamRequest) *http.Response); ok {
-		r1 = returnFunc(r)
-	} else {
-		if ret.Get(1) != nil {
-			r1 = ret.Get(1).(*http.Response)
-		}
-	}
-	if returnFunc, ok := ret.Get(2).(func(ApiTeamsCreateTeamRequest) error); ok {
-		r2 = returnFunc(r)
-	} else {
-		r2 = ret.Error(2)
-	}
-	return r0, r1, r2
-}
-
-// MockTeamsAPI_TeamsCreateTeamExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'TeamsCreateTeamExecute'
-type MockTeamsAPI_TeamsCreateTeamExecute_Call struct {
-	*mock.Call
-}
-
-// TeamsCreateTeamExecute is a helper method to define mock.On call
-//   - r ApiTeamsCreateTeamRequest
-func (_e *MockTeamsAPI_Expecter) TeamsCreateTeamExecute(r any) *MockTeamsAPI_TeamsCreateTeamExecute_Call {
-	return &MockTeamsAPI_TeamsCreateTeamExecute_Call{Call: _e.mock.On("TeamsCreateTeamExecute", r)}
-}
-
-func (_c *MockTeamsAPI_TeamsCreateTeamExecute_Call) Run(run func(r ApiTeamsCreateTeamRequest)) *MockTeamsAPI_TeamsCreateTeamExecute_Call {
-	_c.Call.Run(func(args mock.Arguments) {
-		var arg0 ApiTeamsCreateTeamRequest
-		if args[0] != nil {
-			arg0 = args[0].(ApiTeamsCreateTeamRequest)
-		}
-		run(
-			arg0,
-		)
-	})
-	return _c
-}
-
-func (_c *MockTeamsAPI_TeamsCreateTeamExecute_Call) Return(teamsGetTeam200Response *TeamsGetTeam200Response, response *http.Response, err error) *MockTeamsAPI_TeamsCreateTeamExecute_Call {
-	_c.Call.Return(teamsGetTeam200Response, response, err)
-	return _c
-}
-
-func (_c *MockTeamsAPI_TeamsCreateTeamExecute_Call) RunAndReturn(run func(r ApiTeamsCreateTeamRequest) (*TeamsGetTeam200Response, *http.Response, error)) *MockTeamsAPI_TeamsCreateTeamExecute_Call {
-	_c.Call.Return(run)
-	return _c
-}
-
-// TeamsDeleteTeam provides a mock function for the type MockTeamsAPI
-func (_mock *MockTeamsAPI) TeamsDeleteTeam(ctx context.Context, teamId int) ApiTeamsDeleteTeamRequest {
-	ret := _mock.Called(ctx, teamId)
-
-	if len(ret) == 0 {
-		panic("no return value specified for TeamsDeleteTeam")
-	}
-
-	var r0 ApiTeamsDeleteTeamRequest
-	if returnFunc, ok := ret.Get(0).(func(context.Context, int) ApiTeamsDeleteTeamRequest); ok {
-		r0 = returnFunc(ctx, teamId)
-	} else {
-		r0 = ret.Get(0).(ApiTeamsDeleteTeamRequest)
-	}
-	return r0
-}
-
-// MockTeamsAPI_TeamsDeleteTeam_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'TeamsDeleteTeam'
-type MockTeamsAPI_TeamsDeleteTeam_Call struct {
-	*mock.Call
-}
-
-// TeamsDeleteTeam is a helper method to define mock.On call
-//   - ctx context.Context
-//   - teamId int
-func (_e *MockTeamsAPI_Expecter) TeamsDeleteTeam(ctx any, teamId any) *MockTeamsAPI_TeamsDeleteTeam_Call {
-	return &MockTeamsAPI_TeamsDeleteTeam_Call{Call: _e.mock.On("TeamsDeleteTeam", ctx, teamId)}
-}
-
-func (_c *MockTeamsAPI_TeamsDeleteTeam_Call) Run(run func(ctx context.Context, teamId int)) *MockTeamsAPI_TeamsDeleteTeam_Call {
-	_c.Call.Run(func(args mock.Arguments) {
-		var arg0 context.Context
-		if args[0] != nil {
-			arg0 = args[0].(context.Context)
-		}
-		var arg1 int
-		if args[1] != nil {
-			arg1 = args[1].(int)
-		}
-		run(
-			arg0,
-			arg1,
-		)
-	})
-	return _c
-}
-
-func (_c *MockTeamsAPI_TeamsDeleteTeam_Call) Return(apiTeamsDeleteTeamRequest ApiTeamsDeleteTeamRequest) *MockTeamsAPI_TeamsDeleteTeam_Call {
-	_c.Call.Return(apiTeamsDeleteTeamRequest)
-	return _c
-}
-
-func (_c *MockTeamsAPI_TeamsDeleteTeam_Call) RunAndReturn(run func(ctx context.Context, teamId int) ApiTeamsDeleteTeamRequest) *MockTeamsAPI_TeamsDeleteTeam_Call {
-	_c.Call.Return(run)
-	return _c
-}
-
-// TeamsDeleteTeamExecute provides a mock function for the type MockTeamsAPI
-func (_mock *MockTeamsAPI) TeamsDeleteTeamExecute(r ApiTeamsDeleteTeamRequest) (*http.Response, error) {
-	ret := _mock.Called(r)
-
-	if len(ret) == 0 {
-		panic("no return value specified for TeamsDeleteTeamExecute")
-	}
-
-	var r0 *http.Response
-	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(ApiTeamsDeleteTeamRequest) (*http.Response, error)); ok {
-		return returnFunc(r)
-	}
-	if returnFunc, ok := ret.Get(0).(func(ApiTeamsDeleteTeamRequest) *http.Response); ok {
-		r0 = returnFunc(r)
-	} else {
-		if ret.Get(0) != nil {
-			r0 = ret.Get(0).(*http.Response)
-		}
-	}
-	if returnFunc, ok := ret.Get(1).(func(ApiTeamsDeleteTeamRequest) error); ok {
-		r1 = returnFunc(r)
-	} else {
-		r1 = ret.Error(1)
-	}
-	return r0, r1
-}
-
-// MockTeamsAPI_TeamsDeleteTeamExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'TeamsDeleteTeamExecute'
-type MockTeamsAPI_TeamsDeleteTeamExecute_Call struct {
-	*mock.Call
-}
-
-// TeamsDeleteTeamExecute is a helper method to define mock.On call
-//   - r ApiTeamsDeleteTeamRequest
-func (_e *MockTeamsAPI_Expecter) TeamsDeleteTeamExecute(r any) *MockTeamsAPI_TeamsDeleteTeamExecute_Call {
-	return &MockTeamsAPI_TeamsDeleteTeamExecute_Call{Call: _e.mock.On("TeamsDeleteTeamExecute", r)}
-}
-
-func (_c *MockTeamsAPI_TeamsDeleteTeamExecute_Call) Run(run func(r ApiTeamsDeleteTeamRequest)) *MockTeamsAPI_TeamsDeleteTeamExecute_Call {
-	_c.Call.Run(func(args mock.Arguments) {
-		var arg0 ApiTeamsDeleteTeamRequest
-		if args[0] != nil {
-			arg0 = args[0].(ApiTeamsDeleteTeamRequest)
-		}
-		run(
-			arg0,
-		)
-	})
-	return _c
-}
-
-func (_c *MockTeamsAPI_TeamsDeleteTeamExecute_Call) Return(response *http.Response, err error) *MockTeamsAPI_TeamsDeleteTeamExecute_Call {
-	_c.Call.Return(response, err)
-	return _c
-}
-
-func (_c *MockTeamsAPI_TeamsDeleteTeamExecute_Call) RunAndReturn(run func(r ApiTeamsDeleteTeamRequest) (*http.Response, error)) *MockTeamsAPI_TeamsDeleteTeamExecute_Call {
-	_c.Call.Return(run)
-	return _c
-}
-
-// TeamsGetTeam provides a mock function for the type MockTeamsAPI
-func (_mock *MockTeamsAPI) TeamsGetTeam(ctx context.Context, teamId int) ApiTeamsGetTeamRequest {
-	ret := _mock.Called(ctx, teamId)
-
-	if len(ret) == 0 {
-		panic("no return value specified for TeamsGetTeam")
-	}
-
-	var r0 ApiTeamsGetTeamRequest
-	if returnFunc, ok := ret.Get(0).(func(context.Context, int) ApiTeamsGetTeamRequest); ok {
-		r0 = returnFunc(ctx, teamId)
-	} else {
-		r0 = ret.Get(0).(ApiTeamsGetTeamRequest)
-	}
-	return r0
-}
-
-// MockTeamsAPI_TeamsGetTeam_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'TeamsGetTeam'
-type MockTeamsAPI_TeamsGetTeam_Call struct {
-	*mock.Call
-}
-
-// TeamsGetTeam is a helper method to define mock.On call
-//   - ctx context.Context
-//   - teamId int
-func (_e *MockTeamsAPI_Expecter) TeamsGetTeam(ctx any, teamId any) *MockTeamsAPI_TeamsGetTeam_Call {
-	return &MockTeamsAPI_TeamsGetTeam_Call{Call: _e.mock.On("TeamsGetTeam", ctx, teamId)}
-}
-
-func (_c *MockTeamsAPI_TeamsGetTeam_Call) Run(run func(ctx context.Context, teamId int)) *MockTeamsAPI_TeamsGetTeam_Call {
-	_c.Call.Run(func(args mock.Arguments) {
-		var arg0 context.Context
-		if args[0] != nil {
-			arg0 = args[0].(context.Context)
-		}
-		var arg1 int
-		if args[1] != nil {
-			arg1 = args[1].(int)
-		}
-		run(
-			arg0,
-			arg1,
-		)
-	})
-	return _c
-}
-
-func (_c *MockTeamsAPI_TeamsGetTeam_Call) Return(apiTeamsGetTeamRequest ApiTeamsGetTeamRequest) *MockTeamsAPI_TeamsGetTeam_Call {
-	_c.Call.Return(apiTeamsGetTeamRequest)
-	return _c
-}
-
-func (_c *MockTeamsAPI_TeamsGetTeam_Call) RunAndReturn(run func(ctx context.Context, teamId int) ApiTeamsGetTeamRequest) *MockTeamsAPI_TeamsGetTeam_Call {
-	_c.Call.Return(run)
-	return _c
-}
-
-// TeamsGetTeamExecute provides a mock function for the type MockTeamsAPI
-func (_mock *MockTeamsAPI) TeamsGetTeamExecute(r ApiTeamsGetTeamRequest) (*TeamsGetTeam200Response, *http.Response, error) {
-	ret := _mock.Called(r)
-
-	if len(ret) == 0 {
-		panic("no return value specified for TeamsGetTeamExecute")
-	}
-
-	var r0 *TeamsGetTeam200Response
-	var r1 *http.Response
-	var r2 error
-	if returnFunc, ok := ret.Get(0).(func(ApiTeamsGetTeamRequest) (*TeamsGetTeam200Response, *http.Response, error)); ok {
-		return returnFunc(r)
-	}
-	if returnFunc, ok := ret.Get(0).(func(ApiTeamsGetTeamRequest) *TeamsGetTeam200Response); ok {
-		r0 = returnFunc(r)
-	} else {
-		if ret.Get(0) != nil {
-			r0 = ret.Get(0).(*TeamsGetTeam200Response)
-		}
-	}
-	if returnFunc, ok := ret.Get(1).(func(ApiTeamsGetTeamRequest) *http.Response); ok {
-		r1 = returnFunc(r)
-	} else {
-		if ret.Get(1) != nil {
-			r1 = ret.Get(1).(*http.Response)
-		}
-	}
-	if returnFunc, ok := ret.Get(2).(func(ApiTeamsGetTeamRequest) error); ok {
-		r2 = returnFunc(r)
-	} else {
-		r2 = ret.Error(2)
-	}
-	return r0, r1, r2
-}
-
-// MockTeamsAPI_TeamsGetTeamExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'TeamsGetTeamExecute'
-type MockTeamsAPI_TeamsGetTeamExecute_Call struct {
-	*mock.Call
-}
-
-// TeamsGetTeamExecute is a helper method to define mock.On call
-//   - r ApiTeamsGetTeamRequest
-func (_e *MockTeamsAPI_Expecter) TeamsGetTeamExecute(r any) *MockTeamsAPI_TeamsGetTeamExecute_Call {
-	return &MockTeamsAPI_TeamsGetTeamExecute_Call{Call: _e.mock.On("TeamsGetTeamExecute", r)}
-}
-
-func (_c *MockTeamsAPI_TeamsGetTeamExecute_Call) Run(run func(r ApiTeamsGetTeamRequest)) *MockTeamsAPI_TeamsGetTeamExecute_Call {
-	_c.Call.Run(func(args mock.Arguments) {
-		var arg0 ApiTeamsGetTeamRequest
-		if args[0] != nil {
-			arg0 = args[0].(ApiTeamsGetTeamRequest)
-		}
-		run(
-			arg0,
-		)
-	})
-	return _c
-}
-
-func (_c *MockTeamsAPI_TeamsGetTeamExecute_Call) Return(teamsGetTeam200Response *TeamsGetTeam200Response, response *http.Response, err error) *MockTeamsAPI_TeamsGetTeamExecute_Call {
-	_c.Call.Return(teamsGetTeam200Response, response, err)
-	return _c
-}
-
-func (_c *MockTeamsAPI_TeamsGetTeamExecute_Call) RunAndReturn(run func(r ApiTeamsGetTeamRequest) (*TeamsGetTeam200Response, *http.Response, error)) *MockTeamsAPI_TeamsGetTeamExecute_Call {
-	_c.Call.Return(run)
-	return _c
-}
-
-// TeamsInviteMember provides a mock function for the type MockTeamsAPI
-func (_mock *MockTeamsAPI) TeamsInviteMember(ctx context.Context, teamId int) ApiTeamsInviteMemberRequest {
-	ret := _mock.Called(ctx, teamId)
-
-	if len(ret) == 0 {
-		panic("no return value specified for TeamsInviteMember")
-	}
-
-	var r0 ApiTeamsInviteMemberRequest
-	if returnFunc, ok := ret.Get(0).(func(context.Context, int) ApiTeamsInviteMemberRequest); ok {
-		r0 = returnFunc(ctx, teamId)
-	} else {
-		r0 = ret.Get(0).(ApiTeamsInviteMemberRequest)
-	}
-	return r0
-}
-
-// MockTeamsAPI_TeamsInviteMember_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'TeamsInviteMember'
-type MockTeamsAPI_TeamsInviteMember_Call struct {
-	*mock.Call
-}
-
-// TeamsInviteMember is a helper method to define mock.On call
-//   - ctx context.Context
-//   - teamId int
-func (_e *MockTeamsAPI_Expecter) TeamsInviteMember(ctx any, teamId any) *MockTeamsAPI_TeamsInviteMember_Call {
-	return &MockTeamsAPI_TeamsInviteMember_Call{Call: _e.mock.On("TeamsInviteMember", ctx, teamId)}
-}
-
-func (_c *MockTeamsAPI_TeamsInviteMember_Call) Run(run func(ctx context.Context, teamId int)) *MockTeamsAPI_TeamsInviteMember_Call {
-	_c.Call.Run(func(args mock.Arguments) {
-		var arg0 context.Context
-		if args[0] != nil {
-			arg0 = args[0].(context.Context)
-		}
-		var arg1 int
-		if args[1] != nil {
-			arg1 = args[1].(int)
-		}
-		run(
-			arg0,
-			arg1,
-		)
-	})
-	return _c
-}
-
-func (_c *MockTeamsAPI_TeamsInviteMember_Call) Return(apiTeamsInviteMemberRequest ApiTeamsInviteMemberRequest) *MockTeamsAPI_TeamsInviteMember_Call {
-	_c.Call.Return(apiTeamsInviteMemberRequest)
-	return _c
-}
-
-func (_c *MockTeamsAPI_TeamsInviteMember_Call) RunAndReturn(run func(ctx context.Context, teamId int) ApiTeamsInviteMemberRequest) *MockTeamsAPI_TeamsInviteMember_Call {
-	_c.Call.Return(run)
-	return _c
-}
-
-// TeamsInviteMemberExecute provides a mock function for the type MockTeamsAPI
-func (_mock *MockTeamsAPI) TeamsInviteMemberExecute(r ApiTeamsInviteMemberRequest) (*http.Response, error) {
-	ret := _mock.Called(r)
-
-	if len(ret) == 0 {
-		panic("no return value specified for TeamsInviteMemberExecute")
-	}
-
-	var r0 *http.Response
-	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(ApiTeamsInviteMemberRequest) (*http.Response, error)); ok {
-		return returnFunc(r)
-	}
-	if returnFunc, ok := ret.Get(0).(func(ApiTeamsInviteMemberRequest) *http.Response); ok {
-		r0 = returnFunc(r)
-	} else {
-		if ret.Get(0) != nil {
-			r0 = ret.Get(0).(*http.Response)
-		}
-	}
-	if returnFunc, ok := ret.Get(1).(func(ApiTeamsInviteMemberRequest) error); ok {
-		r1 = returnFunc(r)
-	} else {
-		r1 = ret.Error(1)
-	}
-	return r0, r1
-}
-
-// MockTeamsAPI_TeamsInviteMemberExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'TeamsInviteMemberExecute'
-type MockTeamsAPI_TeamsInviteMemberExecute_Call struct {
-	*mock.Call
-}
-
-// TeamsInviteMemberExecute is a helper method to define mock.On call
-//   - r ApiTeamsInviteMemberRequest
-func (_e *MockTeamsAPI_Expecter) TeamsInviteMemberExecute(r any) *MockTeamsAPI_TeamsInviteMemberExecute_Call {
-	return &MockTeamsAPI_TeamsInviteMemberExecute_Call{Call: _e.mock.On("TeamsInviteMemberExecute", r)}
-}
-
-func (_c *MockTeamsAPI_TeamsInviteMemberExecute_Call) Run(run func(r ApiTeamsInviteMemberRequest)) *MockTeamsAPI_TeamsInviteMemberExecute_Call {
-	_c.Call.Run(func(args mock.Arguments) {
-		var arg0 ApiTeamsInviteMemberRequest
-		if args[0] != nil {
-			arg0 = args[0].(ApiTeamsInviteMemberRequest)
-		}
-		run(
-			arg0,
-		)
-	})
-	return _c
-}
-
-func (_c *MockTeamsAPI_TeamsInviteMemberExecute_Call) Return(response *http.Response, err error) *MockTeamsAPI_TeamsInviteMemberExecute_Call {
-	_c.Call.Return(response, err)
-	return _c
-}
-
-func (_c *MockTeamsAPI_TeamsInviteMemberExecute_Call) RunAndReturn(run func(r ApiTeamsInviteMemberRequest) (*http.Response, error)) *MockTeamsAPI_TeamsInviteMemberExecute_Call {
-	_c.Call.Return(run)
-	return _c
-}
-
-// TeamsListMembers provides a mock function for the type MockTeamsAPI
-func (_mock *MockTeamsAPI) TeamsListMembers(ctx context.Context, teamId int) ApiTeamsListMembersRequest {
-	ret := _mock.Called(ctx, teamId)
-
-	if len(ret) == 0 {
-		panic("no return value specified for TeamsListMembers")
-	}
-
-	var r0 ApiTeamsListMembersRequest
-	if returnFunc, ok := ret.Get(0).(func(context.Context, int) ApiTeamsListMembersRequest); ok {
-		r0 = returnFunc(ctx, teamId)
-	} else {
-		r0 = ret.Get(0).(ApiTeamsListMembersRequest)
-	}
-	return r0
-}
-
-// MockTeamsAPI_TeamsListMembers_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'TeamsListMembers'
-type MockTeamsAPI_TeamsListMembers_Call struct {
-	*mock.Call
-}
-
-// TeamsListMembers is a helper method to define mock.On call
-//   - ctx context.Context
-//   - teamId int
-func (_e *MockTeamsAPI_Expecter) TeamsListMembers(ctx any, teamId any) *MockTeamsAPI_TeamsListMembers_Call {
-	return &MockTeamsAPI_TeamsListMembers_Call{Call: _e.mock.On("TeamsListMembers", ctx, teamId)}
-}
-
-func (_c *MockTeamsAPI_TeamsListMembers_Call) Run(run func(ctx context.Context, teamId int)) *MockTeamsAPI_TeamsListMembers_Call {
-	_c.Call.Run(func(args mock.Arguments) {
-		var arg0 context.Context
-		if args[0] != nil {
-			arg0 = args[0].(context.Context)
-		}
-		var arg1 int
-		if args[1] != nil {
-			arg1 = args[1].(int)
-		}
-		run(
-			arg0,
-			arg1,
-		)
-	})
-	return _c
-}
-
-func (_c *MockTeamsAPI_TeamsListMembers_Call) Return(apiTeamsListMembersRequest ApiTeamsListMembersRequest) *MockTeamsAPI_TeamsListMembers_Call {
-	_c.Call.Return(apiTeamsListMembersRequest)
-	return _c
-}
-
-func (_c *MockTeamsAPI_TeamsListMembers_Call) RunAndReturn(run func(ctx context.Context, teamId int) ApiTeamsListMembersRequest) *MockTeamsAPI_TeamsListMembers_Call {
-	_c.Call.Return(run)
-	return _c
-}
-
-// TeamsListMembersExecute provides a mock function for the type MockTeamsAPI
-func (_mock *MockTeamsAPI) TeamsListMembersExecute(r ApiTeamsListMembersRequest) ([]TeamsListMembers200ResponseInner, *http.Response, error) {
-	ret := _mock.Called(r)
-
-	if len(ret) == 0 {
-		panic("no return value specified for TeamsListMembersExecute")
-	}
-
-	var r0 []TeamsListMembers200ResponseInner
-	var r1 *http.Response
-	var r2 error
-	if returnFunc, ok := ret.Get(0).(func(ApiTeamsListMembersRequest) ([]TeamsListMembers200ResponseInner, *http.Response, error)); ok {
-		return returnFunc(r)
-	}
-	if returnFunc, ok := ret.Get(0).(func(ApiTeamsListMembersRequest) []TeamsListMembers200ResponseInner); ok {
-		r0 = returnFunc(r)
-	} else {
-		if ret.Get(0) != nil {
-			r0 = ret.Get(0).([]TeamsListMembers200ResponseInner)
-		}
-	}
-	if returnFunc, ok := ret.Get(1).(func(ApiTeamsListMembersRequest) *http.Response); ok {
-		r1 = returnFunc(r)
-	} else {
-		if ret.Get(1) != nil {
-			r1 = ret.Get(1).(*http.Response)
-		}
-	}
-	if returnFunc, ok := ret.Get(2).(func(ApiTeamsListMembersRequest) error); ok {
-		r2 = returnFunc(r)
-	} else {
-		r2 = ret.Error(2)
-	}
-	return r0, r1, r2
-}
-
-// MockTeamsAPI_TeamsListMembersExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'TeamsListMembersExecute'
-type MockTeamsAPI_TeamsListMembersExecute_Call struct {
-	*mock.Call
-}
-
-// TeamsListMembersExecute is a helper method to define mock.On call
-//   - r ApiTeamsListMembersRequest
-func (_e *MockTeamsAPI_Expecter) TeamsListMembersExecute(r any) *MockTeamsAPI_TeamsListMembersExecute_Call {
-	return &MockTeamsAPI_TeamsListMembersExecute_Call{Call: _e.mock.On("TeamsListMembersExecute", r)}
-}
-
-func (_c *MockTeamsAPI_TeamsListMembersExecute_Call) Run(run func(r ApiTeamsListMembersRequest)) *MockTeamsAPI_TeamsListMembersExecute_Call {
-	_c.Call.Run(func(args mock.Arguments) {
-		var arg0 ApiTeamsListMembersRequest
-		if args[0] != nil {
-			arg0 = args[0].(ApiTeamsListMembersRequest)
-		}
-		run(
-			arg0,
-		)
-	})
-	return _c
-}
-
-func (_c *MockTeamsAPI_TeamsListMembersExecute_Call) Return(teamsListMembers200ResponseInners []TeamsListMembers200ResponseInner, response *http.Response, err error) *MockTeamsAPI_TeamsListMembersExecute_Call {
-	_c.Call.Return(teamsListMembers200ResponseInners, response, err)
-	return _c
-}
-
-func (_c *MockTeamsAPI_TeamsListMembersExecute_Call) RunAndReturn(run func(r ApiTeamsListMembersRequest) ([]TeamsListMembers200ResponseInner, *http.Response, error)) *MockTeamsAPI_TeamsListMembersExecute_Call {
-	_c.Call.Return(run)
-	return _c
-}
-
-// TeamsListTeams provides a mock function for the type MockTeamsAPI
-func (_mock *MockTeamsAPI) TeamsListTeams(ctx context.Context) ApiTeamsListTeamsRequest {
-	ret := _mock.Called(ctx)
-
-	if len(ret) == 0 {
-		panic("no return value specified for TeamsListTeams")
-	}
-
-	var r0 ApiTeamsListTeamsRequest
-	if returnFunc, ok := ret.Get(0).(func(context.Context) ApiTeamsListTeamsRequest); ok {
-		r0 = returnFunc(ctx)
-	} else {
-		r0 = ret.Get(0).(ApiTeamsListTeamsRequest)
-	}
-	return r0
-}
-
-// MockTeamsAPI_TeamsListTeams_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'TeamsListTeams'
-type MockTeamsAPI_TeamsListTeams_Call struct {
-	*mock.Call
-}
-
-// TeamsListTeams is a helper method to define mock.On call
-//   - ctx context.Context
-func (_e *MockTeamsAPI_Expecter) TeamsListTeams(ctx any) *MockTeamsAPI_TeamsListTeams_Call {
-	return &MockTeamsAPI_TeamsListTeams_Call{Call: _e.mock.On("TeamsListTeams", ctx)}
-}
-
-func (_c *MockTeamsAPI_TeamsListTeams_Call) Run(run func(ctx context.Context)) *MockTeamsAPI_TeamsListTeams_Call {
-	_c.Call.Run(func(args mock.Arguments) {
-		var arg0 context.Context
-		if args[0] != nil {
-			arg0 = args[0].(context.Context)
-		}
-		run(
-			arg0,
-		)
-	})
-	return _c
-}
-
-func (_c *MockTeamsAPI_TeamsListTeams_Call) Return(apiTeamsListTeamsRequest ApiTeamsListTeamsRequest) *MockTeamsAPI_TeamsListTeams_Call {
-	_c.Call.Return(apiTeamsListTeamsRequest)
-	return _c
-}
-
-func (_c *MockTeamsAPI_TeamsListTeams_Call) RunAndReturn(run func(ctx context.Context) ApiTeamsListTeamsRequest) *MockTeamsAPI_TeamsListTeams_Call {
-	_c.Call.Return(run)
-	return _c
-}
-
-// TeamsListTeamsExecute provides a mock function for the type MockTeamsAPI
-func (_mock *MockTeamsAPI) TeamsListTeamsExecute(r ApiTeamsListTeamsRequest) ([]TeamsListTeams200ResponseInner, *http.Response, error) {
-	ret := _mock.Called(r)
-
-	if len(ret) == 0 {
-		panic("no return value specified for TeamsListTeamsExecute")
-	}
-
-	var r0 []TeamsListTeams200ResponseInner
-	var r1 *http.Response
-	var r2 error
-	if returnFunc, ok := ret.Get(0).(func(ApiTeamsListTeamsRequest) ([]TeamsListTeams200ResponseInner, *http.Response, error)); ok {
-		return returnFunc(r)
-	}
-	if returnFunc, ok := ret.Get(0).(func(ApiTeamsListTeamsRequest) []TeamsListTeams200ResponseInner); ok {
-		r0 = returnFunc(r)
-	} else {
-		if ret.Get(0) != nil {
-			r0 = ret.Get(0).([]TeamsListTeams200ResponseInner)
-		}
-	}
-	if returnFunc, ok := ret.Get(1).(func(ApiTeamsListTeamsRequest) *http.Response); ok {
-		r1 = returnFunc(r)
-	} else {
-		if ret.Get(1) != nil {
-			r1 = ret.Get(1).(*http.Response)
-		}
-	}
-	if returnFunc, ok := ret.Get(2).(func(ApiTeamsListTeamsRequest) error); ok {
-		r2 = returnFunc(r)
-	} else {
-		r2 = ret.Error(2)
-	}
-	return r0, r1, r2
-}
-
-// MockTeamsAPI_TeamsListTeamsExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'TeamsListTeamsExecute'
-type MockTeamsAPI_TeamsListTeamsExecute_Call struct {
-	*mock.Call
-}
-
-// TeamsListTeamsExecute is a helper method to define mock.On call
-//   - r ApiTeamsListTeamsRequest
-func (_e *MockTeamsAPI_Expecter) TeamsListTeamsExecute(r any) *MockTeamsAPI_TeamsListTeamsExecute_Call {
-	return &MockTeamsAPI_TeamsListTeamsExecute_Call{Call: _e.mock.On("TeamsListTeamsExecute", r)}
-}
-
-func (_c *MockTeamsAPI_TeamsListTeamsExecute_Call) Run(run func(r ApiTeamsListTeamsRequest)) *MockTeamsAPI_TeamsListTeamsExecute_Call {
-	_c.Call.Run(func(args mock.Arguments) {
-		var arg0 ApiTeamsListTeamsRequest
-		if args[0] != nil {
-			arg0 = args[0].(ApiTeamsListTeamsRequest)
-		}
-		run(
-			arg0,
-		)
-	})
-	return _c
-}
-
-func (_c *MockTeamsAPI_TeamsListTeamsExecute_Call) Return(teamsListTeams200ResponseInners []TeamsListTeams200ResponseInner, response *http.Response, err error) *MockTeamsAPI_TeamsListTeamsExecute_Call {
-	_c.Call.Return(teamsListTeams200ResponseInners, response, err)
-	return _c
-}
-
-func (_c *MockTeamsAPI_TeamsListTeamsExecute_Call) RunAndReturn(run func(r ApiTeamsListTeamsRequest) ([]TeamsListTeams200ResponseInner, *http.Response, error)) *MockTeamsAPI_TeamsListTeamsExecute_Call {
-	_c.Call.Return(run)
-	return _c
-}
-
-// TeamsMigrateTeamToOrg provides a mock function for the type MockTeamsAPI
-func (_mock *MockTeamsAPI) TeamsMigrateTeamToOrg(ctx context.Context, teamId int) ApiTeamsMigrateTeamToOrgRequest {
-	ret := _mock.Called(ctx, teamId)
-
-	if len(ret) == 0 {
-		panic("no return value specified for TeamsMigrateTeamToOrg")
-	}
-
-	var r0 ApiTeamsMigrateTeamToOrgRequest
-	if returnFunc, ok := ret.Get(0).(func(context.Context, int) ApiTeamsMigrateTeamToOrgRequest); ok {
-		r0 = returnFunc(ctx, teamId)
-	} else {
-		r0 = ret.Get(0).(ApiTeamsMigrateTeamToOrgRequest)
-	}
-	return r0
-}
-
-// MockTeamsAPI_TeamsMigrateTeamToOrg_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'TeamsMigrateTeamToOrg'
-type MockTeamsAPI_TeamsMigrateTeamToOrg_Call struct {
-	*mock.Call
-}
-
-// TeamsMigrateTeamToOrg is a helper method to define mock.On call
-//   - ctx context.Context
-//   - teamId int
-func (_e *MockTeamsAPI_Expecter) TeamsMigrateTeamToOrg(ctx any, teamId any) *MockTeamsAPI_TeamsMigrateTeamToOrg_Call {
-	return &MockTeamsAPI_TeamsMigrateTeamToOrg_Call{Call: _e.mock.On("TeamsMigrateTeamToOrg", ctx, teamId)}
-}
-
-func (_c *MockTeamsAPI_TeamsMigrateTeamToOrg_Call) Run(run func(ctx context.Context, teamId int)) *MockTeamsAPI_TeamsMigrateTeamToOrg_Call {
-	_c.Call.Run(func(args mock.Arguments) {
-		var arg0 context.Context
-		if args[0] != nil {
-			arg0 = args[0].(context.Context)
-		}
-		var arg1 int
-		if args[1] != nil {
-			arg1 = args[1].(int)
-		}
-		run(
-			arg0,
-			arg1,
-		)
-	})
-	return _c
-}
-
-func (_c *MockTeamsAPI_TeamsMigrateTeamToOrg_Call) Return(apiTeamsMigrateTeamToOrgRequest ApiTeamsMigrateTeamToOrgRequest) *MockTeamsAPI_TeamsMigrateTeamToOrg_Call {
-	_c.Call.Return(apiTeamsMigrateTeamToOrgRequest)
-	return _c
-}
-
-func (_c *MockTeamsAPI_TeamsMigrateTeamToOrg_Call) RunAndReturn(run func(ctx context.Context, teamId int) ApiTeamsMigrateTeamToOrgRequest) *MockTeamsAPI_TeamsMigrateTeamToOrg_Call {
-	_c.Call.Return(run)
-	return _c
-}
-
-// TeamsMigrateTeamToOrgExecute provides a mock function for the type MockTeamsAPI
-func (_mock *MockTeamsAPI) TeamsMigrateTeamToOrgExecute(r ApiTeamsMigrateTeamToOrgRequest) (*http.Response, error) {
-	ret := _mock.Called(r)
-
-	if len(ret) == 0 {
-		panic("no return value specified for TeamsMigrateTeamToOrgExecute")
-	}
-
-	var r0 *http.Response
-	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(ApiTeamsMigrateTeamToOrgRequest) (*http.Response, error)); ok {
-		return returnFunc(r)
-	}
-	if returnFunc, ok := ret.Get(0).(func(ApiTeamsMigrateTeamToOrgRequest) *http.Response); ok {
-		r0 = returnFunc(r)
-	} else {
-		if ret.Get(0) != nil {
-			r0 = ret.Get(0).(*http.Response)
-		}
-	}
-	if returnFunc, ok := ret.Get(1).(func(ApiTeamsMigrateTeamToOrgRequest) error); ok {
-		r1 = returnFunc(r)
-	} else {
-		r1 = ret.Error(1)
-	}
-	return r0, r1
-}
-
-// MockTeamsAPI_TeamsMigrateTeamToOrgExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'TeamsMigrateTeamToOrgExecute'
-type MockTeamsAPI_TeamsMigrateTeamToOrgExecute_Call struct {
-	*mock.Call
-}
-
-// TeamsMigrateTeamToOrgExecute is a helper method to define mock.On call
-//   - r ApiTeamsMigrateTeamToOrgRequest
-func (_e *MockTeamsAPI_Expecter) TeamsMigrateTeamToOrgExecute(r any) *MockTeamsAPI_TeamsMigrateTeamToOrgExecute_Call {
-	return &MockTeamsAPI_TeamsMigrateTeamToOrgExecute_Call{Call: _e.mock.On("TeamsMigrateTeamToOrgExecute", r)}
-}
-
-func (_c *MockTeamsAPI_TeamsMigrateTeamToOrgExecute_Call) Run(run func(r ApiTeamsMigrateTeamToOrgRequest)) *MockTeamsAPI_TeamsMigrateTeamToOrgExecute_Call {
-	_c.Call.Run(func(args mock.Arguments) {
-		var arg0 ApiTeamsMigrateTeamToOrgRequest
-		if args[0] != nil {
-			arg0 = args[0].(ApiTeamsMigrateTeamToOrgRequest)
-		}
-		run(
-			arg0,
-		)
-	})
-	return _c
-}
-
-func (_c *MockTeamsAPI_TeamsMigrateTeamToOrgExecute_Call) Return(response *http.Response, err error) *MockTeamsAPI_TeamsMigrateTeamToOrgExecute_Call {
-	_c.Call.Return(response, err)
-	return _c
-}
-
-func (_c *MockTeamsAPI_TeamsMigrateTeamToOrgExecute_Call) RunAndReturn(run func(r ApiTeamsMigrateTeamToOrgRequest) (*http.Response, error)) *MockTeamsAPI_TeamsMigrateTeamToOrgExecute_Call {
-	_c.Call.Return(run)
-	return _c
-}
-
-// TeamsRemoveMember provides a mock function for the type MockTeamsAPI
-func (_mock *MockTeamsAPI) TeamsRemoveMember(ctx context.Context, teamId int, userId int) ApiTeamsRemoveMemberRequest {
+// TeamsTeamIdMembersUserIdRolePut provides a mock function for the type MockTeamsAPI
+func (_mock *MockTeamsAPI) TeamsTeamIdMembersUserIdRolePut(ctx context.Context, teamId int, userId int) ApiTeamsTeamIdMembersUserIdRolePutRequest {
 	ret := _mock.Called(ctx, teamId, userId)
 
 	if len(ret) == 0 {
-		panic("no return value specified for TeamsRemoveMember")
+		panic("no return value specified for TeamsTeamIdMembersUserIdRolePut")
 	}
 
-	var r0 ApiTeamsRemoveMemberRequest
-	if returnFunc, ok := ret.Get(0).(func(context.Context, int, int) ApiTeamsRemoveMemberRequest); ok {
+	var r0 ApiTeamsTeamIdMembersUserIdRolePutRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int, int) ApiTeamsTeamIdMembersUserIdRolePutRequest); ok {
 		r0 = returnFunc(ctx, teamId, userId)
 	} else {
-		r0 = ret.Get(0).(ApiTeamsRemoveMemberRequest)
+		r0 = ret.Get(0).(ApiTeamsTeamIdMembersUserIdRolePutRequest)
 	}
 	return r0
 }
 
-// MockTeamsAPI_TeamsRemoveMember_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'TeamsRemoveMember'
-type MockTeamsAPI_TeamsRemoveMember_Call struct {
+// MockTeamsAPI_TeamsTeamIdMembersUserIdRolePut_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'TeamsTeamIdMembersUserIdRolePut'
+type MockTeamsAPI_TeamsTeamIdMembersUserIdRolePut_Call struct {
 	*mock.Call
 }
 
-// TeamsRemoveMember is a helper method to define mock.On call
+// TeamsTeamIdMembersUserIdRolePut is a helper method to define mock.On call
 //   - ctx context.Context
 //   - teamId int
 //   - userId int
-func (_e *MockTeamsAPI_Expecter) TeamsRemoveMember(ctx any, teamId any, userId any) *MockTeamsAPI_TeamsRemoveMember_Call {
-	return &MockTeamsAPI_TeamsRemoveMember_Call{Call: _e.mock.On("TeamsRemoveMember", ctx, teamId, userId)}
+func (_e *MockTeamsAPI_Expecter) TeamsTeamIdMembersUserIdRolePut(ctx any, teamId any, userId any) *MockTeamsAPI_TeamsTeamIdMembersUserIdRolePut_Call {
+	return &MockTeamsAPI_TeamsTeamIdMembersUserIdRolePut_Call{Call: _e.mock.On("TeamsTeamIdMembersUserIdRolePut", ctx, teamId, userId)}
 }
 
-func (_c *MockTeamsAPI_TeamsRemoveMember_Call) Run(run func(ctx context.Context, teamId int, userId int)) *MockTeamsAPI_TeamsRemoveMember_Call {
+func (_c *MockTeamsAPI_TeamsTeamIdMembersUserIdRolePut_Call) Run(run func(ctx context.Context, teamId int, userId int)) *MockTeamsAPI_TeamsTeamIdMembersUserIdRolePut_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -5319,37 +9898,37 @@ func (_c *MockTeamsAPI_TeamsRemoveMember_Call) Run(run func(ctx context.Context,
 	return _c
 }
 
-func (_c *MockTeamsAPI_TeamsRemoveMember_Call) Return(apiTeamsRemoveMemberRequest ApiTeamsRemoveMemberRequest) *MockTeamsAPI_TeamsRemoveMember_Call {
-	_c.Call.Return(apiTeamsRemoveMemberRequest)
+func (_c *MockTeamsAPI_TeamsTeamIdMembersUserIdRolePut_Call) Return(apiTeamsTeamIdMembersUserIdRolePutRequest ApiTeamsTeamIdMembersUserIdRolePutRequest) *MockTeamsAPI_TeamsTeamIdMembersUserIdRolePut_Call {
+	_c.Call.Return(apiTeamsTeamIdMembersUserIdRolePutRequest)
 	return _c
 }
 
-func (_c *MockTeamsAPI_TeamsRemoveMember_Call) RunAndReturn(run func(ctx context.Context, teamId int, userId int) ApiTeamsRemoveMemberRequest) *MockTeamsAPI_TeamsRemoveMember_Call {
+func (_c *MockTeamsAPI_TeamsTeamIdMembersUserIdRolePut_Call) RunAndReturn(run func(ctx context.Context, teamId int, userId int) ApiTeamsTeamIdMembersUserIdRolePutRequest) *MockTeamsAPI_TeamsTeamIdMembersUserIdRolePut_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
-// TeamsRemoveMemberExecute provides a mock function for the type MockTeamsAPI
-func (_mock *MockTeamsAPI) TeamsRemoveMemberExecute(r ApiTeamsRemoveMemberRequest) (*http.Response, error) {
+// TeamsTeamIdMembersUserIdRolePutExecute provides a mock function for the type MockTeamsAPI
+func (_mock *MockTeamsAPI) TeamsTeamIdMembersUserIdRolePutExecute(r ApiTeamsTeamIdMembersUserIdRolePutRequest) (*http.Response, error) {
 	ret := _mock.Called(r)
 
 	if len(ret) == 0 {
-		panic("no return value specified for TeamsRemoveMemberExecute")
+		panic("no return value specified for TeamsTeamIdMembersUserIdRolePutExecute")
 	}
 
 	var r0 *http.Response
 	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(ApiTeamsRemoveMemberRequest) (*http.Response, error)); ok {
+	if returnFunc, ok := ret.Get(0).(func(ApiTeamsTeamIdMembersUserIdRolePutRequest) (*http.Response, error)); ok {
 		return returnFunc(r)
 	}
-	if returnFunc, ok := ret.Get(0).(func(ApiTeamsRemoveMemberRequest) *http.Response); ok {
+	if returnFunc, ok := ret.Get(0).(func(ApiTeamsTeamIdMembersUserIdRolePutRequest) *http.Response); ok {
 		r0 = returnFunc(r)
 	} else {
 		if ret.Get(0) != nil {
 			r0 = ret.Get(0).(*http.Response)
 		}
 	}
-	if returnFunc, ok := ret.Get(1).(func(ApiTeamsRemoveMemberRequest) error); ok {
+	if returnFunc, ok := ret.Get(1).(func(ApiTeamsTeamIdMembersUserIdRolePutRequest) error); ok {
 		r1 = returnFunc(r)
 	} else {
 		r1 = ret.Error(1)
@@ -5357,22 +9936,22 @@ func (_mock *MockTeamsAPI) TeamsRemoveMemberExecute(r ApiTeamsRemoveMemberReques
 	return r0, r1
 }
 
-// MockTeamsAPI_TeamsRemoveMemberExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'TeamsRemoveMemberExecute'
-type MockTeamsAPI_TeamsRemoveMemberExecute_Call struct {
+// MockTeamsAPI_TeamsTeamIdMembersUserIdRolePutExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'TeamsTeamIdMembersUserIdRolePutExecute'
+type MockTeamsAPI_TeamsTeamIdMembersUserIdRolePutExecute_Call struct {
 	*mock.Call
 }
 
-// TeamsRemoveMemberExecute is a helper method to define mock.On call
-//   - r ApiTeamsRemoveMemberRequest
-func (_e *MockTeamsAPI_Expecter) TeamsRemoveMemberExecute(r any) *MockTeamsAPI_TeamsRemoveMemberExecute_Call {
-	return &MockTeamsAPI_TeamsRemoveMemberExecute_Call{Call: _e.mock.On("TeamsRemoveMemberExecute", r)}
+// TeamsTeamIdMembersUserIdRolePutExecute is a helper method to define mock.On call
+//   - r ApiTeamsTeamIdMembersUserIdRolePutRequest
+func (_e *MockTeamsAPI_Expecter) TeamsTeamIdMembersUserIdRolePutExecute(r any) *MockTeamsAPI_TeamsTeamIdMembersUserIdRolePutExecute_Call {
+	return &MockTeamsAPI_TeamsTeamIdMembersUserIdRolePutExecute_Call{Call: _e.mock.On("TeamsTeamIdMembersUserIdRolePutExecute", r)}
 }
 
-func (_c *MockTeamsAPI_TeamsRemoveMemberExecute_Call) Run(run func(r ApiTeamsRemoveMemberRequest)) *MockTeamsAPI_TeamsRemoveMemberExecute_Call {
+func (_c *MockTeamsAPI_TeamsTeamIdMembersUserIdRolePutExecute_Call) Run(run func(r ApiTeamsTeamIdMembersUserIdRolePutRequest)) *MockTeamsAPI_TeamsTeamIdMembersUserIdRolePutExecute_Call {
 	_c.Call.Run(func(args mock.Arguments) {
-		var arg0 ApiTeamsRemoveMemberRequest
+		var arg0 ApiTeamsTeamIdMembersUserIdRolePutRequest
 		if args[0] != nil {
-			arg0 = args[0].(ApiTeamsRemoveMemberRequest)
+			arg0 = args[0].(ApiTeamsTeamIdMembersUserIdRolePutRequest)
 		}
 		run(
 			arg0,
@@ -5381,12 +9960,131 @@ func (_c *MockTeamsAPI_TeamsRemoveMemberExecute_Call) Run(run func(r ApiTeamsRem
 	return _c
 }
 
-func (_c *MockTeamsAPI_TeamsRemoveMemberExecute_Call) Return(response *http.Response, err error) *MockTeamsAPI_TeamsRemoveMemberExecute_Call {
+func (_c *MockTeamsAPI_TeamsTeamIdMembersUserIdRolePutExecute_Call) Return(response *http.Response, err error) *MockTeamsAPI_TeamsTeamIdMembersUserIdRolePutExecute_Call {
 	_c.Call.Return(response, err)
 	return _c
 }
 
-func (_c *MockTeamsAPI_TeamsRemoveMemberExecute_Call) RunAndReturn(run func(r ApiTeamsRemoveMemberRequest) (*http.Response, error)) *MockTeamsAPI_TeamsRemoveMemberExecute_Call {
+func (_c *MockTeamsAPI_TeamsTeamIdMembersUserIdRolePutExecute_Call) RunAndReturn(run func(r ApiTeamsTeamIdMembersUserIdRolePutRequest) (*http.Response, error)) *MockTeamsAPI_TeamsTeamIdMembersUserIdRolePutExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// TeamsTeamIdMigratePost provides a mock function for the type MockTeamsAPI
+func (_mock *MockTeamsAPI) TeamsTeamIdMigratePost(ctx context.Context, teamId int) ApiTeamsTeamIdMigratePostRequest {
+	ret := _mock.Called(ctx, teamId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for TeamsTeamIdMigratePost")
+	}
+
+	var r0 ApiTeamsTeamIdMigratePostRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int) ApiTeamsTeamIdMigratePostRequest); ok {
+		r0 = returnFunc(ctx, teamId)
+	} else {
+		r0 = ret.Get(0).(ApiTeamsTeamIdMigratePostRequest)
+	}
+	return r0
+}
+
+// MockTeamsAPI_TeamsTeamIdMigratePost_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'TeamsTeamIdMigratePost'
+type MockTeamsAPI_TeamsTeamIdMigratePost_Call struct {
+	*mock.Call
+}
+
+// TeamsTeamIdMigratePost is a helper method to define mock.On call
+//   - ctx context.Context
+//   - teamId int
+func (_e *MockTeamsAPI_Expecter) TeamsTeamIdMigratePost(ctx any, teamId any) *MockTeamsAPI_TeamsTeamIdMigratePost_Call {
+	return &MockTeamsAPI_TeamsTeamIdMigratePost_Call{Call: _e.mock.On("TeamsTeamIdMigratePost", ctx, teamId)}
+}
+
+func (_c *MockTeamsAPI_TeamsTeamIdMigratePost_Call) Run(run func(ctx context.Context, teamId int)) *MockTeamsAPI_TeamsTeamIdMigratePost_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockTeamsAPI_TeamsTeamIdMigratePost_Call) Return(apiTeamsTeamIdMigratePostRequest ApiTeamsTeamIdMigratePostRequest) *MockTeamsAPI_TeamsTeamIdMigratePost_Call {
+	_c.Call.Return(apiTeamsTeamIdMigratePostRequest)
+	return _c
+}
+
+func (_c *MockTeamsAPI_TeamsTeamIdMigratePost_Call) RunAndReturn(run func(ctx context.Context, teamId int) ApiTeamsTeamIdMigratePostRequest) *MockTeamsAPI_TeamsTeamIdMigratePost_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// TeamsTeamIdMigratePostExecute provides a mock function for the type MockTeamsAPI
+func (_mock *MockTeamsAPI) TeamsTeamIdMigratePostExecute(r ApiTeamsTeamIdMigratePostRequest) (*http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for TeamsTeamIdMigratePostExecute")
+	}
+
+	var r0 *http.Response
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(ApiTeamsTeamIdMigratePostRequest) (*http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiTeamsTeamIdMigratePostRequest) *http.Response); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiTeamsTeamIdMigratePostRequest) error); ok {
+		r1 = returnFunc(r)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockTeamsAPI_TeamsTeamIdMigratePostExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'TeamsTeamIdMigratePostExecute'
+type MockTeamsAPI_TeamsTeamIdMigratePostExecute_Call struct {
+	*mock.Call
+}
+
+// TeamsTeamIdMigratePostExecute is a helper method to define mock.On call
+//   - r ApiTeamsTeamIdMigratePostRequest
+func (_e *MockTeamsAPI_Expecter) TeamsTeamIdMigratePostExecute(r any) *MockTeamsAPI_TeamsTeamIdMigratePostExecute_Call {
+	return &MockTeamsAPI_TeamsTeamIdMigratePostExecute_Call{Call: _e.mock.On("TeamsTeamIdMigratePostExecute", r)}
+}
+
+func (_c *MockTeamsAPI_TeamsTeamIdMigratePostExecute_Call) Run(run func(r ApiTeamsTeamIdMigratePostRequest)) *MockTeamsAPI_TeamsTeamIdMigratePostExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiTeamsTeamIdMigratePostRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiTeamsTeamIdMigratePostRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockTeamsAPI_TeamsTeamIdMigratePostExecute_Call) Return(response *http.Response, err error) *MockTeamsAPI_TeamsTeamIdMigratePostExecute_Call {
+	_c.Call.Return(response, err)
+	return _c
+}
+
+func (_c *MockTeamsAPI_TeamsTeamIdMigratePostExecute_Call) RunAndReturn(run func(r ApiTeamsTeamIdMigratePostRequest) (*http.Response, error)) *MockTeamsAPI_TeamsTeamIdMigratePostExecute_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -5419,8 +10117,8 @@ func (_m *MockUsageAPI) EXPECT() *MockUsageAPI_Expecter {
 }
 
 // UsageGetLandscapeServiceEvents provides a mock function for the type MockUsageAPI
-func (_mock *MockUsageAPI) UsageGetLandscapeServiceEvents(ctx context.Context, teamId int, resourceId string) ApiUsageGetLandscapeServiceEventsRequest {
-	ret := _mock.Called(ctx, teamId, resourceId)
+func (_mock *MockUsageAPI) UsageGetLandscapeServiceEvents(ctx context.Context, resourceGroupId int, resourceId string) ApiUsageGetLandscapeServiceEventsRequest {
+	ret := _mock.Called(ctx, resourceGroupId, resourceId)
 
 	if len(ret) == 0 {
 		panic("no return value specified for UsageGetLandscapeServiceEvents")
@@ -5428,7 +10126,7 @@ func (_mock *MockUsageAPI) UsageGetLandscapeServiceEvents(ctx context.Context, t
 
 	var r0 ApiUsageGetLandscapeServiceEventsRequest
 	if returnFunc, ok := ret.Get(0).(func(context.Context, int, string) ApiUsageGetLandscapeServiceEventsRequest); ok {
-		r0 = returnFunc(ctx, teamId, resourceId)
+		r0 = returnFunc(ctx, resourceGroupId, resourceId)
 	} else {
 		r0 = ret.Get(0).(ApiUsageGetLandscapeServiceEventsRequest)
 	}
@@ -5442,13 +10140,13 @@ type MockUsageAPI_UsageGetLandscapeServiceEvents_Call struct {
 
 // UsageGetLandscapeServiceEvents is a helper method to define mock.On call
 //   - ctx context.Context
-//   - teamId int
+//   - resourceGroupId int
 //   - resourceId string
-func (_e *MockUsageAPI_Expecter) UsageGetLandscapeServiceEvents(ctx any, teamId any, resourceId any) *MockUsageAPI_UsageGetLandscapeServiceEvents_Call {
-	return &MockUsageAPI_UsageGetLandscapeServiceEvents_Call{Call: _e.mock.On("UsageGetLandscapeServiceEvents", ctx, teamId, resourceId)}
+func (_e *MockUsageAPI_Expecter) UsageGetLandscapeServiceEvents(ctx any, resourceGroupId any, resourceId any) *MockUsageAPI_UsageGetLandscapeServiceEvents_Call {
+	return &MockUsageAPI_UsageGetLandscapeServiceEvents_Call{Call: _e.mock.On("UsageGetLandscapeServiceEvents", ctx, resourceGroupId, resourceId)}
 }
 
-func (_c *MockUsageAPI_UsageGetLandscapeServiceEvents_Call) Run(run func(ctx context.Context, teamId int, resourceId string)) *MockUsageAPI_UsageGetLandscapeServiceEvents_Call {
+func (_c *MockUsageAPI_UsageGetLandscapeServiceEvents_Call) Run(run func(ctx context.Context, resourceGroupId int, resourceId string)) *MockUsageAPI_UsageGetLandscapeServiceEvents_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -5476,7 +10174,7 @@ func (_c *MockUsageAPI_UsageGetLandscapeServiceEvents_Call) Return(apiUsageGetLa
 	return _c
 }
 
-func (_c *MockUsageAPI_UsageGetLandscapeServiceEvents_Call) RunAndReturn(run func(ctx context.Context, teamId int, resourceId string) ApiUsageGetLandscapeServiceEventsRequest) *MockUsageAPI_UsageGetLandscapeServiceEvents_Call {
+func (_c *MockUsageAPI_UsageGetLandscapeServiceEvents_Call) RunAndReturn(run func(ctx context.Context, resourceGroupId int, resourceId string) ApiUsageGetLandscapeServiceEventsRequest) *MockUsageAPI_UsageGetLandscapeServiceEvents_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -5552,8 +10250,8 @@ func (_c *MockUsageAPI_UsageGetLandscapeServiceEventsExecute_Call) RunAndReturn(
 }
 
 // UsageGetUsageSummaryLandscape provides a mock function for the type MockUsageAPI
-func (_mock *MockUsageAPI) UsageGetUsageSummaryLandscape(ctx context.Context, teamId int) ApiUsageGetUsageSummaryLandscapeRequest {
-	ret := _mock.Called(ctx, teamId)
+func (_mock *MockUsageAPI) UsageGetUsageSummaryLandscape(ctx context.Context, resourceGroupId int) ApiUsageGetUsageSummaryLandscapeRequest {
+	ret := _mock.Called(ctx, resourceGroupId)
 
 	if len(ret) == 0 {
 		panic("no return value specified for UsageGetUsageSummaryLandscape")
@@ -5561,7 +10259,7 @@ func (_mock *MockUsageAPI) UsageGetUsageSummaryLandscape(ctx context.Context, te
 
 	var r0 ApiUsageGetUsageSummaryLandscapeRequest
 	if returnFunc, ok := ret.Get(0).(func(context.Context, int) ApiUsageGetUsageSummaryLandscapeRequest); ok {
-		r0 = returnFunc(ctx, teamId)
+		r0 = returnFunc(ctx, resourceGroupId)
 	} else {
 		r0 = ret.Get(0).(ApiUsageGetUsageSummaryLandscapeRequest)
 	}
@@ -5575,12 +10273,12 @@ type MockUsageAPI_UsageGetUsageSummaryLandscape_Call struct {
 
 // UsageGetUsageSummaryLandscape is a helper method to define mock.On call
 //   - ctx context.Context
-//   - teamId int
-func (_e *MockUsageAPI_Expecter) UsageGetUsageSummaryLandscape(ctx any, teamId any) *MockUsageAPI_UsageGetUsageSummaryLandscape_Call {
-	return &MockUsageAPI_UsageGetUsageSummaryLandscape_Call{Call: _e.mock.On("UsageGetUsageSummaryLandscape", ctx, teamId)}
+//   - resourceGroupId int
+func (_e *MockUsageAPI_Expecter) UsageGetUsageSummaryLandscape(ctx any, resourceGroupId any) *MockUsageAPI_UsageGetUsageSummaryLandscape_Call {
+	return &MockUsageAPI_UsageGetUsageSummaryLandscape_Call{Call: _e.mock.On("UsageGetUsageSummaryLandscape", ctx, resourceGroupId)}
 }
 
-func (_c *MockUsageAPI_UsageGetUsageSummaryLandscape_Call) Run(run func(ctx context.Context, teamId int)) *MockUsageAPI_UsageGetUsageSummaryLandscape_Call {
+func (_c *MockUsageAPI_UsageGetUsageSummaryLandscape_Call) Run(run func(ctx context.Context, resourceGroupId int)) *MockUsageAPI_UsageGetUsageSummaryLandscape_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -5603,7 +10301,7 @@ func (_c *MockUsageAPI_UsageGetUsageSummaryLandscape_Call) Return(apiUsageGetUsa
 	return _c
 }
 
-func (_c *MockUsageAPI_UsageGetUsageSummaryLandscape_Call) RunAndReturn(run func(ctx context.Context, teamId int) ApiUsageGetUsageSummaryLandscapeRequest) *MockUsageAPI_UsageGetUsageSummaryLandscape_Call {
+func (_c *MockUsageAPI_UsageGetUsageSummaryLandscape_Call) RunAndReturn(run func(ctx context.Context, resourceGroupId int) ApiUsageGetUsageSummaryLandscapeRequest) *MockUsageAPI_UsageGetUsageSummaryLandscape_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -5678,6 +10376,266 @@ func (_c *MockUsageAPI_UsageGetUsageSummaryLandscapeExecute_Call) RunAndReturn(r
 	return _c
 }
 
+// UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGet provides a mock function for the type MockUsageAPI
+func (_mock *MockUsageAPI) UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGet(ctx context.Context, teamId int, resourceId string) ApiUsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetRequest {
+	ret := _mock.Called(ctx, teamId, resourceId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGet")
+	}
+
+	var r0 ApiUsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int, string) ApiUsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetRequest); ok {
+		r0 = returnFunc(ctx, teamId, resourceId)
+	} else {
+		r0 = ret.Get(0).(ApiUsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetRequest)
+	}
+	return r0
+}
+
+// MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGet_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGet'
+type MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGet_Call struct {
+	*mock.Call
+}
+
+// UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGet is a helper method to define mock.On call
+//   - ctx context.Context
+//   - teamId int
+//   - resourceId string
+func (_e *MockUsageAPI_Expecter) UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGet(ctx any, teamId any, resourceId any) *MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGet_Call {
+	return &MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGet_Call{Call: _e.mock.On("UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGet", ctx, teamId, resourceId)}
+}
+
+func (_c *MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGet_Call) Run(run func(ctx context.Context, teamId int, resourceId string)) *MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGet_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		var arg2 string
+		if args[2] != nil {
+			arg2 = args[2].(string)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGet_Call) Return(apiUsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetRequest ApiUsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetRequest) *MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGet_Call {
+	_c.Call.Return(apiUsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetRequest)
+	return _c
+}
+
+func (_c *MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGet_Call) RunAndReturn(run func(ctx context.Context, teamId int, resourceId string) ApiUsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetRequest) *MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGet_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetExecute provides a mock function for the type MockUsageAPI
+func (_mock *MockUsageAPI) UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetExecute(r ApiUsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetRequest) (*UsageGetLandscapeServiceEvents200Response, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetExecute")
+	}
+
+	var r0 *UsageGetLandscapeServiceEvents200Response
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiUsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetRequest) (*UsageGetLandscapeServiceEvents200Response, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiUsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetRequest) *UsageGetLandscapeServiceEvents200Response); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*UsageGetLandscapeServiceEvents200Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiUsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiUsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetExecute'
+type MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetExecute_Call struct {
+	*mock.Call
+}
+
+// UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetExecute is a helper method to define mock.On call
+//   - r ApiUsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetRequest
+func (_e *MockUsageAPI_Expecter) UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetExecute(r any) *MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetExecute_Call {
+	return &MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetExecute_Call{Call: _e.mock.On("UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetExecute", r)}
+}
+
+func (_c *MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetExecute_Call) Run(run func(r ApiUsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetRequest)) *MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiUsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiUsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetExecute_Call) Return(usageGetLandscapeServiceEvents200Response *UsageGetLandscapeServiceEvents200Response, response *http.Response, err error) *MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetExecute_Call {
+	_c.Call.Return(usageGetLandscapeServiceEvents200Response, response, err)
+	return _c
+}
+
+func (_c *MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetExecute_Call) RunAndReturn(run func(r ApiUsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetRequest) (*UsageGetLandscapeServiceEvents200Response, *http.Response, error)) *MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceResourceIdEventsGetExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// UsageTeamsTeamIdResourcesLandscapeServiceSummaryGet provides a mock function for the type MockUsageAPI
+func (_mock *MockUsageAPI) UsageTeamsTeamIdResourcesLandscapeServiceSummaryGet(ctx context.Context, teamId int) ApiUsageTeamsTeamIdResourcesLandscapeServiceSummaryGetRequest {
+	ret := _mock.Called(ctx, teamId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for UsageTeamsTeamIdResourcesLandscapeServiceSummaryGet")
+	}
+
+	var r0 ApiUsageTeamsTeamIdResourcesLandscapeServiceSummaryGetRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int) ApiUsageTeamsTeamIdResourcesLandscapeServiceSummaryGetRequest); ok {
+		r0 = returnFunc(ctx, teamId)
+	} else {
+		r0 = ret.Get(0).(ApiUsageTeamsTeamIdResourcesLandscapeServiceSummaryGetRequest)
+	}
+	return r0
+}
+
+// MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceSummaryGet_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'UsageTeamsTeamIdResourcesLandscapeServiceSummaryGet'
+type MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceSummaryGet_Call struct {
+	*mock.Call
+}
+
+// UsageTeamsTeamIdResourcesLandscapeServiceSummaryGet is a helper method to define mock.On call
+//   - ctx context.Context
+//   - teamId int
+func (_e *MockUsageAPI_Expecter) UsageTeamsTeamIdResourcesLandscapeServiceSummaryGet(ctx any, teamId any) *MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceSummaryGet_Call {
+	return &MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceSummaryGet_Call{Call: _e.mock.On("UsageTeamsTeamIdResourcesLandscapeServiceSummaryGet", ctx, teamId)}
+}
+
+func (_c *MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceSummaryGet_Call) Run(run func(ctx context.Context, teamId int)) *MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceSummaryGet_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceSummaryGet_Call) Return(apiUsageTeamsTeamIdResourcesLandscapeServiceSummaryGetRequest ApiUsageTeamsTeamIdResourcesLandscapeServiceSummaryGetRequest) *MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceSummaryGet_Call {
+	_c.Call.Return(apiUsageTeamsTeamIdResourcesLandscapeServiceSummaryGetRequest)
+	return _c
+}
+
+func (_c *MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceSummaryGet_Call) RunAndReturn(run func(ctx context.Context, teamId int) ApiUsageTeamsTeamIdResourcesLandscapeServiceSummaryGetRequest) *MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceSummaryGet_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// UsageTeamsTeamIdResourcesLandscapeServiceSummaryGetExecute provides a mock function for the type MockUsageAPI
+func (_mock *MockUsageAPI) UsageTeamsTeamIdResourcesLandscapeServiceSummaryGetExecute(r ApiUsageTeamsTeamIdResourcesLandscapeServiceSummaryGetRequest) (*UsageGetUsageSummaryLandscape200Response, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for UsageTeamsTeamIdResourcesLandscapeServiceSummaryGetExecute")
+	}
+
+	var r0 *UsageGetUsageSummaryLandscape200Response
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiUsageTeamsTeamIdResourcesLandscapeServiceSummaryGetRequest) (*UsageGetUsageSummaryLandscape200Response, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiUsageTeamsTeamIdResourcesLandscapeServiceSummaryGetRequest) *UsageGetUsageSummaryLandscape200Response); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*UsageGetUsageSummaryLandscape200Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiUsageTeamsTeamIdResourcesLandscapeServiceSummaryGetRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiUsageTeamsTeamIdResourcesLandscapeServiceSummaryGetRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceSummaryGetExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'UsageTeamsTeamIdResourcesLandscapeServiceSummaryGetExecute'
+type MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceSummaryGetExecute_Call struct {
+	*mock.Call
+}
+
+// UsageTeamsTeamIdResourcesLandscapeServiceSummaryGetExecute is a helper method to define mock.On call
+//   - r ApiUsageTeamsTeamIdResourcesLandscapeServiceSummaryGetRequest
+func (_e *MockUsageAPI_Expecter) UsageTeamsTeamIdResourcesLandscapeServiceSummaryGetExecute(r any) *MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceSummaryGetExecute_Call {
+	return &MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceSummaryGetExecute_Call{Call: _e.mock.On("UsageTeamsTeamIdResourcesLandscapeServiceSummaryGetExecute", r)}
+}
+
+func (_c *MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceSummaryGetExecute_Call) Run(run func(r ApiUsageTeamsTeamIdResourcesLandscapeServiceSummaryGetRequest)) *MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceSummaryGetExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiUsageTeamsTeamIdResourcesLandscapeServiceSummaryGetRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiUsageTeamsTeamIdResourcesLandscapeServiceSummaryGetRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceSummaryGetExecute_Call) Return(usageGetUsageSummaryLandscape200Response *UsageGetUsageSummaryLandscape200Response, response *http.Response, err error) *MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceSummaryGetExecute_Call {
+	_c.Call.Return(usageGetUsageSummaryLandscape200Response, response, err)
+	return _c
+}
+
+func (_c *MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceSummaryGetExecute_Call) RunAndReturn(run func(r ApiUsageTeamsTeamIdResourcesLandscapeServiceSummaryGetRequest) (*UsageGetUsageSummaryLandscape200Response, *http.Response, error)) *MockUsageAPI_UsageTeamsTeamIdResourcesLandscapeServiceSummaryGetExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // NewMockVaultAPI creates a new instance of MockVaultAPI. It also registers a testing interface on the mock and a cleanup function to assert the mocks expectations.
 // The first argument is typically a *testing.T value.
 func NewMockVaultAPI(t interface {
@@ -5706,8 +10664,8 @@ func (_m *MockVaultAPI) EXPECT() *MockVaultAPI_Expecter {
 }
 
 // VaultCreateSharedVault provides a mock function for the type MockVaultAPI
-func (_mock *MockVaultAPI) VaultCreateSharedVault(ctx context.Context, teamId int) ApiVaultCreateSharedVaultRequest {
-	ret := _mock.Called(ctx, teamId)
+func (_mock *MockVaultAPI) VaultCreateSharedVault(ctx context.Context, resourceGroupId int) ApiVaultCreateSharedVaultRequest {
+	ret := _mock.Called(ctx, resourceGroupId)
 
 	if len(ret) == 0 {
 		panic("no return value specified for VaultCreateSharedVault")
@@ -5715,7 +10673,7 @@ func (_mock *MockVaultAPI) VaultCreateSharedVault(ctx context.Context, teamId in
 
 	var r0 ApiVaultCreateSharedVaultRequest
 	if returnFunc, ok := ret.Get(0).(func(context.Context, int) ApiVaultCreateSharedVaultRequest); ok {
-		r0 = returnFunc(ctx, teamId)
+		r0 = returnFunc(ctx, resourceGroupId)
 	} else {
 		r0 = ret.Get(0).(ApiVaultCreateSharedVaultRequest)
 	}
@@ -5729,12 +10687,12 @@ type MockVaultAPI_VaultCreateSharedVault_Call struct {
 
 // VaultCreateSharedVault is a helper method to define mock.On call
 //   - ctx context.Context
-//   - teamId int
-func (_e *MockVaultAPI_Expecter) VaultCreateSharedVault(ctx any, teamId any) *MockVaultAPI_VaultCreateSharedVault_Call {
-	return &MockVaultAPI_VaultCreateSharedVault_Call{Call: _e.mock.On("VaultCreateSharedVault", ctx, teamId)}
+//   - resourceGroupId int
+func (_e *MockVaultAPI_Expecter) VaultCreateSharedVault(ctx any, resourceGroupId any) *MockVaultAPI_VaultCreateSharedVault_Call {
+	return &MockVaultAPI_VaultCreateSharedVault_Call{Call: _e.mock.On("VaultCreateSharedVault", ctx, resourceGroupId)}
 }
 
-func (_c *MockVaultAPI_VaultCreateSharedVault_Call) Run(run func(ctx context.Context, teamId int)) *MockVaultAPI_VaultCreateSharedVault_Call {
+func (_c *MockVaultAPI_VaultCreateSharedVault_Call) Run(run func(ctx context.Context, resourceGroupId int)) *MockVaultAPI_VaultCreateSharedVault_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -5757,7 +10715,7 @@ func (_c *MockVaultAPI_VaultCreateSharedVault_Call) Return(apiVaultCreateSharedV
 	return _c
 }
 
-func (_c *MockVaultAPI_VaultCreateSharedVault_Call) RunAndReturn(run func(ctx context.Context, teamId int) ApiVaultCreateSharedVaultRequest) *MockVaultAPI_VaultCreateSharedVault_Call {
+func (_c *MockVaultAPI_VaultCreateSharedVault_Call) RunAndReturn(run func(ctx context.Context, resourceGroupId int) ApiVaultCreateSharedVaultRequest) *MockVaultAPI_VaultCreateSharedVault_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -5825,8 +10783,8 @@ func (_c *MockVaultAPI_VaultCreateSharedVaultExecute_Call) RunAndReturn(run func
 }
 
 // VaultDeleteSharedSecrets provides a mock function for the type MockVaultAPI
-func (_mock *MockVaultAPI) VaultDeleteSharedSecrets(ctx context.Context, teamId int, vaultName string) ApiVaultDeleteSharedSecretsRequest {
-	ret := _mock.Called(ctx, teamId, vaultName)
+func (_mock *MockVaultAPI) VaultDeleteSharedSecrets(ctx context.Context, resourceGroupId int, vaultName string) ApiVaultDeleteSharedSecretsRequest {
+	ret := _mock.Called(ctx, resourceGroupId, vaultName)
 
 	if len(ret) == 0 {
 		panic("no return value specified for VaultDeleteSharedSecrets")
@@ -5834,7 +10792,7 @@ func (_mock *MockVaultAPI) VaultDeleteSharedSecrets(ctx context.Context, teamId 
 
 	var r0 ApiVaultDeleteSharedSecretsRequest
 	if returnFunc, ok := ret.Get(0).(func(context.Context, int, string) ApiVaultDeleteSharedSecretsRequest); ok {
-		r0 = returnFunc(ctx, teamId, vaultName)
+		r0 = returnFunc(ctx, resourceGroupId, vaultName)
 	} else {
 		r0 = ret.Get(0).(ApiVaultDeleteSharedSecretsRequest)
 	}
@@ -5848,13 +10806,13 @@ type MockVaultAPI_VaultDeleteSharedSecrets_Call struct {
 
 // VaultDeleteSharedSecrets is a helper method to define mock.On call
 //   - ctx context.Context
-//   - teamId int
+//   - resourceGroupId int
 //   - vaultName string
-func (_e *MockVaultAPI_Expecter) VaultDeleteSharedSecrets(ctx any, teamId any, vaultName any) *MockVaultAPI_VaultDeleteSharedSecrets_Call {
-	return &MockVaultAPI_VaultDeleteSharedSecrets_Call{Call: _e.mock.On("VaultDeleteSharedSecrets", ctx, teamId, vaultName)}
+func (_e *MockVaultAPI_Expecter) VaultDeleteSharedSecrets(ctx any, resourceGroupId any, vaultName any) *MockVaultAPI_VaultDeleteSharedSecrets_Call {
+	return &MockVaultAPI_VaultDeleteSharedSecrets_Call{Call: _e.mock.On("VaultDeleteSharedSecrets", ctx, resourceGroupId, vaultName)}
 }
 
-func (_c *MockVaultAPI_VaultDeleteSharedSecrets_Call) Run(run func(ctx context.Context, teamId int, vaultName string)) *MockVaultAPI_VaultDeleteSharedSecrets_Call {
+func (_c *MockVaultAPI_VaultDeleteSharedSecrets_Call) Run(run func(ctx context.Context, resourceGroupId int, vaultName string)) *MockVaultAPI_VaultDeleteSharedSecrets_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -5882,7 +10840,7 @@ func (_c *MockVaultAPI_VaultDeleteSharedSecrets_Call) Return(apiVaultDeleteShare
 	return _c
 }
 
-func (_c *MockVaultAPI_VaultDeleteSharedSecrets_Call) RunAndReturn(run func(ctx context.Context, teamId int, vaultName string) ApiVaultDeleteSharedSecretsRequest) *MockVaultAPI_VaultDeleteSharedSecrets_Call {
+func (_c *MockVaultAPI_VaultDeleteSharedSecrets_Call) RunAndReturn(run func(ctx context.Context, resourceGroupId int, vaultName string) ApiVaultDeleteSharedSecretsRequest) *MockVaultAPI_VaultDeleteSharedSecrets_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -5950,8 +10908,8 @@ func (_c *MockVaultAPI_VaultDeleteSharedSecretsExecute_Call) RunAndReturn(run fu
 }
 
 // VaultDeleteSharedVault provides a mock function for the type MockVaultAPI
-func (_mock *MockVaultAPI) VaultDeleteSharedVault(ctx context.Context, teamId int, vaultName string) ApiVaultDeleteSharedVaultRequest {
-	ret := _mock.Called(ctx, teamId, vaultName)
+func (_mock *MockVaultAPI) VaultDeleteSharedVault(ctx context.Context, resourceGroupId int, vaultName string) ApiVaultDeleteSharedVaultRequest {
+	ret := _mock.Called(ctx, resourceGroupId, vaultName)
 
 	if len(ret) == 0 {
 		panic("no return value specified for VaultDeleteSharedVault")
@@ -5959,7 +10917,7 @@ func (_mock *MockVaultAPI) VaultDeleteSharedVault(ctx context.Context, teamId in
 
 	var r0 ApiVaultDeleteSharedVaultRequest
 	if returnFunc, ok := ret.Get(0).(func(context.Context, int, string) ApiVaultDeleteSharedVaultRequest); ok {
-		r0 = returnFunc(ctx, teamId, vaultName)
+		r0 = returnFunc(ctx, resourceGroupId, vaultName)
 	} else {
 		r0 = ret.Get(0).(ApiVaultDeleteSharedVaultRequest)
 	}
@@ -5973,13 +10931,13 @@ type MockVaultAPI_VaultDeleteSharedVault_Call struct {
 
 // VaultDeleteSharedVault is a helper method to define mock.On call
 //   - ctx context.Context
-//   - teamId int
+//   - resourceGroupId int
 //   - vaultName string
-func (_e *MockVaultAPI_Expecter) VaultDeleteSharedVault(ctx any, teamId any, vaultName any) *MockVaultAPI_VaultDeleteSharedVault_Call {
-	return &MockVaultAPI_VaultDeleteSharedVault_Call{Call: _e.mock.On("VaultDeleteSharedVault", ctx, teamId, vaultName)}
+func (_e *MockVaultAPI_Expecter) VaultDeleteSharedVault(ctx any, resourceGroupId any, vaultName any) *MockVaultAPI_VaultDeleteSharedVault_Call {
+	return &MockVaultAPI_VaultDeleteSharedVault_Call{Call: _e.mock.On("VaultDeleteSharedVault", ctx, resourceGroupId, vaultName)}
 }
 
-func (_c *MockVaultAPI_VaultDeleteSharedVault_Call) Run(run func(ctx context.Context, teamId int, vaultName string)) *MockVaultAPI_VaultDeleteSharedVault_Call {
+func (_c *MockVaultAPI_VaultDeleteSharedVault_Call) Run(run func(ctx context.Context, resourceGroupId int, vaultName string)) *MockVaultAPI_VaultDeleteSharedVault_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -6007,7 +10965,7 @@ func (_c *MockVaultAPI_VaultDeleteSharedVault_Call) Return(apiVaultDeleteSharedV
 	return _c
 }
 
-func (_c *MockVaultAPI_VaultDeleteSharedVault_Call) RunAndReturn(run func(ctx context.Context, teamId int, vaultName string) ApiVaultDeleteSharedVaultRequest) *MockVaultAPI_VaultDeleteSharedVault_Call {
+func (_c *MockVaultAPI_VaultDeleteSharedVault_Call) RunAndReturn(run func(ctx context.Context, resourceGroupId int, vaultName string) ApiVaultDeleteSharedVaultRequest) *MockVaultAPI_VaultDeleteSharedVault_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -6075,8 +11033,8 @@ func (_c *MockVaultAPI_VaultDeleteSharedVaultExecute_Call) RunAndReturn(run func
 }
 
 // VaultDeleteWorkspaceSecrets provides a mock function for the type MockVaultAPI
-func (_mock *MockVaultAPI) VaultDeleteWorkspaceSecrets(ctx context.Context, teamId int, workspaceId int) ApiVaultDeleteWorkspaceSecretsRequest {
-	ret := _mock.Called(ctx, teamId, workspaceId)
+func (_mock *MockVaultAPI) VaultDeleteWorkspaceSecrets(ctx context.Context, resourceGroupId int, workspaceId int) ApiVaultDeleteWorkspaceSecretsRequest {
+	ret := _mock.Called(ctx, resourceGroupId, workspaceId)
 
 	if len(ret) == 0 {
 		panic("no return value specified for VaultDeleteWorkspaceSecrets")
@@ -6084,7 +11042,7 @@ func (_mock *MockVaultAPI) VaultDeleteWorkspaceSecrets(ctx context.Context, team
 
 	var r0 ApiVaultDeleteWorkspaceSecretsRequest
 	if returnFunc, ok := ret.Get(0).(func(context.Context, int, int) ApiVaultDeleteWorkspaceSecretsRequest); ok {
-		r0 = returnFunc(ctx, teamId, workspaceId)
+		r0 = returnFunc(ctx, resourceGroupId, workspaceId)
 	} else {
 		r0 = ret.Get(0).(ApiVaultDeleteWorkspaceSecretsRequest)
 	}
@@ -6098,13 +11056,13 @@ type MockVaultAPI_VaultDeleteWorkspaceSecrets_Call struct {
 
 // VaultDeleteWorkspaceSecrets is a helper method to define mock.On call
 //   - ctx context.Context
-//   - teamId int
+//   - resourceGroupId int
 //   - workspaceId int
-func (_e *MockVaultAPI_Expecter) VaultDeleteWorkspaceSecrets(ctx any, teamId any, workspaceId any) *MockVaultAPI_VaultDeleteWorkspaceSecrets_Call {
-	return &MockVaultAPI_VaultDeleteWorkspaceSecrets_Call{Call: _e.mock.On("VaultDeleteWorkspaceSecrets", ctx, teamId, workspaceId)}
+func (_e *MockVaultAPI_Expecter) VaultDeleteWorkspaceSecrets(ctx any, resourceGroupId any, workspaceId any) *MockVaultAPI_VaultDeleteWorkspaceSecrets_Call {
+	return &MockVaultAPI_VaultDeleteWorkspaceSecrets_Call{Call: _e.mock.On("VaultDeleteWorkspaceSecrets", ctx, resourceGroupId, workspaceId)}
 }
 
-func (_c *MockVaultAPI_VaultDeleteWorkspaceSecrets_Call) Run(run func(ctx context.Context, teamId int, workspaceId int)) *MockVaultAPI_VaultDeleteWorkspaceSecrets_Call {
+func (_c *MockVaultAPI_VaultDeleteWorkspaceSecrets_Call) Run(run func(ctx context.Context, resourceGroupId int, workspaceId int)) *MockVaultAPI_VaultDeleteWorkspaceSecrets_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -6132,7 +11090,7 @@ func (_c *MockVaultAPI_VaultDeleteWorkspaceSecrets_Call) Return(apiVaultDeleteWo
 	return _c
 }
 
-func (_c *MockVaultAPI_VaultDeleteWorkspaceSecrets_Call) RunAndReturn(run func(ctx context.Context, teamId int, workspaceId int) ApiVaultDeleteWorkspaceSecretsRequest) *MockVaultAPI_VaultDeleteWorkspaceSecrets_Call {
+func (_c *MockVaultAPI_VaultDeleteWorkspaceSecrets_Call) RunAndReturn(run func(ctx context.Context, resourceGroupId int, workspaceId int) ApiVaultDeleteWorkspaceSecretsRequest) *MockVaultAPI_VaultDeleteWorkspaceSecrets_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -6200,8 +11158,8 @@ func (_c *MockVaultAPI_VaultDeleteWorkspaceSecretsExecute_Call) RunAndReturn(run
 }
 
 // VaultGenerateSecrets provides a mock function for the type MockVaultAPI
-func (_mock *MockVaultAPI) VaultGenerateSecrets(ctx context.Context, teamId int, workspaceId int) ApiVaultGenerateSecretsRequest {
-	ret := _mock.Called(ctx, teamId, workspaceId)
+func (_mock *MockVaultAPI) VaultGenerateSecrets(ctx context.Context, resourceGroupId int, workspaceId int) ApiVaultGenerateSecretsRequest {
+	ret := _mock.Called(ctx, resourceGroupId, workspaceId)
 
 	if len(ret) == 0 {
 		panic("no return value specified for VaultGenerateSecrets")
@@ -6209,7 +11167,7 @@ func (_mock *MockVaultAPI) VaultGenerateSecrets(ctx context.Context, teamId int,
 
 	var r0 ApiVaultGenerateSecretsRequest
 	if returnFunc, ok := ret.Get(0).(func(context.Context, int, int) ApiVaultGenerateSecretsRequest); ok {
-		r0 = returnFunc(ctx, teamId, workspaceId)
+		r0 = returnFunc(ctx, resourceGroupId, workspaceId)
 	} else {
 		r0 = ret.Get(0).(ApiVaultGenerateSecretsRequest)
 	}
@@ -6223,13 +11181,13 @@ type MockVaultAPI_VaultGenerateSecrets_Call struct {
 
 // VaultGenerateSecrets is a helper method to define mock.On call
 //   - ctx context.Context
-//   - teamId int
+//   - resourceGroupId int
 //   - workspaceId int
-func (_e *MockVaultAPI_Expecter) VaultGenerateSecrets(ctx any, teamId any, workspaceId any) *MockVaultAPI_VaultGenerateSecrets_Call {
-	return &MockVaultAPI_VaultGenerateSecrets_Call{Call: _e.mock.On("VaultGenerateSecrets", ctx, teamId, workspaceId)}
+func (_e *MockVaultAPI_Expecter) VaultGenerateSecrets(ctx any, resourceGroupId any, workspaceId any) *MockVaultAPI_VaultGenerateSecrets_Call {
+	return &MockVaultAPI_VaultGenerateSecrets_Call{Call: _e.mock.On("VaultGenerateSecrets", ctx, resourceGroupId, workspaceId)}
 }
 
-func (_c *MockVaultAPI_VaultGenerateSecrets_Call) Run(run func(ctx context.Context, teamId int, workspaceId int)) *MockVaultAPI_VaultGenerateSecrets_Call {
+func (_c *MockVaultAPI_VaultGenerateSecrets_Call) Run(run func(ctx context.Context, resourceGroupId int, workspaceId int)) *MockVaultAPI_VaultGenerateSecrets_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -6257,7 +11215,7 @@ func (_c *MockVaultAPI_VaultGenerateSecrets_Call) Return(apiVaultGenerateSecrets
 	return _c
 }
 
-func (_c *MockVaultAPI_VaultGenerateSecrets_Call) RunAndReturn(run func(ctx context.Context, teamId int, workspaceId int) ApiVaultGenerateSecretsRequest) *MockVaultAPI_VaultGenerateSecrets_Call {
+func (_c *MockVaultAPI_VaultGenerateSecrets_Call) RunAndReturn(run func(ctx context.Context, resourceGroupId int, workspaceId int) ApiVaultGenerateSecretsRequest) *MockVaultAPI_VaultGenerateSecrets_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -6333,8 +11291,8 @@ func (_c *MockVaultAPI_VaultGenerateSecretsExecute_Call) RunAndReturn(run func(r
 }
 
 // VaultGenerateSharedSecrets provides a mock function for the type MockVaultAPI
-func (_mock *MockVaultAPI) VaultGenerateSharedSecrets(ctx context.Context, teamId int, vaultName string) ApiVaultGenerateSharedSecretsRequest {
-	ret := _mock.Called(ctx, teamId, vaultName)
+func (_mock *MockVaultAPI) VaultGenerateSharedSecrets(ctx context.Context, resourceGroupId int, vaultName string) ApiVaultGenerateSharedSecretsRequest {
+	ret := _mock.Called(ctx, resourceGroupId, vaultName)
 
 	if len(ret) == 0 {
 		panic("no return value specified for VaultGenerateSharedSecrets")
@@ -6342,7 +11300,7 @@ func (_mock *MockVaultAPI) VaultGenerateSharedSecrets(ctx context.Context, teamI
 
 	var r0 ApiVaultGenerateSharedSecretsRequest
 	if returnFunc, ok := ret.Get(0).(func(context.Context, int, string) ApiVaultGenerateSharedSecretsRequest); ok {
-		r0 = returnFunc(ctx, teamId, vaultName)
+		r0 = returnFunc(ctx, resourceGroupId, vaultName)
 	} else {
 		r0 = ret.Get(0).(ApiVaultGenerateSharedSecretsRequest)
 	}
@@ -6356,13 +11314,13 @@ type MockVaultAPI_VaultGenerateSharedSecrets_Call struct {
 
 // VaultGenerateSharedSecrets is a helper method to define mock.On call
 //   - ctx context.Context
-//   - teamId int
+//   - resourceGroupId int
 //   - vaultName string
-func (_e *MockVaultAPI_Expecter) VaultGenerateSharedSecrets(ctx any, teamId any, vaultName any) *MockVaultAPI_VaultGenerateSharedSecrets_Call {
-	return &MockVaultAPI_VaultGenerateSharedSecrets_Call{Call: _e.mock.On("VaultGenerateSharedSecrets", ctx, teamId, vaultName)}
+func (_e *MockVaultAPI_Expecter) VaultGenerateSharedSecrets(ctx any, resourceGroupId any, vaultName any) *MockVaultAPI_VaultGenerateSharedSecrets_Call {
+	return &MockVaultAPI_VaultGenerateSharedSecrets_Call{Call: _e.mock.On("VaultGenerateSharedSecrets", ctx, resourceGroupId, vaultName)}
 }
 
-func (_c *MockVaultAPI_VaultGenerateSharedSecrets_Call) Run(run func(ctx context.Context, teamId int, vaultName string)) *MockVaultAPI_VaultGenerateSharedSecrets_Call {
+func (_c *MockVaultAPI_VaultGenerateSharedSecrets_Call) Run(run func(ctx context.Context, resourceGroupId int, vaultName string)) *MockVaultAPI_VaultGenerateSharedSecrets_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -6390,7 +11348,7 @@ func (_c *MockVaultAPI_VaultGenerateSharedSecrets_Call) Return(apiVaultGenerateS
 	return _c
 }
 
-func (_c *MockVaultAPI_VaultGenerateSharedSecrets_Call) RunAndReturn(run func(ctx context.Context, teamId int, vaultName string) ApiVaultGenerateSharedSecretsRequest) *MockVaultAPI_VaultGenerateSharedSecrets_Call {
+func (_c *MockVaultAPI_VaultGenerateSharedSecrets_Call) RunAndReturn(run func(ctx context.Context, resourceGroupId int, vaultName string) ApiVaultGenerateSharedSecretsRequest) *MockVaultAPI_VaultGenerateSharedSecrets_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -6466,8 +11424,8 @@ func (_c *MockVaultAPI_VaultGenerateSharedSecretsExecute_Call) RunAndReturn(run 
 }
 
 // VaultListSharedSecretKeys provides a mock function for the type MockVaultAPI
-func (_mock *MockVaultAPI) VaultListSharedSecretKeys(ctx context.Context, teamId int, vaultName string) ApiVaultListSharedSecretKeysRequest {
-	ret := _mock.Called(ctx, teamId, vaultName)
+func (_mock *MockVaultAPI) VaultListSharedSecretKeys(ctx context.Context, resourceGroupId int, vaultName string) ApiVaultListSharedSecretKeysRequest {
+	ret := _mock.Called(ctx, resourceGroupId, vaultName)
 
 	if len(ret) == 0 {
 		panic("no return value specified for VaultListSharedSecretKeys")
@@ -6475,7 +11433,7 @@ func (_mock *MockVaultAPI) VaultListSharedSecretKeys(ctx context.Context, teamId
 
 	var r0 ApiVaultListSharedSecretKeysRequest
 	if returnFunc, ok := ret.Get(0).(func(context.Context, int, string) ApiVaultListSharedSecretKeysRequest); ok {
-		r0 = returnFunc(ctx, teamId, vaultName)
+		r0 = returnFunc(ctx, resourceGroupId, vaultName)
 	} else {
 		r0 = ret.Get(0).(ApiVaultListSharedSecretKeysRequest)
 	}
@@ -6489,13 +11447,13 @@ type MockVaultAPI_VaultListSharedSecretKeys_Call struct {
 
 // VaultListSharedSecretKeys is a helper method to define mock.On call
 //   - ctx context.Context
-//   - teamId int
+//   - resourceGroupId int
 //   - vaultName string
-func (_e *MockVaultAPI_Expecter) VaultListSharedSecretKeys(ctx any, teamId any, vaultName any) *MockVaultAPI_VaultListSharedSecretKeys_Call {
-	return &MockVaultAPI_VaultListSharedSecretKeys_Call{Call: _e.mock.On("VaultListSharedSecretKeys", ctx, teamId, vaultName)}
+func (_e *MockVaultAPI_Expecter) VaultListSharedSecretKeys(ctx any, resourceGroupId any, vaultName any) *MockVaultAPI_VaultListSharedSecretKeys_Call {
+	return &MockVaultAPI_VaultListSharedSecretKeys_Call{Call: _e.mock.On("VaultListSharedSecretKeys", ctx, resourceGroupId, vaultName)}
 }
 
-func (_c *MockVaultAPI_VaultListSharedSecretKeys_Call) Run(run func(ctx context.Context, teamId int, vaultName string)) *MockVaultAPI_VaultListSharedSecretKeys_Call {
+func (_c *MockVaultAPI_VaultListSharedSecretKeys_Call) Run(run func(ctx context.Context, resourceGroupId int, vaultName string)) *MockVaultAPI_VaultListSharedSecretKeys_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -6523,7 +11481,7 @@ func (_c *MockVaultAPI_VaultListSharedSecretKeys_Call) Return(apiVaultListShared
 	return _c
 }
 
-func (_c *MockVaultAPI_VaultListSharedSecretKeys_Call) RunAndReturn(run func(ctx context.Context, teamId int, vaultName string) ApiVaultListSharedSecretKeysRequest) *MockVaultAPI_VaultListSharedSecretKeys_Call {
+func (_c *MockVaultAPI_VaultListSharedSecretKeys_Call) RunAndReturn(run func(ctx context.Context, resourceGroupId int, vaultName string) ApiVaultListSharedSecretKeysRequest) *MockVaultAPI_VaultListSharedSecretKeys_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -6599,8 +11557,8 @@ func (_c *MockVaultAPI_VaultListSharedSecretKeysExecute_Call) RunAndReturn(run f
 }
 
 // VaultListSharedVaults provides a mock function for the type MockVaultAPI
-func (_mock *MockVaultAPI) VaultListSharedVaults(ctx context.Context, teamId int) ApiVaultListSharedVaultsRequest {
-	ret := _mock.Called(ctx, teamId)
+func (_mock *MockVaultAPI) VaultListSharedVaults(ctx context.Context, resourceGroupId int) ApiVaultListSharedVaultsRequest {
+	ret := _mock.Called(ctx, resourceGroupId)
 
 	if len(ret) == 0 {
 		panic("no return value specified for VaultListSharedVaults")
@@ -6608,7 +11566,7 @@ func (_mock *MockVaultAPI) VaultListSharedVaults(ctx context.Context, teamId int
 
 	var r0 ApiVaultListSharedVaultsRequest
 	if returnFunc, ok := ret.Get(0).(func(context.Context, int) ApiVaultListSharedVaultsRequest); ok {
-		r0 = returnFunc(ctx, teamId)
+		r0 = returnFunc(ctx, resourceGroupId)
 	} else {
 		r0 = ret.Get(0).(ApiVaultListSharedVaultsRequest)
 	}
@@ -6622,12 +11580,12 @@ type MockVaultAPI_VaultListSharedVaults_Call struct {
 
 // VaultListSharedVaults is a helper method to define mock.On call
 //   - ctx context.Context
-//   - teamId int
-func (_e *MockVaultAPI_Expecter) VaultListSharedVaults(ctx any, teamId any) *MockVaultAPI_VaultListSharedVaults_Call {
-	return &MockVaultAPI_VaultListSharedVaults_Call{Call: _e.mock.On("VaultListSharedVaults", ctx, teamId)}
+//   - resourceGroupId int
+func (_e *MockVaultAPI_Expecter) VaultListSharedVaults(ctx any, resourceGroupId any) *MockVaultAPI_VaultListSharedVaults_Call {
+	return &MockVaultAPI_VaultListSharedVaults_Call{Call: _e.mock.On("VaultListSharedVaults", ctx, resourceGroupId)}
 }
 
-func (_c *MockVaultAPI_VaultListSharedVaults_Call) Run(run func(ctx context.Context, teamId int)) *MockVaultAPI_VaultListSharedVaults_Call {
+func (_c *MockVaultAPI_VaultListSharedVaults_Call) Run(run func(ctx context.Context, resourceGroupId int)) *MockVaultAPI_VaultListSharedVaults_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -6650,7 +11608,7 @@ func (_c *MockVaultAPI_VaultListSharedVaults_Call) Return(apiVaultListSharedVaul
 	return _c
 }
 
-func (_c *MockVaultAPI_VaultListSharedVaults_Call) RunAndReturn(run func(ctx context.Context, teamId int) ApiVaultListSharedVaultsRequest) *MockVaultAPI_VaultListSharedVaults_Call {
+func (_c *MockVaultAPI_VaultListSharedVaults_Call) RunAndReturn(run func(ctx context.Context, resourceGroupId int) ApiVaultListSharedVaultsRequest) *MockVaultAPI_VaultListSharedVaults_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -6726,8 +11684,8 @@ func (_c *MockVaultAPI_VaultListSharedVaultsExecute_Call) RunAndReturn(run func(
 }
 
 // VaultListWorkspaceSecrets provides a mock function for the type MockVaultAPI
-func (_mock *MockVaultAPI) VaultListWorkspaceSecrets(ctx context.Context, teamId int, workspaceId int) ApiVaultListWorkspaceSecretsRequest {
-	ret := _mock.Called(ctx, teamId, workspaceId)
+func (_mock *MockVaultAPI) VaultListWorkspaceSecrets(ctx context.Context, resourceGroupId int, workspaceId int) ApiVaultListWorkspaceSecretsRequest {
+	ret := _mock.Called(ctx, resourceGroupId, workspaceId)
 
 	if len(ret) == 0 {
 		panic("no return value specified for VaultListWorkspaceSecrets")
@@ -6735,7 +11693,7 @@ func (_mock *MockVaultAPI) VaultListWorkspaceSecrets(ctx context.Context, teamId
 
 	var r0 ApiVaultListWorkspaceSecretsRequest
 	if returnFunc, ok := ret.Get(0).(func(context.Context, int, int) ApiVaultListWorkspaceSecretsRequest); ok {
-		r0 = returnFunc(ctx, teamId, workspaceId)
+		r0 = returnFunc(ctx, resourceGroupId, workspaceId)
 	} else {
 		r0 = ret.Get(0).(ApiVaultListWorkspaceSecretsRequest)
 	}
@@ -6749,13 +11707,13 @@ type MockVaultAPI_VaultListWorkspaceSecrets_Call struct {
 
 // VaultListWorkspaceSecrets is a helper method to define mock.On call
 //   - ctx context.Context
-//   - teamId int
+//   - resourceGroupId int
 //   - workspaceId int
-func (_e *MockVaultAPI_Expecter) VaultListWorkspaceSecrets(ctx any, teamId any, workspaceId any) *MockVaultAPI_VaultListWorkspaceSecrets_Call {
-	return &MockVaultAPI_VaultListWorkspaceSecrets_Call{Call: _e.mock.On("VaultListWorkspaceSecrets", ctx, teamId, workspaceId)}
+func (_e *MockVaultAPI_Expecter) VaultListWorkspaceSecrets(ctx any, resourceGroupId any, workspaceId any) *MockVaultAPI_VaultListWorkspaceSecrets_Call {
+	return &MockVaultAPI_VaultListWorkspaceSecrets_Call{Call: _e.mock.On("VaultListWorkspaceSecrets", ctx, resourceGroupId, workspaceId)}
 }
 
-func (_c *MockVaultAPI_VaultListWorkspaceSecrets_Call) Run(run func(ctx context.Context, teamId int, workspaceId int)) *MockVaultAPI_VaultListWorkspaceSecrets_Call {
+func (_c *MockVaultAPI_VaultListWorkspaceSecrets_Call) Run(run func(ctx context.Context, resourceGroupId int, workspaceId int)) *MockVaultAPI_VaultListWorkspaceSecrets_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -6783,7 +11741,7 @@ func (_c *MockVaultAPI_VaultListWorkspaceSecrets_Call) Return(apiVaultListWorksp
 	return _c
 }
 
-func (_c *MockVaultAPI_VaultListWorkspaceSecrets_Call) RunAndReturn(run func(ctx context.Context, teamId int, workspaceId int) ApiVaultListWorkspaceSecretsRequest) *MockVaultAPI_VaultListWorkspaceSecrets_Call {
+func (_c *MockVaultAPI_VaultListWorkspaceSecrets_Call) RunAndReturn(run func(ctx context.Context, resourceGroupId int, workspaceId int) ApiVaultListWorkspaceSecretsRequest) *MockVaultAPI_VaultListWorkspaceSecrets_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -6859,8 +11817,8 @@ func (_c *MockVaultAPI_VaultListWorkspaceSecretsExecute_Call) RunAndReturn(run f
 }
 
 // VaultStoreSharedSecrets provides a mock function for the type MockVaultAPI
-func (_mock *MockVaultAPI) VaultStoreSharedSecrets(ctx context.Context, teamId int, vaultName string) ApiVaultStoreSharedSecretsRequest {
-	ret := _mock.Called(ctx, teamId, vaultName)
+func (_mock *MockVaultAPI) VaultStoreSharedSecrets(ctx context.Context, resourceGroupId int, vaultName string) ApiVaultStoreSharedSecretsRequest {
+	ret := _mock.Called(ctx, resourceGroupId, vaultName)
 
 	if len(ret) == 0 {
 		panic("no return value specified for VaultStoreSharedSecrets")
@@ -6868,7 +11826,7 @@ func (_mock *MockVaultAPI) VaultStoreSharedSecrets(ctx context.Context, teamId i
 
 	var r0 ApiVaultStoreSharedSecretsRequest
 	if returnFunc, ok := ret.Get(0).(func(context.Context, int, string) ApiVaultStoreSharedSecretsRequest); ok {
-		r0 = returnFunc(ctx, teamId, vaultName)
+		r0 = returnFunc(ctx, resourceGroupId, vaultName)
 	} else {
 		r0 = ret.Get(0).(ApiVaultStoreSharedSecretsRequest)
 	}
@@ -6882,13 +11840,13 @@ type MockVaultAPI_VaultStoreSharedSecrets_Call struct {
 
 // VaultStoreSharedSecrets is a helper method to define mock.On call
 //   - ctx context.Context
-//   - teamId int
+//   - resourceGroupId int
 //   - vaultName string
-func (_e *MockVaultAPI_Expecter) VaultStoreSharedSecrets(ctx any, teamId any, vaultName any) *MockVaultAPI_VaultStoreSharedSecrets_Call {
-	return &MockVaultAPI_VaultStoreSharedSecrets_Call{Call: _e.mock.On("VaultStoreSharedSecrets", ctx, teamId, vaultName)}
+func (_e *MockVaultAPI_Expecter) VaultStoreSharedSecrets(ctx any, resourceGroupId any, vaultName any) *MockVaultAPI_VaultStoreSharedSecrets_Call {
+	return &MockVaultAPI_VaultStoreSharedSecrets_Call{Call: _e.mock.On("VaultStoreSharedSecrets", ctx, resourceGroupId, vaultName)}
 }
 
-func (_c *MockVaultAPI_VaultStoreSharedSecrets_Call) Run(run func(ctx context.Context, teamId int, vaultName string)) *MockVaultAPI_VaultStoreSharedSecrets_Call {
+func (_c *MockVaultAPI_VaultStoreSharedSecrets_Call) Run(run func(ctx context.Context, resourceGroupId int, vaultName string)) *MockVaultAPI_VaultStoreSharedSecrets_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -6916,7 +11874,7 @@ func (_c *MockVaultAPI_VaultStoreSharedSecrets_Call) Return(apiVaultStoreSharedS
 	return _c
 }
 
-func (_c *MockVaultAPI_VaultStoreSharedSecrets_Call) RunAndReturn(run func(ctx context.Context, teamId int, vaultName string) ApiVaultStoreSharedSecretsRequest) *MockVaultAPI_VaultStoreSharedSecrets_Call {
+func (_c *MockVaultAPI_VaultStoreSharedSecrets_Call) RunAndReturn(run func(ctx context.Context, resourceGroupId int, vaultName string) ApiVaultStoreSharedSecretsRequest) *MockVaultAPI_VaultStoreSharedSecrets_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -6992,8 +11950,8 @@ func (_c *MockVaultAPI_VaultStoreSharedSecretsExecute_Call) RunAndReturn(run fun
 }
 
 // VaultStoreWorkspaceSecrets provides a mock function for the type MockVaultAPI
-func (_mock *MockVaultAPI) VaultStoreWorkspaceSecrets(ctx context.Context, teamId int, workspaceId int) ApiVaultStoreWorkspaceSecretsRequest {
-	ret := _mock.Called(ctx, teamId, workspaceId)
+func (_mock *MockVaultAPI) VaultStoreWorkspaceSecrets(ctx context.Context, resourceGroupId int, workspaceId int) ApiVaultStoreWorkspaceSecretsRequest {
+	ret := _mock.Called(ctx, resourceGroupId, workspaceId)
 
 	if len(ret) == 0 {
 		panic("no return value specified for VaultStoreWorkspaceSecrets")
@@ -7001,7 +11959,7 @@ func (_mock *MockVaultAPI) VaultStoreWorkspaceSecrets(ctx context.Context, teamI
 
 	var r0 ApiVaultStoreWorkspaceSecretsRequest
 	if returnFunc, ok := ret.Get(0).(func(context.Context, int, int) ApiVaultStoreWorkspaceSecretsRequest); ok {
-		r0 = returnFunc(ctx, teamId, workspaceId)
+		r0 = returnFunc(ctx, resourceGroupId, workspaceId)
 	} else {
 		r0 = ret.Get(0).(ApiVaultStoreWorkspaceSecretsRequest)
 	}
@@ -7015,13 +11973,13 @@ type MockVaultAPI_VaultStoreWorkspaceSecrets_Call struct {
 
 // VaultStoreWorkspaceSecrets is a helper method to define mock.On call
 //   - ctx context.Context
-//   - teamId int
+//   - resourceGroupId int
 //   - workspaceId int
-func (_e *MockVaultAPI_Expecter) VaultStoreWorkspaceSecrets(ctx any, teamId any, workspaceId any) *MockVaultAPI_VaultStoreWorkspaceSecrets_Call {
-	return &MockVaultAPI_VaultStoreWorkspaceSecrets_Call{Call: _e.mock.On("VaultStoreWorkspaceSecrets", ctx, teamId, workspaceId)}
+func (_e *MockVaultAPI_Expecter) VaultStoreWorkspaceSecrets(ctx any, resourceGroupId any, workspaceId any) *MockVaultAPI_VaultStoreWorkspaceSecrets_Call {
+	return &MockVaultAPI_VaultStoreWorkspaceSecrets_Call{Call: _e.mock.On("VaultStoreWorkspaceSecrets", ctx, resourceGroupId, workspaceId)}
 }
 
-func (_c *MockVaultAPI_VaultStoreWorkspaceSecrets_Call) Run(run func(ctx context.Context, teamId int, workspaceId int)) *MockVaultAPI_VaultStoreWorkspaceSecrets_Call {
+func (_c *MockVaultAPI_VaultStoreWorkspaceSecrets_Call) Run(run func(ctx context.Context, resourceGroupId int, workspaceId int)) *MockVaultAPI_VaultStoreWorkspaceSecrets_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -7049,7 +12007,7 @@ func (_c *MockVaultAPI_VaultStoreWorkspaceSecrets_Call) Return(apiVaultStoreWork
 	return _c
 }
 
-func (_c *MockVaultAPI_VaultStoreWorkspaceSecrets_Call) RunAndReturn(run func(ctx context.Context, teamId int, workspaceId int) ApiVaultStoreWorkspaceSecretsRequest) *MockVaultAPI_VaultStoreWorkspaceSecrets_Call {
+func (_c *MockVaultAPI_VaultStoreWorkspaceSecrets_Call) RunAndReturn(run func(ctx context.Context, resourceGroupId int, workspaceId int) ApiVaultStoreWorkspaceSecretsRequest) *MockVaultAPI_VaultStoreWorkspaceSecrets_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -7124,6 +12082,1425 @@ func (_c *MockVaultAPI_VaultStoreWorkspaceSecretsExecute_Call) RunAndReturn(run 
 	return _c
 }
 
+// VaultTeamsTeamIdSharedGet provides a mock function for the type MockVaultAPI
+func (_mock *MockVaultAPI) VaultTeamsTeamIdSharedGet(ctx context.Context, teamId int) ApiVaultTeamsTeamIdSharedGetRequest {
+	ret := _mock.Called(ctx, teamId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for VaultTeamsTeamIdSharedGet")
+	}
+
+	var r0 ApiVaultTeamsTeamIdSharedGetRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int) ApiVaultTeamsTeamIdSharedGetRequest); ok {
+		r0 = returnFunc(ctx, teamId)
+	} else {
+		r0 = ret.Get(0).(ApiVaultTeamsTeamIdSharedGetRequest)
+	}
+	return r0
+}
+
+// MockVaultAPI_VaultTeamsTeamIdSharedGet_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'VaultTeamsTeamIdSharedGet'
+type MockVaultAPI_VaultTeamsTeamIdSharedGet_Call struct {
+	*mock.Call
+}
+
+// VaultTeamsTeamIdSharedGet is a helper method to define mock.On call
+//   - ctx context.Context
+//   - teamId int
+func (_e *MockVaultAPI_Expecter) VaultTeamsTeamIdSharedGet(ctx any, teamId any) *MockVaultAPI_VaultTeamsTeamIdSharedGet_Call {
+	return &MockVaultAPI_VaultTeamsTeamIdSharedGet_Call{Call: _e.mock.On("VaultTeamsTeamIdSharedGet", ctx, teamId)}
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedGet_Call) Run(run func(ctx context.Context, teamId int)) *MockVaultAPI_VaultTeamsTeamIdSharedGet_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedGet_Call) Return(apiVaultTeamsTeamIdSharedGetRequest ApiVaultTeamsTeamIdSharedGetRequest) *MockVaultAPI_VaultTeamsTeamIdSharedGet_Call {
+	_c.Call.Return(apiVaultTeamsTeamIdSharedGetRequest)
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedGet_Call) RunAndReturn(run func(ctx context.Context, teamId int) ApiVaultTeamsTeamIdSharedGetRequest) *MockVaultAPI_VaultTeamsTeamIdSharedGet_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// VaultTeamsTeamIdSharedGetExecute provides a mock function for the type MockVaultAPI
+func (_mock *MockVaultAPI) VaultTeamsTeamIdSharedGetExecute(r ApiVaultTeamsTeamIdSharedGetRequest) ([]string, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for VaultTeamsTeamIdSharedGetExecute")
+	}
+
+	var r0 []string
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiVaultTeamsTeamIdSharedGetRequest) ([]string, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiVaultTeamsTeamIdSharedGetRequest) []string); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]string)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiVaultTeamsTeamIdSharedGetRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiVaultTeamsTeamIdSharedGetRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockVaultAPI_VaultTeamsTeamIdSharedGetExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'VaultTeamsTeamIdSharedGetExecute'
+type MockVaultAPI_VaultTeamsTeamIdSharedGetExecute_Call struct {
+	*mock.Call
+}
+
+// VaultTeamsTeamIdSharedGetExecute is a helper method to define mock.On call
+//   - r ApiVaultTeamsTeamIdSharedGetRequest
+func (_e *MockVaultAPI_Expecter) VaultTeamsTeamIdSharedGetExecute(r any) *MockVaultAPI_VaultTeamsTeamIdSharedGetExecute_Call {
+	return &MockVaultAPI_VaultTeamsTeamIdSharedGetExecute_Call{Call: _e.mock.On("VaultTeamsTeamIdSharedGetExecute", r)}
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedGetExecute_Call) Run(run func(r ApiVaultTeamsTeamIdSharedGetRequest)) *MockVaultAPI_VaultTeamsTeamIdSharedGetExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiVaultTeamsTeamIdSharedGetRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiVaultTeamsTeamIdSharedGetRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedGetExecute_Call) Return(strings []string, response *http.Response, err error) *MockVaultAPI_VaultTeamsTeamIdSharedGetExecute_Call {
+	_c.Call.Return(strings, response, err)
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedGetExecute_Call) RunAndReturn(run func(r ApiVaultTeamsTeamIdSharedGetRequest) ([]string, *http.Response, error)) *MockVaultAPI_VaultTeamsTeamIdSharedGetExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// VaultTeamsTeamIdSharedPost provides a mock function for the type MockVaultAPI
+func (_mock *MockVaultAPI) VaultTeamsTeamIdSharedPost(ctx context.Context, teamId int) ApiVaultTeamsTeamIdSharedPostRequest {
+	ret := _mock.Called(ctx, teamId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for VaultTeamsTeamIdSharedPost")
+	}
+
+	var r0 ApiVaultTeamsTeamIdSharedPostRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int) ApiVaultTeamsTeamIdSharedPostRequest); ok {
+		r0 = returnFunc(ctx, teamId)
+	} else {
+		r0 = ret.Get(0).(ApiVaultTeamsTeamIdSharedPostRequest)
+	}
+	return r0
+}
+
+// MockVaultAPI_VaultTeamsTeamIdSharedPost_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'VaultTeamsTeamIdSharedPost'
+type MockVaultAPI_VaultTeamsTeamIdSharedPost_Call struct {
+	*mock.Call
+}
+
+// VaultTeamsTeamIdSharedPost is a helper method to define mock.On call
+//   - ctx context.Context
+//   - teamId int
+func (_e *MockVaultAPI_Expecter) VaultTeamsTeamIdSharedPost(ctx any, teamId any) *MockVaultAPI_VaultTeamsTeamIdSharedPost_Call {
+	return &MockVaultAPI_VaultTeamsTeamIdSharedPost_Call{Call: _e.mock.On("VaultTeamsTeamIdSharedPost", ctx, teamId)}
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedPost_Call) Run(run func(ctx context.Context, teamId int)) *MockVaultAPI_VaultTeamsTeamIdSharedPost_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedPost_Call) Return(apiVaultTeamsTeamIdSharedPostRequest ApiVaultTeamsTeamIdSharedPostRequest) *MockVaultAPI_VaultTeamsTeamIdSharedPost_Call {
+	_c.Call.Return(apiVaultTeamsTeamIdSharedPostRequest)
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedPost_Call) RunAndReturn(run func(ctx context.Context, teamId int) ApiVaultTeamsTeamIdSharedPostRequest) *MockVaultAPI_VaultTeamsTeamIdSharedPost_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// VaultTeamsTeamIdSharedPostExecute provides a mock function for the type MockVaultAPI
+func (_mock *MockVaultAPI) VaultTeamsTeamIdSharedPostExecute(r ApiVaultTeamsTeamIdSharedPostRequest) (*http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for VaultTeamsTeamIdSharedPostExecute")
+	}
+
+	var r0 *http.Response
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(ApiVaultTeamsTeamIdSharedPostRequest) (*http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiVaultTeamsTeamIdSharedPostRequest) *http.Response); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiVaultTeamsTeamIdSharedPostRequest) error); ok {
+		r1 = returnFunc(r)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockVaultAPI_VaultTeamsTeamIdSharedPostExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'VaultTeamsTeamIdSharedPostExecute'
+type MockVaultAPI_VaultTeamsTeamIdSharedPostExecute_Call struct {
+	*mock.Call
+}
+
+// VaultTeamsTeamIdSharedPostExecute is a helper method to define mock.On call
+//   - r ApiVaultTeamsTeamIdSharedPostRequest
+func (_e *MockVaultAPI_Expecter) VaultTeamsTeamIdSharedPostExecute(r any) *MockVaultAPI_VaultTeamsTeamIdSharedPostExecute_Call {
+	return &MockVaultAPI_VaultTeamsTeamIdSharedPostExecute_Call{Call: _e.mock.On("VaultTeamsTeamIdSharedPostExecute", r)}
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedPostExecute_Call) Run(run func(r ApiVaultTeamsTeamIdSharedPostRequest)) *MockVaultAPI_VaultTeamsTeamIdSharedPostExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiVaultTeamsTeamIdSharedPostRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiVaultTeamsTeamIdSharedPostRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedPostExecute_Call) Return(response *http.Response, err error) *MockVaultAPI_VaultTeamsTeamIdSharedPostExecute_Call {
+	_c.Call.Return(response, err)
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedPostExecute_Call) RunAndReturn(run func(r ApiVaultTeamsTeamIdSharedPostRequest) (*http.Response, error)) *MockVaultAPI_VaultTeamsTeamIdSharedPostExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// VaultTeamsTeamIdSharedVaultNameDelete provides a mock function for the type MockVaultAPI
+func (_mock *MockVaultAPI) VaultTeamsTeamIdSharedVaultNameDelete(ctx context.Context, teamId int, vaultName string) ApiVaultTeamsTeamIdSharedVaultNameDeleteRequest {
+	ret := _mock.Called(ctx, teamId, vaultName)
+
+	if len(ret) == 0 {
+		panic("no return value specified for VaultTeamsTeamIdSharedVaultNameDelete")
+	}
+
+	var r0 ApiVaultTeamsTeamIdSharedVaultNameDeleteRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int, string) ApiVaultTeamsTeamIdSharedVaultNameDeleteRequest); ok {
+		r0 = returnFunc(ctx, teamId, vaultName)
+	} else {
+		r0 = ret.Get(0).(ApiVaultTeamsTeamIdSharedVaultNameDeleteRequest)
+	}
+	return r0
+}
+
+// MockVaultAPI_VaultTeamsTeamIdSharedVaultNameDelete_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'VaultTeamsTeamIdSharedVaultNameDelete'
+type MockVaultAPI_VaultTeamsTeamIdSharedVaultNameDelete_Call struct {
+	*mock.Call
+}
+
+// VaultTeamsTeamIdSharedVaultNameDelete is a helper method to define mock.On call
+//   - ctx context.Context
+//   - teamId int
+//   - vaultName string
+func (_e *MockVaultAPI_Expecter) VaultTeamsTeamIdSharedVaultNameDelete(ctx any, teamId any, vaultName any) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameDelete_Call {
+	return &MockVaultAPI_VaultTeamsTeamIdSharedVaultNameDelete_Call{Call: _e.mock.On("VaultTeamsTeamIdSharedVaultNameDelete", ctx, teamId, vaultName)}
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameDelete_Call) Run(run func(ctx context.Context, teamId int, vaultName string)) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameDelete_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		var arg2 string
+		if args[2] != nil {
+			arg2 = args[2].(string)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+		)
+	})
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameDelete_Call) Return(apiVaultTeamsTeamIdSharedVaultNameDeleteRequest ApiVaultTeamsTeamIdSharedVaultNameDeleteRequest) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameDelete_Call {
+	_c.Call.Return(apiVaultTeamsTeamIdSharedVaultNameDeleteRequest)
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameDelete_Call) RunAndReturn(run func(ctx context.Context, teamId int, vaultName string) ApiVaultTeamsTeamIdSharedVaultNameDeleteRequest) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameDelete_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// VaultTeamsTeamIdSharedVaultNameDeleteExecute provides a mock function for the type MockVaultAPI
+func (_mock *MockVaultAPI) VaultTeamsTeamIdSharedVaultNameDeleteExecute(r ApiVaultTeamsTeamIdSharedVaultNameDeleteRequest) (*http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for VaultTeamsTeamIdSharedVaultNameDeleteExecute")
+	}
+
+	var r0 *http.Response
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(ApiVaultTeamsTeamIdSharedVaultNameDeleteRequest) (*http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiVaultTeamsTeamIdSharedVaultNameDeleteRequest) *http.Response); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiVaultTeamsTeamIdSharedVaultNameDeleteRequest) error); ok {
+		r1 = returnFunc(r)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockVaultAPI_VaultTeamsTeamIdSharedVaultNameDeleteExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'VaultTeamsTeamIdSharedVaultNameDeleteExecute'
+type MockVaultAPI_VaultTeamsTeamIdSharedVaultNameDeleteExecute_Call struct {
+	*mock.Call
+}
+
+// VaultTeamsTeamIdSharedVaultNameDeleteExecute is a helper method to define mock.On call
+//   - r ApiVaultTeamsTeamIdSharedVaultNameDeleteRequest
+func (_e *MockVaultAPI_Expecter) VaultTeamsTeamIdSharedVaultNameDeleteExecute(r any) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameDeleteExecute_Call {
+	return &MockVaultAPI_VaultTeamsTeamIdSharedVaultNameDeleteExecute_Call{Call: _e.mock.On("VaultTeamsTeamIdSharedVaultNameDeleteExecute", r)}
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameDeleteExecute_Call) Run(run func(r ApiVaultTeamsTeamIdSharedVaultNameDeleteRequest)) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameDeleteExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiVaultTeamsTeamIdSharedVaultNameDeleteRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiVaultTeamsTeamIdSharedVaultNameDeleteRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameDeleteExecute_Call) Return(response *http.Response, err error) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameDeleteExecute_Call {
+	_c.Call.Return(response, err)
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameDeleteExecute_Call) RunAndReturn(run func(r ApiVaultTeamsTeamIdSharedVaultNameDeleteRequest) (*http.Response, error)) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameDeleteExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// VaultTeamsTeamIdSharedVaultNameGeneratePost provides a mock function for the type MockVaultAPI
+func (_mock *MockVaultAPI) VaultTeamsTeamIdSharedVaultNameGeneratePost(ctx context.Context, teamId int, vaultName string) ApiVaultTeamsTeamIdSharedVaultNameGeneratePostRequest {
+	ret := _mock.Called(ctx, teamId, vaultName)
+
+	if len(ret) == 0 {
+		panic("no return value specified for VaultTeamsTeamIdSharedVaultNameGeneratePost")
+	}
+
+	var r0 ApiVaultTeamsTeamIdSharedVaultNameGeneratePostRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int, string) ApiVaultTeamsTeamIdSharedVaultNameGeneratePostRequest); ok {
+		r0 = returnFunc(ctx, teamId, vaultName)
+	} else {
+		r0 = ret.Get(0).(ApiVaultTeamsTeamIdSharedVaultNameGeneratePostRequest)
+	}
+	return r0
+}
+
+// MockVaultAPI_VaultTeamsTeamIdSharedVaultNameGeneratePost_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'VaultTeamsTeamIdSharedVaultNameGeneratePost'
+type MockVaultAPI_VaultTeamsTeamIdSharedVaultNameGeneratePost_Call struct {
+	*mock.Call
+}
+
+// VaultTeamsTeamIdSharedVaultNameGeneratePost is a helper method to define mock.On call
+//   - ctx context.Context
+//   - teamId int
+//   - vaultName string
+func (_e *MockVaultAPI_Expecter) VaultTeamsTeamIdSharedVaultNameGeneratePost(ctx any, teamId any, vaultName any) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameGeneratePost_Call {
+	return &MockVaultAPI_VaultTeamsTeamIdSharedVaultNameGeneratePost_Call{Call: _e.mock.On("VaultTeamsTeamIdSharedVaultNameGeneratePost", ctx, teamId, vaultName)}
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameGeneratePost_Call) Run(run func(ctx context.Context, teamId int, vaultName string)) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameGeneratePost_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		var arg2 string
+		if args[2] != nil {
+			arg2 = args[2].(string)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+		)
+	})
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameGeneratePost_Call) Return(apiVaultTeamsTeamIdSharedVaultNameGeneratePostRequest ApiVaultTeamsTeamIdSharedVaultNameGeneratePostRequest) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameGeneratePost_Call {
+	_c.Call.Return(apiVaultTeamsTeamIdSharedVaultNameGeneratePostRequest)
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameGeneratePost_Call) RunAndReturn(run func(ctx context.Context, teamId int, vaultName string) ApiVaultTeamsTeamIdSharedVaultNameGeneratePostRequest) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameGeneratePost_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// VaultTeamsTeamIdSharedVaultNameGeneratePostExecute provides a mock function for the type MockVaultAPI
+func (_mock *MockVaultAPI) VaultTeamsTeamIdSharedVaultNameGeneratePostExecute(r ApiVaultTeamsTeamIdSharedVaultNameGeneratePostRequest) (map[string]interface{}, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for VaultTeamsTeamIdSharedVaultNameGeneratePostExecute")
+	}
+
+	var r0 map[string]interface{}
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiVaultTeamsTeamIdSharedVaultNameGeneratePostRequest) (map[string]interface{}, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiVaultTeamsTeamIdSharedVaultNameGeneratePostRequest) map[string]interface{}); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(map[string]interface{})
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiVaultTeamsTeamIdSharedVaultNameGeneratePostRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiVaultTeamsTeamIdSharedVaultNameGeneratePostRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockVaultAPI_VaultTeamsTeamIdSharedVaultNameGeneratePostExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'VaultTeamsTeamIdSharedVaultNameGeneratePostExecute'
+type MockVaultAPI_VaultTeamsTeamIdSharedVaultNameGeneratePostExecute_Call struct {
+	*mock.Call
+}
+
+// VaultTeamsTeamIdSharedVaultNameGeneratePostExecute is a helper method to define mock.On call
+//   - r ApiVaultTeamsTeamIdSharedVaultNameGeneratePostRequest
+func (_e *MockVaultAPI_Expecter) VaultTeamsTeamIdSharedVaultNameGeneratePostExecute(r any) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameGeneratePostExecute_Call {
+	return &MockVaultAPI_VaultTeamsTeamIdSharedVaultNameGeneratePostExecute_Call{Call: _e.mock.On("VaultTeamsTeamIdSharedVaultNameGeneratePostExecute", r)}
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameGeneratePostExecute_Call) Run(run func(r ApiVaultTeamsTeamIdSharedVaultNameGeneratePostRequest)) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameGeneratePostExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiVaultTeamsTeamIdSharedVaultNameGeneratePostRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiVaultTeamsTeamIdSharedVaultNameGeneratePostRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameGeneratePostExecute_Call) Return(stringToIfaceVal map[string]interface{}, response *http.Response, err error) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameGeneratePostExecute_Call {
+	_c.Call.Return(stringToIfaceVal, response, err)
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameGeneratePostExecute_Call) RunAndReturn(run func(r ApiVaultTeamsTeamIdSharedVaultNameGeneratePostRequest) (map[string]interface{}, *http.Response, error)) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameGeneratePostExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// VaultTeamsTeamIdSharedVaultNameKeysGet provides a mock function for the type MockVaultAPI
+func (_mock *MockVaultAPI) VaultTeamsTeamIdSharedVaultNameKeysGet(ctx context.Context, teamId int, vaultName string) ApiVaultTeamsTeamIdSharedVaultNameKeysGetRequest {
+	ret := _mock.Called(ctx, teamId, vaultName)
+
+	if len(ret) == 0 {
+		panic("no return value specified for VaultTeamsTeamIdSharedVaultNameKeysGet")
+	}
+
+	var r0 ApiVaultTeamsTeamIdSharedVaultNameKeysGetRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int, string) ApiVaultTeamsTeamIdSharedVaultNameKeysGetRequest); ok {
+		r0 = returnFunc(ctx, teamId, vaultName)
+	} else {
+		r0 = ret.Get(0).(ApiVaultTeamsTeamIdSharedVaultNameKeysGetRequest)
+	}
+	return r0
+}
+
+// MockVaultAPI_VaultTeamsTeamIdSharedVaultNameKeysGet_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'VaultTeamsTeamIdSharedVaultNameKeysGet'
+type MockVaultAPI_VaultTeamsTeamIdSharedVaultNameKeysGet_Call struct {
+	*mock.Call
+}
+
+// VaultTeamsTeamIdSharedVaultNameKeysGet is a helper method to define mock.On call
+//   - ctx context.Context
+//   - teamId int
+//   - vaultName string
+func (_e *MockVaultAPI_Expecter) VaultTeamsTeamIdSharedVaultNameKeysGet(ctx any, teamId any, vaultName any) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameKeysGet_Call {
+	return &MockVaultAPI_VaultTeamsTeamIdSharedVaultNameKeysGet_Call{Call: _e.mock.On("VaultTeamsTeamIdSharedVaultNameKeysGet", ctx, teamId, vaultName)}
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameKeysGet_Call) Run(run func(ctx context.Context, teamId int, vaultName string)) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameKeysGet_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		var arg2 string
+		if args[2] != nil {
+			arg2 = args[2].(string)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+		)
+	})
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameKeysGet_Call) Return(apiVaultTeamsTeamIdSharedVaultNameKeysGetRequest ApiVaultTeamsTeamIdSharedVaultNameKeysGetRequest) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameKeysGet_Call {
+	_c.Call.Return(apiVaultTeamsTeamIdSharedVaultNameKeysGetRequest)
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameKeysGet_Call) RunAndReturn(run func(ctx context.Context, teamId int, vaultName string) ApiVaultTeamsTeamIdSharedVaultNameKeysGetRequest) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameKeysGet_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// VaultTeamsTeamIdSharedVaultNameKeysGetExecute provides a mock function for the type MockVaultAPI
+func (_mock *MockVaultAPI) VaultTeamsTeamIdSharedVaultNameKeysGetExecute(r ApiVaultTeamsTeamIdSharedVaultNameKeysGetRequest) ([]string, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for VaultTeamsTeamIdSharedVaultNameKeysGetExecute")
+	}
+
+	var r0 []string
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiVaultTeamsTeamIdSharedVaultNameKeysGetRequest) ([]string, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiVaultTeamsTeamIdSharedVaultNameKeysGetRequest) []string); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]string)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiVaultTeamsTeamIdSharedVaultNameKeysGetRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiVaultTeamsTeamIdSharedVaultNameKeysGetRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockVaultAPI_VaultTeamsTeamIdSharedVaultNameKeysGetExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'VaultTeamsTeamIdSharedVaultNameKeysGetExecute'
+type MockVaultAPI_VaultTeamsTeamIdSharedVaultNameKeysGetExecute_Call struct {
+	*mock.Call
+}
+
+// VaultTeamsTeamIdSharedVaultNameKeysGetExecute is a helper method to define mock.On call
+//   - r ApiVaultTeamsTeamIdSharedVaultNameKeysGetRequest
+func (_e *MockVaultAPI_Expecter) VaultTeamsTeamIdSharedVaultNameKeysGetExecute(r any) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameKeysGetExecute_Call {
+	return &MockVaultAPI_VaultTeamsTeamIdSharedVaultNameKeysGetExecute_Call{Call: _e.mock.On("VaultTeamsTeamIdSharedVaultNameKeysGetExecute", r)}
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameKeysGetExecute_Call) Run(run func(r ApiVaultTeamsTeamIdSharedVaultNameKeysGetRequest)) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameKeysGetExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiVaultTeamsTeamIdSharedVaultNameKeysGetRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiVaultTeamsTeamIdSharedVaultNameKeysGetRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameKeysGetExecute_Call) Return(strings []string, response *http.Response, err error) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameKeysGetExecute_Call {
+	_c.Call.Return(strings, response, err)
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameKeysGetExecute_Call) RunAndReturn(run func(r ApiVaultTeamsTeamIdSharedVaultNameKeysGetRequest) ([]string, *http.Response, error)) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameKeysGetExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// VaultTeamsTeamIdSharedVaultNameSecretsDelete provides a mock function for the type MockVaultAPI
+func (_mock *MockVaultAPI) VaultTeamsTeamIdSharedVaultNameSecretsDelete(ctx context.Context, teamId int, vaultName string) ApiVaultTeamsTeamIdSharedVaultNameSecretsDeleteRequest {
+	ret := _mock.Called(ctx, teamId, vaultName)
+
+	if len(ret) == 0 {
+		panic("no return value specified for VaultTeamsTeamIdSharedVaultNameSecretsDelete")
+	}
+
+	var r0 ApiVaultTeamsTeamIdSharedVaultNameSecretsDeleteRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int, string) ApiVaultTeamsTeamIdSharedVaultNameSecretsDeleteRequest); ok {
+		r0 = returnFunc(ctx, teamId, vaultName)
+	} else {
+		r0 = ret.Get(0).(ApiVaultTeamsTeamIdSharedVaultNameSecretsDeleteRequest)
+	}
+	return r0
+}
+
+// MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsDelete_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'VaultTeamsTeamIdSharedVaultNameSecretsDelete'
+type MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsDelete_Call struct {
+	*mock.Call
+}
+
+// VaultTeamsTeamIdSharedVaultNameSecretsDelete is a helper method to define mock.On call
+//   - ctx context.Context
+//   - teamId int
+//   - vaultName string
+func (_e *MockVaultAPI_Expecter) VaultTeamsTeamIdSharedVaultNameSecretsDelete(ctx any, teamId any, vaultName any) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsDelete_Call {
+	return &MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsDelete_Call{Call: _e.mock.On("VaultTeamsTeamIdSharedVaultNameSecretsDelete", ctx, teamId, vaultName)}
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsDelete_Call) Run(run func(ctx context.Context, teamId int, vaultName string)) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsDelete_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		var arg2 string
+		if args[2] != nil {
+			arg2 = args[2].(string)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+		)
+	})
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsDelete_Call) Return(apiVaultTeamsTeamIdSharedVaultNameSecretsDeleteRequest ApiVaultTeamsTeamIdSharedVaultNameSecretsDeleteRequest) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsDelete_Call {
+	_c.Call.Return(apiVaultTeamsTeamIdSharedVaultNameSecretsDeleteRequest)
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsDelete_Call) RunAndReturn(run func(ctx context.Context, teamId int, vaultName string) ApiVaultTeamsTeamIdSharedVaultNameSecretsDeleteRequest) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsDelete_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// VaultTeamsTeamIdSharedVaultNameSecretsDeleteExecute provides a mock function for the type MockVaultAPI
+func (_mock *MockVaultAPI) VaultTeamsTeamIdSharedVaultNameSecretsDeleteExecute(r ApiVaultTeamsTeamIdSharedVaultNameSecretsDeleteRequest) (*http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for VaultTeamsTeamIdSharedVaultNameSecretsDeleteExecute")
+	}
+
+	var r0 *http.Response
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(ApiVaultTeamsTeamIdSharedVaultNameSecretsDeleteRequest) (*http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiVaultTeamsTeamIdSharedVaultNameSecretsDeleteRequest) *http.Response); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiVaultTeamsTeamIdSharedVaultNameSecretsDeleteRequest) error); ok {
+		r1 = returnFunc(r)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsDeleteExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'VaultTeamsTeamIdSharedVaultNameSecretsDeleteExecute'
+type MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsDeleteExecute_Call struct {
+	*mock.Call
+}
+
+// VaultTeamsTeamIdSharedVaultNameSecretsDeleteExecute is a helper method to define mock.On call
+//   - r ApiVaultTeamsTeamIdSharedVaultNameSecretsDeleteRequest
+func (_e *MockVaultAPI_Expecter) VaultTeamsTeamIdSharedVaultNameSecretsDeleteExecute(r any) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsDeleteExecute_Call {
+	return &MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsDeleteExecute_Call{Call: _e.mock.On("VaultTeamsTeamIdSharedVaultNameSecretsDeleteExecute", r)}
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsDeleteExecute_Call) Run(run func(r ApiVaultTeamsTeamIdSharedVaultNameSecretsDeleteRequest)) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsDeleteExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiVaultTeamsTeamIdSharedVaultNameSecretsDeleteRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiVaultTeamsTeamIdSharedVaultNameSecretsDeleteRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsDeleteExecute_Call) Return(response *http.Response, err error) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsDeleteExecute_Call {
+	_c.Call.Return(response, err)
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsDeleteExecute_Call) RunAndReturn(run func(r ApiVaultTeamsTeamIdSharedVaultNameSecretsDeleteRequest) (*http.Response, error)) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsDeleteExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// VaultTeamsTeamIdSharedVaultNameSecretsPost provides a mock function for the type MockVaultAPI
+func (_mock *MockVaultAPI) VaultTeamsTeamIdSharedVaultNameSecretsPost(ctx context.Context, teamId int, vaultName string) ApiVaultTeamsTeamIdSharedVaultNameSecretsPostRequest {
+	ret := _mock.Called(ctx, teamId, vaultName)
+
+	if len(ret) == 0 {
+		panic("no return value specified for VaultTeamsTeamIdSharedVaultNameSecretsPost")
+	}
+
+	var r0 ApiVaultTeamsTeamIdSharedVaultNameSecretsPostRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int, string) ApiVaultTeamsTeamIdSharedVaultNameSecretsPostRequest); ok {
+		r0 = returnFunc(ctx, teamId, vaultName)
+	} else {
+		r0 = ret.Get(0).(ApiVaultTeamsTeamIdSharedVaultNameSecretsPostRequest)
+	}
+	return r0
+}
+
+// MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsPost_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'VaultTeamsTeamIdSharedVaultNameSecretsPost'
+type MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsPost_Call struct {
+	*mock.Call
+}
+
+// VaultTeamsTeamIdSharedVaultNameSecretsPost is a helper method to define mock.On call
+//   - ctx context.Context
+//   - teamId int
+//   - vaultName string
+func (_e *MockVaultAPI_Expecter) VaultTeamsTeamIdSharedVaultNameSecretsPost(ctx any, teamId any, vaultName any) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsPost_Call {
+	return &MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsPost_Call{Call: _e.mock.On("VaultTeamsTeamIdSharedVaultNameSecretsPost", ctx, teamId, vaultName)}
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsPost_Call) Run(run func(ctx context.Context, teamId int, vaultName string)) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsPost_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		var arg2 string
+		if args[2] != nil {
+			arg2 = args[2].(string)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+		)
+	})
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsPost_Call) Return(apiVaultTeamsTeamIdSharedVaultNameSecretsPostRequest ApiVaultTeamsTeamIdSharedVaultNameSecretsPostRequest) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsPost_Call {
+	_c.Call.Return(apiVaultTeamsTeamIdSharedVaultNameSecretsPostRequest)
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsPost_Call) RunAndReturn(run func(ctx context.Context, teamId int, vaultName string) ApiVaultTeamsTeamIdSharedVaultNameSecretsPostRequest) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsPost_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// VaultTeamsTeamIdSharedVaultNameSecretsPostExecute provides a mock function for the type MockVaultAPI
+func (_mock *MockVaultAPI) VaultTeamsTeamIdSharedVaultNameSecretsPostExecute(r ApiVaultTeamsTeamIdSharedVaultNameSecretsPostRequest) (map[string]interface{}, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for VaultTeamsTeamIdSharedVaultNameSecretsPostExecute")
+	}
+
+	var r0 map[string]interface{}
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiVaultTeamsTeamIdSharedVaultNameSecretsPostRequest) (map[string]interface{}, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiVaultTeamsTeamIdSharedVaultNameSecretsPostRequest) map[string]interface{}); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(map[string]interface{})
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiVaultTeamsTeamIdSharedVaultNameSecretsPostRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiVaultTeamsTeamIdSharedVaultNameSecretsPostRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsPostExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'VaultTeamsTeamIdSharedVaultNameSecretsPostExecute'
+type MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsPostExecute_Call struct {
+	*mock.Call
+}
+
+// VaultTeamsTeamIdSharedVaultNameSecretsPostExecute is a helper method to define mock.On call
+//   - r ApiVaultTeamsTeamIdSharedVaultNameSecretsPostRequest
+func (_e *MockVaultAPI_Expecter) VaultTeamsTeamIdSharedVaultNameSecretsPostExecute(r any) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsPostExecute_Call {
+	return &MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsPostExecute_Call{Call: _e.mock.On("VaultTeamsTeamIdSharedVaultNameSecretsPostExecute", r)}
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsPostExecute_Call) Run(run func(r ApiVaultTeamsTeamIdSharedVaultNameSecretsPostRequest)) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsPostExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiVaultTeamsTeamIdSharedVaultNameSecretsPostRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiVaultTeamsTeamIdSharedVaultNameSecretsPostRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsPostExecute_Call) Return(stringToIfaceVal map[string]interface{}, response *http.Response, err error) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsPostExecute_Call {
+	_c.Call.Return(stringToIfaceVal, response, err)
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsPostExecute_Call) RunAndReturn(run func(r ApiVaultTeamsTeamIdSharedVaultNameSecretsPostRequest) (map[string]interface{}, *http.Response, error)) *MockVaultAPI_VaultTeamsTeamIdSharedVaultNameSecretsPostExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// VaultTeamsTeamIdWorkspacesWorkspaceIdDelete provides a mock function for the type MockVaultAPI
+func (_mock *MockVaultAPI) VaultTeamsTeamIdWorkspacesWorkspaceIdDelete(ctx context.Context, teamId int, workspaceId int) ApiVaultTeamsTeamIdWorkspacesWorkspaceIdDeleteRequest {
+	ret := _mock.Called(ctx, teamId, workspaceId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for VaultTeamsTeamIdWorkspacesWorkspaceIdDelete")
+	}
+
+	var r0 ApiVaultTeamsTeamIdWorkspacesWorkspaceIdDeleteRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int, int) ApiVaultTeamsTeamIdWorkspacesWorkspaceIdDeleteRequest); ok {
+		r0 = returnFunc(ctx, teamId, workspaceId)
+	} else {
+		r0 = ret.Get(0).(ApiVaultTeamsTeamIdWorkspacesWorkspaceIdDeleteRequest)
+	}
+	return r0
+}
+
+// MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdDelete_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'VaultTeamsTeamIdWorkspacesWorkspaceIdDelete'
+type MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdDelete_Call struct {
+	*mock.Call
+}
+
+// VaultTeamsTeamIdWorkspacesWorkspaceIdDelete is a helper method to define mock.On call
+//   - ctx context.Context
+//   - teamId int
+//   - workspaceId int
+func (_e *MockVaultAPI_Expecter) VaultTeamsTeamIdWorkspacesWorkspaceIdDelete(ctx any, teamId any, workspaceId any) *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdDelete_Call {
+	return &MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdDelete_Call{Call: _e.mock.On("VaultTeamsTeamIdWorkspacesWorkspaceIdDelete", ctx, teamId, workspaceId)}
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdDelete_Call) Run(run func(ctx context.Context, teamId int, workspaceId int)) *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdDelete_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		var arg2 int
+		if args[2] != nil {
+			arg2 = args[2].(int)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+		)
+	})
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdDelete_Call) Return(apiVaultTeamsTeamIdWorkspacesWorkspaceIdDeleteRequest ApiVaultTeamsTeamIdWorkspacesWorkspaceIdDeleteRequest) *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdDelete_Call {
+	_c.Call.Return(apiVaultTeamsTeamIdWorkspacesWorkspaceIdDeleteRequest)
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdDelete_Call) RunAndReturn(run func(ctx context.Context, teamId int, workspaceId int) ApiVaultTeamsTeamIdWorkspacesWorkspaceIdDeleteRequest) *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdDelete_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// VaultTeamsTeamIdWorkspacesWorkspaceIdDeleteExecute provides a mock function for the type MockVaultAPI
+func (_mock *MockVaultAPI) VaultTeamsTeamIdWorkspacesWorkspaceIdDeleteExecute(r ApiVaultTeamsTeamIdWorkspacesWorkspaceIdDeleteRequest) (*http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for VaultTeamsTeamIdWorkspacesWorkspaceIdDeleteExecute")
+	}
+
+	var r0 *http.Response
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(ApiVaultTeamsTeamIdWorkspacesWorkspaceIdDeleteRequest) (*http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiVaultTeamsTeamIdWorkspacesWorkspaceIdDeleteRequest) *http.Response); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiVaultTeamsTeamIdWorkspacesWorkspaceIdDeleteRequest) error); ok {
+		r1 = returnFunc(r)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdDeleteExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'VaultTeamsTeamIdWorkspacesWorkspaceIdDeleteExecute'
+type MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdDeleteExecute_Call struct {
+	*mock.Call
+}
+
+// VaultTeamsTeamIdWorkspacesWorkspaceIdDeleteExecute is a helper method to define mock.On call
+//   - r ApiVaultTeamsTeamIdWorkspacesWorkspaceIdDeleteRequest
+func (_e *MockVaultAPI_Expecter) VaultTeamsTeamIdWorkspacesWorkspaceIdDeleteExecute(r any) *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdDeleteExecute_Call {
+	return &MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdDeleteExecute_Call{Call: _e.mock.On("VaultTeamsTeamIdWorkspacesWorkspaceIdDeleteExecute", r)}
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdDeleteExecute_Call) Run(run func(r ApiVaultTeamsTeamIdWorkspacesWorkspaceIdDeleteRequest)) *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdDeleteExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiVaultTeamsTeamIdWorkspacesWorkspaceIdDeleteRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiVaultTeamsTeamIdWorkspacesWorkspaceIdDeleteRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdDeleteExecute_Call) Return(response *http.Response, err error) *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdDeleteExecute_Call {
+	_c.Call.Return(response, err)
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdDeleteExecute_Call) RunAndReturn(run func(r ApiVaultTeamsTeamIdWorkspacesWorkspaceIdDeleteRequest) (*http.Response, error)) *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdDeleteExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// VaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePost provides a mock function for the type MockVaultAPI
+func (_mock *MockVaultAPI) VaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePost(ctx context.Context, teamId int, workspaceId int) ApiVaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePostRequest {
+	ret := _mock.Called(ctx, teamId, workspaceId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for VaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePost")
+	}
+
+	var r0 ApiVaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePostRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int, int) ApiVaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePostRequest); ok {
+		r0 = returnFunc(ctx, teamId, workspaceId)
+	} else {
+		r0 = ret.Get(0).(ApiVaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePostRequest)
+	}
+	return r0
+}
+
+// MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePost_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'VaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePost'
+type MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePost_Call struct {
+	*mock.Call
+}
+
+// VaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePost is a helper method to define mock.On call
+//   - ctx context.Context
+//   - teamId int
+//   - workspaceId int
+func (_e *MockVaultAPI_Expecter) VaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePost(ctx any, teamId any, workspaceId any) *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePost_Call {
+	return &MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePost_Call{Call: _e.mock.On("VaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePost", ctx, teamId, workspaceId)}
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePost_Call) Run(run func(ctx context.Context, teamId int, workspaceId int)) *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePost_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		var arg2 int
+		if args[2] != nil {
+			arg2 = args[2].(int)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+		)
+	})
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePost_Call) Return(apiVaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePostRequest ApiVaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePostRequest) *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePost_Call {
+	_c.Call.Return(apiVaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePostRequest)
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePost_Call) RunAndReturn(run func(ctx context.Context, teamId int, workspaceId int) ApiVaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePostRequest) *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePost_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// VaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePostExecute provides a mock function for the type MockVaultAPI
+func (_mock *MockVaultAPI) VaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePostExecute(r ApiVaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePostRequest) (map[string]interface{}, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for VaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePostExecute")
+	}
+
+	var r0 map[string]interface{}
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiVaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePostRequest) (map[string]interface{}, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiVaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePostRequest) map[string]interface{}); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(map[string]interface{})
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiVaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePostRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiVaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePostRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePostExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'VaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePostExecute'
+type MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePostExecute_Call struct {
+	*mock.Call
+}
+
+// VaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePostExecute is a helper method to define mock.On call
+//   - r ApiVaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePostRequest
+func (_e *MockVaultAPI_Expecter) VaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePostExecute(r any) *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePostExecute_Call {
+	return &MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePostExecute_Call{Call: _e.mock.On("VaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePostExecute", r)}
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePostExecute_Call) Run(run func(r ApiVaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePostRequest)) *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePostExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiVaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePostRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiVaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePostRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePostExecute_Call) Return(stringToIfaceVal map[string]interface{}, response *http.Response, err error) *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePostExecute_Call {
+	_c.Call.Return(stringToIfaceVal, response, err)
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePostExecute_Call) RunAndReturn(run func(r ApiVaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePostRequest) (map[string]interface{}, *http.Response, error)) *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdGeneratePostExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// VaultTeamsTeamIdWorkspacesWorkspaceIdKeysGet provides a mock function for the type MockVaultAPI
+func (_mock *MockVaultAPI) VaultTeamsTeamIdWorkspacesWorkspaceIdKeysGet(ctx context.Context, teamId int, workspaceId int) ApiVaultTeamsTeamIdWorkspacesWorkspaceIdKeysGetRequest {
+	ret := _mock.Called(ctx, teamId, workspaceId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for VaultTeamsTeamIdWorkspacesWorkspaceIdKeysGet")
+	}
+
+	var r0 ApiVaultTeamsTeamIdWorkspacesWorkspaceIdKeysGetRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int, int) ApiVaultTeamsTeamIdWorkspacesWorkspaceIdKeysGetRequest); ok {
+		r0 = returnFunc(ctx, teamId, workspaceId)
+	} else {
+		r0 = ret.Get(0).(ApiVaultTeamsTeamIdWorkspacesWorkspaceIdKeysGetRequest)
+	}
+	return r0
+}
+
+// MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdKeysGet_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'VaultTeamsTeamIdWorkspacesWorkspaceIdKeysGet'
+type MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdKeysGet_Call struct {
+	*mock.Call
+}
+
+// VaultTeamsTeamIdWorkspacesWorkspaceIdKeysGet is a helper method to define mock.On call
+//   - ctx context.Context
+//   - teamId int
+//   - workspaceId int
+func (_e *MockVaultAPI_Expecter) VaultTeamsTeamIdWorkspacesWorkspaceIdKeysGet(ctx any, teamId any, workspaceId any) *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdKeysGet_Call {
+	return &MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdKeysGet_Call{Call: _e.mock.On("VaultTeamsTeamIdWorkspacesWorkspaceIdKeysGet", ctx, teamId, workspaceId)}
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdKeysGet_Call) Run(run func(ctx context.Context, teamId int, workspaceId int)) *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdKeysGet_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		var arg2 int
+		if args[2] != nil {
+			arg2 = args[2].(int)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+		)
+	})
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdKeysGet_Call) Return(apiVaultTeamsTeamIdWorkspacesWorkspaceIdKeysGetRequest ApiVaultTeamsTeamIdWorkspacesWorkspaceIdKeysGetRequest) *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdKeysGet_Call {
+	_c.Call.Return(apiVaultTeamsTeamIdWorkspacesWorkspaceIdKeysGetRequest)
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdKeysGet_Call) RunAndReturn(run func(ctx context.Context, teamId int, workspaceId int) ApiVaultTeamsTeamIdWorkspacesWorkspaceIdKeysGetRequest) *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdKeysGet_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// VaultTeamsTeamIdWorkspacesWorkspaceIdKeysGetExecute provides a mock function for the type MockVaultAPI
+func (_mock *MockVaultAPI) VaultTeamsTeamIdWorkspacesWorkspaceIdKeysGetExecute(r ApiVaultTeamsTeamIdWorkspacesWorkspaceIdKeysGetRequest) ([]string, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for VaultTeamsTeamIdWorkspacesWorkspaceIdKeysGetExecute")
+	}
+
+	var r0 []string
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiVaultTeamsTeamIdWorkspacesWorkspaceIdKeysGetRequest) ([]string, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiVaultTeamsTeamIdWorkspacesWorkspaceIdKeysGetRequest) []string); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]string)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiVaultTeamsTeamIdWorkspacesWorkspaceIdKeysGetRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiVaultTeamsTeamIdWorkspacesWorkspaceIdKeysGetRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdKeysGetExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'VaultTeamsTeamIdWorkspacesWorkspaceIdKeysGetExecute'
+type MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdKeysGetExecute_Call struct {
+	*mock.Call
+}
+
+// VaultTeamsTeamIdWorkspacesWorkspaceIdKeysGetExecute is a helper method to define mock.On call
+//   - r ApiVaultTeamsTeamIdWorkspacesWorkspaceIdKeysGetRequest
+func (_e *MockVaultAPI_Expecter) VaultTeamsTeamIdWorkspacesWorkspaceIdKeysGetExecute(r any) *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdKeysGetExecute_Call {
+	return &MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdKeysGetExecute_Call{Call: _e.mock.On("VaultTeamsTeamIdWorkspacesWorkspaceIdKeysGetExecute", r)}
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdKeysGetExecute_Call) Run(run func(r ApiVaultTeamsTeamIdWorkspacesWorkspaceIdKeysGetRequest)) *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdKeysGetExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiVaultTeamsTeamIdWorkspacesWorkspaceIdKeysGetRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiVaultTeamsTeamIdWorkspacesWorkspaceIdKeysGetRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdKeysGetExecute_Call) Return(strings []string, response *http.Response, err error) *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdKeysGetExecute_Call {
+	_c.Call.Return(strings, response, err)
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdKeysGetExecute_Call) RunAndReturn(run func(r ApiVaultTeamsTeamIdWorkspacesWorkspaceIdKeysGetRequest) ([]string, *http.Response, error)) *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdKeysGetExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// VaultTeamsTeamIdWorkspacesWorkspaceIdPost provides a mock function for the type MockVaultAPI
+func (_mock *MockVaultAPI) VaultTeamsTeamIdWorkspacesWorkspaceIdPost(ctx context.Context, teamId int, workspaceId int) ApiVaultTeamsTeamIdWorkspacesWorkspaceIdPostRequest {
+	ret := _mock.Called(ctx, teamId, workspaceId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for VaultTeamsTeamIdWorkspacesWorkspaceIdPost")
+	}
+
+	var r0 ApiVaultTeamsTeamIdWorkspacesWorkspaceIdPostRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int, int) ApiVaultTeamsTeamIdWorkspacesWorkspaceIdPostRequest); ok {
+		r0 = returnFunc(ctx, teamId, workspaceId)
+	} else {
+		r0 = ret.Get(0).(ApiVaultTeamsTeamIdWorkspacesWorkspaceIdPostRequest)
+	}
+	return r0
+}
+
+// MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdPost_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'VaultTeamsTeamIdWorkspacesWorkspaceIdPost'
+type MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdPost_Call struct {
+	*mock.Call
+}
+
+// VaultTeamsTeamIdWorkspacesWorkspaceIdPost is a helper method to define mock.On call
+//   - ctx context.Context
+//   - teamId int
+//   - workspaceId int
+func (_e *MockVaultAPI_Expecter) VaultTeamsTeamIdWorkspacesWorkspaceIdPost(ctx any, teamId any, workspaceId any) *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdPost_Call {
+	return &MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdPost_Call{Call: _e.mock.On("VaultTeamsTeamIdWorkspacesWorkspaceIdPost", ctx, teamId, workspaceId)}
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdPost_Call) Run(run func(ctx context.Context, teamId int, workspaceId int)) *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdPost_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		var arg2 int
+		if args[2] != nil {
+			arg2 = args[2].(int)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+		)
+	})
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdPost_Call) Return(apiVaultTeamsTeamIdWorkspacesWorkspaceIdPostRequest ApiVaultTeamsTeamIdWorkspacesWorkspaceIdPostRequest) *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdPost_Call {
+	_c.Call.Return(apiVaultTeamsTeamIdWorkspacesWorkspaceIdPostRequest)
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdPost_Call) RunAndReturn(run func(ctx context.Context, teamId int, workspaceId int) ApiVaultTeamsTeamIdWorkspacesWorkspaceIdPostRequest) *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdPost_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// VaultTeamsTeamIdWorkspacesWorkspaceIdPostExecute provides a mock function for the type MockVaultAPI
+func (_mock *MockVaultAPI) VaultTeamsTeamIdWorkspacesWorkspaceIdPostExecute(r ApiVaultTeamsTeamIdWorkspacesWorkspaceIdPostRequest) (map[string]interface{}, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for VaultTeamsTeamIdWorkspacesWorkspaceIdPostExecute")
+	}
+
+	var r0 map[string]interface{}
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiVaultTeamsTeamIdWorkspacesWorkspaceIdPostRequest) (map[string]interface{}, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiVaultTeamsTeamIdWorkspacesWorkspaceIdPostRequest) map[string]interface{}); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(map[string]interface{})
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiVaultTeamsTeamIdWorkspacesWorkspaceIdPostRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiVaultTeamsTeamIdWorkspacesWorkspaceIdPostRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdPostExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'VaultTeamsTeamIdWorkspacesWorkspaceIdPostExecute'
+type MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdPostExecute_Call struct {
+	*mock.Call
+}
+
+// VaultTeamsTeamIdWorkspacesWorkspaceIdPostExecute is a helper method to define mock.On call
+//   - r ApiVaultTeamsTeamIdWorkspacesWorkspaceIdPostRequest
+func (_e *MockVaultAPI_Expecter) VaultTeamsTeamIdWorkspacesWorkspaceIdPostExecute(r any) *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdPostExecute_Call {
+	return &MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdPostExecute_Call{Call: _e.mock.On("VaultTeamsTeamIdWorkspacesWorkspaceIdPostExecute", r)}
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdPostExecute_Call) Run(run func(r ApiVaultTeamsTeamIdWorkspacesWorkspaceIdPostRequest)) *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdPostExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiVaultTeamsTeamIdWorkspacesWorkspaceIdPostRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiVaultTeamsTeamIdWorkspacesWorkspaceIdPostRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdPostExecute_Call) Return(stringToIfaceVal map[string]interface{}, response *http.Response, err error) *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdPostExecute_Call {
+	_c.Call.Return(stringToIfaceVal, response, err)
+	return _c
+}
+
+func (_c *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdPostExecute_Call) RunAndReturn(run func(r ApiVaultTeamsTeamIdWorkspacesWorkspaceIdPostRequest) (map[string]interface{}, *http.Response, error)) *MockVaultAPI_VaultTeamsTeamIdWorkspacesWorkspaceIdPostExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // NewMockWorkspacesAPI creates a new instance of MockWorkspacesAPI. It also registers a testing interface on the mock and a cleanup function to assert the mocks expectations.
 // The first argument is typically a *testing.T value.
 func NewMockWorkspacesAPI(t interface {
@@ -7149,6 +13526,125 @@ type MockWorkspacesAPI_Expecter struct {
 
 func (_m *MockWorkspacesAPI) EXPECT() *MockWorkspacesAPI_Expecter {
 	return &MockWorkspacesAPI_Expecter{mock: &_m.Mock}
+}
+
+// WorkspacesChangeRoleAssignments provides a mock function for the type MockWorkspacesAPI
+func (_mock *MockWorkspacesAPI) WorkspacesChangeRoleAssignments(ctx context.Context, workspaceId int) ApiWorkspacesChangeRoleAssignmentsRequest {
+	ret := _mock.Called(ctx, workspaceId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for WorkspacesChangeRoleAssignments")
+	}
+
+	var r0 ApiWorkspacesChangeRoleAssignmentsRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int) ApiWorkspacesChangeRoleAssignmentsRequest); ok {
+		r0 = returnFunc(ctx, workspaceId)
+	} else {
+		r0 = ret.Get(0).(ApiWorkspacesChangeRoleAssignmentsRequest)
+	}
+	return r0
+}
+
+// MockWorkspacesAPI_WorkspacesChangeRoleAssignments_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'WorkspacesChangeRoleAssignments'
+type MockWorkspacesAPI_WorkspacesChangeRoleAssignments_Call struct {
+	*mock.Call
+}
+
+// WorkspacesChangeRoleAssignments is a helper method to define mock.On call
+//   - ctx context.Context
+//   - workspaceId int
+func (_e *MockWorkspacesAPI_Expecter) WorkspacesChangeRoleAssignments(ctx any, workspaceId any) *MockWorkspacesAPI_WorkspacesChangeRoleAssignments_Call {
+	return &MockWorkspacesAPI_WorkspacesChangeRoleAssignments_Call{Call: _e.mock.On("WorkspacesChangeRoleAssignments", ctx, workspaceId)}
+}
+
+func (_c *MockWorkspacesAPI_WorkspacesChangeRoleAssignments_Call) Run(run func(ctx context.Context, workspaceId int)) *MockWorkspacesAPI_WorkspacesChangeRoleAssignments_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockWorkspacesAPI_WorkspacesChangeRoleAssignments_Call) Return(apiWorkspacesChangeRoleAssignmentsRequest ApiWorkspacesChangeRoleAssignmentsRequest) *MockWorkspacesAPI_WorkspacesChangeRoleAssignments_Call {
+	_c.Call.Return(apiWorkspacesChangeRoleAssignmentsRequest)
+	return _c
+}
+
+func (_c *MockWorkspacesAPI_WorkspacesChangeRoleAssignments_Call) RunAndReturn(run func(ctx context.Context, workspaceId int) ApiWorkspacesChangeRoleAssignmentsRequest) *MockWorkspacesAPI_WorkspacesChangeRoleAssignments_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// WorkspacesChangeRoleAssignmentsExecute provides a mock function for the type MockWorkspacesAPI
+func (_mock *MockWorkspacesAPI) WorkspacesChangeRoleAssignmentsExecute(r ApiWorkspacesChangeRoleAssignmentsRequest) (*http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for WorkspacesChangeRoleAssignmentsExecute")
+	}
+
+	var r0 *http.Response
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(ApiWorkspacesChangeRoleAssignmentsRequest) (*http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiWorkspacesChangeRoleAssignmentsRequest) *http.Response); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiWorkspacesChangeRoleAssignmentsRequest) error); ok {
+		r1 = returnFunc(r)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockWorkspacesAPI_WorkspacesChangeRoleAssignmentsExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'WorkspacesChangeRoleAssignmentsExecute'
+type MockWorkspacesAPI_WorkspacesChangeRoleAssignmentsExecute_Call struct {
+	*mock.Call
+}
+
+// WorkspacesChangeRoleAssignmentsExecute is a helper method to define mock.On call
+//   - r ApiWorkspacesChangeRoleAssignmentsRequest
+func (_e *MockWorkspacesAPI_Expecter) WorkspacesChangeRoleAssignmentsExecute(r any) *MockWorkspacesAPI_WorkspacesChangeRoleAssignmentsExecute_Call {
+	return &MockWorkspacesAPI_WorkspacesChangeRoleAssignmentsExecute_Call{Call: _e.mock.On("WorkspacesChangeRoleAssignmentsExecute", r)}
+}
+
+func (_c *MockWorkspacesAPI_WorkspacesChangeRoleAssignmentsExecute_Call) Run(run func(r ApiWorkspacesChangeRoleAssignmentsRequest)) *MockWorkspacesAPI_WorkspacesChangeRoleAssignmentsExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiWorkspacesChangeRoleAssignmentsRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiWorkspacesChangeRoleAssignmentsRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockWorkspacesAPI_WorkspacesChangeRoleAssignmentsExecute_Call) Return(response *http.Response, err error) *MockWorkspacesAPI_WorkspacesChangeRoleAssignmentsExecute_Call {
+	_c.Call.Return(response, err)
+	return _c
+}
+
+func (_c *MockWorkspacesAPI_WorkspacesChangeRoleAssignmentsExecute_Call) RunAndReturn(run func(r ApiWorkspacesChangeRoleAssignmentsRequest) (*http.Response, error)) *MockWorkspacesAPI_WorkspacesChangeRoleAssignmentsExecute_Call {
+	_c.Call.Return(run)
+	return _c
 }
 
 // WorkspacesCreateWorkspace provides a mock function for the type MockWorkspacesAPI
@@ -8764,9 +15260,136 @@ func (_c *MockWorkspacesAPI_WorkspacesListEnvVarsExecute_Call) RunAndReturn(run 
 	return _c
 }
 
+// WorkspacesListRoleAssignments provides a mock function for the type MockWorkspacesAPI
+func (_mock *MockWorkspacesAPI) WorkspacesListRoleAssignments(ctx context.Context, workspaceId int) ApiWorkspacesListRoleAssignmentsRequest {
+	ret := _mock.Called(ctx, workspaceId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for WorkspacesListRoleAssignments")
+	}
+
+	var r0 ApiWorkspacesListRoleAssignmentsRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int) ApiWorkspacesListRoleAssignmentsRequest); ok {
+		r0 = returnFunc(ctx, workspaceId)
+	} else {
+		r0 = ret.Get(0).(ApiWorkspacesListRoleAssignmentsRequest)
+	}
+	return r0
+}
+
+// MockWorkspacesAPI_WorkspacesListRoleAssignments_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'WorkspacesListRoleAssignments'
+type MockWorkspacesAPI_WorkspacesListRoleAssignments_Call struct {
+	*mock.Call
+}
+
+// WorkspacesListRoleAssignments is a helper method to define mock.On call
+//   - ctx context.Context
+//   - workspaceId int
+func (_e *MockWorkspacesAPI_Expecter) WorkspacesListRoleAssignments(ctx any, workspaceId any) *MockWorkspacesAPI_WorkspacesListRoleAssignments_Call {
+	return &MockWorkspacesAPI_WorkspacesListRoleAssignments_Call{Call: _e.mock.On("WorkspacesListRoleAssignments", ctx, workspaceId)}
+}
+
+func (_c *MockWorkspacesAPI_WorkspacesListRoleAssignments_Call) Run(run func(ctx context.Context, workspaceId int)) *MockWorkspacesAPI_WorkspacesListRoleAssignments_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockWorkspacesAPI_WorkspacesListRoleAssignments_Call) Return(apiWorkspacesListRoleAssignmentsRequest ApiWorkspacesListRoleAssignmentsRequest) *MockWorkspacesAPI_WorkspacesListRoleAssignments_Call {
+	_c.Call.Return(apiWorkspacesListRoleAssignmentsRequest)
+	return _c
+}
+
+func (_c *MockWorkspacesAPI_WorkspacesListRoleAssignments_Call) RunAndReturn(run func(ctx context.Context, workspaceId int) ApiWorkspacesListRoleAssignmentsRequest) *MockWorkspacesAPI_WorkspacesListRoleAssignments_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// WorkspacesListRoleAssignmentsExecute provides a mock function for the type MockWorkspacesAPI
+func (_mock *MockWorkspacesAPI) WorkspacesListRoleAssignmentsExecute(r ApiWorkspacesListRoleAssignmentsRequest) ([]WorkspacesListRoleAssignments200ResponseInner, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for WorkspacesListRoleAssignmentsExecute")
+	}
+
+	var r0 []WorkspacesListRoleAssignments200ResponseInner
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiWorkspacesListRoleAssignmentsRequest) ([]WorkspacesListRoleAssignments200ResponseInner, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiWorkspacesListRoleAssignmentsRequest) []WorkspacesListRoleAssignments200ResponseInner); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]WorkspacesListRoleAssignments200ResponseInner)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiWorkspacesListRoleAssignmentsRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiWorkspacesListRoleAssignmentsRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockWorkspacesAPI_WorkspacesListRoleAssignmentsExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'WorkspacesListRoleAssignmentsExecute'
+type MockWorkspacesAPI_WorkspacesListRoleAssignmentsExecute_Call struct {
+	*mock.Call
+}
+
+// WorkspacesListRoleAssignmentsExecute is a helper method to define mock.On call
+//   - r ApiWorkspacesListRoleAssignmentsRequest
+func (_e *MockWorkspacesAPI_Expecter) WorkspacesListRoleAssignmentsExecute(r any) *MockWorkspacesAPI_WorkspacesListRoleAssignmentsExecute_Call {
+	return &MockWorkspacesAPI_WorkspacesListRoleAssignmentsExecute_Call{Call: _e.mock.On("WorkspacesListRoleAssignmentsExecute", r)}
+}
+
+func (_c *MockWorkspacesAPI_WorkspacesListRoleAssignmentsExecute_Call) Run(run func(r ApiWorkspacesListRoleAssignmentsRequest)) *MockWorkspacesAPI_WorkspacesListRoleAssignmentsExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiWorkspacesListRoleAssignmentsRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiWorkspacesListRoleAssignmentsRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockWorkspacesAPI_WorkspacesListRoleAssignmentsExecute_Call) Return(workspacesListRoleAssignments200ResponseInners []WorkspacesListRoleAssignments200ResponseInner, response *http.Response, err error) *MockWorkspacesAPI_WorkspacesListRoleAssignmentsExecute_Call {
+	_c.Call.Return(workspacesListRoleAssignments200ResponseInners, response, err)
+	return _c
+}
+
+func (_c *MockWorkspacesAPI_WorkspacesListRoleAssignmentsExecute_Call) RunAndReturn(run func(r ApiWorkspacesListRoleAssignmentsRequest) ([]WorkspacesListRoleAssignments200ResponseInner, *http.Response, error)) *MockWorkspacesAPI_WorkspacesListRoleAssignmentsExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // WorkspacesListWorkspaces provides a mock function for the type MockWorkspacesAPI
-func (_mock *MockWorkspacesAPI) WorkspacesListWorkspaces(ctx context.Context, teamId int) ApiWorkspacesListWorkspacesRequest {
-	ret := _mock.Called(ctx, teamId)
+func (_mock *MockWorkspacesAPI) WorkspacesListWorkspaces(ctx context.Context, resourceGroupId int) ApiWorkspacesListWorkspacesRequest {
+	ret := _mock.Called(ctx, resourceGroupId)
 
 	if len(ret) == 0 {
 		panic("no return value specified for WorkspacesListWorkspaces")
@@ -8774,7 +15397,7 @@ func (_mock *MockWorkspacesAPI) WorkspacesListWorkspaces(ctx context.Context, te
 
 	var r0 ApiWorkspacesListWorkspacesRequest
 	if returnFunc, ok := ret.Get(0).(func(context.Context, int) ApiWorkspacesListWorkspacesRequest); ok {
-		r0 = returnFunc(ctx, teamId)
+		r0 = returnFunc(ctx, resourceGroupId)
 	} else {
 		r0 = ret.Get(0).(ApiWorkspacesListWorkspacesRequest)
 	}
@@ -8788,12 +15411,12 @@ type MockWorkspacesAPI_WorkspacesListWorkspaces_Call struct {
 
 // WorkspacesListWorkspaces is a helper method to define mock.On call
 //   - ctx context.Context
-//   - teamId int
-func (_e *MockWorkspacesAPI_Expecter) WorkspacesListWorkspaces(ctx any, teamId any) *MockWorkspacesAPI_WorkspacesListWorkspaces_Call {
-	return &MockWorkspacesAPI_WorkspacesListWorkspaces_Call{Call: _e.mock.On("WorkspacesListWorkspaces", ctx, teamId)}
+//   - resourceGroupId int
+func (_e *MockWorkspacesAPI_Expecter) WorkspacesListWorkspaces(ctx any, resourceGroupId any) *MockWorkspacesAPI_WorkspacesListWorkspaces_Call {
+	return &MockWorkspacesAPI_WorkspacesListWorkspaces_Call{Call: _e.mock.On("WorkspacesListWorkspaces", ctx, resourceGroupId)}
 }
 
-func (_c *MockWorkspacesAPI_WorkspacesListWorkspaces_Call) Run(run func(ctx context.Context, teamId int)) *MockWorkspacesAPI_WorkspacesListWorkspaces_Call {
+func (_c *MockWorkspacesAPI_WorkspacesListWorkspaces_Call) Run(run func(ctx context.Context, resourceGroupId int)) *MockWorkspacesAPI_WorkspacesListWorkspaces_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -8816,7 +15439,7 @@ func (_c *MockWorkspacesAPI_WorkspacesListWorkspaces_Call) Return(apiWorkspacesL
 	return _c
 }
 
-func (_c *MockWorkspacesAPI_WorkspacesListWorkspaces_Call) RunAndReturn(run func(ctx context.Context, teamId int) ApiWorkspacesListWorkspacesRequest) *MockWorkspacesAPI_WorkspacesListWorkspaces_Call {
+func (_c *MockWorkspacesAPI_WorkspacesListWorkspaces_Call) RunAndReturn(run func(ctx context.Context, resourceGroupId int) ApiWorkspacesListWorkspacesRequest) *MockWorkspacesAPI_WorkspacesListWorkspaces_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -9935,6 +16558,125 @@ func (_c *MockWorkspacesAPI_WorkspacesStartPipelineStageExecute_Call) RunAndRetu
 	return _c
 }
 
+// WorkspacesStartWorkspace provides a mock function for the type MockWorkspacesAPI
+func (_mock *MockWorkspacesAPI) WorkspacesStartWorkspace(ctx context.Context, workspaceId int) ApiWorkspacesStartWorkspaceRequest {
+	ret := _mock.Called(ctx, workspaceId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for WorkspacesStartWorkspace")
+	}
+
+	var r0 ApiWorkspacesStartWorkspaceRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int) ApiWorkspacesStartWorkspaceRequest); ok {
+		r0 = returnFunc(ctx, workspaceId)
+	} else {
+		r0 = ret.Get(0).(ApiWorkspacesStartWorkspaceRequest)
+	}
+	return r0
+}
+
+// MockWorkspacesAPI_WorkspacesStartWorkspace_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'WorkspacesStartWorkspace'
+type MockWorkspacesAPI_WorkspacesStartWorkspace_Call struct {
+	*mock.Call
+}
+
+// WorkspacesStartWorkspace is a helper method to define mock.On call
+//   - ctx context.Context
+//   - workspaceId int
+func (_e *MockWorkspacesAPI_Expecter) WorkspacesStartWorkspace(ctx any, workspaceId any) *MockWorkspacesAPI_WorkspacesStartWorkspace_Call {
+	return &MockWorkspacesAPI_WorkspacesStartWorkspace_Call{Call: _e.mock.On("WorkspacesStartWorkspace", ctx, workspaceId)}
+}
+
+func (_c *MockWorkspacesAPI_WorkspacesStartWorkspace_Call) Run(run func(ctx context.Context, workspaceId int)) *MockWorkspacesAPI_WorkspacesStartWorkspace_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockWorkspacesAPI_WorkspacesStartWorkspace_Call) Return(apiWorkspacesStartWorkspaceRequest ApiWorkspacesStartWorkspaceRequest) *MockWorkspacesAPI_WorkspacesStartWorkspace_Call {
+	_c.Call.Return(apiWorkspacesStartWorkspaceRequest)
+	return _c
+}
+
+func (_c *MockWorkspacesAPI_WorkspacesStartWorkspace_Call) RunAndReturn(run func(ctx context.Context, workspaceId int) ApiWorkspacesStartWorkspaceRequest) *MockWorkspacesAPI_WorkspacesStartWorkspace_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// WorkspacesStartWorkspaceExecute provides a mock function for the type MockWorkspacesAPI
+func (_mock *MockWorkspacesAPI) WorkspacesStartWorkspaceExecute(r ApiWorkspacesStartWorkspaceRequest) (*http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for WorkspacesStartWorkspaceExecute")
+	}
+
+	var r0 *http.Response
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(ApiWorkspacesStartWorkspaceRequest) (*http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiWorkspacesStartWorkspaceRequest) *http.Response); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiWorkspacesStartWorkspaceRequest) error); ok {
+		r1 = returnFunc(r)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockWorkspacesAPI_WorkspacesStartWorkspaceExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'WorkspacesStartWorkspaceExecute'
+type MockWorkspacesAPI_WorkspacesStartWorkspaceExecute_Call struct {
+	*mock.Call
+}
+
+// WorkspacesStartWorkspaceExecute is a helper method to define mock.On call
+//   - r ApiWorkspacesStartWorkspaceRequest
+func (_e *MockWorkspacesAPI_Expecter) WorkspacesStartWorkspaceExecute(r any) *MockWorkspacesAPI_WorkspacesStartWorkspaceExecute_Call {
+	return &MockWorkspacesAPI_WorkspacesStartWorkspaceExecute_Call{Call: _e.mock.On("WorkspacesStartWorkspaceExecute", r)}
+}
+
+func (_c *MockWorkspacesAPI_WorkspacesStartWorkspaceExecute_Call) Run(run func(r ApiWorkspacesStartWorkspaceRequest)) *MockWorkspacesAPI_WorkspacesStartWorkspaceExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiWorkspacesStartWorkspaceRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiWorkspacesStartWorkspaceRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockWorkspacesAPI_WorkspacesStartWorkspaceExecute_Call) Return(response *http.Response, err error) *MockWorkspacesAPI_WorkspacesStartWorkspaceExecute_Call {
+	_c.Call.Return(response, err)
+	return _c
+}
+
+func (_c *MockWorkspacesAPI_WorkspacesStartWorkspaceExecute_Call) RunAndReturn(run func(r ApiWorkspacesStartWorkspaceRequest) (*http.Response, error)) *MockWorkspacesAPI_WorkspacesStartWorkspaceExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // WorkspacesStopPipelineStage provides a mock function for the type MockWorkspacesAPI
 func (_mock *MockWorkspacesAPI) WorkspacesStopPipelineStage(ctx context.Context, workspaceId int, stage string) ApiWorkspacesStopPipelineStageRequest {
 	ret := _mock.Called(ctx, workspaceId, stage)
@@ -10056,6 +16798,133 @@ func (_c *MockWorkspacesAPI_WorkspacesStopPipelineStageExecute_Call) Return(resp
 }
 
 func (_c *MockWorkspacesAPI_WorkspacesStopPipelineStageExecute_Call) RunAndReturn(run func(r ApiWorkspacesStopPipelineStageRequest) (*http.Response, error)) *MockWorkspacesAPI_WorkspacesStopPipelineStageExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// WorkspacesTeamTeamIdGet provides a mock function for the type MockWorkspacesAPI
+func (_mock *MockWorkspacesAPI) WorkspacesTeamTeamIdGet(ctx context.Context, teamId int) ApiWorkspacesTeamTeamIdGetRequest {
+	ret := _mock.Called(ctx, teamId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for WorkspacesTeamTeamIdGet")
+	}
+
+	var r0 ApiWorkspacesTeamTeamIdGetRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int) ApiWorkspacesTeamTeamIdGetRequest); ok {
+		r0 = returnFunc(ctx, teamId)
+	} else {
+		r0 = ret.Get(0).(ApiWorkspacesTeamTeamIdGetRequest)
+	}
+	return r0
+}
+
+// MockWorkspacesAPI_WorkspacesTeamTeamIdGet_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'WorkspacesTeamTeamIdGet'
+type MockWorkspacesAPI_WorkspacesTeamTeamIdGet_Call struct {
+	*mock.Call
+}
+
+// WorkspacesTeamTeamIdGet is a helper method to define mock.On call
+//   - ctx context.Context
+//   - teamId int
+func (_e *MockWorkspacesAPI_Expecter) WorkspacesTeamTeamIdGet(ctx any, teamId any) *MockWorkspacesAPI_WorkspacesTeamTeamIdGet_Call {
+	return &MockWorkspacesAPI_WorkspacesTeamTeamIdGet_Call{Call: _e.mock.On("WorkspacesTeamTeamIdGet", ctx, teamId)}
+}
+
+func (_c *MockWorkspacesAPI_WorkspacesTeamTeamIdGet_Call) Run(run func(ctx context.Context, teamId int)) *MockWorkspacesAPI_WorkspacesTeamTeamIdGet_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockWorkspacesAPI_WorkspacesTeamTeamIdGet_Call) Return(apiWorkspacesTeamTeamIdGetRequest ApiWorkspacesTeamTeamIdGetRequest) *MockWorkspacesAPI_WorkspacesTeamTeamIdGet_Call {
+	_c.Call.Return(apiWorkspacesTeamTeamIdGetRequest)
+	return _c
+}
+
+func (_c *MockWorkspacesAPI_WorkspacesTeamTeamIdGet_Call) RunAndReturn(run func(ctx context.Context, teamId int) ApiWorkspacesTeamTeamIdGetRequest) *MockWorkspacesAPI_WorkspacesTeamTeamIdGet_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// WorkspacesTeamTeamIdGetExecute provides a mock function for the type MockWorkspacesAPI
+func (_mock *MockWorkspacesAPI) WorkspacesTeamTeamIdGetExecute(r ApiWorkspacesTeamTeamIdGetRequest) ([]WorkspacesGetWorkspace200Response, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for WorkspacesTeamTeamIdGetExecute")
+	}
+
+	var r0 []WorkspacesGetWorkspace200Response
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiWorkspacesTeamTeamIdGetRequest) ([]WorkspacesGetWorkspace200Response, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiWorkspacesTeamTeamIdGetRequest) []WorkspacesGetWorkspace200Response); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]WorkspacesGetWorkspace200Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiWorkspacesTeamTeamIdGetRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiWorkspacesTeamTeamIdGetRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockWorkspacesAPI_WorkspacesTeamTeamIdGetExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'WorkspacesTeamTeamIdGetExecute'
+type MockWorkspacesAPI_WorkspacesTeamTeamIdGetExecute_Call struct {
+	*mock.Call
+}
+
+// WorkspacesTeamTeamIdGetExecute is a helper method to define mock.On call
+//   - r ApiWorkspacesTeamTeamIdGetRequest
+func (_e *MockWorkspacesAPI_Expecter) WorkspacesTeamTeamIdGetExecute(r any) *MockWorkspacesAPI_WorkspacesTeamTeamIdGetExecute_Call {
+	return &MockWorkspacesAPI_WorkspacesTeamTeamIdGetExecute_Call{Call: _e.mock.On("WorkspacesTeamTeamIdGetExecute", r)}
+}
+
+func (_c *MockWorkspacesAPI_WorkspacesTeamTeamIdGetExecute_Call) Run(run func(r ApiWorkspacesTeamTeamIdGetRequest)) *MockWorkspacesAPI_WorkspacesTeamTeamIdGetExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiWorkspacesTeamTeamIdGetRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiWorkspacesTeamTeamIdGetRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockWorkspacesAPI_WorkspacesTeamTeamIdGetExecute_Call) Return(workspacesGetWorkspace200Responses []WorkspacesGetWorkspace200Response, response *http.Response, err error) *MockWorkspacesAPI_WorkspacesTeamTeamIdGetExecute_Call {
+	_c.Call.Return(workspacesGetWorkspace200Responses, response, err)
+	return _c
+}
+
+func (_c *MockWorkspacesAPI_WorkspacesTeamTeamIdGetExecute_Call) RunAndReturn(run func(r ApiWorkspacesTeamTeamIdGetRequest) ([]WorkspacesGetWorkspace200Response, *http.Response, error)) *MockWorkspacesAPI_WorkspacesTeamTeamIdGetExecute_Call {
 	_c.Call.Return(run)
 	return _c
 }

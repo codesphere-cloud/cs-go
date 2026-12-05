@@ -9,12 +9,16 @@ import (
 	openapi "github.com/codesphere-cloud/cs-go/api/openapi_client"
 )
 
-type OpenAPITeam = openapi.TeamsGetTeam200Response
-type OpenAPIListTeam = openapi.TeamsListTeams200ResponseInner
-type OpenAPIOrgTeam = openapi.OrganizationsListOrgTeams200ResponseInner
-type OpenAPITeamMember = openapi.TeamsListMembers200ResponseInner
+type OpenAPITeam = openapi.ResourceGroupsGetResourceGroup200Response
+type OpenAPIListTeam = openapi.ResourceGroupsListResourceGroups200ResponseInner
+type OpenAPIOrgTeam = openapi.OrganizationsListOrgResourceGroups200ResponseInner
+type OpenAPITeamMember = openapi.ResourceGroupsListMembers200ResponseInner
 
 type DataCenter = openapi.MetadataGetDatacenters200ResponseInner
+
+// ResourceGroup is a Codesphere resource group.
+type ResourceGroup = Team
+
 type Team struct {
 	Id                  int     `json:"id"`
 	DefaultDataCenterId int     `json:"defaultDataCenterId"`
@@ -107,7 +111,7 @@ func nullableStringToPtr(ns openapi.NullableString) *string {
 func ConvertToTeamMember(t OpenAPITeamMember) TeamMember {
 	return TeamMember{
 		UserId:    t.UserId,
-		TeamId:    t.TeamId,
+		TeamId:    t.ResourceGroupId,
 		Role:      t.Role,
 		Pending:   t.Pending,
 		CreatedAt: t.CreatedAt,

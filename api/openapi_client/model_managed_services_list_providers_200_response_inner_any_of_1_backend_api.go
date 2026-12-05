@@ -22,8 +22,7 @@ var _ MappedNullable = &ManagedServicesListProviders200ResponseInnerAnyOf1Backen
 
 // ManagedServicesListProviders200ResponseInnerAnyOf1BackendApi struct for ManagedServicesListProviders200ResponseInnerAnyOf1BackendApi
 type ManagedServicesListProviders200ResponseInnerAnyOf1BackendApi struct {
-	Endpoint string  `json:"endpoint"`
-	Secret   *string `json:"secret,omitempty"`
+	Endpoint string `json:"endpoint"`
 }
 
 type _ManagedServicesListProviders200ResponseInnerAnyOf1BackendApi ManagedServicesListProviders200ResponseInnerAnyOf1BackendApi
@@ -70,38 +69,6 @@ func (o *ManagedServicesListProviders200ResponseInnerAnyOf1BackendApi) SetEndpoi
 	o.Endpoint = v
 }
 
-// GetSecret returns the Secret field value if set, zero value otherwise.
-func (o *ManagedServicesListProviders200ResponseInnerAnyOf1BackendApi) GetSecret() string {
-	if o == nil || IsNil(o.Secret) {
-		var ret string
-		return ret
-	}
-	return *o.Secret
-}
-
-// GetSecretOk returns a tuple with the Secret field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ManagedServicesListProviders200ResponseInnerAnyOf1BackendApi) GetSecretOk() (*string, bool) {
-	if o == nil || IsNil(o.Secret) {
-		return nil, false
-	}
-	return o.Secret, true
-}
-
-// HasSecret returns a boolean if a field has been set.
-func (o *ManagedServicesListProviders200ResponseInnerAnyOf1BackendApi) HasSecret() bool {
-	if o != nil && !IsNil(o.Secret) {
-		return true
-	}
-
-	return false
-}
-
-// SetSecret gets a reference to the given string and assigns it to the Secret field.
-func (o *ManagedServicesListProviders200ResponseInnerAnyOf1BackendApi) SetSecret(v string) {
-	o.Secret = &v
-}
-
 func (o ManagedServicesListProviders200ResponseInnerAnyOf1BackendApi) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -113,9 +80,6 @@ func (o ManagedServicesListProviders200ResponseInnerAnyOf1BackendApi) MarshalJSO
 func (o ManagedServicesListProviders200ResponseInnerAnyOf1BackendApi) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["endpoint"] = o.Endpoint
-	if !IsNil(o.Secret) {
-		toSerialize["secret"] = o.Secret
-	}
 	return toSerialize, nil
 }
 

@@ -12,9 +12,7 @@ API version: 0.1.0
 package openapi_client
 
 import (
-	"bytes"
 	"encoding/json"
-	"fmt"
 )
 
 // checks if the ManagedServicesListProviders200ResponseInnerAnyOfBackendLandscape type satisfies the MappedNullable interface at compile time
@@ -22,22 +20,20 @@ var _ MappedNullable = &ManagedServicesListProviders200ResponseInnerAnyOfBackend
 
 // ManagedServicesListProviders200ResponseInnerAnyOfBackendLandscape struct for ManagedServicesListProviders200ResponseInnerAnyOfBackendLandscape
 type ManagedServicesListProviders200ResponseInnerAnyOfBackendLandscape struct {
-	// full URL string
-	GitUrl string `json:"gitUrl"`
+	GitUrl *string `json:"gitUrl,omitempty"`
+	// An OCI image repository, without a tag or digest
+	StaticBuildArtifact *string `json:"staticBuildArtifact,omitempty"`
 	// Deprecated legacy fallback CI profile. A provider must define at least one version; as a temporary backwards-compatibility fallback, a provider without versions is still accepted as long as it defines this field.
 	// Deprecated
 	CiProfile *string `json:"ciProfile,omitempty"`
 }
 
-type _ManagedServicesListProviders200ResponseInnerAnyOfBackendLandscape ManagedServicesListProviders200ResponseInnerAnyOfBackendLandscape
-
 // NewManagedServicesListProviders200ResponseInnerAnyOfBackendLandscape instantiates a new ManagedServicesListProviders200ResponseInnerAnyOfBackendLandscape object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewManagedServicesListProviders200ResponseInnerAnyOfBackendLandscape(gitUrl string) *ManagedServicesListProviders200ResponseInnerAnyOfBackendLandscape {
+func NewManagedServicesListProviders200ResponseInnerAnyOfBackendLandscape() *ManagedServicesListProviders200ResponseInnerAnyOfBackendLandscape {
 	this := ManagedServicesListProviders200ResponseInnerAnyOfBackendLandscape{}
-	this.GitUrl = gitUrl
 	return &this
 }
 
@@ -49,28 +45,68 @@ func NewManagedServicesListProviders200ResponseInnerAnyOfBackendLandscapeWithDef
 	return &this
 }
 
-// GetGitUrl returns the GitUrl field value
+// GetGitUrl returns the GitUrl field value if set, zero value otherwise.
 func (o *ManagedServicesListProviders200ResponseInnerAnyOfBackendLandscape) GetGitUrl() string {
-	if o == nil {
+	if o == nil || IsNil(o.GitUrl) {
 		var ret string
 		return ret
 	}
-
-	return o.GitUrl
+	return *o.GitUrl
 }
 
-// GetGitUrlOk returns a tuple with the GitUrl field value
+// GetGitUrlOk returns a tuple with the GitUrl field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *ManagedServicesListProviders200ResponseInnerAnyOfBackendLandscape) GetGitUrlOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.GitUrl) {
 		return nil, false
 	}
-	return &o.GitUrl, true
+	return o.GitUrl, true
 }
 
-// SetGitUrl sets field value
+// HasGitUrl returns a boolean if a field has been set.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfBackendLandscape) HasGitUrl() bool {
+	if o != nil && !IsNil(o.GitUrl) {
+		return true
+	}
+
+	return false
+}
+
+// SetGitUrl gets a reference to the given string and assigns it to the GitUrl field.
 func (o *ManagedServicesListProviders200ResponseInnerAnyOfBackendLandscape) SetGitUrl(v string) {
-	o.GitUrl = v
+	o.GitUrl = &v
+}
+
+// GetStaticBuildArtifact returns the StaticBuildArtifact field value if set, zero value otherwise.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfBackendLandscape) GetStaticBuildArtifact() string {
+	if o == nil || IsNil(o.StaticBuildArtifact) {
+		var ret string
+		return ret
+	}
+	return *o.StaticBuildArtifact
+}
+
+// GetStaticBuildArtifactOk returns a tuple with the StaticBuildArtifact field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfBackendLandscape) GetStaticBuildArtifactOk() (*string, bool) {
+	if o == nil || IsNil(o.StaticBuildArtifact) {
+		return nil, false
+	}
+	return o.StaticBuildArtifact, true
+}
+
+// HasStaticBuildArtifact returns a boolean if a field has been set.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfBackendLandscape) HasStaticBuildArtifact() bool {
+	if o != nil && !IsNil(o.StaticBuildArtifact) {
+		return true
+	}
+
+	return false
+}
+
+// SetStaticBuildArtifact gets a reference to the given string and assigns it to the StaticBuildArtifact field.
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfBackendLandscape) SetStaticBuildArtifact(v string) {
+	o.StaticBuildArtifact = &v
 }
 
 // GetCiProfile returns the CiProfile field value if set, zero value otherwise.
@@ -118,48 +154,16 @@ func (o ManagedServicesListProviders200ResponseInnerAnyOfBackendLandscape) Marsh
 
 func (o ManagedServicesListProviders200ResponseInnerAnyOfBackendLandscape) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["gitUrl"] = o.GitUrl
+	if !IsNil(o.GitUrl) {
+		toSerialize["gitUrl"] = o.GitUrl
+	}
+	if !IsNil(o.StaticBuildArtifact) {
+		toSerialize["staticBuildArtifact"] = o.StaticBuildArtifact
+	}
 	if !IsNil(o.CiProfile) {
 		toSerialize["ciProfile"] = o.CiProfile
 	}
 	return toSerialize, nil
-}
-
-func (o *ManagedServicesListProviders200ResponseInnerAnyOfBackendLandscape) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"gitUrl",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err
-	}
-
-	for _, requiredProperty := range requiredProperties {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
-		}
-	}
-
-	varManagedServicesListProviders200ResponseInnerAnyOfBackendLandscape := _ManagedServicesListProviders200ResponseInnerAnyOfBackendLandscape{}
-
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	//decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varManagedServicesListProviders200ResponseInnerAnyOfBackendLandscape)
-
-	if err != nil {
-		return err
-	}
-
-	*o = ManagedServicesListProviders200ResponseInnerAnyOfBackendLandscape(varManagedServicesListProviders200ResponseInnerAnyOfBackendLandscape)
-
-	return err
 }
 
 type NullableManagedServicesListProviders200ResponseInnerAnyOfBackendLandscape struct {

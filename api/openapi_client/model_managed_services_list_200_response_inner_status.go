@@ -14,201 +14,426 @@ package openapi_client
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
-// ManagedServicesList200ResponseInnerStatus struct for ManagedServicesList200ResponseInnerStatus
+// ManagedServicesList200ResponseInnerStatus - struct for ManagedServicesList200ResponseInnerStatus
 type ManagedServicesList200ResponseInnerStatus struct {
-	ManagedServicesList200ResponseInnerStatusAnyOf  *ManagedServicesList200ResponseInnerStatusAnyOf
-	ManagedServicesList200ResponseInnerStatusAnyOf1 *ManagedServicesList200ResponseInnerStatusAnyOf1
-	ManagedServicesList200ResponseInnerStatusAnyOf2 *ManagedServicesList200ResponseInnerStatusAnyOf2
-	ManagedServicesList200ResponseInnerStatusAnyOf3 *ManagedServicesList200ResponseInnerStatusAnyOf3
-	ManagedServicesList200ResponseInnerStatusAnyOf4 *ManagedServicesList200ResponseInnerStatusAnyOf4
-	ManagedServicesList200ResponseInnerStatusAnyOf5 *ManagedServicesList200ResponseInnerStatusAnyOf5
-	ManagedServicesList200ResponseInnerStatusAnyOf6 *ManagedServicesList200ResponseInnerStatusAnyOf6
-	ManagedServicesList200ResponseInnerStatusAnyOf7 *ManagedServicesList200ResponseInnerStatusAnyOf7
-	ManagedServicesList200ResponseInnerStatusAnyOf8 *ManagedServicesList200ResponseInnerStatusAnyOf8
-	ManagedServicesList200ResponseInnerStatusAnyOf9 *ManagedServicesList200ResponseInnerStatusAnyOf9
+	ManagedServicesList200ResponseInnerStatusOneOf  *ManagedServicesList200ResponseInnerStatusOneOf
+	ManagedServicesList200ResponseInnerStatusOneOf1 *ManagedServicesList200ResponseInnerStatusOneOf1
+	ManagedServicesList200ResponseInnerStatusOneOf2 *ManagedServicesList200ResponseInnerStatusOneOf2
+	ManagedServicesList200ResponseInnerStatusOneOf3 *ManagedServicesList200ResponseInnerStatusOneOf3
+	ManagedServicesList200ResponseInnerStatusOneOf4 *ManagedServicesList200ResponseInnerStatusOneOf4
+	ManagedServicesList200ResponseInnerStatusOneOf5 *ManagedServicesList200ResponseInnerStatusOneOf5
+	ManagedServicesList200ResponseInnerStatusOneOf6 *ManagedServicesList200ResponseInnerStatusOneOf6
+	ManagedServicesList200ResponseInnerStatusOneOf7 *ManagedServicesList200ResponseInnerStatusOneOf7
+	ManagedServicesList200ResponseInnerStatusOneOf8 *ManagedServicesList200ResponseInnerStatusOneOf8
+	ManagedServicesList200ResponseInnerStatusOneOf9 *ManagedServicesList200ResponseInnerStatusOneOf9
 }
 
-// Unmarshal JSON data into any of the pointers in the struct
+// ManagedServicesList200ResponseInnerStatusOneOfAsManagedServicesList200ResponseInnerStatus is a convenience function that returns ManagedServicesList200ResponseInnerStatusOneOf wrapped in ManagedServicesList200ResponseInnerStatus
+func ManagedServicesList200ResponseInnerStatusOneOfAsManagedServicesList200ResponseInnerStatus(v *ManagedServicesList200ResponseInnerStatusOneOf) ManagedServicesList200ResponseInnerStatus {
+	return ManagedServicesList200ResponseInnerStatus{
+		ManagedServicesList200ResponseInnerStatusOneOf: v,
+	}
+}
+
+// ManagedServicesList200ResponseInnerStatusOneOf1AsManagedServicesList200ResponseInnerStatus is a convenience function that returns ManagedServicesList200ResponseInnerStatusOneOf1 wrapped in ManagedServicesList200ResponseInnerStatus
+func ManagedServicesList200ResponseInnerStatusOneOf1AsManagedServicesList200ResponseInnerStatus(v *ManagedServicesList200ResponseInnerStatusOneOf1) ManagedServicesList200ResponseInnerStatus {
+	return ManagedServicesList200ResponseInnerStatus{
+		ManagedServicesList200ResponseInnerStatusOneOf1: v,
+	}
+}
+
+// ManagedServicesList200ResponseInnerStatusOneOf2AsManagedServicesList200ResponseInnerStatus is a convenience function that returns ManagedServicesList200ResponseInnerStatusOneOf2 wrapped in ManagedServicesList200ResponseInnerStatus
+func ManagedServicesList200ResponseInnerStatusOneOf2AsManagedServicesList200ResponseInnerStatus(v *ManagedServicesList200ResponseInnerStatusOneOf2) ManagedServicesList200ResponseInnerStatus {
+	return ManagedServicesList200ResponseInnerStatus{
+		ManagedServicesList200ResponseInnerStatusOneOf2: v,
+	}
+}
+
+// ManagedServicesList200ResponseInnerStatusOneOf3AsManagedServicesList200ResponseInnerStatus is a convenience function that returns ManagedServicesList200ResponseInnerStatusOneOf3 wrapped in ManagedServicesList200ResponseInnerStatus
+func ManagedServicesList200ResponseInnerStatusOneOf3AsManagedServicesList200ResponseInnerStatus(v *ManagedServicesList200ResponseInnerStatusOneOf3) ManagedServicesList200ResponseInnerStatus {
+	return ManagedServicesList200ResponseInnerStatus{
+		ManagedServicesList200ResponseInnerStatusOneOf3: v,
+	}
+}
+
+// ManagedServicesList200ResponseInnerStatusOneOf4AsManagedServicesList200ResponseInnerStatus is a convenience function that returns ManagedServicesList200ResponseInnerStatusOneOf4 wrapped in ManagedServicesList200ResponseInnerStatus
+func ManagedServicesList200ResponseInnerStatusOneOf4AsManagedServicesList200ResponseInnerStatus(v *ManagedServicesList200ResponseInnerStatusOneOf4) ManagedServicesList200ResponseInnerStatus {
+	return ManagedServicesList200ResponseInnerStatus{
+		ManagedServicesList200ResponseInnerStatusOneOf4: v,
+	}
+}
+
+// ManagedServicesList200ResponseInnerStatusOneOf5AsManagedServicesList200ResponseInnerStatus is a convenience function that returns ManagedServicesList200ResponseInnerStatusOneOf5 wrapped in ManagedServicesList200ResponseInnerStatus
+func ManagedServicesList200ResponseInnerStatusOneOf5AsManagedServicesList200ResponseInnerStatus(v *ManagedServicesList200ResponseInnerStatusOneOf5) ManagedServicesList200ResponseInnerStatus {
+	return ManagedServicesList200ResponseInnerStatus{
+		ManagedServicesList200ResponseInnerStatusOneOf5: v,
+	}
+}
+
+// ManagedServicesList200ResponseInnerStatusOneOf6AsManagedServicesList200ResponseInnerStatus is a convenience function that returns ManagedServicesList200ResponseInnerStatusOneOf6 wrapped in ManagedServicesList200ResponseInnerStatus
+func ManagedServicesList200ResponseInnerStatusOneOf6AsManagedServicesList200ResponseInnerStatus(v *ManagedServicesList200ResponseInnerStatusOneOf6) ManagedServicesList200ResponseInnerStatus {
+	return ManagedServicesList200ResponseInnerStatus{
+		ManagedServicesList200ResponseInnerStatusOneOf6: v,
+	}
+}
+
+// ManagedServicesList200ResponseInnerStatusOneOf7AsManagedServicesList200ResponseInnerStatus is a convenience function that returns ManagedServicesList200ResponseInnerStatusOneOf7 wrapped in ManagedServicesList200ResponseInnerStatus
+func ManagedServicesList200ResponseInnerStatusOneOf7AsManagedServicesList200ResponseInnerStatus(v *ManagedServicesList200ResponseInnerStatusOneOf7) ManagedServicesList200ResponseInnerStatus {
+	return ManagedServicesList200ResponseInnerStatus{
+		ManagedServicesList200ResponseInnerStatusOneOf7: v,
+	}
+}
+
+// ManagedServicesList200ResponseInnerStatusOneOf8AsManagedServicesList200ResponseInnerStatus is a convenience function that returns ManagedServicesList200ResponseInnerStatusOneOf8 wrapped in ManagedServicesList200ResponseInnerStatus
+func ManagedServicesList200ResponseInnerStatusOneOf8AsManagedServicesList200ResponseInnerStatus(v *ManagedServicesList200ResponseInnerStatusOneOf8) ManagedServicesList200ResponseInnerStatus {
+	return ManagedServicesList200ResponseInnerStatus{
+		ManagedServicesList200ResponseInnerStatusOneOf8: v,
+	}
+}
+
+// ManagedServicesList200ResponseInnerStatusOneOf9AsManagedServicesList200ResponseInnerStatus is a convenience function that returns ManagedServicesList200ResponseInnerStatusOneOf9 wrapped in ManagedServicesList200ResponseInnerStatus
+func ManagedServicesList200ResponseInnerStatusOneOf9AsManagedServicesList200ResponseInnerStatus(v *ManagedServicesList200ResponseInnerStatusOneOf9) ManagedServicesList200ResponseInnerStatus {
+	return ManagedServicesList200ResponseInnerStatus{
+		ManagedServicesList200ResponseInnerStatusOneOf9: v,
+	}
+}
+
+// Unmarshal JSON data into one of the pointers in the struct
 func (dst *ManagedServicesList200ResponseInnerStatus) UnmarshalJSON(data []byte) error {
 	var err error
-	// try to unmarshal JSON data into ManagedServicesList200ResponseInnerStatusAnyOf
-	err = json.Unmarshal(data, &dst.ManagedServicesList200ResponseInnerStatusAnyOf)
+	match := 0
+	// try to unmarshal data into ManagedServicesList200ResponseInnerStatusOneOf
+	err = newStrictDecoder(data).Decode(&dst.ManagedServicesList200ResponseInnerStatusOneOf)
 	if err == nil {
-		jsonManagedServicesList200ResponseInnerStatusAnyOf, _ := json.Marshal(dst.ManagedServicesList200ResponseInnerStatusAnyOf)
-		if string(jsonManagedServicesList200ResponseInnerStatusAnyOf) == "{}" { // empty struct
-			dst.ManagedServicesList200ResponseInnerStatusAnyOf = nil
+		jsonManagedServicesList200ResponseInnerStatusOneOf, _ := json.Marshal(dst.ManagedServicesList200ResponseInnerStatusOneOf)
+		if string(jsonManagedServicesList200ResponseInnerStatusOneOf) == "{}" { // empty struct
+			dst.ManagedServicesList200ResponseInnerStatusOneOf = nil
 		} else {
-			return nil // data stored in dst.ManagedServicesList200ResponseInnerStatusAnyOf, return on the first match
+			if err = validator.Validate(dst.ManagedServicesList200ResponseInnerStatusOneOf); err != nil {
+				dst.ManagedServicesList200ResponseInnerStatusOneOf = nil
+			} else {
+				match++
+			}
 		}
 	} else {
-		dst.ManagedServicesList200ResponseInnerStatusAnyOf = nil
+		dst.ManagedServicesList200ResponseInnerStatusOneOf = nil
 	}
 
-	// try to unmarshal JSON data into ManagedServicesList200ResponseInnerStatusAnyOf1
-	err = json.Unmarshal(data, &dst.ManagedServicesList200ResponseInnerStatusAnyOf1)
+	// try to unmarshal data into ManagedServicesList200ResponseInnerStatusOneOf1
+	err = newStrictDecoder(data).Decode(&dst.ManagedServicesList200ResponseInnerStatusOneOf1)
 	if err == nil {
-		jsonManagedServicesList200ResponseInnerStatusAnyOf1, _ := json.Marshal(dst.ManagedServicesList200ResponseInnerStatusAnyOf1)
-		if string(jsonManagedServicesList200ResponseInnerStatusAnyOf1) == "{}" { // empty struct
-			dst.ManagedServicesList200ResponseInnerStatusAnyOf1 = nil
+		jsonManagedServicesList200ResponseInnerStatusOneOf1, _ := json.Marshal(dst.ManagedServicesList200ResponseInnerStatusOneOf1)
+		if string(jsonManagedServicesList200ResponseInnerStatusOneOf1) == "{}" { // empty struct
+			dst.ManagedServicesList200ResponseInnerStatusOneOf1 = nil
 		} else {
-			return nil // data stored in dst.ManagedServicesList200ResponseInnerStatusAnyOf1, return on the first match
+			if err = validator.Validate(dst.ManagedServicesList200ResponseInnerStatusOneOf1); err != nil {
+				dst.ManagedServicesList200ResponseInnerStatusOneOf1 = nil
+			} else {
+				match++
+			}
 		}
 	} else {
-		dst.ManagedServicesList200ResponseInnerStatusAnyOf1 = nil
+		dst.ManagedServicesList200ResponseInnerStatusOneOf1 = nil
 	}
 
-	// try to unmarshal JSON data into ManagedServicesList200ResponseInnerStatusAnyOf2
-	err = json.Unmarshal(data, &dst.ManagedServicesList200ResponseInnerStatusAnyOf2)
+	// try to unmarshal data into ManagedServicesList200ResponseInnerStatusOneOf2
+	err = newStrictDecoder(data).Decode(&dst.ManagedServicesList200ResponseInnerStatusOneOf2)
 	if err == nil {
-		jsonManagedServicesList200ResponseInnerStatusAnyOf2, _ := json.Marshal(dst.ManagedServicesList200ResponseInnerStatusAnyOf2)
-		if string(jsonManagedServicesList200ResponseInnerStatusAnyOf2) == "{}" { // empty struct
-			dst.ManagedServicesList200ResponseInnerStatusAnyOf2 = nil
+		jsonManagedServicesList200ResponseInnerStatusOneOf2, _ := json.Marshal(dst.ManagedServicesList200ResponseInnerStatusOneOf2)
+		if string(jsonManagedServicesList200ResponseInnerStatusOneOf2) == "{}" { // empty struct
+			dst.ManagedServicesList200ResponseInnerStatusOneOf2 = nil
 		} else {
-			return nil // data stored in dst.ManagedServicesList200ResponseInnerStatusAnyOf2, return on the first match
+			if err = validator.Validate(dst.ManagedServicesList200ResponseInnerStatusOneOf2); err != nil {
+				dst.ManagedServicesList200ResponseInnerStatusOneOf2 = nil
+			} else {
+				match++
+			}
 		}
 	} else {
-		dst.ManagedServicesList200ResponseInnerStatusAnyOf2 = nil
+		dst.ManagedServicesList200ResponseInnerStatusOneOf2 = nil
 	}
 
-	// try to unmarshal JSON data into ManagedServicesList200ResponseInnerStatusAnyOf3
-	err = json.Unmarshal(data, &dst.ManagedServicesList200ResponseInnerStatusAnyOf3)
+	// try to unmarshal data into ManagedServicesList200ResponseInnerStatusOneOf3
+	err = newStrictDecoder(data).Decode(&dst.ManagedServicesList200ResponseInnerStatusOneOf3)
 	if err == nil {
-		jsonManagedServicesList200ResponseInnerStatusAnyOf3, _ := json.Marshal(dst.ManagedServicesList200ResponseInnerStatusAnyOf3)
-		if string(jsonManagedServicesList200ResponseInnerStatusAnyOf3) == "{}" { // empty struct
-			dst.ManagedServicesList200ResponseInnerStatusAnyOf3 = nil
+		jsonManagedServicesList200ResponseInnerStatusOneOf3, _ := json.Marshal(dst.ManagedServicesList200ResponseInnerStatusOneOf3)
+		if string(jsonManagedServicesList200ResponseInnerStatusOneOf3) == "{}" { // empty struct
+			dst.ManagedServicesList200ResponseInnerStatusOneOf3 = nil
 		} else {
-			return nil // data stored in dst.ManagedServicesList200ResponseInnerStatusAnyOf3, return on the first match
+			if err = validator.Validate(dst.ManagedServicesList200ResponseInnerStatusOneOf3); err != nil {
+				dst.ManagedServicesList200ResponseInnerStatusOneOf3 = nil
+			} else {
+				match++
+			}
 		}
 	} else {
-		dst.ManagedServicesList200ResponseInnerStatusAnyOf3 = nil
+		dst.ManagedServicesList200ResponseInnerStatusOneOf3 = nil
 	}
 
-	// try to unmarshal JSON data into ManagedServicesList200ResponseInnerStatusAnyOf4
-	err = json.Unmarshal(data, &dst.ManagedServicesList200ResponseInnerStatusAnyOf4)
+	// try to unmarshal data into ManagedServicesList200ResponseInnerStatusOneOf4
+	err = newStrictDecoder(data).Decode(&dst.ManagedServicesList200ResponseInnerStatusOneOf4)
 	if err == nil {
-		jsonManagedServicesList200ResponseInnerStatusAnyOf4, _ := json.Marshal(dst.ManagedServicesList200ResponseInnerStatusAnyOf4)
-		if string(jsonManagedServicesList200ResponseInnerStatusAnyOf4) == "{}" { // empty struct
-			dst.ManagedServicesList200ResponseInnerStatusAnyOf4 = nil
+		jsonManagedServicesList200ResponseInnerStatusOneOf4, _ := json.Marshal(dst.ManagedServicesList200ResponseInnerStatusOneOf4)
+		if string(jsonManagedServicesList200ResponseInnerStatusOneOf4) == "{}" { // empty struct
+			dst.ManagedServicesList200ResponseInnerStatusOneOf4 = nil
 		} else {
-			return nil // data stored in dst.ManagedServicesList200ResponseInnerStatusAnyOf4, return on the first match
+			if err = validator.Validate(dst.ManagedServicesList200ResponseInnerStatusOneOf4); err != nil {
+				dst.ManagedServicesList200ResponseInnerStatusOneOf4 = nil
+			} else {
+				match++
+			}
 		}
 	} else {
-		dst.ManagedServicesList200ResponseInnerStatusAnyOf4 = nil
+		dst.ManagedServicesList200ResponseInnerStatusOneOf4 = nil
 	}
 
-	// try to unmarshal JSON data into ManagedServicesList200ResponseInnerStatusAnyOf5
-	err = json.Unmarshal(data, &dst.ManagedServicesList200ResponseInnerStatusAnyOf5)
+	// try to unmarshal data into ManagedServicesList200ResponseInnerStatusOneOf5
+	err = newStrictDecoder(data).Decode(&dst.ManagedServicesList200ResponseInnerStatusOneOf5)
 	if err == nil {
-		jsonManagedServicesList200ResponseInnerStatusAnyOf5, _ := json.Marshal(dst.ManagedServicesList200ResponseInnerStatusAnyOf5)
-		if string(jsonManagedServicesList200ResponseInnerStatusAnyOf5) == "{}" { // empty struct
-			dst.ManagedServicesList200ResponseInnerStatusAnyOf5 = nil
+		jsonManagedServicesList200ResponseInnerStatusOneOf5, _ := json.Marshal(dst.ManagedServicesList200ResponseInnerStatusOneOf5)
+		if string(jsonManagedServicesList200ResponseInnerStatusOneOf5) == "{}" { // empty struct
+			dst.ManagedServicesList200ResponseInnerStatusOneOf5 = nil
 		} else {
-			return nil // data stored in dst.ManagedServicesList200ResponseInnerStatusAnyOf5, return on the first match
+			if err = validator.Validate(dst.ManagedServicesList200ResponseInnerStatusOneOf5); err != nil {
+				dst.ManagedServicesList200ResponseInnerStatusOneOf5 = nil
+			} else {
+				match++
+			}
 		}
 	} else {
-		dst.ManagedServicesList200ResponseInnerStatusAnyOf5 = nil
+		dst.ManagedServicesList200ResponseInnerStatusOneOf5 = nil
 	}
 
-	// try to unmarshal JSON data into ManagedServicesList200ResponseInnerStatusAnyOf6
-	err = json.Unmarshal(data, &dst.ManagedServicesList200ResponseInnerStatusAnyOf6)
+	// try to unmarshal data into ManagedServicesList200ResponseInnerStatusOneOf6
+	err = newStrictDecoder(data).Decode(&dst.ManagedServicesList200ResponseInnerStatusOneOf6)
 	if err == nil {
-		jsonManagedServicesList200ResponseInnerStatusAnyOf6, _ := json.Marshal(dst.ManagedServicesList200ResponseInnerStatusAnyOf6)
-		if string(jsonManagedServicesList200ResponseInnerStatusAnyOf6) == "{}" { // empty struct
-			dst.ManagedServicesList200ResponseInnerStatusAnyOf6 = nil
+		jsonManagedServicesList200ResponseInnerStatusOneOf6, _ := json.Marshal(dst.ManagedServicesList200ResponseInnerStatusOneOf6)
+		if string(jsonManagedServicesList200ResponseInnerStatusOneOf6) == "{}" { // empty struct
+			dst.ManagedServicesList200ResponseInnerStatusOneOf6 = nil
 		} else {
-			return nil // data stored in dst.ManagedServicesList200ResponseInnerStatusAnyOf6, return on the first match
+			if err = validator.Validate(dst.ManagedServicesList200ResponseInnerStatusOneOf6); err != nil {
+				dst.ManagedServicesList200ResponseInnerStatusOneOf6 = nil
+			} else {
+				match++
+			}
 		}
 	} else {
-		dst.ManagedServicesList200ResponseInnerStatusAnyOf6 = nil
+		dst.ManagedServicesList200ResponseInnerStatusOneOf6 = nil
 	}
 
-	// try to unmarshal JSON data into ManagedServicesList200ResponseInnerStatusAnyOf7
-	err = json.Unmarshal(data, &dst.ManagedServicesList200ResponseInnerStatusAnyOf7)
+	// try to unmarshal data into ManagedServicesList200ResponseInnerStatusOneOf7
+	err = newStrictDecoder(data).Decode(&dst.ManagedServicesList200ResponseInnerStatusOneOf7)
 	if err == nil {
-		jsonManagedServicesList200ResponseInnerStatusAnyOf7, _ := json.Marshal(dst.ManagedServicesList200ResponseInnerStatusAnyOf7)
-		if string(jsonManagedServicesList200ResponseInnerStatusAnyOf7) == "{}" { // empty struct
-			dst.ManagedServicesList200ResponseInnerStatusAnyOf7 = nil
+		jsonManagedServicesList200ResponseInnerStatusOneOf7, _ := json.Marshal(dst.ManagedServicesList200ResponseInnerStatusOneOf7)
+		if string(jsonManagedServicesList200ResponseInnerStatusOneOf7) == "{}" { // empty struct
+			dst.ManagedServicesList200ResponseInnerStatusOneOf7 = nil
 		} else {
-			return nil // data stored in dst.ManagedServicesList200ResponseInnerStatusAnyOf7, return on the first match
+			if err = validator.Validate(dst.ManagedServicesList200ResponseInnerStatusOneOf7); err != nil {
+				dst.ManagedServicesList200ResponseInnerStatusOneOf7 = nil
+			} else {
+				match++
+			}
 		}
 	} else {
-		dst.ManagedServicesList200ResponseInnerStatusAnyOf7 = nil
+		dst.ManagedServicesList200ResponseInnerStatusOneOf7 = nil
 	}
 
-	// try to unmarshal JSON data into ManagedServicesList200ResponseInnerStatusAnyOf8
-	err = json.Unmarshal(data, &dst.ManagedServicesList200ResponseInnerStatusAnyOf8)
+	// try to unmarshal data into ManagedServicesList200ResponseInnerStatusOneOf8
+	err = newStrictDecoder(data).Decode(&dst.ManagedServicesList200ResponseInnerStatusOneOf8)
 	if err == nil {
-		jsonManagedServicesList200ResponseInnerStatusAnyOf8, _ := json.Marshal(dst.ManagedServicesList200ResponseInnerStatusAnyOf8)
-		if string(jsonManagedServicesList200ResponseInnerStatusAnyOf8) == "{}" { // empty struct
-			dst.ManagedServicesList200ResponseInnerStatusAnyOf8 = nil
+		jsonManagedServicesList200ResponseInnerStatusOneOf8, _ := json.Marshal(dst.ManagedServicesList200ResponseInnerStatusOneOf8)
+		if string(jsonManagedServicesList200ResponseInnerStatusOneOf8) == "{}" { // empty struct
+			dst.ManagedServicesList200ResponseInnerStatusOneOf8 = nil
 		} else {
-			return nil // data stored in dst.ManagedServicesList200ResponseInnerStatusAnyOf8, return on the first match
+			if err = validator.Validate(dst.ManagedServicesList200ResponseInnerStatusOneOf8); err != nil {
+				dst.ManagedServicesList200ResponseInnerStatusOneOf8 = nil
+			} else {
+				match++
+			}
 		}
 	} else {
-		dst.ManagedServicesList200ResponseInnerStatusAnyOf8 = nil
+		dst.ManagedServicesList200ResponseInnerStatusOneOf8 = nil
 	}
 
-	// try to unmarshal JSON data into ManagedServicesList200ResponseInnerStatusAnyOf9
-	err = json.Unmarshal(data, &dst.ManagedServicesList200ResponseInnerStatusAnyOf9)
+	// try to unmarshal data into ManagedServicesList200ResponseInnerStatusOneOf9
+	err = newStrictDecoder(data).Decode(&dst.ManagedServicesList200ResponseInnerStatusOneOf9)
 	if err == nil {
-		jsonManagedServicesList200ResponseInnerStatusAnyOf9, _ := json.Marshal(dst.ManagedServicesList200ResponseInnerStatusAnyOf9)
-		if string(jsonManagedServicesList200ResponseInnerStatusAnyOf9) == "{}" { // empty struct
-			dst.ManagedServicesList200ResponseInnerStatusAnyOf9 = nil
+		jsonManagedServicesList200ResponseInnerStatusOneOf9, _ := json.Marshal(dst.ManagedServicesList200ResponseInnerStatusOneOf9)
+		if string(jsonManagedServicesList200ResponseInnerStatusOneOf9) == "{}" { // empty struct
+			dst.ManagedServicesList200ResponseInnerStatusOneOf9 = nil
 		} else {
-			return nil // data stored in dst.ManagedServicesList200ResponseInnerStatusAnyOf9, return on the first match
+			if err = validator.Validate(dst.ManagedServicesList200ResponseInnerStatusOneOf9); err != nil {
+				dst.ManagedServicesList200ResponseInnerStatusOneOf9 = nil
+			} else {
+				match++
+			}
 		}
 	} else {
-		dst.ManagedServicesList200ResponseInnerStatusAnyOf9 = nil
+		dst.ManagedServicesList200ResponseInnerStatusOneOf9 = nil
 	}
 
-	return fmt.Errorf("data failed to match schemas in anyOf(ManagedServicesList200ResponseInnerStatus)")
+	if match > 1 { // more than 1 match
+		// reset to nil
+		dst.ManagedServicesList200ResponseInnerStatusOneOf = nil
+		dst.ManagedServicesList200ResponseInnerStatusOneOf1 = nil
+		dst.ManagedServicesList200ResponseInnerStatusOneOf2 = nil
+		dst.ManagedServicesList200ResponseInnerStatusOneOf3 = nil
+		dst.ManagedServicesList200ResponseInnerStatusOneOf4 = nil
+		dst.ManagedServicesList200ResponseInnerStatusOneOf5 = nil
+		dst.ManagedServicesList200ResponseInnerStatusOneOf6 = nil
+		dst.ManagedServicesList200ResponseInnerStatusOneOf7 = nil
+		dst.ManagedServicesList200ResponseInnerStatusOneOf8 = nil
+		dst.ManagedServicesList200ResponseInnerStatusOneOf9 = nil
+
+		return fmt.Errorf("data matches more than one schema in oneOf(ManagedServicesList200ResponseInnerStatus)")
+	} else if match == 1 {
+		return nil // exactly one match
+	} else { // no match
+		return fmt.Errorf("data failed to match schemas in oneOf(ManagedServicesList200ResponseInnerStatus)")
+	}
 }
 
 // Marshal data from the first non-nil pointers in the struct to JSON
 func (src ManagedServicesList200ResponseInnerStatus) MarshalJSON() ([]byte, error) {
-	if src.ManagedServicesList200ResponseInnerStatusAnyOf != nil {
-		return json.Marshal(&src.ManagedServicesList200ResponseInnerStatusAnyOf)
+	if src.ManagedServicesList200ResponseInnerStatusOneOf != nil {
+		return json.Marshal(&src.ManagedServicesList200ResponseInnerStatusOneOf)
 	}
 
-	if src.ManagedServicesList200ResponseInnerStatusAnyOf1 != nil {
-		return json.Marshal(&src.ManagedServicesList200ResponseInnerStatusAnyOf1)
+	if src.ManagedServicesList200ResponseInnerStatusOneOf1 != nil {
+		return json.Marshal(&src.ManagedServicesList200ResponseInnerStatusOneOf1)
 	}
 
-	if src.ManagedServicesList200ResponseInnerStatusAnyOf2 != nil {
-		return json.Marshal(&src.ManagedServicesList200ResponseInnerStatusAnyOf2)
+	if src.ManagedServicesList200ResponseInnerStatusOneOf2 != nil {
+		return json.Marshal(&src.ManagedServicesList200ResponseInnerStatusOneOf2)
 	}
 
-	if src.ManagedServicesList200ResponseInnerStatusAnyOf3 != nil {
-		return json.Marshal(&src.ManagedServicesList200ResponseInnerStatusAnyOf3)
+	if src.ManagedServicesList200ResponseInnerStatusOneOf3 != nil {
+		return json.Marshal(&src.ManagedServicesList200ResponseInnerStatusOneOf3)
 	}
 
-	if src.ManagedServicesList200ResponseInnerStatusAnyOf4 != nil {
-		return json.Marshal(&src.ManagedServicesList200ResponseInnerStatusAnyOf4)
+	if src.ManagedServicesList200ResponseInnerStatusOneOf4 != nil {
+		return json.Marshal(&src.ManagedServicesList200ResponseInnerStatusOneOf4)
 	}
 
-	if src.ManagedServicesList200ResponseInnerStatusAnyOf5 != nil {
-		return json.Marshal(&src.ManagedServicesList200ResponseInnerStatusAnyOf5)
+	if src.ManagedServicesList200ResponseInnerStatusOneOf5 != nil {
+		return json.Marshal(&src.ManagedServicesList200ResponseInnerStatusOneOf5)
 	}
 
-	if src.ManagedServicesList200ResponseInnerStatusAnyOf6 != nil {
-		return json.Marshal(&src.ManagedServicesList200ResponseInnerStatusAnyOf6)
+	if src.ManagedServicesList200ResponseInnerStatusOneOf6 != nil {
+		return json.Marshal(&src.ManagedServicesList200ResponseInnerStatusOneOf6)
 	}
 
-	if src.ManagedServicesList200ResponseInnerStatusAnyOf7 != nil {
-		return json.Marshal(&src.ManagedServicesList200ResponseInnerStatusAnyOf7)
+	if src.ManagedServicesList200ResponseInnerStatusOneOf7 != nil {
+		return json.Marshal(&src.ManagedServicesList200ResponseInnerStatusOneOf7)
 	}
 
-	if src.ManagedServicesList200ResponseInnerStatusAnyOf8 != nil {
-		return json.Marshal(&src.ManagedServicesList200ResponseInnerStatusAnyOf8)
+	if src.ManagedServicesList200ResponseInnerStatusOneOf8 != nil {
+		return json.Marshal(&src.ManagedServicesList200ResponseInnerStatusOneOf8)
 	}
 
-	if src.ManagedServicesList200ResponseInnerStatusAnyOf9 != nil {
-		return json.Marshal(&src.ManagedServicesList200ResponseInnerStatusAnyOf9)
+	if src.ManagedServicesList200ResponseInnerStatusOneOf9 != nil {
+		return json.Marshal(&src.ManagedServicesList200ResponseInnerStatusOneOf9)
 	}
 
-	return nil, nil // no data in anyOf schemas
+	return nil, nil // no data in oneOf schemas
+}
+
+// Get the actual instance
+func (obj *ManagedServicesList200ResponseInnerStatus) GetActualInstance() interface{} {
+	if obj == nil {
+		return nil
+	}
+	if obj.ManagedServicesList200ResponseInnerStatusOneOf != nil {
+		return obj.ManagedServicesList200ResponseInnerStatusOneOf
+	}
+
+	if obj.ManagedServicesList200ResponseInnerStatusOneOf1 != nil {
+		return obj.ManagedServicesList200ResponseInnerStatusOneOf1
+	}
+
+	if obj.ManagedServicesList200ResponseInnerStatusOneOf2 != nil {
+		return obj.ManagedServicesList200ResponseInnerStatusOneOf2
+	}
+
+	if obj.ManagedServicesList200ResponseInnerStatusOneOf3 != nil {
+		return obj.ManagedServicesList200ResponseInnerStatusOneOf3
+	}
+
+	if obj.ManagedServicesList200ResponseInnerStatusOneOf4 != nil {
+		return obj.ManagedServicesList200ResponseInnerStatusOneOf4
+	}
+
+	if obj.ManagedServicesList200ResponseInnerStatusOneOf5 != nil {
+		return obj.ManagedServicesList200ResponseInnerStatusOneOf5
+	}
+
+	if obj.ManagedServicesList200ResponseInnerStatusOneOf6 != nil {
+		return obj.ManagedServicesList200ResponseInnerStatusOneOf6
+	}
+
+	if obj.ManagedServicesList200ResponseInnerStatusOneOf7 != nil {
+		return obj.ManagedServicesList200ResponseInnerStatusOneOf7
+	}
+
+	if obj.ManagedServicesList200ResponseInnerStatusOneOf8 != nil {
+		return obj.ManagedServicesList200ResponseInnerStatusOneOf8
+	}
+
+	if obj.ManagedServicesList200ResponseInnerStatusOneOf9 != nil {
+		return obj.ManagedServicesList200ResponseInnerStatusOneOf9
+	}
+
+	// all schemas are nil
+	return nil
+}
+
+// Get the actual instance value
+func (obj ManagedServicesList200ResponseInnerStatus) GetActualInstanceValue() interface{} {
+	if obj.ManagedServicesList200ResponseInnerStatusOneOf != nil {
+		return *obj.ManagedServicesList200ResponseInnerStatusOneOf
+	}
+
+	if obj.ManagedServicesList200ResponseInnerStatusOneOf1 != nil {
+		return *obj.ManagedServicesList200ResponseInnerStatusOneOf1
+	}
+
+	if obj.ManagedServicesList200ResponseInnerStatusOneOf2 != nil {
+		return *obj.ManagedServicesList200ResponseInnerStatusOneOf2
+	}
+
+	if obj.ManagedServicesList200ResponseInnerStatusOneOf3 != nil {
+		return *obj.ManagedServicesList200ResponseInnerStatusOneOf3
+	}
+
+	if obj.ManagedServicesList200ResponseInnerStatusOneOf4 != nil {
+		return *obj.ManagedServicesList200ResponseInnerStatusOneOf4
+	}
+
+	if obj.ManagedServicesList200ResponseInnerStatusOneOf5 != nil {
+		return *obj.ManagedServicesList200ResponseInnerStatusOneOf5
+	}
+
+	if obj.ManagedServicesList200ResponseInnerStatusOneOf6 != nil {
+		return *obj.ManagedServicesList200ResponseInnerStatusOneOf6
+	}
+
+	if obj.ManagedServicesList200ResponseInnerStatusOneOf7 != nil {
+		return *obj.ManagedServicesList200ResponseInnerStatusOneOf7
+	}
+
+	if obj.ManagedServicesList200ResponseInnerStatusOneOf8 != nil {
+		return *obj.ManagedServicesList200ResponseInnerStatusOneOf8
+	}
+
+	if obj.ManagedServicesList200ResponseInnerStatusOneOf9 != nil {
+		return *obj.ManagedServicesList200ResponseInnerStatusOneOf9
+	}
+
+	// all schemas are nil
+	return nil
 }
 
 type NullableManagedServicesList200ResponseInnerStatus struct {
