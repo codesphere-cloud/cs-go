@@ -41,6 +41,9 @@ type WorkspacePlan = openapi.MetadataGetWorkspacePlans200ResponseInner
 
 type PipelineStatus = openapi.WorkspacesPipelineStatus200ResponseInner
 
+// PreviewCommentThread is a comment thread on the deployed frontend (preview) of a workspace.
+type PreviewCommentThread = openapi.WorkspacesListFrontendComments200ResponseInner
+
 type TeamMember struct {
 	UserId    int        `json:"userId"`
 	TeamId    int        `json:"teamId"`
