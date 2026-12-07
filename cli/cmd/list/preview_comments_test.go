@@ -4,6 +4,7 @@
 package list_test
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
 	"io"
@@ -199,6 +200,16 @@ var _ = Describe("ListPreviewComments", func() {
 			Expect(l.RunE(nil, nil)).To(MatchError("failed to create Codesphere client: client init failed"))
 		})
 
+		It("prefers the -w flag over the global workspace option", func() {
+			l.WorkspaceId = 7
+			l.Opts.OutputFormat = shared.OutputFormatJSON
+			mockClient.EXPECT().ListPreviewComments(7, "").Return([]api.PreviewCommentThread{}, nil).Once()
+
+			captureOutput(func() {
+				Expect(l.RunE(nil, nil)).To(Succeed())
+			})
+		})
+
 		It("fails when the workspace ID is not set", func() {
 			globalOpts.WorkspaceId = -1
 			mockEnv.EXPECT().GetWorkspaceId().Return(-1, nil).Once()
@@ -217,5 +228,49 @@ var _ = Describe("ListPreviewComments", func() {
 		Expect(c.Aliases).To(ContainElement("frontend-comments"))
 		Expect(c.RunE).NotTo(BeNil())
 		Expect(c.Flags().Lookup("path")).NotTo(BeNil())
+	})
+
+	Context("flags inherited from the root command", func() {
+		runRoot := func(args ...string) (string, error) {
+			GinkgoHelper()
+			root := cmd.GetRootCmd()
+			out := &bytes.Buffer{}
+			root.SetOut(out)
+			root.SetErr(out)
+			root.SetArgs(append([]string{"list", "preview-comments"}, args...))
+			err := root.Execute()
+			return out.String(), err
+		}
+
+		It("rejects the legacy --team flag", func() {
+			_, err := runRoot("-w", "1", "--team", "5")
+			Expect(err).To(MatchError(ContainSubstring("not supported by this command")))
+		})
+
+		It("rejects the legacy -t shorthand", func() {
+			_, err := runRoot("-w", "1", "-t", "5")
+			Expect(err).To(MatchError(ContainSubstring("not supported by this command")))
+		})
+
+		It("rejects --resource-group", func() {
+			_, err := runRoot("-w", "1", "-G", "5")
+			Expect(err).To(MatchError(ContainSubstring("not supported by this command")))
+		})
+
+		It("rejects --org", func() {
+			_, err := runRoot("-w", "1", "-g", "8316ee2f-87f8-424e-b925-7382dc50d662")
+			Expect(err).To(MatchError(ContainSubstring("not supported by this command")))
+		})
+
+		It("leaves unused root flags and the -1 default out of the help", func() {
+			help, err := runRoot("--help")
+			Expect(err).NotTo(HaveOccurred())
+
+			Expect(help).To(ContainSubstring("Workspace ID (can also be CS_WORKSPACE_ID)"))
+			Expect(help).NotTo(ContainSubstring("resource-group"))
+			Expect(help).NotTo(ContainSubstring("--team"))
+			Expect(help).NotTo(ContainSubstring("--org"))
+			Expect(help).NotTo(ContainSubstring("default -1"))
+		})
 	})
 })

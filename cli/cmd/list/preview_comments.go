@@ -4,6 +4,7 @@
 package list
 
 import (
+	"errors"
 	"fmt"
 	"strings"
 
@@ -18,6 +19,7 @@ type ListPreviewCommentsCmd struct {
 	cmd           *cobra.Command
 	Opts          *ListOptions
 	Path          string
+	WorkspaceId   int
 	ClientFactory func(shared.RootOptions) (shared.Client, error)
 }
 
@@ -45,6 +47,8 @@ func AddListPreviewCommentsCmd(p *cobra.Command, opts *ListOptions) {
 		ClientFactory: func(opts shared.RootOptions) (shared.Client, error) { return opts.NewClient() },
 	}
 	l.cmd.Flags().StringVar(&l.Path, "path", "", "Only list the comments on this page, e.g. /pricing")
+	l.cmd.Flags().IntVarP(&l.WorkspaceId, "workspace", "w", 0, "Workspace ID (can also be CS_WORKSPACE_ID)")
+	rejectInheritedFlags(l.cmd)
 	l.cmd.RunE = l.RunE
 	shared.AddCmd(p, l.cmd)
 }
@@ -55,13 +59,43 @@ func (l *ListPreviewCommentsCmd) RunE(_ *cobra.Command, args []string) error {
 		return fmt.Errorf("failed to create Codesphere client: %w", err)
 	}
 
-	wsId, err := l.Opts.GetWorkspaceId()
+	wsId, err := l.getWorkspaceId()
 	if err != nil {
 		return err
 	}
 
 	_, err = l.ListPreviewComments(client, wsId)
 	return err
+}
+
+func (l *ListPreviewCommentsCmd) getWorkspaceId() (int, error) {
+	if l.WorkspaceId != 0 {
+		return l.WorkspaceId, nil
+	}
+	return l.Opts.GetWorkspaceId()
+}
+
+// rejectInheritedFlags shadows the root flags this command does not use with hidden local
+// flags, so help omits them and setting one fails instead of being ignored.
+func rejectInheritedFlags(c *cobra.Command) {
+	unused := []struct{ name, shorthand string }{
+		{"resource-group", "G"},
+		{"team", "t"},
+		{"org", "g"},
+		{"org-legacy", "O"},
+	}
+	for _, f := range unused {
+		c.Flags().VarP(unsupportedFlag{}, f.name, f.shorthand, "")
+		_ = c.Flags().MarkHidden(f.name)
+	}
+}
+
+type unsupportedFlag struct{}
+
+func (unsupportedFlag) String() string { return "" }
+func (unsupportedFlag) Type() string   { return "" }
+func (unsupportedFlag) Set(string) error {
+	return errors.New("not supported by this command")
 }
 
 func (l *ListPreviewCommentsCmd) ListPreviewComments(client shared.Client, wsId int) ([]api.PreviewCommentThread, error) {
