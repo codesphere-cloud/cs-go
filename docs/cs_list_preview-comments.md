@@ -33,19 +33,17 @@ $ cs list preview-comments -w <workspaceId> -o json
 ### Options
 
 ```
-  -h, --help          help for preview-comments
-      --path string   Only list the comments on this page, e.g. /pricing
+  -h, --help            help for preview-comments
+      --path string     Only list the comments on this page, e.g. /pricing
+  -w, --workspace int   Workspace ID (can also be CS_WORKSPACE_ID)
 ```
 
 ### Options inherited from parent commands
 
 ```
-  -a, --api string           URL of Codesphere API (can also be CS_API)
-  -g, --org string           Organization ID (relevant for some commands)
-  -o, --output string        Output format (table, json, yaml) (default "table")
-  -G, --resource-group int   Resource group ID (relevant for some commands, can also be CS_RESOURCE_GROUP_ID; legacy --team, -t and CS_TEAM_ID still work) (default -1)
-  -v, --verbose              Verbose output
-  -w, --workspace int        Workspace ID (relevant for some commands, can also be CS_WORKSPACE_ID) (default -1)
+  -a, --api string      URL of Codesphere API (can also be CS_API)
+  -o, --output string   Output format (table, json, yaml) (default "table")
+  -v, --verbose         Verbose output
 ```
 
 ### SEE ALSO
