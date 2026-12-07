@@ -8,6 +8,7 @@ import (
 	"errors"
 	"io"
 	"os"
+	"strings"
 	"time"
 
 	"github.com/codesphere-cloud/cs-go/api"
@@ -131,6 +132,34 @@ var _ = Describe("ListPreviewComments", func() {
 
 			Expect(output).To(ContainSubstring("Make this button bigger"))
 			Expect(output).To(ContainSubstring("/pricing"))
+		})
+
+		It("shows only the first line of long comments in the table", func() {
+			threads[0].Content = "First line\nSecond line"
+			threads = append(threads, api.PreviewCommentThread{Id: "long", Content: strings.Repeat("a", 100)})
+			mockClient.EXPECT().ListPreviewComments(wsId, "").Return(threads, nil).Once()
+
+			output := captureOutput(func() {
+				_, err := l.ListPreviewComments(mockClient, wsId)
+				Expect(err).NotTo(HaveOccurred())
+			})
+
+			Expect(output).To(ContainSubstring("First line ..."))
+			Expect(output).NotTo(ContainSubstring("Second line"))
+			Expect(output).To(ContainSubstring(strings.Repeat("a", 57) + "..."))
+			Expect(output).NotTo(ContainSubstring(strings.Repeat("a", 58)))
+		})
+
+		It("prints an empty JSON array when there are no threads", func() {
+			l.Opts.OutputFormat = shared.OutputFormatJSON
+			mockClient.EXPECT().ListPreviewComments(wsId, "").Return(nil, nil).Once()
+
+			output := captureOutput(func() {
+				_, err := l.ListPreviewComments(mockClient, wsId)
+				Expect(err).NotTo(HaveOccurred())
+			})
+
+			Expect(strings.TrimSpace(output)).To(Equal("[]"))
 		})
 
 		It("passes the path filter to the API", func() {

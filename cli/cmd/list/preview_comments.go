@@ -5,6 +5,7 @@ package list
 
 import (
 	"fmt"
+	"strings"
 
 	"github.com/codesphere-cloud/cs-go/api"
 	shared "github.com/codesphere-cloud/cs-go/cli/cmd/shared"
@@ -27,7 +28,13 @@ func AddListPreviewCommentsCmd(p *cobra.Command, opts *ListOptions) {
 			Aliases: []string{"frontend-comments"},
 			Short:   "List preview comments of a workspace",
 			Long: io.Long(`List the comment threads on the deployed frontend (preview) of a workspace,
-				oldest first, with their replies and resolution.`),
+				oldest first, with their replies and resolution.
+
+				The table shows the first line of each comment. Use -o json or -o yaml
+				for the full text and the replies.
+
+				Needs the preview comments feature on the Codesphere instance. Where it is
+				off, the API answers with 404.`),
 			Example: io.FormatExampleCommands("list preview-comments", []io.Example{
 				{Cmd: "-w <workspaceId>", Desc: "List all preview comments of a workspace"},
 				{Cmd: "-w <workspaceId> --path /pricing", Desc: "List the preview comments on one page"},
@@ -62,6 +69,9 @@ func (l *ListPreviewCommentsCmd) ListPreviewComments(client shared.Client, wsId 
 	if err != nil {
 		return nil, fmt.Errorf("failed to list preview comments: %w", err)
 	}
+	if threads == nil {
+		threads = []api.PreviewCommentThread{}
+	}
 
 	switch l.Opts.OutputFormat {
 	case shared.OutputFormatJSON:
@@ -80,10 +90,25 @@ func (l *ListPreviewCommentsCmd) ListPreviewComments(client shared.Client, wsId 
 			th.CreatedAt.Format("2006-01-02 15:04"),
 			len(th.Replies),
 			th.Resolution != nil,
-			th.Content,
+			summarize(th.Content),
 		})
 	}
 	t.Render()
 
 	return threads, nil
+}
+
+const maxContentLength = 60
+
+// summarize returns the first line of a comment, cut to maxContentLength runes.
+func summarize(content string) string {
+	firstLine, _, multiLine := strings.Cut(content, "\n")
+	runes := []rune(firstLine)
+	if len(runes) > maxContentLength {
+		return string(runes[:maxContentLength-3]) + "..."
+	}
+	if multiLine {
+		return firstLine + " ..."
+	}
+	return firstLine
 }

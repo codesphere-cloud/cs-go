@@ -130,7 +130,7 @@ func RegisterWorkspaceTools(server *mcp.Server, client *api.Client) {
 
 	mcp.AddTool(server, &mcp.Tool{
 		Name:        "list_preview_comments",
-		Description: "List the comment threads on the deployed frontend (preview) of a workspace, oldest first, with their replies and resolution. anchor.path is the page and anchor.selector the CSS selector of the commented element. resolution is only set while the thread is resolved.",
+		Description: "List the comment threads on the deployed frontend (preview) of a workspace, oldest first, with their replies and resolution. anchor.path is the page and anchor.selector the CSS selector of the commented element. resolution is only set while the thread is resolved. Needs the preview comments feature on the Codesphere instance; where it is off, the API answers with 404.",
 	}, func(ctx context.Context, req *mcp.CallToolRequest, args ListPreviewCommentsArgs) (*mcp.CallToolResult, any, error) {
 		threads, err := client.ListPreviewComments(args.WorkspaceId, args.Path)
 		if err != nil {
