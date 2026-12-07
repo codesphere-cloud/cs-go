@@ -7,6 +7,12 @@ List preview comments of a workspace
 List the comment threads on the deployed frontend (preview) of a workspace,
 oldest first, with their replies and resolution.
 
+The table shows the first line of each comment. Use -o json or -o yaml
+for the full text and the replies.
+
+Needs the preview comments feature on the Codesphere instance. Where it is
+off, the API answers with 404.
+
 ```
 cs list preview-comments [flags]
 ```
