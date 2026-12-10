@@ -5,8 +5,14 @@ package mcpserver
 
 import (
 	"context"
+	"errors"
+	"fmt"
+	"strings"
+	"time"
 
 	"github.com/codesphere-cloud/cs-go/api"
+	apierrors "github.com/codesphere-cloud/cs-go/api/errors"
+	"github.com/codesphere-cloud/cs-go/pkg/cs"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
 
@@ -75,6 +81,57 @@ type GetPipelineStateArgs struct {
 type ScaleWorkspaceArgs struct {
 	WorkspaceId int `json:"workspaceId" jsonschema:"ID of the workspace"`
 	Replicas    int `json:"replicas" jsonschema:"Number of replicas"`
+}
+
+type WakeUpWorkspaceArgs struct {
+	WorkspaceId    int  `json:"workspaceId" jsonschema:"ID of the workspace to wake up"`
+	TimeoutSeconds *int `json:"timeoutSeconds,omitempty" jsonschema:"Seconds to wait for the workspace to run (default 120)"`
+}
+
+type WakeUpWorkspaceResult struct {
+	IsRunning      bool `json:"isRunning"`
+	AlreadyRunning bool `json:"alreadyRunning"`
+}
+
+// DefaultWakeUpTimeout is how long wake_up_workspace waits when the caller
+// sets no timeout.
+const DefaultWakeUpTimeout = 120 * time.Second
+
+const wakeUpWorkspaceDescription = "Wake up an on-demand workspace that is asleep and wait until it is running. " +
+	"Call this when workspace_status reports isRunning: false, or when exec_command fails with " +
+	"\"Workspace is not running\". It uses the start endpoint instead of scaling the workspace " +
+	"and returns {isRunning, alreadyRunning}. Polling workspace_status does not wake a workspace."
+
+// WakeUpWorkspace is the handler logic of the wake_up_workspace tool.
+func WakeUpWorkspace(client cs.Client, args WakeUpWorkspaceArgs) (*WakeUpWorkspaceResult, error) {
+	timeout := DefaultWakeUpTimeout
+	if args.TimeoutSeconds != nil {
+		if *args.TimeoutSeconds <= 0 {
+			return nil, fmt.Errorf("timeoutSeconds must be positive, got %d", *args.TimeoutSeconds)
+		}
+		timeout = time.Duration(*args.TimeoutSeconds) * time.Second
+	}
+
+	result, err := cs.WakeUpWorkspace(client, args.WorkspaceId, timeout)
+	if err != nil {
+		var timedOut *apierrors.TimedOutError
+		if errors.As(err, &timedOut) {
+			return nil, fmt.Errorf("workspace %d was started but is not running after %s; "+
+				"check workspace_status or call wake_up_workspace again with a longer timeoutSeconds: %w",
+				args.WorkspaceId, timeout, err)
+		}
+		return nil, fmt.Errorf("failed to wake up workspace %d: %w", args.WorkspaceId, err)
+	}
+	return &WakeUpWorkspaceResult{IsRunning: true, AlreadyRunning: result.AlreadyRunning}, nil
+}
+
+// ExecCommandError adds a hint to wake_up_workspace when a command failed
+// because the workspace is asleep.
+func ExecCommandError(workspaceId int, err error) error {
+	if err == nil || !strings.Contains(strings.ToLower(err.Error()), "workspace is not running") {
+		return err
+	}
+	return fmt.Errorf("%w; the workspace is asleep: call wake_up_workspace with workspaceId %d, then retry", err, workspaceId)
 }
 
 type ScaleLandscapeServicesArgs struct {
@@ -183,7 +240,7 @@ func RegisterWorkspaceTools(server *mcp.Server, client *api.Client) {
 	}, func(ctx context.Context, req *mcp.CallToolRequest, args ExecCommandArgs) (*mcp.CallToolResult, any, error) {
 		stdout, stderr, err := client.ExecCommand(args.WorkspaceId, args.Command, args.Workdir, args.Env)
 		if err != nil {
-			return &mcp.CallToolResult{IsError: true}, nil, err
+			return &mcp.CallToolResult{IsError: true}, nil, ExecCommandError(args.WorkspaceId, err)
 		}
 		return nil, map[string]string{"stdout": stdout, "stderr": stderr}, nil
 	})
@@ -241,6 +298,17 @@ func RegisterWorkspaceTools(server *mcp.Server, client *api.Client) {
 			return &mcp.CallToolResult{IsError: true}, nil, err
 		}
 		return nil, map[string]string{"status": "scaled"}, nil
+	})
+
+	mcp.AddTool(server, &mcp.Tool{
+		Name:        "wake_up_workspace",
+		Description: wakeUpWorkspaceDescription,
+	}, func(ctx context.Context, req *mcp.CallToolRequest, args WakeUpWorkspaceArgs) (*mcp.CallToolResult, any, error) {
+		result, err := WakeUpWorkspace(client, args)
+		if err != nil {
+			return &mcp.CallToolResult{IsError: true}, nil, err
+		}
+		return nil, result, nil
 	})
 
 	mcp.AddTool(server, &mcp.Tool{

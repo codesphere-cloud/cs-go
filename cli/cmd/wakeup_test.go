@@ -41,7 +41,7 @@ var _ = Describe("WakeUp", func() {
 	})
 
 	Context("WakeUpWorkspace", func() {
-		It("should wake up the workspace by scaling to 1 replica", func() {
+		It("should wake up the workspace through the start endpoint", func() {
 			workspace := api.Workspace{
 				Id:              wsId,
 				ResourceGroupId: teamId,
@@ -50,7 +50,7 @@ var _ = Describe("WakeUp", func() {
 
 			mockClient.EXPECT().GetWorkspace(wsId).Return(workspace, nil)
 			mockClient.EXPECT().WorkspaceStatus(wsId).Return(&api.WorkspaceStatus{IsRunning: false}, nil)
-			mockClient.EXPECT().ScaleWorkspace(wsId, 1).Return(nil)
+			mockClient.EXPECT().StartWorkspace(wsId).Return(nil)
 			mockClient.EXPECT().WaitForWorkspaceRunning(mock.Anything, mock.Anything).Return(nil)
 
 			err := c.WakeUpWorkspace(mockClient, wsId)
@@ -82,7 +82,7 @@ var _ = Describe("WakeUp", func() {
 			Expect(err.Error()).To(ContainSubstring("failed to get workspace"))
 		})
 
-		It("should return error if ScaleWorkspace fails", func() {
+		It("should return error if StartWorkspace fails", func() {
 			workspace := api.Workspace{
 				Id:              wsId,
 				ResourceGroupId: teamId,
@@ -91,12 +91,12 @@ var _ = Describe("WakeUp", func() {
 
 			mockClient.EXPECT().GetWorkspace(wsId).Return(workspace, nil)
 			mockClient.EXPECT().WorkspaceStatus(wsId).Return(&api.WorkspaceStatus{IsRunning: false}, nil)
-			mockClient.EXPECT().ScaleWorkspace(wsId, 1).Return(fmt.Errorf("scale error"))
+			mockClient.EXPECT().StartWorkspace(wsId).Return(fmt.Errorf("start error"))
 
 			err := c.WakeUpWorkspace(mockClient, wsId)
 
 			Expect(err).To(HaveOccurred())
-			Expect(err.Error()).To(ContainSubstring("failed to scale workspace"))
+			Expect(err.Error()).To(ContainSubstring("failed to start workspace"))
 		})
 
 		It("should sync landscape when SyncLandscape flag is set", func() {
@@ -109,7 +109,7 @@ var _ = Describe("WakeUp", func() {
 
 			mockClient.EXPECT().GetWorkspace(wsId).Return(workspace, nil)
 			mockClient.EXPECT().WorkspaceStatus(wsId).Return(&api.WorkspaceStatus{IsRunning: false}, nil)
-			mockClient.EXPECT().ScaleWorkspace(wsId, 1).Return(nil)
+			mockClient.EXPECT().StartWorkspace(wsId).Return(nil)
 			mockClient.EXPECT().WaitForWorkspaceRunning(mock.Anything, mock.Anything).Return(nil)
 			mockClient.EXPECT().DeployLandscape(wsId, "").Return(nil)
 
@@ -129,7 +129,7 @@ var _ = Describe("WakeUp", func() {
 
 			mockClient.EXPECT().GetWorkspace(wsId).Return(workspace, nil)
 			mockClient.EXPECT().WorkspaceStatus(wsId).Return(&api.WorkspaceStatus{IsRunning: false}, nil)
-			mockClient.EXPECT().ScaleWorkspace(wsId, 1).Return(nil)
+			mockClient.EXPECT().StartWorkspace(wsId).Return(nil)
 			mockClient.EXPECT().WaitForWorkspaceRunning(mock.Anything, mock.Anything).Return(nil)
 			mockClient.EXPECT().DeployLandscape(wsId, "prod").Return(nil)
 
@@ -148,7 +148,7 @@ var _ = Describe("WakeUp", func() {
 
 			mockClient.EXPECT().GetWorkspace(wsId).Return(workspace, nil)
 			mockClient.EXPECT().WorkspaceStatus(wsId).Return(&api.WorkspaceStatus{IsRunning: false}, nil)
-			mockClient.EXPECT().ScaleWorkspace(wsId, 1).Return(nil)
+			mockClient.EXPECT().StartWorkspace(wsId).Return(nil)
 			mockClient.EXPECT().WaitForWorkspaceRunning(mock.Anything, mock.Anything).Return(nil)
 			mockClient.EXPECT().DeployLandscape(wsId, "").Return(fmt.Errorf("deploy error"))
 

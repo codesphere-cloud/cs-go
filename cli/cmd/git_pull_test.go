@@ -39,7 +39,7 @@ var _ = Describe("GitPull", func() {
 		awake := false
 		client.EXPECT().GetWorkspace(42).Return(workspace, nil)
 		client.EXPECT().WorkspaceStatus(42).Return(&api.WorkspaceStatus{IsRunning: false}, nil)
-		client.EXPECT().ScaleWorkspace(42, 1).Return(nil)
+		client.EXPECT().StartWorkspace(42).Return(nil)
 		client.EXPECT().WaitForWorkspaceRunning(mock.Anything, mock.Anything).Run(func(_ *api.Workspace, _ time.Duration) {
 			awake = true
 		}).Return(nil)
@@ -97,7 +97,7 @@ var _ = Describe("GitPull", func() {
 		workspace := api.Workspace{Id: 42, Name: "test-workspace"}
 		client.EXPECT().GetWorkspace(42).Return(workspace, nil)
 		client.EXPECT().WorkspaceStatus(42).Return(&api.WorkspaceStatus{IsRunning: false}, nil)
-		client.EXPECT().ScaleWorkspace(42, 1).Return(errors.New("scale failed"))
+		client.EXPECT().StartWorkspace(42).Return(errors.New("start failed"))
 
 		Expect(pull.PullWorkspace(client, 42)).To(MatchError(ContainSubstring("failed to wake up workspace before git pull")))
 	})

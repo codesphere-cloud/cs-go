@@ -126,6 +126,15 @@ func (c *Client) ScaleWorkspace(wsId int, replicas int) error {
 	return errors.FormatAPIError(r, err)
 }
 
+// StartWorkspace triggers the start of a workspace through the start endpoint.
+// It does not wait for the workspace to be running; use WaitForWorkspaceRunning.
+// Starting a workspace that is already running or still deploying succeeds.
+func (c *Client) StartWorkspace(wsId int) error {
+	req := c.api.WorkspacesAPI.WorkspacesStartWorkspace(c.ctx, wsId)
+	r, err := req.Execute()
+	return errors.FormatAPIError(r, err)
+}
+
 // ScaleLandscapeServices scales landscape services by name.
 // The services map contains service name -> replica count.
 func (c *Client) ScaleLandscapeServices(wsId int, services map[string]int) error {

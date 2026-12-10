@@ -1739,6 +1739,57 @@ func (_c *MockClient_StartPipelineStage_Call) RunAndReturn(run func(wsId int, pr
 	return _c
 }
 
+// StartWorkspace provides a mock function for the type MockClient
+func (_mock *MockClient) StartWorkspace(wsId int) error {
+	ret := _mock.Called(wsId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for StartWorkspace")
+	}
+
+	var r0 error
+	if returnFunc, ok := ret.Get(0).(func(int) error); ok {
+		r0 = returnFunc(wsId)
+	} else {
+		r0 = ret.Error(0)
+	}
+	return r0
+}
+
+// MockClient_StartWorkspace_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'StartWorkspace'
+type MockClient_StartWorkspace_Call struct {
+	*mock.Call
+}
+
+// StartWorkspace is a helper method to define mock.On call
+//   - wsId int
+func (_e *MockClient_Expecter) StartWorkspace(wsId any) *MockClient_StartWorkspace_Call {
+	return &MockClient_StartWorkspace_Call{Call: _e.mock.On("StartWorkspace", wsId)}
+}
+
+func (_c *MockClient_StartWorkspace_Call) Run(run func(wsId int)) *MockClient_StartWorkspace_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 int
+		if args[0] != nil {
+			arg0 = args[0].(int)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockClient_StartWorkspace_Call) Return(err error) *MockClient_StartWorkspace_Call {
+	_c.Call.Return(err)
+	return _c
+}
+
+func (_c *MockClient_StartWorkspace_Call) RunAndReturn(run func(wsId int) error) *MockClient_StartWorkspace_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // StopPipelineStage provides a mock function for the type MockClient
 func (_mock *MockClient) StopPipelineStage(wsId int, stage string) error {
 	ret := _mock.Called(wsId, stage)

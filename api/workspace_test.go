@@ -6,6 +6,7 @@ package api_test
 import (
 	"context"
 	"fmt"
+	"net/http"
 	"reflect"
 	"time"
 
@@ -104,6 +105,28 @@ var _ = Describe("Workspace", func() {
 			Expect(err).NotTo(HaveOccurred())
 		})
 	})
+	Context("StartWorkspace", func() {
+		It("calls the start endpoint for the workspace", func() {
+			wsApiMock.EXPECT().WorkspacesStartWorkspace(mock.Anything, 42).
+				Return(openapi_client.ApiWorkspacesStartWorkspaceRequest{ApiService: wsApiMock}).Once()
+			wsApiMock.EXPECT().WorkspacesStartWorkspaceExecute(mock.Anything).Return(nil, nil).Once()
+
+			Expect(client.StartWorkspace(42)).To(Succeed())
+		})
+
+		It("returns the API error of the start endpoint", func() {
+			wsApiMock.EXPECT().WorkspacesStartWorkspace(mock.Anything, 42).
+				Return(openapi_client.ApiWorkspacesStartWorkspaceRequest{ApiService: wsApiMock}).Once()
+			wsApiMock.EXPECT().WorkspacesStartWorkspaceExecute(mock.Anything).
+				Return(&http.Response{StatusCode: http.StatusInternalServerError}, fmt.Errorf("internal error")).Once()
+
+			err := client.StartWorkspace(42)
+
+			Expect(err).To(MatchError(ContainSubstring("unexpected error 500")))
+			Expect(err).To(MatchError(ContainSubstring("internal error")))
+		})
+	})
+
 	Context("GitPull", func() {
 		// Whether the body of a pull request states both options, with the given
 		// values. An option that the body leaves out does not count as false.
