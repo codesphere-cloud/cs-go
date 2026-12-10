@@ -45,7 +45,7 @@ func AddWakeUpCmd(rootCmd *cobra.Command, opts *GlobalOptions) {
 		cmd: &cobra.Command{
 			Use:   "wake-up",
 			Short: "Wake up an on-demand workspace",
-			Long:  `Wake up an on-demand workspace by scaling it to 1 replica via the API. Optionally syncs the landscape to start services.`,
+			Long:  `Wake up an on-demand workspace through the start endpoint of the API and wait until it is running. It does not scale the workspace. Optionally syncs the landscape to start services.`,
 			Example: io.FormatExampleCommands("wake-up", []io.Example{
 				{Cmd: "-w 1234", Desc: "wake up workspace 1234"},
 				{Cmd: "", Desc: "wake up workspace set by environment variable CS_WORKSPACE_ID"},
@@ -66,10 +66,11 @@ func AddWakeUpCmd(rootCmd *cobra.Command, opts *GlobalOptions) {
 }
 
 func (c *WakeUpCmd) WakeUpWorkspace(client Client, wsId int) error {
-	workspace, err := cs.WakeUpWorkspace(client, wsId, c.Opts.Timeout)
+	result, err := cs.WakeUpWorkspace(client, wsId, c.Opts.Timeout)
 	if err != nil {
 		return err
 	}
+	workspace := result.Workspace
 
 	if c.Opts.SyncLandscape {
 		log.Printf("Deploying landscape for workspace %d...\n", wsId)
