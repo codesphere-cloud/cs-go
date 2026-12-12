@@ -18,6 +18,11 @@ type GetWorkspaceArgs struct {
 	WorkspaceId int `json:"workspaceId" jsonschema:"ID of the workspace to get"`
 }
 
+type ListPreviewCommentsArgs struct {
+	WorkspaceId int    `json:"workspaceId" jsonschema:"ID of the workspace"`
+	Path        string `json:"path,omitempty" jsonschema:"Optional page path, e.g. /pricing, to only list the comments on that page"`
+}
+
 type DeleteWorkspaceArgs struct {
 	WorkspaceId int `json:"workspaceId" jsonschema:"ID of the workspace to delete"`
 }
@@ -121,6 +126,17 @@ func RegisterWorkspaceTools(server *mcp.Server, client *api.Client) {
 			return &mcp.CallToolResult{IsError: true}, nil, err
 		}
 		return nil, workspace, nil
+	})
+
+	mcp.AddTool(server, &mcp.Tool{
+		Name:        "list_preview_comments",
+		Description: "List the comment threads on the deployed frontend (preview) of a workspace, oldest first, with their replies and resolution. anchor.path is the page and anchor.selector the CSS selector of the commented element. resolution is only set while the thread is resolved. Needs the preview comments feature on the Codesphere instance; where it is off, the API answers with 404.",
+	}, func(ctx context.Context, req *mcp.CallToolRequest, args ListPreviewCommentsArgs) (*mcp.CallToolResult, any, error) {
+		threads, err := client.ListPreviewComments(args.WorkspaceId, args.Path)
+		if err != nil {
+			return &mcp.CallToolResult{IsError: true}, nil, err
+		}
+		return nil, itemsResult(threads), nil
 	})
 
 	mcp.AddTool(server, &mcp.Tool{

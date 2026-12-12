@@ -8764,6 +8764,133 @@ func (_c *MockWorkspacesAPI_WorkspacesListEnvVarsExecute_Call) RunAndReturn(run 
 	return _c
 }
 
+// WorkspacesListFrontendComments provides a mock function for the type MockWorkspacesAPI
+func (_mock *MockWorkspacesAPI) WorkspacesListFrontendComments(ctx context.Context, workspaceId int) ApiWorkspacesListFrontendCommentsRequest {
+	ret := _mock.Called(ctx, workspaceId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for WorkspacesListFrontendComments")
+	}
+
+	var r0 ApiWorkspacesListFrontendCommentsRequest
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int) ApiWorkspacesListFrontendCommentsRequest); ok {
+		r0 = returnFunc(ctx, workspaceId)
+	} else {
+		r0 = ret.Get(0).(ApiWorkspacesListFrontendCommentsRequest)
+	}
+	return r0
+}
+
+// MockWorkspacesAPI_WorkspacesListFrontendComments_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'WorkspacesListFrontendComments'
+type MockWorkspacesAPI_WorkspacesListFrontendComments_Call struct {
+	*mock.Call
+}
+
+// WorkspacesListFrontendComments is a helper method to define mock.On call
+//   - ctx context.Context
+//   - workspaceId int
+func (_e *MockWorkspacesAPI_Expecter) WorkspacesListFrontendComments(ctx any, workspaceId any) *MockWorkspacesAPI_WorkspacesListFrontendComments_Call {
+	return &MockWorkspacesAPI_WorkspacesListFrontendComments_Call{Call: _e.mock.On("WorkspacesListFrontendComments", ctx, workspaceId)}
+}
+
+func (_c *MockWorkspacesAPI_WorkspacesListFrontendComments_Call) Run(run func(ctx context.Context, workspaceId int)) *MockWorkspacesAPI_WorkspacesListFrontendComments_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockWorkspacesAPI_WorkspacesListFrontendComments_Call) Return(apiWorkspacesListFrontendCommentsRequest ApiWorkspacesListFrontendCommentsRequest) *MockWorkspacesAPI_WorkspacesListFrontendComments_Call {
+	_c.Call.Return(apiWorkspacesListFrontendCommentsRequest)
+	return _c
+}
+
+func (_c *MockWorkspacesAPI_WorkspacesListFrontendComments_Call) RunAndReturn(run func(ctx context.Context, workspaceId int) ApiWorkspacesListFrontendCommentsRequest) *MockWorkspacesAPI_WorkspacesListFrontendComments_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// WorkspacesListFrontendCommentsExecute provides a mock function for the type MockWorkspacesAPI
+func (_mock *MockWorkspacesAPI) WorkspacesListFrontendCommentsExecute(r ApiWorkspacesListFrontendCommentsRequest) ([]WorkspacesListFrontendComments200ResponseInner, *http.Response, error) {
+	ret := _mock.Called(r)
+
+	if len(ret) == 0 {
+		panic("no return value specified for WorkspacesListFrontendCommentsExecute")
+	}
+
+	var r0 []WorkspacesListFrontendComments200ResponseInner
+	var r1 *http.Response
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(ApiWorkspacesListFrontendCommentsRequest) ([]WorkspacesListFrontendComments200ResponseInner, *http.Response, error)); ok {
+		return returnFunc(r)
+	}
+	if returnFunc, ok := ret.Get(0).(func(ApiWorkspacesListFrontendCommentsRequest) []WorkspacesListFrontendComments200ResponseInner); ok {
+		r0 = returnFunc(r)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]WorkspacesListFrontendComments200ResponseInner)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(ApiWorkspacesListFrontendCommentsRequest) *http.Response); ok {
+		r1 = returnFunc(r)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).(*http.Response)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(ApiWorkspacesListFrontendCommentsRequest) error); ok {
+		r2 = returnFunc(r)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockWorkspacesAPI_WorkspacesListFrontendCommentsExecute_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'WorkspacesListFrontendCommentsExecute'
+type MockWorkspacesAPI_WorkspacesListFrontendCommentsExecute_Call struct {
+	*mock.Call
+}
+
+// WorkspacesListFrontendCommentsExecute is a helper method to define mock.On call
+//   - r ApiWorkspacesListFrontendCommentsRequest
+func (_e *MockWorkspacesAPI_Expecter) WorkspacesListFrontendCommentsExecute(r any) *MockWorkspacesAPI_WorkspacesListFrontendCommentsExecute_Call {
+	return &MockWorkspacesAPI_WorkspacesListFrontendCommentsExecute_Call{Call: _e.mock.On("WorkspacesListFrontendCommentsExecute", r)}
+}
+
+func (_c *MockWorkspacesAPI_WorkspacesListFrontendCommentsExecute_Call) Run(run func(r ApiWorkspacesListFrontendCommentsRequest)) *MockWorkspacesAPI_WorkspacesListFrontendCommentsExecute_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 ApiWorkspacesListFrontendCommentsRequest
+		if args[0] != nil {
+			arg0 = args[0].(ApiWorkspacesListFrontendCommentsRequest)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockWorkspacesAPI_WorkspacesListFrontendCommentsExecute_Call) Return(workspacesListFrontendComments200ResponseInners []WorkspacesListFrontendComments200ResponseInner, response *http.Response, err error) *MockWorkspacesAPI_WorkspacesListFrontendCommentsExecute_Call {
+	_c.Call.Return(workspacesListFrontendComments200ResponseInners, response, err)
+	return _c
+}
+
+func (_c *MockWorkspacesAPI_WorkspacesListFrontendCommentsExecute_Call) RunAndReturn(run func(r ApiWorkspacesListFrontendCommentsRequest) ([]WorkspacesListFrontendComments200ResponseInner, *http.Response, error)) *MockWorkspacesAPI_WorkspacesListFrontendCommentsExecute_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // WorkspacesListWorkspaces provides a mock function for the type MockWorkspacesAPI
 func (_mock *MockWorkspacesAPI) WorkspacesListWorkspaces(ctx context.Context, teamId int) ApiWorkspacesListWorkspacesRequest {
 	ret := _mock.Called(ctx, teamId)

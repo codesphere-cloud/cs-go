@@ -196,6 +196,21 @@ type WorkspacesAPI interface {
 	WorkspacesListEnvVarsExecute(r ApiWorkspacesListEnvVarsRequest) ([]WorkspacesCreateWorkspaceRequestEnvInner, *http.Response, error)
 
 	/*
+		WorkspacesListFrontendComments listFrontendComments
+
+		List the comment threads on the deployed frontend of a workspace, oldest first, each with its replies and resolution. Pass "path" to only list the threads on that page. A thread is anchored to an element of a page: "anchor.path" is the page, e.g. "/pricing", and "anchor.selector" the CSS selector of the element. "anchor.relativeX" and "anchor.relativeY" are the position within that element, not the viewport, as fractions of its width and height. "resolution" is only set while the thread is resolved.
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@param workspaceId
+		@return ApiWorkspacesListFrontendCommentsRequest
+	*/
+	WorkspacesListFrontendComments(ctx context.Context, workspaceId int) ApiWorkspacesListFrontendCommentsRequest
+
+	// WorkspacesListFrontendCommentsExecute executes the request
+	//  @return []WorkspacesListFrontendComments200ResponseInner
+	WorkspacesListFrontendCommentsExecute(r ApiWorkspacesListFrontendCommentsRequest) ([]WorkspacesListFrontendComments200ResponseInner, *http.Response, error)
+
+	/*
 		WorkspacesListWorkspaces listWorkspaces
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -2089,6 +2104,154 @@ func (a *WorkspacesAPIService) WorkspacesListEnvVarsExecute(r ApiWorkspacesListE
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
 			var v DomainsGetDomain404Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiWorkspacesListFrontendCommentsRequest struct {
+	ctx         context.Context
+	ApiService  WorkspacesAPI
+	workspaceId int
+	path        *string
+}
+
+func (r ApiWorkspacesListFrontendCommentsRequest) Path(path string) ApiWorkspacesListFrontendCommentsRequest {
+	r.path = &path
+	return r
+}
+
+func (r ApiWorkspacesListFrontendCommentsRequest) Execute() ([]WorkspacesListFrontendComments200ResponseInner, *http.Response, error) {
+	return r.ApiService.WorkspacesListFrontendCommentsExecute(r)
+}
+
+/*
+WorkspacesListFrontendComments listFrontendComments
+
+List the comment threads on the deployed frontend of a workspace, oldest first, each with its replies and resolution. Pass "path" to only list the threads on that page. A thread is anchored to an element of a page: "anchor.path" is the page, e.g. "/pricing", and "anchor.selector" the CSS selector of the element. "anchor.relativeX" and "anchor.relativeY" are the position within that element, not the viewport, as fractions of its width and height. "resolution" is only set while the thread is resolved.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param workspaceId
+	@return ApiWorkspacesListFrontendCommentsRequest
+*/
+func (a *WorkspacesAPIService) WorkspacesListFrontendComments(ctx context.Context, workspaceId int) ApiWorkspacesListFrontendCommentsRequest {
+	return ApiWorkspacesListFrontendCommentsRequest{
+		ApiService:  a,
+		ctx:         ctx,
+		workspaceId: workspaceId,
+	}
+}
+
+// Execute executes the request
+//
+//	@return []WorkspacesListFrontendComments200ResponseInner
+func (a *WorkspacesAPIService) WorkspacesListFrontendCommentsExecute(r ApiWorkspacesListFrontendCommentsRequest) ([]WorkspacesListFrontendComments200ResponseInner, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue []WorkspacesListFrontendComments200ResponseInner
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WorkspacesAPIService.WorkspacesListFrontendComments")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/workspaces/{workspaceId}/frontend-comments"
+	localVarPath = strings.Replace(localVarPath, "{"+"workspaceId"+"}", url.PathEscape(parameterValueToString(r.workspaceId, "workspaceId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.workspaceId < 0 {
+		return localVarReturnValue, nil, reportError("workspaceId must be greater than 0")
+	}
+
+	if r.path != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "path", r.path, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v WorkspacesListFrontendComments400Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v WorkspacesListFrontendComments401Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v WorkspacesListFrontendComments404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()

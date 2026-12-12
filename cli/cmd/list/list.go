@@ -51,4 +51,5 @@ func AddListCmd(rootCmd *cobra.Command, opts shared.RootOptions) {
 	AddListOrganizationMembersCmd(l.cmd, listOpts)
 	AddListSSHKeysCmd(l.cmd, listOpts)
 	AddListLandscapeLogsCmd(l.cmd, listOpts)
+	AddListPreviewCommentsCmd(l.cmd, listOpts)
 }
