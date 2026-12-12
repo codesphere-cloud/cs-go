@@ -14,57 +14,122 @@ package openapi_client
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
-// ManagedServicesList200ResponseInnerBackups struct for ManagedServicesList200ResponseInnerBackups
+// ManagedServicesList200ResponseInnerBackups - struct for ManagedServicesList200ResponseInnerBackups
 type ManagedServicesList200ResponseInnerBackups struct {
-	ManagedServicesList200ResponseInnerBackupsAnyOf  *ManagedServicesList200ResponseInnerBackupsAnyOf
-	ManagedServicesList200ResponseInnerBackupsAnyOf1 *ManagedServicesList200ResponseInnerBackupsAnyOf1
+	ManagedServicesList200ResponseInnerBackupsOneOf  *ManagedServicesList200ResponseInnerBackupsOneOf
+	ManagedServicesList200ResponseInnerBackupsOneOf1 *ManagedServicesList200ResponseInnerBackupsOneOf1
 }
 
-// Unmarshal JSON data into any of the pointers in the struct
+// ManagedServicesList200ResponseInnerBackupsOneOfAsManagedServicesList200ResponseInnerBackups is a convenience function that returns ManagedServicesList200ResponseInnerBackupsOneOf wrapped in ManagedServicesList200ResponseInnerBackups
+func ManagedServicesList200ResponseInnerBackupsOneOfAsManagedServicesList200ResponseInnerBackups(v *ManagedServicesList200ResponseInnerBackupsOneOf) ManagedServicesList200ResponseInnerBackups {
+	return ManagedServicesList200ResponseInnerBackups{
+		ManagedServicesList200ResponseInnerBackupsOneOf: v,
+	}
+}
+
+// ManagedServicesList200ResponseInnerBackupsOneOf1AsManagedServicesList200ResponseInnerBackups is a convenience function that returns ManagedServicesList200ResponseInnerBackupsOneOf1 wrapped in ManagedServicesList200ResponseInnerBackups
+func ManagedServicesList200ResponseInnerBackupsOneOf1AsManagedServicesList200ResponseInnerBackups(v *ManagedServicesList200ResponseInnerBackupsOneOf1) ManagedServicesList200ResponseInnerBackups {
+	return ManagedServicesList200ResponseInnerBackups{
+		ManagedServicesList200ResponseInnerBackupsOneOf1: v,
+	}
+}
+
+// Unmarshal JSON data into one of the pointers in the struct
 func (dst *ManagedServicesList200ResponseInnerBackups) UnmarshalJSON(data []byte) error {
 	var err error
-	// try to unmarshal JSON data into ManagedServicesList200ResponseInnerBackupsAnyOf
-	err = json.Unmarshal(data, &dst.ManagedServicesList200ResponseInnerBackupsAnyOf)
+	match := 0
+	// try to unmarshal data into ManagedServicesList200ResponseInnerBackupsOneOf
+	err = newStrictDecoder(data).Decode(&dst.ManagedServicesList200ResponseInnerBackupsOneOf)
 	if err == nil {
-		jsonManagedServicesList200ResponseInnerBackupsAnyOf, _ := json.Marshal(dst.ManagedServicesList200ResponseInnerBackupsAnyOf)
-		if string(jsonManagedServicesList200ResponseInnerBackupsAnyOf) == "{}" { // empty struct
-			dst.ManagedServicesList200ResponseInnerBackupsAnyOf = nil
+		jsonManagedServicesList200ResponseInnerBackupsOneOf, _ := json.Marshal(dst.ManagedServicesList200ResponseInnerBackupsOneOf)
+		if string(jsonManagedServicesList200ResponseInnerBackupsOneOf) == "{}" { // empty struct
+			dst.ManagedServicesList200ResponseInnerBackupsOneOf = nil
 		} else {
-			return nil // data stored in dst.ManagedServicesList200ResponseInnerBackupsAnyOf, return on the first match
+			if err = validator.Validate(dst.ManagedServicesList200ResponseInnerBackupsOneOf); err != nil {
+				dst.ManagedServicesList200ResponseInnerBackupsOneOf = nil
+			} else {
+				match++
+			}
 		}
 	} else {
-		dst.ManagedServicesList200ResponseInnerBackupsAnyOf = nil
+		dst.ManagedServicesList200ResponseInnerBackupsOneOf = nil
 	}
 
-	// try to unmarshal JSON data into ManagedServicesList200ResponseInnerBackupsAnyOf1
-	err = json.Unmarshal(data, &dst.ManagedServicesList200ResponseInnerBackupsAnyOf1)
+	// try to unmarshal data into ManagedServicesList200ResponseInnerBackupsOneOf1
+	err = newStrictDecoder(data).Decode(&dst.ManagedServicesList200ResponseInnerBackupsOneOf1)
 	if err == nil {
-		jsonManagedServicesList200ResponseInnerBackupsAnyOf1, _ := json.Marshal(dst.ManagedServicesList200ResponseInnerBackupsAnyOf1)
-		if string(jsonManagedServicesList200ResponseInnerBackupsAnyOf1) == "{}" { // empty struct
-			dst.ManagedServicesList200ResponseInnerBackupsAnyOf1 = nil
+		jsonManagedServicesList200ResponseInnerBackupsOneOf1, _ := json.Marshal(dst.ManagedServicesList200ResponseInnerBackupsOneOf1)
+		if string(jsonManagedServicesList200ResponseInnerBackupsOneOf1) == "{}" { // empty struct
+			dst.ManagedServicesList200ResponseInnerBackupsOneOf1 = nil
 		} else {
-			return nil // data stored in dst.ManagedServicesList200ResponseInnerBackupsAnyOf1, return on the first match
+			if err = validator.Validate(dst.ManagedServicesList200ResponseInnerBackupsOneOf1); err != nil {
+				dst.ManagedServicesList200ResponseInnerBackupsOneOf1 = nil
+			} else {
+				match++
+			}
 		}
 	} else {
-		dst.ManagedServicesList200ResponseInnerBackupsAnyOf1 = nil
+		dst.ManagedServicesList200ResponseInnerBackupsOneOf1 = nil
 	}
 
-	return fmt.Errorf("data failed to match schemas in anyOf(ManagedServicesList200ResponseInnerBackups)")
+	if match > 1 { // more than 1 match
+		// reset to nil
+		dst.ManagedServicesList200ResponseInnerBackupsOneOf = nil
+		dst.ManagedServicesList200ResponseInnerBackupsOneOf1 = nil
+
+		return fmt.Errorf("data matches more than one schema in oneOf(ManagedServicesList200ResponseInnerBackups)")
+	} else if match == 1 {
+		return nil // exactly one match
+	} else { // no match
+		return fmt.Errorf("data failed to match schemas in oneOf(ManagedServicesList200ResponseInnerBackups)")
+	}
 }
 
 // Marshal data from the first non-nil pointers in the struct to JSON
 func (src ManagedServicesList200ResponseInnerBackups) MarshalJSON() ([]byte, error) {
-	if src.ManagedServicesList200ResponseInnerBackupsAnyOf != nil {
-		return json.Marshal(&src.ManagedServicesList200ResponseInnerBackupsAnyOf)
+	if src.ManagedServicesList200ResponseInnerBackupsOneOf != nil {
+		return json.Marshal(&src.ManagedServicesList200ResponseInnerBackupsOneOf)
 	}
 
-	if src.ManagedServicesList200ResponseInnerBackupsAnyOf1 != nil {
-		return json.Marshal(&src.ManagedServicesList200ResponseInnerBackupsAnyOf1)
+	if src.ManagedServicesList200ResponseInnerBackupsOneOf1 != nil {
+		return json.Marshal(&src.ManagedServicesList200ResponseInnerBackupsOneOf1)
 	}
 
-	return nil, nil // no data in anyOf schemas
+	return nil, nil // no data in oneOf schemas
+}
+
+// Get the actual instance
+func (obj *ManagedServicesList200ResponseInnerBackups) GetActualInstance() interface{} {
+	if obj == nil {
+		return nil
+	}
+	if obj.ManagedServicesList200ResponseInnerBackupsOneOf != nil {
+		return obj.ManagedServicesList200ResponseInnerBackupsOneOf
+	}
+
+	if obj.ManagedServicesList200ResponseInnerBackupsOneOf1 != nil {
+		return obj.ManagedServicesList200ResponseInnerBackupsOneOf1
+	}
+
+	// all schemas are nil
+	return nil
+}
+
+// Get the actual instance value
+func (obj ManagedServicesList200ResponseInnerBackups) GetActualInstanceValue() interface{} {
+	if obj.ManagedServicesList200ResponseInnerBackupsOneOf != nil {
+		return *obj.ManagedServicesList200ResponseInnerBackupsOneOf
+	}
+
+	if obj.ManagedServicesList200ResponseInnerBackupsOneOf1 != nil {
+		return *obj.ManagedServicesList200ResponseInnerBackupsOneOf1
+	}
+
+	// all schemas are nil
+	return nil
 }
 
 type NullableManagedServicesList200ResponseInnerBackups struct {

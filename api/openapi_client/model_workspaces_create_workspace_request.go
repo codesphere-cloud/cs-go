@@ -22,23 +22,30 @@ var _ MappedNullable = &WorkspacesCreateWorkspaceRequest{}
 
 // WorkspacesCreateWorkspaceRequest struct for WorkspacesCreateWorkspaceRequest
 type WorkspacesCreateWorkspaceRequest struct {
-	TeamId            int                                        `json:"teamId"`
-	Name              string                                     `json:"name"`
-	PlanId            int                                        `json:"planId"`
-	IsPrivateRepo     bool                                       `json:"isPrivateRepo"`
-	Replicas          int                                        `json:"replicas"`
-	BaseImage         *string                                    `json:"baseImage,omitempty"`
-	GitUrl            *string                                    `json:"gitUrl,omitempty"`
-	GitRef            *string                                    `json:"gitRef,omitempty"`
-	InitialBranch     *string                                    `json:"initialBranch,omitempty"`
-	CloneDepth        *int                                       `json:"cloneDepth,omitempty"`
-	SourceWorkspaceId *int                                       `json:"sourceWorkspaceId,omitempty"`
-	WelcomeMessage    *string                                    `json:"welcomeMessage,omitempty"`
-	VpnConfig         *string                                    `json:"vpnConfig,omitempty"`
-	Restricted        *bool                                      `json:"restricted,omitempty"`
-	Env               []WorkspacesCreateWorkspaceRequestEnvInner `json:"env,omitempty"`
-	StorageMib        *int                                       `json:"storageMib,omitempty"`
-	SharedVaultName   *string                                    `json:"sharedVaultName,omitempty"`
+	ResourceGroupId        int                                        `json:"resourceGroupId"`
+	Name                   string                                     `json:"name"`
+	PlanId                 int                                        `json:"planId"`
+	IsPrivateRepo          bool                                       `json:"isPrivateRepo"`
+	Replicas               int                                        `json:"replicas"`
+	BaseImage              *string                                    `json:"baseImage,omitempty"`
+	GitUrl                 *string                                    `json:"gitUrl,omitempty"`
+	GitRef                 *string                                    `json:"gitRef,omitempty"`
+	InitialBranch          *string                                    `json:"initialBranch,omitempty"`
+	CloneDepth             *int                                       `json:"cloneDepth,omitempty"`
+	SkipLfs                *bool                                      `json:"skipLfs,omitempty"`
+	RecurseSubmodules      *bool                                      `json:"recurseSubmodules,omitempty"`
+	SourceWorkspaceId      *int                                       `json:"sourceWorkspaceId,omitempty"`
+	WelcomeMessage         *string                                    `json:"welcomeMessage,omitempty"`
+	VpnConfig              *string                                    `json:"vpnConfig,omitempty"`
+	Restricted             *bool                                      `json:"restricted,omitempty"`
+	Env                    []WorkspacesCreateWorkspaceRequestEnvInner `json:"env,omitempty"`
+	StorageMib             *int                                       `json:"storageMib,omitempty"`
+	SharedVaultName        *string                                    `json:"sharedVaultName,omitempty"`
+	ConfidentialWorkloadId *string                                    `json:"confidentialWorkloadId,omitempty"`
+	// full URL string
+	VhsmAddress *string `json:"vhsmAddress,omitempty"`
+	// The OCI reference of a Static Build artifact to initialize the workspace from. At least one of a tag and a digest is required.
+	StaticBuildArtifact *string `json:"staticBuildArtifact,omitempty"`
 }
 
 type _WorkspacesCreateWorkspaceRequest WorkspacesCreateWorkspaceRequest
@@ -47,9 +54,9 @@ type _WorkspacesCreateWorkspaceRequest WorkspacesCreateWorkspaceRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWorkspacesCreateWorkspaceRequest(teamId int, name string, planId int, isPrivateRepo bool, replicas int) *WorkspacesCreateWorkspaceRequest {
+func NewWorkspacesCreateWorkspaceRequest(resourceGroupId int, name string, planId int, isPrivateRepo bool, replicas int) *WorkspacesCreateWorkspaceRequest {
 	this := WorkspacesCreateWorkspaceRequest{}
-	this.TeamId = teamId
+	this.ResourceGroupId = resourceGroupId
 	this.Name = name
 	this.PlanId = planId
 	this.IsPrivateRepo = isPrivateRepo
@@ -65,28 +72,28 @@ func NewWorkspacesCreateWorkspaceRequestWithDefaults() *WorkspacesCreateWorkspac
 	return &this
 }
 
-// GetTeamId returns the TeamId field value
-func (o *WorkspacesCreateWorkspaceRequest) GetTeamId() int {
+// GetResourceGroupId returns the ResourceGroupId field value
+func (o *WorkspacesCreateWorkspaceRequest) GetResourceGroupId() int {
 	if o == nil {
 		var ret int
 		return ret
 	}
 
-	return o.TeamId
+	return o.ResourceGroupId
 }
 
-// GetTeamIdOk returns a tuple with the TeamId field value
+// GetResourceGroupIdOk returns a tuple with the ResourceGroupId field value
 // and a boolean to check if the value has been set.
-func (o *WorkspacesCreateWorkspaceRequest) GetTeamIdOk() (*int, bool) {
+func (o *WorkspacesCreateWorkspaceRequest) GetResourceGroupIdOk() (*int, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.TeamId, true
+	return &o.ResourceGroupId, true
 }
 
-// SetTeamId sets field value
-func (o *WorkspacesCreateWorkspaceRequest) SetTeamId(v int) {
-	o.TeamId = v
+// SetResourceGroupId sets field value
+func (o *WorkspacesCreateWorkspaceRequest) SetResourceGroupId(v int) {
+	o.ResourceGroupId = v
 }
 
 // GetName returns the Name field value
@@ -345,6 +352,70 @@ func (o *WorkspacesCreateWorkspaceRequest) SetCloneDepth(v int) {
 	o.CloneDepth = &v
 }
 
+// GetSkipLfs returns the SkipLfs field value if set, zero value otherwise.
+func (o *WorkspacesCreateWorkspaceRequest) GetSkipLfs() bool {
+	if o == nil || IsNil(o.SkipLfs) {
+		var ret bool
+		return ret
+	}
+	return *o.SkipLfs
+}
+
+// GetSkipLfsOk returns a tuple with the SkipLfs field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkspacesCreateWorkspaceRequest) GetSkipLfsOk() (*bool, bool) {
+	if o == nil || IsNil(o.SkipLfs) {
+		return nil, false
+	}
+	return o.SkipLfs, true
+}
+
+// HasSkipLfs returns a boolean if a field has been set.
+func (o *WorkspacesCreateWorkspaceRequest) HasSkipLfs() bool {
+	if o != nil && !IsNil(o.SkipLfs) {
+		return true
+	}
+
+	return false
+}
+
+// SetSkipLfs gets a reference to the given bool and assigns it to the SkipLfs field.
+func (o *WorkspacesCreateWorkspaceRequest) SetSkipLfs(v bool) {
+	o.SkipLfs = &v
+}
+
+// GetRecurseSubmodules returns the RecurseSubmodules field value if set, zero value otherwise.
+func (o *WorkspacesCreateWorkspaceRequest) GetRecurseSubmodules() bool {
+	if o == nil || IsNil(o.RecurseSubmodules) {
+		var ret bool
+		return ret
+	}
+	return *o.RecurseSubmodules
+}
+
+// GetRecurseSubmodulesOk returns a tuple with the RecurseSubmodules field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkspacesCreateWorkspaceRequest) GetRecurseSubmodulesOk() (*bool, bool) {
+	if o == nil || IsNil(o.RecurseSubmodules) {
+		return nil, false
+	}
+	return o.RecurseSubmodules, true
+}
+
+// HasRecurseSubmodules returns a boolean if a field has been set.
+func (o *WorkspacesCreateWorkspaceRequest) HasRecurseSubmodules() bool {
+	if o != nil && !IsNil(o.RecurseSubmodules) {
+		return true
+	}
+
+	return false
+}
+
+// SetRecurseSubmodules gets a reference to the given bool and assigns it to the RecurseSubmodules field.
+func (o *WorkspacesCreateWorkspaceRequest) SetRecurseSubmodules(v bool) {
+	o.RecurseSubmodules = &v
+}
+
 // GetSourceWorkspaceId returns the SourceWorkspaceId field value if set, zero value otherwise.
 func (o *WorkspacesCreateWorkspaceRequest) GetSourceWorkspaceId() int {
 	if o == nil || IsNil(o.SourceWorkspaceId) {
@@ -569,6 +640,102 @@ func (o *WorkspacesCreateWorkspaceRequest) SetSharedVaultName(v string) {
 	o.SharedVaultName = &v
 }
 
+// GetConfidentialWorkloadId returns the ConfidentialWorkloadId field value if set, zero value otherwise.
+func (o *WorkspacesCreateWorkspaceRequest) GetConfidentialWorkloadId() string {
+	if o == nil || IsNil(o.ConfidentialWorkloadId) {
+		var ret string
+		return ret
+	}
+	return *o.ConfidentialWorkloadId
+}
+
+// GetConfidentialWorkloadIdOk returns a tuple with the ConfidentialWorkloadId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkspacesCreateWorkspaceRequest) GetConfidentialWorkloadIdOk() (*string, bool) {
+	if o == nil || IsNil(o.ConfidentialWorkloadId) {
+		return nil, false
+	}
+	return o.ConfidentialWorkloadId, true
+}
+
+// HasConfidentialWorkloadId returns a boolean if a field has been set.
+func (o *WorkspacesCreateWorkspaceRequest) HasConfidentialWorkloadId() bool {
+	if o != nil && !IsNil(o.ConfidentialWorkloadId) {
+		return true
+	}
+
+	return false
+}
+
+// SetConfidentialWorkloadId gets a reference to the given string and assigns it to the ConfidentialWorkloadId field.
+func (o *WorkspacesCreateWorkspaceRequest) SetConfidentialWorkloadId(v string) {
+	o.ConfidentialWorkloadId = &v
+}
+
+// GetVhsmAddress returns the VhsmAddress field value if set, zero value otherwise.
+func (o *WorkspacesCreateWorkspaceRequest) GetVhsmAddress() string {
+	if o == nil || IsNil(o.VhsmAddress) {
+		var ret string
+		return ret
+	}
+	return *o.VhsmAddress
+}
+
+// GetVhsmAddressOk returns a tuple with the VhsmAddress field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkspacesCreateWorkspaceRequest) GetVhsmAddressOk() (*string, bool) {
+	if o == nil || IsNil(o.VhsmAddress) {
+		return nil, false
+	}
+	return o.VhsmAddress, true
+}
+
+// HasVhsmAddress returns a boolean if a field has been set.
+func (o *WorkspacesCreateWorkspaceRequest) HasVhsmAddress() bool {
+	if o != nil && !IsNil(o.VhsmAddress) {
+		return true
+	}
+
+	return false
+}
+
+// SetVhsmAddress gets a reference to the given string and assigns it to the VhsmAddress field.
+func (o *WorkspacesCreateWorkspaceRequest) SetVhsmAddress(v string) {
+	o.VhsmAddress = &v
+}
+
+// GetStaticBuildArtifact returns the StaticBuildArtifact field value if set, zero value otherwise.
+func (o *WorkspacesCreateWorkspaceRequest) GetStaticBuildArtifact() string {
+	if o == nil || IsNil(o.StaticBuildArtifact) {
+		var ret string
+		return ret
+	}
+	return *o.StaticBuildArtifact
+}
+
+// GetStaticBuildArtifactOk returns a tuple with the StaticBuildArtifact field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkspacesCreateWorkspaceRequest) GetStaticBuildArtifactOk() (*string, bool) {
+	if o == nil || IsNil(o.StaticBuildArtifact) {
+		return nil, false
+	}
+	return o.StaticBuildArtifact, true
+}
+
+// HasStaticBuildArtifact returns a boolean if a field has been set.
+func (o *WorkspacesCreateWorkspaceRequest) HasStaticBuildArtifact() bool {
+	if o != nil && !IsNil(o.StaticBuildArtifact) {
+		return true
+	}
+
+	return false
+}
+
+// SetStaticBuildArtifact gets a reference to the given string and assigns it to the StaticBuildArtifact field.
+func (o *WorkspacesCreateWorkspaceRequest) SetStaticBuildArtifact(v string) {
+	o.StaticBuildArtifact = &v
+}
+
 func (o WorkspacesCreateWorkspaceRequest) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -579,7 +746,7 @@ func (o WorkspacesCreateWorkspaceRequest) MarshalJSON() ([]byte, error) {
 
 func (o WorkspacesCreateWorkspaceRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["teamId"] = o.TeamId
+	toSerialize["resourceGroupId"] = o.ResourceGroupId
 	toSerialize["name"] = o.Name
 	toSerialize["planId"] = o.PlanId
 	toSerialize["isPrivateRepo"] = o.IsPrivateRepo
@@ -598,6 +765,12 @@ func (o WorkspacesCreateWorkspaceRequest) ToMap() (map[string]interface{}, error
 	}
 	if !IsNil(o.CloneDepth) {
 		toSerialize["cloneDepth"] = o.CloneDepth
+	}
+	if !IsNil(o.SkipLfs) {
+		toSerialize["skipLfs"] = o.SkipLfs
+	}
+	if !IsNil(o.RecurseSubmodules) {
+		toSerialize["recurseSubmodules"] = o.RecurseSubmodules
 	}
 	if !IsNil(o.SourceWorkspaceId) {
 		toSerialize["sourceWorkspaceId"] = o.SourceWorkspaceId
@@ -620,6 +793,15 @@ func (o WorkspacesCreateWorkspaceRequest) ToMap() (map[string]interface{}, error
 	if !IsNil(o.SharedVaultName) {
 		toSerialize["sharedVaultName"] = o.SharedVaultName
 	}
+	if !IsNil(o.ConfidentialWorkloadId) {
+		toSerialize["confidentialWorkloadId"] = o.ConfidentialWorkloadId
+	}
+	if !IsNil(o.VhsmAddress) {
+		toSerialize["vhsmAddress"] = o.VhsmAddress
+	}
+	if !IsNil(o.StaticBuildArtifact) {
+		toSerialize["staticBuildArtifact"] = o.StaticBuildArtifact
+	}
 	return toSerialize, nil
 }
 
@@ -628,7 +810,7 @@ func (o *WorkspacesCreateWorkspaceRequest) UnmarshalJSON(data []byte) (err error
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"teamId",
+		"resourceGroupId",
 		"name",
 		"planId",
 		"isPrivateRepo",

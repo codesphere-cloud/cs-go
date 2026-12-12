@@ -119,9 +119,9 @@ License URL: https://github.com/go-git/go-billy/blob/v5.9.2/LICENSE
  
 ----------
 Module: github.com/go-git/go-git/v5
-Version: v5.19.3
+Version: v5.19.4
 License: Apache-2.0
-License URL: https://github.com/go-git/go-git/blob/v5.19.3/LICENSE
+License URL: https://github.com/go-git/go-git/blob/v5.19.4/LICENSE
  
 ----------
 Module: github.com/go-logr/logr
@@ -191,9 +191,9 @@ License URL: https://github.com/jbenet/go-context/blob/d14ea06fba99/LICENSE
  
 ----------
 Module: github.com/jedib0t/go-pretty/v6
-Version: v6.9.2
+Version: v6.9.4
 License: MIT
-License URL: https://github.com/jedib0t/go-pretty/blob/v6.9.2/LICENSE
+License URL: https://github.com/jedib0t/go-pretty/blob/v6.9.4/LICENSE
  
 ----------
 Module: github.com/json-iterator/go
@@ -227,9 +227,9 @@ License URL: https://github.com/moby/term/blob/v0.5.2/LICENSE
  
 ----------
 Module: github.com/modelcontextprotocol/go-sdk
-Version: v1.8.0
+Version: v1.9.0
 License: Apache-2.0
-License URL: https://github.com/modelcontextprotocol/go-sdk/blob/v1.8.0/LICENSE
+License URL: https://github.com/modelcontextprotocol/go-sdk/blob/v1.9.0/LICENSE
  
 ----------
 Module: github.com/modern-go/concurrent
@@ -251,9 +251,9 @@ License URL: https://github.com/munnerz/goautoneg/blob/a7dc8b61c822/LICENSE
  
 ----------
 Module: github.com/onsi/ginkgo/v2
-Version: v2.34.0
+Version: v2.35.0
 License: MIT
-License URL: https://github.com/onsi/ginkgo/blob/v2.34.0/LICENSE
+License URL: https://github.com/onsi/ginkgo/blob/v2.35.0/LICENSE
  
 ----------
 Module: github.com/onsi/gomega
@@ -263,9 +263,9 @@ License URL: https://github.com/onsi/gomega/blob/v1.44.0/LICENSE
  
 ----------
 Module: github.com/pjbgf/sha1cd
-Version: v0.7.0
+Version: v0.8.0
 License: Apache-2.0
-License URL: https://github.com/pjbgf/sha1cd/blob/v0.7.0/LICENSE
+License URL: https://github.com/pjbgf/sha1cd/blob/v0.8.0/LICENSE
  
 ----------
 Module: github.com/prometheus/client_golang/internal/github.com/golang/gddo/httputil
@@ -539,39 +539,39 @@ License URL: https://github.com/go-warnings/warnings/blob/v0.1.2/LICENSE
  
 ----------
 Module: k8s.io/api
-Version: v0.37.2
+Version: v0.37.3
 License: Apache-2.0
-License URL: https://github.com/kubernetes/api/blob/v0.37.2/LICENSE
+License URL: https://github.com/kubernetes/api/blob/v0.37.3/LICENSE
  
 ----------
 Module: k8s.io/apimachinery/pkg
-Version: v0.37.2
+Version: v0.37.3
 License: Apache-2.0
-License URL: https://github.com/kubernetes/apimachinery/blob/v0.37.2/LICENSE
+License URL: https://github.com/kubernetes/apimachinery/blob/v0.37.3/LICENSE
  
 ----------
 Module: k8s.io/apimachinery/third_party/forked/golang/reflect
-Version: v0.37.2
+Version: v0.37.3
 License: BSD-3-Clause
-License URL: https://github.com/kubernetes/apimachinery/blob/v0.37.2/third_party/forked/golang/LICENSE
+License URL: https://github.com/kubernetes/apimachinery/blob/v0.37.3/third_party/forked/golang/LICENSE
  
 ----------
 Module: k8s.io/cli-runtime/pkg/printers
-Version: v0.37.2
+Version: v0.37.3
 License: Apache-2.0
-License URL: https://github.com/kubernetes/cli-runtime/blob/v0.37.2/LICENSE
+License URL: https://github.com/kubernetes/cli-runtime/blob/v0.37.3/LICENSE
  
 ----------
 Module: k8s.io/client-go/third_party/forked/golang/template
-Version: v0.37.2
+Version: v0.37.3
 License: BSD-3-Clause
-License URL: https://github.com/kubernetes/client-go/blob/v0.37.2/third_party/forked/golang/LICENSE
+License URL: https://github.com/kubernetes/client-go/blob/v0.37.3/third_party/forked/golang/LICENSE
  
 ----------
 Module: k8s.io/client-go/util/jsonpath
-Version: v0.37.2
+Version: v0.37.3
 License: Apache-2.0
-License URL: https://github.com/kubernetes/client-go/blob/v0.37.2/LICENSE
+License URL: https://github.com/kubernetes/client-go/blob/v0.37.3/LICENSE
  
 ----------
 Module: k8s.io/klog/v2

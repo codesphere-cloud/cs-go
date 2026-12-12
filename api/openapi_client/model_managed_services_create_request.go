@@ -22,16 +22,18 @@ var _ MappedNullable = &ManagedServicesCreateRequest{}
 
 // ManagedServicesCreateRequest struct for ManagedServicesCreateRequest
 type ManagedServicesCreateRequest struct {
-	Backups     *ManagedServicesCreateRequestBackups     `json:"backups,omitempty"`
-	Config      map[string]interface{}                   `json:"config"`
-	Provider    ManagedServicesCreateRequestProvider     `json:"provider"`
-	Name        string                                   `json:"name" validate:"regexp=^(?!\\\\s)[a-zA-Z0-9\\\\-_\\\\s]{0,126}[a-zA-Z0-9\\\\-_]$"`
-	Plan        ManagedServicesList200ResponseInnerPlan  `json:"plan"`
-	RecoverFrom *ManagedServicesCreateRequestRecoverFrom `json:"recoverFrom,omitempty"`
-	Secrets     map[string]interface{}                   `json:"secrets"`
-	TeamId      int                                      `json:"teamId"`
+	Name   string                                   `json:"name" validate:"regexp=^(?!\\\\s)[a-zA-Z0-9\\\\-_\\\\s]{0,126}[a-zA-Z0-9\\\\-_]$"`
+	Plan   *ManagedServicesList200ResponseInnerPlan `json:"plan,omitempty"`
+	Config map[string]interface{}                   `json:"config"`
 	// A semantic version number
-	Version *string `json:"version,omitempty"`
+	Version                *string                                     `json:"version,omitempty"`
+	Secrets                map[string]interface{}                      `json:"secrets"`
+	RecoverFrom            *ManagedServicesCreateRequestRecoverFrom    `json:"recoverFrom,omitempty"`
+	ConfidentialWorkloadId *string                                     `json:"confidentialWorkloadId,omitempty"`
+	VhsmAddress            *string                                     `json:"vhsmAddress,omitempty"`
+	ResourceGroupId        int                                         `json:"resourceGroupId"`
+	Backups                *ManagedServicesCreateRequestBackups        `json:"backups,omitempty"`
+	Provider               ManagedServicesList200ResponseInnerProvider `json:"provider"`
 }
 
 type _ManagedServicesCreateRequest ManagedServicesCreateRequest
@@ -40,14 +42,13 @@ type _ManagedServicesCreateRequest ManagedServicesCreateRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewManagedServicesCreateRequest(config map[string]interface{}, provider ManagedServicesCreateRequestProvider, name string, plan ManagedServicesList200ResponseInnerPlan, secrets map[string]interface{}, teamId int) *ManagedServicesCreateRequest {
+func NewManagedServicesCreateRequest(name string, config map[string]interface{}, secrets map[string]interface{}, resourceGroupId int, provider ManagedServicesList200ResponseInnerProvider) *ManagedServicesCreateRequest {
 	this := ManagedServicesCreateRequest{}
-	this.Config = config
-	this.Provider = provider
 	this.Name = name
-	this.Plan = plan
+	this.Config = config
 	this.Secrets = secrets
-	this.TeamId = teamId
+	this.ResourceGroupId = resourceGroupId
+	this.Provider = provider
 	return &this
 }
 
@@ -57,86 +58,6 @@ func NewManagedServicesCreateRequest(config map[string]interface{}, provider Man
 func NewManagedServicesCreateRequestWithDefaults() *ManagedServicesCreateRequest {
 	this := ManagedServicesCreateRequest{}
 	return &this
-}
-
-// GetBackups returns the Backups field value if set, zero value otherwise.
-func (o *ManagedServicesCreateRequest) GetBackups() ManagedServicesCreateRequestBackups {
-	if o == nil || IsNil(o.Backups) {
-		var ret ManagedServicesCreateRequestBackups
-		return ret
-	}
-	return *o.Backups
-}
-
-// GetBackupsOk returns a tuple with the Backups field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ManagedServicesCreateRequest) GetBackupsOk() (*ManagedServicesCreateRequestBackups, bool) {
-	if o == nil || IsNil(o.Backups) {
-		return nil, false
-	}
-	return o.Backups, true
-}
-
-// HasBackups returns a boolean if a field has been set.
-func (o *ManagedServicesCreateRequest) HasBackups() bool {
-	if o != nil && !IsNil(o.Backups) {
-		return true
-	}
-
-	return false
-}
-
-// SetBackups gets a reference to the given ManagedServicesCreateRequestBackups and assigns it to the Backups field.
-func (o *ManagedServicesCreateRequest) SetBackups(v ManagedServicesCreateRequestBackups) {
-	o.Backups = &v
-}
-
-// GetConfig returns the Config field value
-func (o *ManagedServicesCreateRequest) GetConfig() map[string]interface{} {
-	if o == nil {
-		var ret map[string]interface{}
-		return ret
-	}
-
-	return o.Config
-}
-
-// GetConfigOk returns a tuple with the Config field value
-// and a boolean to check if the value has been set.
-func (o *ManagedServicesCreateRequest) GetConfigOk() (map[string]interface{}, bool) {
-	if o == nil {
-		return map[string]interface{}{}, false
-	}
-	return o.Config, true
-}
-
-// SetConfig sets field value
-func (o *ManagedServicesCreateRequest) SetConfig(v map[string]interface{}) {
-	o.Config = v
-}
-
-// GetProvider returns the Provider field value
-func (o *ManagedServicesCreateRequest) GetProvider() ManagedServicesCreateRequestProvider {
-	if o == nil {
-		var ret ManagedServicesCreateRequestProvider
-		return ret
-	}
-
-	return o.Provider
-}
-
-// GetProviderOk returns a tuple with the Provider field value
-// and a boolean to check if the value has been set.
-func (o *ManagedServicesCreateRequest) GetProviderOk() (*ManagedServicesCreateRequestProvider, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Provider, true
-}
-
-// SetProvider sets field value
-func (o *ManagedServicesCreateRequest) SetProvider(v ManagedServicesCreateRequestProvider) {
-	o.Provider = v
 }
 
 // GetName returns the Name field value
@@ -163,108 +84,60 @@ func (o *ManagedServicesCreateRequest) SetName(v string) {
 	o.Name = v
 }
 
-// GetPlan returns the Plan field value
+// GetPlan returns the Plan field value if set, zero value otherwise.
 func (o *ManagedServicesCreateRequest) GetPlan() ManagedServicesList200ResponseInnerPlan {
-	if o == nil {
+	if o == nil || IsNil(o.Plan) {
 		var ret ManagedServicesList200ResponseInnerPlan
 		return ret
 	}
-
-	return o.Plan
+	return *o.Plan
 }
 
-// GetPlanOk returns a tuple with the Plan field value
+// GetPlanOk returns a tuple with the Plan field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *ManagedServicesCreateRequest) GetPlanOk() (*ManagedServicesList200ResponseInnerPlan, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Plan) {
 		return nil, false
 	}
-	return &o.Plan, true
+	return o.Plan, true
 }
 
-// SetPlan sets field value
-func (o *ManagedServicesCreateRequest) SetPlan(v ManagedServicesList200ResponseInnerPlan) {
-	o.Plan = v
-}
-
-// GetRecoverFrom returns the RecoverFrom field value if set, zero value otherwise.
-func (o *ManagedServicesCreateRequest) GetRecoverFrom() ManagedServicesCreateRequestRecoverFrom {
-	if o == nil || IsNil(o.RecoverFrom) {
-		var ret ManagedServicesCreateRequestRecoverFrom
-		return ret
-	}
-	return *o.RecoverFrom
-}
-
-// GetRecoverFromOk returns a tuple with the RecoverFrom field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ManagedServicesCreateRequest) GetRecoverFromOk() (*ManagedServicesCreateRequestRecoverFrom, bool) {
-	if o == nil || IsNil(o.RecoverFrom) {
-		return nil, false
-	}
-	return o.RecoverFrom, true
-}
-
-// HasRecoverFrom returns a boolean if a field has been set.
-func (o *ManagedServicesCreateRequest) HasRecoverFrom() bool {
-	if o != nil && !IsNil(o.RecoverFrom) {
+// HasPlan returns a boolean if a field has been set.
+func (o *ManagedServicesCreateRequest) HasPlan() bool {
+	if o != nil && !IsNil(o.Plan) {
 		return true
 	}
 
 	return false
 }
 
-// SetRecoverFrom gets a reference to the given ManagedServicesCreateRequestRecoverFrom and assigns it to the RecoverFrom field.
-func (o *ManagedServicesCreateRequest) SetRecoverFrom(v ManagedServicesCreateRequestRecoverFrom) {
-	o.RecoverFrom = &v
+// SetPlan gets a reference to the given ManagedServicesList200ResponseInnerPlan and assigns it to the Plan field.
+func (o *ManagedServicesCreateRequest) SetPlan(v ManagedServicesList200ResponseInnerPlan) {
+	o.Plan = &v
 }
 
-// GetSecrets returns the Secrets field value
-func (o *ManagedServicesCreateRequest) GetSecrets() map[string]interface{} {
+// GetConfig returns the Config field value
+func (o *ManagedServicesCreateRequest) GetConfig() map[string]interface{} {
 	if o == nil {
 		var ret map[string]interface{}
 		return ret
 	}
 
-	return o.Secrets
+	return o.Config
 }
 
-// GetSecretsOk returns a tuple with the Secrets field value
+// GetConfigOk returns a tuple with the Config field value
 // and a boolean to check if the value has been set.
-func (o *ManagedServicesCreateRequest) GetSecretsOk() (map[string]interface{}, bool) {
+func (o *ManagedServicesCreateRequest) GetConfigOk() (map[string]interface{}, bool) {
 	if o == nil {
 		return map[string]interface{}{}, false
 	}
-	return o.Secrets, true
+	return o.Config, true
 }
 
-// SetSecrets sets field value
-func (o *ManagedServicesCreateRequest) SetSecrets(v map[string]interface{}) {
-	o.Secrets = v
-}
-
-// GetTeamId returns the TeamId field value
-func (o *ManagedServicesCreateRequest) GetTeamId() int {
-	if o == nil {
-		var ret int
-		return ret
-	}
-
-	return o.TeamId
-}
-
-// GetTeamIdOk returns a tuple with the TeamId field value
-// and a boolean to check if the value has been set.
-func (o *ManagedServicesCreateRequest) GetTeamIdOk() (*int, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.TeamId, true
-}
-
-// SetTeamId sets field value
-func (o *ManagedServicesCreateRequest) SetTeamId(v int) {
-	o.TeamId = v
+// SetConfig sets field value
+func (o *ManagedServicesCreateRequest) SetConfig(v map[string]interface{}) {
+	o.Config = v
 }
 
 // GetVersion returns the Version field value if set, zero value otherwise.
@@ -299,6 +172,206 @@ func (o *ManagedServicesCreateRequest) SetVersion(v string) {
 	o.Version = &v
 }
 
+// GetSecrets returns the Secrets field value
+func (o *ManagedServicesCreateRequest) GetSecrets() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+
+	return o.Secrets
+}
+
+// GetSecretsOk returns a tuple with the Secrets field value
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesCreateRequest) GetSecretsOk() (map[string]interface{}, bool) {
+	if o == nil {
+		return map[string]interface{}{}, false
+	}
+	return o.Secrets, true
+}
+
+// SetSecrets sets field value
+func (o *ManagedServicesCreateRequest) SetSecrets(v map[string]interface{}) {
+	o.Secrets = v
+}
+
+// GetRecoverFrom returns the RecoverFrom field value if set, zero value otherwise.
+func (o *ManagedServicesCreateRequest) GetRecoverFrom() ManagedServicesCreateRequestRecoverFrom {
+	if o == nil || IsNil(o.RecoverFrom) {
+		var ret ManagedServicesCreateRequestRecoverFrom
+		return ret
+	}
+	return *o.RecoverFrom
+}
+
+// GetRecoverFromOk returns a tuple with the RecoverFrom field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesCreateRequest) GetRecoverFromOk() (*ManagedServicesCreateRequestRecoverFrom, bool) {
+	if o == nil || IsNil(o.RecoverFrom) {
+		return nil, false
+	}
+	return o.RecoverFrom, true
+}
+
+// HasRecoverFrom returns a boolean if a field has been set.
+func (o *ManagedServicesCreateRequest) HasRecoverFrom() bool {
+	if o != nil && !IsNil(o.RecoverFrom) {
+		return true
+	}
+
+	return false
+}
+
+// SetRecoverFrom gets a reference to the given ManagedServicesCreateRequestRecoverFrom and assigns it to the RecoverFrom field.
+func (o *ManagedServicesCreateRequest) SetRecoverFrom(v ManagedServicesCreateRequestRecoverFrom) {
+	o.RecoverFrom = &v
+}
+
+// GetConfidentialWorkloadId returns the ConfidentialWorkloadId field value if set, zero value otherwise.
+func (o *ManagedServicesCreateRequest) GetConfidentialWorkloadId() string {
+	if o == nil || IsNil(o.ConfidentialWorkloadId) {
+		var ret string
+		return ret
+	}
+	return *o.ConfidentialWorkloadId
+}
+
+// GetConfidentialWorkloadIdOk returns a tuple with the ConfidentialWorkloadId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesCreateRequest) GetConfidentialWorkloadIdOk() (*string, bool) {
+	if o == nil || IsNil(o.ConfidentialWorkloadId) {
+		return nil, false
+	}
+	return o.ConfidentialWorkloadId, true
+}
+
+// HasConfidentialWorkloadId returns a boolean if a field has been set.
+func (o *ManagedServicesCreateRequest) HasConfidentialWorkloadId() bool {
+	if o != nil && !IsNil(o.ConfidentialWorkloadId) {
+		return true
+	}
+
+	return false
+}
+
+// SetConfidentialWorkloadId gets a reference to the given string and assigns it to the ConfidentialWorkloadId field.
+func (o *ManagedServicesCreateRequest) SetConfidentialWorkloadId(v string) {
+	o.ConfidentialWorkloadId = &v
+}
+
+// GetVhsmAddress returns the VhsmAddress field value if set, zero value otherwise.
+func (o *ManagedServicesCreateRequest) GetVhsmAddress() string {
+	if o == nil || IsNil(o.VhsmAddress) {
+		var ret string
+		return ret
+	}
+	return *o.VhsmAddress
+}
+
+// GetVhsmAddressOk returns a tuple with the VhsmAddress field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesCreateRequest) GetVhsmAddressOk() (*string, bool) {
+	if o == nil || IsNil(o.VhsmAddress) {
+		return nil, false
+	}
+	return o.VhsmAddress, true
+}
+
+// HasVhsmAddress returns a boolean if a field has been set.
+func (o *ManagedServicesCreateRequest) HasVhsmAddress() bool {
+	if o != nil && !IsNil(o.VhsmAddress) {
+		return true
+	}
+
+	return false
+}
+
+// SetVhsmAddress gets a reference to the given string and assigns it to the VhsmAddress field.
+func (o *ManagedServicesCreateRequest) SetVhsmAddress(v string) {
+	o.VhsmAddress = &v
+}
+
+// GetResourceGroupId returns the ResourceGroupId field value
+func (o *ManagedServicesCreateRequest) GetResourceGroupId() int {
+	if o == nil {
+		var ret int
+		return ret
+	}
+
+	return o.ResourceGroupId
+}
+
+// GetResourceGroupIdOk returns a tuple with the ResourceGroupId field value
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesCreateRequest) GetResourceGroupIdOk() (*int, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.ResourceGroupId, true
+}
+
+// SetResourceGroupId sets field value
+func (o *ManagedServicesCreateRequest) SetResourceGroupId(v int) {
+	o.ResourceGroupId = v
+}
+
+// GetBackups returns the Backups field value if set, zero value otherwise.
+func (o *ManagedServicesCreateRequest) GetBackups() ManagedServicesCreateRequestBackups {
+	if o == nil || IsNil(o.Backups) {
+		var ret ManagedServicesCreateRequestBackups
+		return ret
+	}
+	return *o.Backups
+}
+
+// GetBackupsOk returns a tuple with the Backups field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesCreateRequest) GetBackupsOk() (*ManagedServicesCreateRequestBackups, bool) {
+	if o == nil || IsNil(o.Backups) {
+		return nil, false
+	}
+	return o.Backups, true
+}
+
+// HasBackups returns a boolean if a field has been set.
+func (o *ManagedServicesCreateRequest) HasBackups() bool {
+	if o != nil && !IsNil(o.Backups) {
+		return true
+	}
+
+	return false
+}
+
+// SetBackups gets a reference to the given ManagedServicesCreateRequestBackups and assigns it to the Backups field.
+func (o *ManagedServicesCreateRequest) SetBackups(v ManagedServicesCreateRequestBackups) {
+	o.Backups = &v
+}
+
+// GetProvider returns the Provider field value
+func (o *ManagedServicesCreateRequest) GetProvider() ManagedServicesList200ResponseInnerProvider {
+	if o == nil {
+		var ret ManagedServicesList200ResponseInnerProvider
+		return ret
+	}
+
+	return o.Provider
+}
+
+// GetProviderOk returns a tuple with the Provider field value
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesCreateRequest) GetProviderOk() (*ManagedServicesList200ResponseInnerProvider, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Provider, true
+}
+
+// SetProvider sets field value
+func (o *ManagedServicesCreateRequest) SetProvider(v ManagedServicesList200ResponseInnerProvider) {
+	o.Provider = v
+}
+
 func (o ManagedServicesCreateRequest) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -309,21 +382,29 @@ func (o ManagedServicesCreateRequest) MarshalJSON() ([]byte, error) {
 
 func (o ManagedServicesCreateRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Backups) {
-		toSerialize["backups"] = o.Backups
+	toSerialize["name"] = o.Name
+	if !IsNil(o.Plan) {
+		toSerialize["plan"] = o.Plan
 	}
 	toSerialize["config"] = o.Config
-	toSerialize["provider"] = o.Provider
-	toSerialize["name"] = o.Name
-	toSerialize["plan"] = o.Plan
-	if !IsNil(o.RecoverFrom) {
-		toSerialize["recoverFrom"] = o.RecoverFrom
-	}
-	toSerialize["secrets"] = o.Secrets
-	toSerialize["teamId"] = o.TeamId
 	if !IsNil(o.Version) {
 		toSerialize["version"] = o.Version
 	}
+	toSerialize["secrets"] = o.Secrets
+	if !IsNil(o.RecoverFrom) {
+		toSerialize["recoverFrom"] = o.RecoverFrom
+	}
+	if !IsNil(o.ConfidentialWorkloadId) {
+		toSerialize["confidentialWorkloadId"] = o.ConfidentialWorkloadId
+	}
+	if !IsNil(o.VhsmAddress) {
+		toSerialize["vhsmAddress"] = o.VhsmAddress
+	}
+	toSerialize["resourceGroupId"] = o.ResourceGroupId
+	if !IsNil(o.Backups) {
+		toSerialize["backups"] = o.Backups
+	}
+	toSerialize["provider"] = o.Provider
 	return toSerialize, nil
 }
 
@@ -332,12 +413,11 @@ func (o *ManagedServicesCreateRequest) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"config",
-		"provider",
 		"name",
-		"plan",
+		"config",
 		"secrets",
-		"teamId",
+		"resourceGroupId",
+		"provider",
 	}
 
 	allProperties := make(map[string]interface{})

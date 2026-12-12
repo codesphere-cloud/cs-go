@@ -20,6 +20,7 @@ import (
 type ManagedServicesUpsertProviderRequest struct {
 	ManagedServicesUpsertProviderRequestAnyOf  *ManagedServicesUpsertProviderRequestAnyOf
 	ManagedServicesUpsertProviderRequestAnyOf1 *ManagedServicesUpsertProviderRequestAnyOf1
+	ManagedServicesUpsertProviderRequestAnyOf2 *ManagedServicesUpsertProviderRequestAnyOf2
 }
 
 // Unmarshal JSON data into any of the pointers in the struct
@@ -51,6 +52,19 @@ func (dst *ManagedServicesUpsertProviderRequest) UnmarshalJSON(data []byte) erro
 		dst.ManagedServicesUpsertProviderRequestAnyOf1 = nil
 	}
 
+	// try to unmarshal JSON data into ManagedServicesUpsertProviderRequestAnyOf2
+	err = json.Unmarshal(data, &dst.ManagedServicesUpsertProviderRequestAnyOf2)
+	if err == nil {
+		jsonManagedServicesUpsertProviderRequestAnyOf2, _ := json.Marshal(dst.ManagedServicesUpsertProviderRequestAnyOf2)
+		if string(jsonManagedServicesUpsertProviderRequestAnyOf2) == "{}" { // empty struct
+			dst.ManagedServicesUpsertProviderRequestAnyOf2 = nil
+		} else {
+			return nil // data stored in dst.ManagedServicesUpsertProviderRequestAnyOf2, return on the first match
+		}
+	} else {
+		dst.ManagedServicesUpsertProviderRequestAnyOf2 = nil
+	}
+
 	return fmt.Errorf("data failed to match schemas in anyOf(ManagedServicesUpsertProviderRequest)")
 }
 
@@ -62,6 +76,10 @@ func (src ManagedServicesUpsertProviderRequest) MarshalJSON() ([]byte, error) {
 
 	if src.ManagedServicesUpsertProviderRequestAnyOf1 != nil {
 		return json.Marshal(&src.ManagedServicesUpsertProviderRequestAnyOf1)
+	}
+
+	if src.ManagedServicesUpsertProviderRequestAnyOf2 != nil {
+		return json.Marshal(&src.ManagedServicesUpsertProviderRequestAnyOf2)
 	}
 
 	return nil, nil // no data in anyOf schemas
