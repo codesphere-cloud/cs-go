@@ -28,4 +28,5 @@ func AddDeleteCmd(rootCmd *cobra.Command, opts shared.RootOptions) {
 	AddDeleteOrganizationMemberCmd(delete.cmd, opts)
 	AddDeleteSSHKeyCmd(delete.cmd, opts)
 	AddDeleteOrganizationCmd(delete.cmd, opts)
+	AddDeleteIdpMappingCmd(delete.cmd, opts)
 }

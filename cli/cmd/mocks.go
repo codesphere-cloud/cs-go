@@ -90,6 +90,69 @@ func (_c *MockClient_AddClusterAdmin_Call) RunAndReturn(run func(email string) e
 	return _c
 }
 
+// AddIdpMapping provides a mock function for the type MockClient
+func (_mock *MockClient) AddIdpMapping(claimKey string, claimValue string, orgId string) error {
+	ret := _mock.Called(claimKey, claimValue, orgId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for AddIdpMapping")
+	}
+
+	var r0 error
+	if returnFunc, ok := ret.Get(0).(func(string, string, string) error); ok {
+		r0 = returnFunc(claimKey, claimValue, orgId)
+	} else {
+		r0 = ret.Error(0)
+	}
+	return r0
+}
+
+// MockClient_AddIdpMapping_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'AddIdpMapping'
+type MockClient_AddIdpMapping_Call struct {
+	*mock.Call
+}
+
+// AddIdpMapping is a helper method to define mock.On call
+//   - claimKey string
+//   - claimValue string
+//   - orgId string
+func (_e *MockClient_Expecter) AddIdpMapping(claimKey any, claimValue any, orgId any) *MockClient_AddIdpMapping_Call {
+	return &MockClient_AddIdpMapping_Call{Call: _e.mock.On("AddIdpMapping", claimKey, claimValue, orgId)}
+}
+
+func (_c *MockClient_AddIdpMapping_Call) Run(run func(claimKey string, claimValue string, orgId string)) *MockClient_AddIdpMapping_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 string
+		if args[0] != nil {
+			arg0 = args[0].(string)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 string
+		if args[2] != nil {
+			arg2 = args[2].(string)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+		)
+	})
+	return _c
+}
+
+func (_c *MockClient_AddIdpMapping_Call) Return(err error) *MockClient_AddIdpMapping_Call {
+	_c.Call.Return(err)
+	return _c
+}
+
+func (_c *MockClient_AddIdpMapping_Call) RunAndReturn(run func(claimKey string, claimValue string, orgId string) error) *MockClient_AddIdpMapping_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // AddOrganizationMember provides a mock function for the type MockClient
 func (_mock *MockClient) AddOrganizationMember(orgId string, email string, role string) error {
 	ret := _mock.Called(orgId, email, role)
@@ -417,6 +480,63 @@ func (_c *MockClient_CreateTeam_Call) Return(team *api.Team, err error) *MockCli
 }
 
 func (_c *MockClient_CreateTeam_Call) RunAndReturn(run func(orgId string, name string, dcId int) (*api.Team, error)) *MockClient_CreateTeam_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// DeleteIdpMapping provides a mock function for the type MockClient
+func (_mock *MockClient) DeleteIdpMapping(claimKey string, claimValue string) error {
+	ret := _mock.Called(claimKey, claimValue)
+
+	if len(ret) == 0 {
+		panic("no return value specified for DeleteIdpMapping")
+	}
+
+	var r0 error
+	if returnFunc, ok := ret.Get(0).(func(string, string) error); ok {
+		r0 = returnFunc(claimKey, claimValue)
+	} else {
+		r0 = ret.Error(0)
+	}
+	return r0
+}
+
+// MockClient_DeleteIdpMapping_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DeleteIdpMapping'
+type MockClient_DeleteIdpMapping_Call struct {
+	*mock.Call
+}
+
+// DeleteIdpMapping is a helper method to define mock.On call
+//   - claimKey string
+//   - claimValue string
+func (_e *MockClient_Expecter) DeleteIdpMapping(claimKey any, claimValue any) *MockClient_DeleteIdpMapping_Call {
+	return &MockClient_DeleteIdpMapping_Call{Call: _e.mock.On("DeleteIdpMapping", claimKey, claimValue)}
+}
+
+func (_c *MockClient_DeleteIdpMapping_Call) Run(run func(claimKey string, claimValue string)) *MockClient_DeleteIdpMapping_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 string
+		if args[0] != nil {
+			arg0 = args[0].(string)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockClient_DeleteIdpMapping_Call) Return(err error) *MockClient_DeleteIdpMapping_Call {
+	_c.Call.Return(err)
+	return _c
+}
+
+func (_c *MockClient_DeleteIdpMapping_Call) RunAndReturn(run func(claimKey string, claimValue string) error) *MockClient_DeleteIdpMapping_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -1131,6 +1251,61 @@ func (_c *MockClient_ListBaseimages_Call) Return(baseimages []api.Baseimage, err
 }
 
 func (_c *MockClient_ListBaseimages_Call) RunAndReturn(run func() ([]api.Baseimage, error)) *MockClient_ListBaseimages_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ListIdpMappings provides a mock function for the type MockClient
+func (_mock *MockClient) ListIdpMappings() ([]api.IdpMapping, error) {
+	ret := _mock.Called()
+
+	if len(ret) == 0 {
+		panic("no return value specified for ListIdpMappings")
+	}
+
+	var r0 []api.IdpMapping
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func() ([]api.IdpMapping, error)); ok {
+		return returnFunc()
+	}
+	if returnFunc, ok := ret.Get(0).(func() []api.IdpMapping); ok {
+		r0 = returnFunc()
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]api.IdpMapping)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func() error); ok {
+		r1 = returnFunc()
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockClient_ListIdpMappings_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ListIdpMappings'
+type MockClient_ListIdpMappings_Call struct {
+	*mock.Call
+}
+
+// ListIdpMappings is a helper method to define mock.On call
+func (_e *MockClient_Expecter) ListIdpMappings() *MockClient_ListIdpMappings_Call {
+	return &MockClient_ListIdpMappings_Call{Call: _e.mock.On("ListIdpMappings")}
+}
+
+func (_c *MockClient_ListIdpMappings_Call) Run(run func()) *MockClient_ListIdpMappings_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run()
+	})
+	return _c
+}
+
+func (_c *MockClient_ListIdpMappings_Call) Return(idpMappings []api.IdpMapping, err error) *MockClient_ListIdpMappings_Call {
+	_c.Call.Return(idpMappings, err)
+	return _c
+}
+
+func (_c *MockClient_ListIdpMappings_Call) RunAndReturn(run func() ([]api.IdpMapping, error)) *MockClient_ListIdpMappings_Call {
 	_c.Call.Return(run)
 	return _c
 }

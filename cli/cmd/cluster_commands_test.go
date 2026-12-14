@@ -18,7 +18,7 @@ func findCmd(args ...string) *cobra.Command {
 	return c
 }
 
-var _ = Describe("Cluster commands", func() {
+var _ = Describe("Cluster and IdP mapping commands", func() {
 	It("registers delete organization with a --yes flag", func() {
 		c := findCmd("delete", "organization")
 		Expect(c.Short).To(Equal("Delete organization"))
@@ -31,5 +31,20 @@ var _ = Describe("Cluster commands", func() {
 		c := findCmd("add", "cluster-admin")
 		Expect(c.Short).To(Equal("Add cluster admin"))
 		Expect(c.Flags().Lookup("email").Annotations).To(HaveKey(cobra.BashCompOneRequiredFlag))
+	})
+	It("registers list idp-mappings", func() {
+		Expect(findCmd("list", "idp-mappings").Short).To(Equal("List IdP organization mappings"))
+	})
+	It("registers add idp-mapping with claim flags", func() {
+		c := findCmd("add", "idp-mapping")
+		Expect(c.Short).To(Equal("Add IdP organization mapping"))
+		Expect(c.Flags().Lookup("claim-key")).NotTo(BeNil())
+		Expect(c.Flags().Lookup("claim-value")).NotTo(BeNil())
+	})
+	It("registers delete idp-mapping with claim flags", func() {
+		c := findCmd("delete", "idp-mapping")
+		Expect(c.Short).To(Equal("Delete IdP organization mapping"))
+		Expect(c.Flags().Lookup("claim-key")).NotTo(BeNil())
+		Expect(c.Flags().Lookup("claim-value")).NotTo(BeNil())
 	})
 })
