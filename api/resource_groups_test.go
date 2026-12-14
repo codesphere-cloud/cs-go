@@ -15,13 +15,19 @@ import (
 
 var _ = Describe("Resource group API", func() {
 	const groupID = 42
+	const orgID = "8316ee2f-87f8-424e-b925-7382dc50d662"
 
 	var client *api.Client
 	var groups *openapi.MockResourceGroupsAPI
+	var organizations *openapi.MockOrganizationsAPI
 
 	BeforeEach(func(ctx SpecContext) {
 		groups = openapi.NewMockResourceGroupsAPI(GinkgoT())
-		client = api.NewClientWithCustomDeps(ctx, api.Configuration{}, &openapi.APIClient{ResourceGroupsAPI: groups}, mockTime())
+		organizations = openapi.NewMockOrganizationsAPI(GinkgoT())
+		client = api.NewClientWithCustomDeps(ctx, api.Configuration{}, &openapi.APIClient{
+			ResourceGroupsAPI: groups,
+			OrganizationsAPI:  organizations,
+		}, mockTime())
 	})
 
 	It("gets a resource group through the generated resource group service", func() {
@@ -44,6 +50,45 @@ var _ = Describe("Resource group API", func() {
 		group, err := client.CreateTeam("", "platform", 1)
 		Expect(err).NotTo(HaveOccurred())
 		Expect(group.Id).To(Equal(groupID))
+	})
+
+	It("creates a resource group in the requested organization", func() {
+		organizationID := orgID
+		request := openapi.ApiResourceGroupsCreateResourceGroupRequest{ApiService: groups}
+		groups.EXPECT().ResourceGroupsCreateResourceGroup(mock.Anything).Return(request).Once()
+		groups.EXPECT().ResourceGroupsCreateResourceGroupExecute(request.ResourceGroupsCreateResourceGroupRequest(
+			openapi.ResourceGroupsCreateResourceGroupRequest{Name: "platform", Dc: 1, OrganizationId: &organizationID},
+		)).Return(&openapi.ResourceGroupsGetResourceGroup200Response{
+			Id: groupID, Name: "platform", DefaultDataCenterId: 1, OrganizationId: &organizationID,
+		}, nil, nil).Once()
+
+		Expect(client.CreateResourceGroup(orgID, "platform", 1)).To(Equal(
+			&api.ResourceGroup{Id: groupID, Name: "platform", DefaultDataCenterId: 1, OrganizationId: &organizationID},
+		))
+	})
+
+	It("lists resource groups without an organization scope", func() {
+		role := 1
+		request := openapi.ApiResourceGroupsListResourceGroupsRequest{ApiService: groups}
+		groups.EXPECT().ResourceGroupsListResourceGroups(mock.Anything).Return(request).Once()
+		groups.EXPECT().ResourceGroupsListResourceGroupsExecute(request).Return(
+			[]openapi.ResourceGroupsListResourceGroups200ResponseInner{{Id: groupID, Name: "platform", Role: role}}, nil, nil,
+		).Once()
+
+		Expect(client.ListResourceGroups("")).To(Equal([]api.ResourceGroup{{Id: groupID, Name: "platform", Role: &role}}))
+	})
+
+	It("lists resource groups in the requested organization", func() {
+		organizationID := orgID
+		request := openapi.ApiOrganizationsListOrgResourceGroupsRequest{ApiService: organizations}
+		organizations.EXPECT().OrganizationsListOrgResourceGroups(mock.Anything, orgID).Return(request).Once()
+		organizations.EXPECT().OrganizationsListOrgResourceGroupsExecute(request).Return(
+			[]openapi.OrganizationsListOrgResourceGroups200ResponseInner{{Id: groupID, Name: "platform"}}, nil, nil,
+		).Once()
+
+		Expect(client.ListResourceGroups(orgID)).To(Equal(
+			[]api.ResourceGroup{{Id: groupID, Name: "platform", OrganizationId: &organizationID}},
+		))
 	})
 
 	It("keeps the legacy type and converter compatible with ResourceGroup", func() {

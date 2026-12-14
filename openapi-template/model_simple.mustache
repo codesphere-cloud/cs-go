@@ -424,14 +424,10 @@ func (o *{{{classname}}}) UnmarshalJSON(data []byte) (err error) {
 {{#-first}}
 {{#-last}}
 {{#isString}}
-	if allProperties["{{baseName}}"] != {{{value}}} {
-		return fmt.Errorf("expected {{baseName}} to be %v", {{{value}}})
-	}
+{{>validate_enum_literal}}
 {{/isString}}
 {{#isBoolean}}
-	if allProperties["{{baseName}}"] != {{{value}}} {
-		return fmt.Errorf("expected {{baseName}} to be %v", {{{value}}})
-	}
+{{>validate_enum_literal}}
 {{/isBoolean}}
 {{/-last}}
 {{/-first}}
