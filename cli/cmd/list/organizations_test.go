@@ -213,5 +213,19 @@ var _ = Describe("AddListOrgCmd", func() {
 		Expect(orgCmd.Use).To(Equal("organization"))
 		Expect(orgCmd.Short).To(Equal("List organizations"))
 		Expect(orgCmd.RunE).NotTo(BeNil())
+		Expect(orgCmd.Flags().ShorthandLookup("A").Name).To(Equal("all"))
+	})
+})
+
+var _ = Describe("ListOrganizations with --all", func() {
+	It("lists all organizations of the cluster", func() {
+		client := cmd.NewMockClient(GinkgoT())
+		l := listcmd.ListOrgCmd{Opts: &listcmd.ListOptions{RootOptions: &cmd.GlobalOptions{}}, All: true}
+		expected := []api.Organization{{Id: "d90e5f82-445e-4397-a90e-74d55cd4be3c", Name: "acme"}}
+		client.EXPECT().ListAllOrganizations().Return(expected, nil).Once()
+
+		orgs, err := l.ListOrganizations(client)
+		Expect(err).NotTo(HaveOccurred())
+		Expect(orgs).To(Equal(expected))
 	})
 })
