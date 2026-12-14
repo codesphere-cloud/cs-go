@@ -45,4 +45,8 @@ var _ = Describe("AddIdpMapping", func() {
 		client.EXPECT().AddIdpMapping("groups", "dev", orgId).Return(errors.New("conflict")).Once()
 		Expect(c.RunE(nil, nil)).To(MatchError("failed to add IdP mapping: conflict"))
 	})
+	It("reports client creation failures", func() {
+		c.ClientFactory = func(shared.RootOptions) (cmd.Client, error) { return nil, errors.New("no token") }
+		Expect(c.RunE(nil, nil)).To(MatchError("failed to create Codesphere client: no token"))
+	})
 })

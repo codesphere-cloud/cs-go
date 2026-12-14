@@ -10,6 +10,7 @@ import (
 
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	"go.yaml.in/yaml/v2"
 
 	"github.com/codesphere-cloud/cs-go/api"
 	"github.com/codesphere-cloud/cs-go/cli/cmd"
@@ -56,6 +57,17 @@ var _ = Describe("ListIdpMappings", func() {
 		})
 		var actual []api.IdpMapping
 		Expect(json.Unmarshal(out, &actual)).To(Succeed())
+		Expect(actual).To(Equal(expected))
+	})
+	It("prints YAML", func() {
+		l.Opts.OutputFormat = shared.OutputFormatYAML
+		client.EXPECT().ListIdpMappings().Return(expected, nil).Once()
+		out := captureStdout(func() {
+			_, err := l.ListIdpMappings(client)
+			Expect(err).NotTo(HaveOccurred())
+		})
+		var actual []api.IdpMapping
+		Expect(yaml.Unmarshal(out, &actual)).To(Succeed())
 		Expect(actual).To(Equal(expected))
 	})
 })

@@ -36,4 +36,8 @@ var _ = Describe("DeleteIdpMapping", func() {
 		client.EXPECT().DeleteIdpMapping("groups", "dev").Return(errors.New("not found")).Once()
 		Expect(c.RunE(nil, nil)).To(MatchError("failed to delete IdP mapping: not found"))
 	})
+	It("reports client creation failures", func() {
+		c.ClientFactory = func(shared.RootOptions) (cmd.Client, error) { return nil, errors.New("no token") }
+		Expect(c.RunE(nil, nil)).To(MatchError("failed to create Codesphere client: no token"))
+	})
 })
