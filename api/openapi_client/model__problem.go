@@ -133,6 +133,9 @@ func (o *Problem) UnmarshalJSON(data []byte) (err error) {
 		}
 	}
 
+	if allProperties["event"] != "problem" {
+		return fmt.Errorf("expected event to be %v", "problem")
+	}
 	varProblem := _Problem{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))

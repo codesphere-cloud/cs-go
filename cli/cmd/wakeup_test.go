@@ -21,14 +21,14 @@ var _ = Describe("WakeUp", func() {
 		mockClient *cmd.MockClient
 		c          *cmd.WakeUpCmd
 		wsId       int
-		teamId     int
+		groupId    int
 	)
 
 	JustBeforeEach(func() {
 		mockClient = cmd.NewMockClient(GinkgoT())
 		mockEnv = cmd.NewMockEnv(GinkgoT())
 		wsId = 42
-		teamId = 21
+		groupId = 21
 		c = &cmd.WakeUpCmd{
 			Opts: cmd.WakeUpOptions{
 				GlobalOptions: &cmd.GlobalOptions{
@@ -43,9 +43,9 @@ var _ = Describe("WakeUp", func() {
 	Context("WakeUpWorkspace", func() {
 		It("should wake up the workspace by scaling to 1 replica", func() {
 			workspace := api.Workspace{
-				Id:     wsId,
-				TeamId: teamId,
-				Name:   "test-workspace",
+				Id:              wsId,
+				ResourceGroupId: groupId,
+				Name:            "test-workspace",
 			}
 
 			mockClient.EXPECT().GetWorkspace(wsId).Return(workspace, nil)
@@ -60,9 +60,9 @@ var _ = Describe("WakeUp", func() {
 
 		It("should return early if workspace is already running", func() {
 			workspace := api.Workspace{
-				Id:     wsId,
-				TeamId: teamId,
-				Name:   "test-workspace",
+				Id:              wsId,
+				ResourceGroupId: groupId,
+				Name:            "test-workspace",
 			}
 
 			mockClient.EXPECT().GetWorkspace(wsId).Return(workspace, nil)
@@ -84,9 +84,9 @@ var _ = Describe("WakeUp", func() {
 
 		It("should return error if ScaleWorkspace fails", func() {
 			workspace := api.Workspace{
-				Id:     wsId,
-				TeamId: teamId,
-				Name:   "test-workspace",
+				Id:              wsId,
+				ResourceGroupId: groupId,
+				Name:            "test-workspace",
 			}
 
 			mockClient.EXPECT().GetWorkspace(wsId).Return(workspace, nil)
@@ -101,9 +101,9 @@ var _ = Describe("WakeUp", func() {
 
 		It("should sync landscape when SyncLandscape flag is set", func() {
 			workspace := api.Workspace{
-				Id:     wsId,
-				TeamId: teamId,
-				Name:   "test-workspace",
+				Id:              wsId,
+				ResourceGroupId: groupId,
+				Name:            "test-workspace",
 			}
 			c.Opts.SyncLandscape = true
 
@@ -120,9 +120,9 @@ var _ = Describe("WakeUp", func() {
 
 		It("should sync landscape with custom profile", func() {
 			workspace := api.Workspace{
-				Id:     wsId,
-				TeamId: teamId,
-				Name:   "test-workspace",
+				Id:              wsId,
+				ResourceGroupId: groupId,
+				Name:            "test-workspace",
 			}
 			c.Opts.SyncLandscape = true
 			c.Opts.Profile = "prod"
@@ -140,9 +140,9 @@ var _ = Describe("WakeUp", func() {
 
 		It("should return error if DeployLandscape fails", func() {
 			workspace := api.Workspace{
-				Id:     wsId,
-				TeamId: teamId,
-				Name:   "test-workspace",
+				Id:              wsId,
+				ResourceGroupId: groupId,
+				Name:            "test-workspace",
 			}
 			c.Opts.SyncLandscape = true
 
@@ -160,9 +160,9 @@ var _ = Describe("WakeUp", func() {
 
 		It("should sync landscape even when workspace is already running", func() {
 			workspace := api.Workspace{
-				Id:     wsId,
-				TeamId: teamId,
-				Name:   "test-workspace",
+				Id:              wsId,
+				ResourceGroupId: groupId,
+				Name:            "test-workspace",
 			}
 			c.Opts.SyncLandscape = true
 

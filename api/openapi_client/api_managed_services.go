@@ -23,6 +23,20 @@ import (
 type ManagedServicesAPI interface {
 
 	/*
+		ManagedServicesApplyMaintenance applyMaintenance
+
+		Applies all pending maintenance items.
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@param id
+		@return ApiManagedServicesApplyMaintenanceRequest
+	*/
+	ManagedServicesApplyMaintenance(ctx context.Context, id string) ApiManagedServicesApplyMaintenanceRequest
+
+	// ManagedServicesApplyMaintenanceExecute executes the request
+	ManagedServicesApplyMaintenanceExecute(r ApiManagedServicesApplyMaintenanceRequest) (*http.Response, error)
+
+	/*
 		ManagedServicesCreate create
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -85,6 +99,21 @@ type ManagedServicesAPI interface {
 	ManagedServicesGetDetailsExecute(r ApiManagedServicesGetDetailsRequest) (map[string]interface{}, *http.Response, error)
 
 	/*
+		ManagedServicesGetMaintenance getMaintenance
+
+		Lists the pending maintenance items. Empty when nothing is pending.
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@param id
+		@return ApiManagedServicesGetMaintenanceRequest
+	*/
+	ManagedServicesGetMaintenance(ctx context.Context, id string) ApiManagedServicesGetMaintenanceRequest
+
+	// ManagedServicesGetMaintenanceExecute executes the request
+	//  @return []ManagedServicesGetMaintenance200ResponseInner
+	ManagedServicesGetMaintenanceExecute(r ApiManagedServicesGetMaintenanceRequest) ([]ManagedServicesGetMaintenance200ResponseInner, *http.Response, error)
+
+	/*
 		ManagedServicesList list
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -118,8 +147,8 @@ type ManagedServicesAPI interface {
 	ManagedServicesScheduleBackup(ctx context.Context, id string) ApiManagedServicesScheduleBackupRequest
 
 	// ManagedServicesScheduleBackupExecute executes the request
-	//  @return ManagedServicesList200ResponseInnerBackupsAnyOfEntriesInner
-	ManagedServicesScheduleBackupExecute(r ApiManagedServicesScheduleBackupRequest) (*ManagedServicesList200ResponseInnerBackupsAnyOfEntriesInner, *http.Response, error)
+	//  @return ManagedServicesList200ResponseInnerBackupsOneOfEntriesInner
+	ManagedServicesScheduleBackupExecute(r ApiManagedServicesScheduleBackupRequest) (*ManagedServicesList200ResponseInnerBackupsOneOfEntriesInner, *http.Response, error)
 
 	/*
 		ManagedServicesUpdate update
@@ -145,8 +174,8 @@ type ManagedServicesAPI interface {
 	ManagedServicesUpdateProvider(ctx context.Context, name string, schemaVersion string) ApiManagedServicesUpdateProviderRequest
 
 	// ManagedServicesUpdateProviderExecute executes the request
-	//  @return ManagedServicesListProviders200ResponseInnerAnyOf
-	ManagedServicesUpdateProviderExecute(r ApiManagedServicesUpdateProviderRequest) (*ManagedServicesListProviders200ResponseInnerAnyOf, *http.Response, error)
+	//  @return ManagedServicesListProviders200ResponseInner
+	ManagedServicesUpdateProviderExecute(r ApiManagedServicesUpdateProviderRequest) (*ManagedServicesListProviders200ResponseInner, *http.Response, error)
 
 	/*
 		ManagedServicesUpsertProvider upsertProvider
@@ -157,12 +186,147 @@ type ManagedServicesAPI interface {
 	ManagedServicesUpsertProvider(ctx context.Context) ApiManagedServicesUpsertProviderRequest
 
 	// ManagedServicesUpsertProviderExecute executes the request
-	//  @return ManagedServicesListProviders200ResponseInnerAnyOf
-	ManagedServicesUpsertProviderExecute(r ApiManagedServicesUpsertProviderRequest) (*ManagedServicesListProviders200ResponseInnerAnyOf, *http.Response, error)
+	//  @return ManagedServicesListProviders200ResponseInner
+	ManagedServicesUpsertProviderExecute(r ApiManagedServicesUpsertProviderRequest) (*ManagedServicesListProviders200ResponseInner, *http.Response, error)
 }
 
 // ManagedServicesAPIService ManagedServicesAPI service
 type ManagedServicesAPIService service
+
+type ApiManagedServicesApplyMaintenanceRequest struct {
+	ctx        context.Context
+	ApiService ManagedServicesAPI
+	id         string
+}
+
+func (r ApiManagedServicesApplyMaintenanceRequest) Execute() (*http.Response, error) {
+	return r.ApiService.ManagedServicesApplyMaintenanceExecute(r)
+}
+
+/*
+ManagedServicesApplyMaintenance applyMaintenance
+
+Applies all pending maintenance items.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id
+	@return ApiManagedServicesApplyMaintenanceRequest
+*/
+func (a *ManagedServicesAPIService) ManagedServicesApplyMaintenance(ctx context.Context, id string) ApiManagedServicesApplyMaintenanceRequest {
+	return ApiManagedServicesApplyMaintenanceRequest{
+		ApiService: a,
+		ctx:        ctx,
+		id:         id,
+	}
+}
+
+// Execute executes the request
+func (a *ManagedServicesAPIService) ManagedServicesApplyMaintenanceExecute(r ApiManagedServicesApplyMaintenanceRequest) (*http.Response, error) {
+	var (
+		localVarHTTPMethod = http.MethodPost
+		localVarPostBody   interface{}
+		formFiles          []formFile
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ManagedServicesAPIService.ManagedServicesApplyMaintenance")
+	if err != nil {
+		return nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/managed-services/{id}/maintenance"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ClustersCreateOrganization400Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ClustersListAllOrganizations401Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ClustersAddOrgMapping404Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 409 {
+			var v ClustersAddOrgMapping409Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarHTTPResponse, newErr
+	}
+
+	return localVarHTTPResponse, nil
+}
 
 type ApiManagedServicesCreateRequest struct {
 	ctx                          context.Context
@@ -294,11 +458,11 @@ func (a *ManagedServicesAPIService) ManagedServicesCreateExecute(r ApiManagedSer
 type ApiManagedServicesCreateProviderRequest struct {
 	ctx                                  context.Context
 	ApiService                           ManagedServicesAPI
-	managedServicesCreateProviderRequest *ManagedServicesCreateProviderRequest
+	managedServicesUpsertProviderRequest *ManagedServicesUpsertProviderRequest
 }
 
-func (r ApiManagedServicesCreateProviderRequest) ManagedServicesCreateProviderRequest(managedServicesCreateProviderRequest ManagedServicesCreateProviderRequest) ApiManagedServicesCreateProviderRequest {
-	r.managedServicesCreateProviderRequest = &managedServicesCreateProviderRequest
+func (r ApiManagedServicesCreateProviderRequest) ManagedServicesUpsertProviderRequest(managedServicesUpsertProviderRequest ManagedServicesUpsertProviderRequest) ApiManagedServicesCreateProviderRequest {
+	r.managedServicesUpsertProviderRequest = &managedServicesUpsertProviderRequest
 	return r
 }
 
@@ -359,7 +523,7 @@ func (a *ManagedServicesAPIService) ManagedServicesCreateProviderExecute(r ApiMa
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.managedServicesCreateProviderRequest
+	localVarPostBody = r.managedServicesUpsertProviderRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -419,9 +583,15 @@ func (a *ManagedServicesAPIService) ManagedServicesCreateProviderExecute(r ApiMa
 }
 
 type ApiManagedServicesDeleteRequest struct {
-	ctx        context.Context
-	ApiService ManagedServicesAPI
-	id         string
+	ctx                          context.Context
+	ApiService                   ManagedServicesAPI
+	id                           string
+	managedServicesDeleteRequest *ManagedServicesDeleteRequest
+}
+
+func (r ApiManagedServicesDeleteRequest) ManagedServicesDeleteRequest(managedServicesDeleteRequest ManagedServicesDeleteRequest) ApiManagedServicesDeleteRequest {
+	r.managedServicesDeleteRequest = &managedServicesDeleteRequest
+	return r
 }
 
 func (r ApiManagedServicesDeleteRequest) Execute() (*http.Response, error) {
@@ -464,7 +634,7 @@ func (a *ManagedServicesAPIService) ManagedServicesDeleteExecute(r ApiManagedSer
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -480,6 +650,8 @@ func (a *ManagedServicesAPIService) ManagedServicesDeleteExecute(r ApiManagedSer
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.managedServicesDeleteRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return nil, err
@@ -525,7 +697,7 @@ func (a *ManagedServicesAPIService) ManagedServicesDeleteExecute(r ApiManagedSer
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v DomainsGetDomain404Response
+			var v ClustersAddOrgMapping404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -651,7 +823,7 @@ func (a *ManagedServicesAPIService) ManagedServicesDeleteProviderExecute(r ApiMa
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v DomainsGetDomain404Response
+			var v ClustersAddOrgMapping404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -776,7 +948,143 @@ func (a *ManagedServicesAPIService) ManagedServicesGetDetailsExecute(r ApiManage
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v DomainsGetDomain404Response
+			var v ClustersAddOrgMapping404Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiManagedServicesGetMaintenanceRequest struct {
+	ctx        context.Context
+	ApiService ManagedServicesAPI
+	id         string
+}
+
+func (r ApiManagedServicesGetMaintenanceRequest) Execute() ([]ManagedServicesGetMaintenance200ResponseInner, *http.Response, error) {
+	return r.ApiService.ManagedServicesGetMaintenanceExecute(r)
+}
+
+/*
+ManagedServicesGetMaintenance getMaintenance
+
+Lists the pending maintenance items. Empty when nothing is pending.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id
+	@return ApiManagedServicesGetMaintenanceRequest
+*/
+func (a *ManagedServicesAPIService) ManagedServicesGetMaintenance(ctx context.Context, id string) ApiManagedServicesGetMaintenanceRequest {
+	return ApiManagedServicesGetMaintenanceRequest{
+		ApiService: a,
+		ctx:        ctx,
+		id:         id,
+	}
+}
+
+// Execute executes the request
+//
+//	@return []ManagedServicesGetMaintenance200ResponseInner
+func (a *ManagedServicesAPIService) ManagedServicesGetMaintenanceExecute(r ApiManagedServicesGetMaintenanceRequest) ([]ManagedServicesGetMaintenance200ResponseInner, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue []ManagedServicesGetMaintenance200ResponseInner
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ManagedServicesAPIService.ManagedServicesGetMaintenance")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/managed-services/{id}/maintenance"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ClustersCreateOrganization400Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ClustersListAllOrganizations401Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ClustersAddOrgMapping404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -803,12 +1111,12 @@ func (a *ManagedServicesAPIService) ManagedServicesGetDetailsExecute(r ApiManage
 type ApiManagedServicesListRequest struct {
 	ctx            context.Context
 	ApiService     ManagedServicesAPI
-	team           *int
+	resourceGroup  *int
 	includeDeleted *bool
 }
 
-func (r ApiManagedServicesListRequest) Team(team int) ApiManagedServicesListRequest {
-	r.team = &team
+func (r ApiManagedServicesListRequest) ResourceGroup(resourceGroup int) ApiManagedServicesListRequest {
+	r.resourceGroup = &resourceGroup
 	return r
 }
 
@@ -855,17 +1163,17 @@ func (a *ManagedServicesAPIService) ManagedServicesListExecute(r ApiManagedServi
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.team == nil {
-		return localVarReturnValue, nil, reportError("team is required and must be specified")
+	if r.resourceGroup == nil {
+		return localVarReturnValue, nil, reportError("resourceGroup is required and must be specified")
 	}
-	if *r.team < 0 {
-		return localVarReturnValue, nil, reportError("team must be greater than 0")
+	if *r.resourceGroup < 0 {
+		return localVarReturnValue, nil, reportError("resourceGroup must be greater than 0")
 	}
 	if r.includeDeleted == nil {
 		return localVarReturnValue, nil, reportError("includeDeleted is required and must be specified")
 	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "team", r.team, "form", "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "resourceGroup", r.resourceGroup, "form", "")
 	parameterAddToHeaderOrQuery(localVarQueryParams, "includeDeleted", r.includeDeleted, "form", "")
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -932,13 +1240,13 @@ func (a *ManagedServicesAPIService) ManagedServicesListExecute(r ApiManagedServi
 }
 
 type ApiManagedServicesListProvidersRequest struct {
-	ctx        context.Context
-	ApiService ManagedServicesAPI
-	teamId     *int
+	ctx             context.Context
+	ApiService      ManagedServicesAPI
+	resourceGroupId *int
 }
 
-func (r ApiManagedServicesListProvidersRequest) TeamId(teamId int) ApiManagedServicesListProvidersRequest {
-	r.teamId = &teamId
+func (r ApiManagedServicesListProvidersRequest) ResourceGroupId(resourceGroupId int) ApiManagedServicesListProvidersRequest {
+	r.resourceGroupId = &resourceGroupId
 	return r
 }
 
@@ -981,8 +1289,8 @@ func (a *ManagedServicesAPIService) ManagedServicesListProvidersExecute(r ApiMan
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
-	if r.teamId != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "teamId", r.teamId, "form", "")
+	if r.resourceGroupId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "resourceGroupId", r.resourceGroupId, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -1054,7 +1362,7 @@ type ApiManagedServicesScheduleBackupRequest struct {
 	id         string
 }
 
-func (r ApiManagedServicesScheduleBackupRequest) Execute() (*ManagedServicesList200ResponseInnerBackupsAnyOfEntriesInner, *http.Response, error) {
+func (r ApiManagedServicesScheduleBackupRequest) Execute() (*ManagedServicesList200ResponseInnerBackupsOneOfEntriesInner, *http.Response, error) {
 	return r.ApiService.ManagedServicesScheduleBackupExecute(r)
 }
 
@@ -1075,13 +1383,13 @@ func (a *ManagedServicesAPIService) ManagedServicesScheduleBackup(ctx context.Co
 
 // Execute executes the request
 //
-//	@return ManagedServicesList200ResponseInnerBackupsAnyOfEntriesInner
-func (a *ManagedServicesAPIService) ManagedServicesScheduleBackupExecute(r ApiManagedServicesScheduleBackupRequest) (*ManagedServicesList200ResponseInnerBackupsAnyOfEntriesInner, *http.Response, error) {
+//	@return ManagedServicesList200ResponseInnerBackupsOneOfEntriesInner
+func (a *ManagedServicesAPIService) ManagedServicesScheduleBackupExecute(r ApiManagedServicesScheduleBackupRequest) (*ManagedServicesList200ResponseInnerBackupsOneOfEntriesInner, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *ManagedServicesList200ResponseInnerBackupsAnyOfEntriesInner
+		localVarReturnValue *ManagedServicesList200ResponseInnerBackupsOneOfEntriesInner
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ManagedServicesAPIService.ManagedServicesScheduleBackup")
@@ -1289,7 +1597,7 @@ func (a *ManagedServicesAPIService) ManagedServicesUpdateExecute(r ApiManagedSer
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v DomainsGetDomain404Response
+			var v ClustersAddOrgMapping404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1326,7 +1634,7 @@ func (r ApiManagedServicesUpdateProviderRequest) ManagedServicesUpdateProviderRe
 	return r
 }
 
-func (r ApiManagedServicesUpdateProviderRequest) Execute() (*ManagedServicesListProviders200ResponseInnerAnyOf, *http.Response, error) {
+func (r ApiManagedServicesUpdateProviderRequest) Execute() (*ManagedServicesListProviders200ResponseInner, *http.Response, error) {
 	return r.ApiService.ManagedServicesUpdateProviderExecute(r)
 }
 
@@ -1349,13 +1657,13 @@ func (a *ManagedServicesAPIService) ManagedServicesUpdateProvider(ctx context.Co
 
 // Execute executes the request
 //
-//	@return ManagedServicesListProviders200ResponseInnerAnyOf
-func (a *ManagedServicesAPIService) ManagedServicesUpdateProviderExecute(r ApiManagedServicesUpdateProviderRequest) (*ManagedServicesListProviders200ResponseInnerAnyOf, *http.Response, error) {
+//	@return ManagedServicesListProviders200ResponseInner
+func (a *ManagedServicesAPIService) ManagedServicesUpdateProviderExecute(r ApiManagedServicesUpdateProviderRequest) (*ManagedServicesListProviders200ResponseInner, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPatch
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *ManagedServicesListProviders200ResponseInnerAnyOf
+		localVarReturnValue *ManagedServicesListProviders200ResponseInner
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ManagedServicesAPIService.ManagedServicesUpdateProvider")
@@ -1435,7 +1743,7 @@ func (a *ManagedServicesAPIService) ManagedServicesUpdateProviderExecute(r ApiMa
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v DomainsGetDomain404Response
+			var v ClustersAddOrgMapping404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1470,7 +1778,7 @@ func (r ApiManagedServicesUpsertProviderRequest) ManagedServicesUpsertProviderRe
 	return r
 }
 
-func (r ApiManagedServicesUpsertProviderRequest) Execute() (*ManagedServicesListProviders200ResponseInnerAnyOf, *http.Response, error) {
+func (r ApiManagedServicesUpsertProviderRequest) Execute() (*ManagedServicesListProviders200ResponseInner, *http.Response, error) {
 	return r.ApiService.ManagedServicesUpsertProviderExecute(r)
 }
 
@@ -1489,13 +1797,13 @@ func (a *ManagedServicesAPIService) ManagedServicesUpsertProvider(ctx context.Co
 
 // Execute executes the request
 //
-//	@return ManagedServicesListProviders200ResponseInnerAnyOf
-func (a *ManagedServicesAPIService) ManagedServicesUpsertProviderExecute(r ApiManagedServicesUpsertProviderRequest) (*ManagedServicesListProviders200ResponseInnerAnyOf, *http.Response, error) {
+//	@return ManagedServicesListProviders200ResponseInner
+func (a *ManagedServicesAPIService) ManagedServicesUpsertProviderExecute(r ApiManagedServicesUpsertProviderRequest) (*ManagedServicesListProviders200ResponseInner, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPut
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *ManagedServicesListProviders200ResponseInnerAnyOf
+		localVarReturnValue *ManagedServicesListProviders200ResponseInner
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ManagedServicesAPIService.ManagedServicesUpsertProvider")

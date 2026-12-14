@@ -47,7 +47,7 @@ func (l *ListTeamsCmd) RunE(_ *cobra.Command, args []string) (err error) {
 	if err != nil {
 		return fmt.Errorf("failed to get organization ID: %w", err)
 	}
-	teams, err := client.ListTeams(orgId)
+	teams, err := client.ListResourceGroups(orgId)
 	if err != nil {
 		return fmt.Errorf("failed to list teams: %w", err)
 	}

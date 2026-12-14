@@ -26,11 +26,11 @@ type DomainsAPI interface {
 		DomainsCreateDomain createDomain
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-		@param teamId
+		@param resourceGroupId
 		@param domainName
 		@return ApiDomainsCreateDomainRequest
 	*/
-	DomainsCreateDomain(ctx context.Context, teamId int, domainName string) ApiDomainsCreateDomainRequest
+	DomainsCreateDomain(ctx context.Context, resourceGroupId int, domainName string) ApiDomainsCreateDomainRequest
 
 	// DomainsCreateDomainExecute executes the request
 	//  @return DomainsGetDomain200Response
@@ -40,11 +40,11 @@ type DomainsAPI interface {
 		DomainsDeleteDomain deleteDomain
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-		@param teamId
+		@param resourceGroupId
 		@param domainName
 		@return ApiDomainsDeleteDomainRequest
 	*/
-	DomainsDeleteDomain(ctx context.Context, teamId int, domainName string) ApiDomainsDeleteDomainRequest
+	DomainsDeleteDomain(ctx context.Context, resourceGroupId int, domainName string) ApiDomainsDeleteDomainRequest
 
 	// DomainsDeleteDomainExecute executes the request
 	DomainsDeleteDomainExecute(r ApiDomainsDeleteDomainRequest) (*http.Response, error)
@@ -53,11 +53,11 @@ type DomainsAPI interface {
 		DomainsGetDomain getDomain
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-		@param teamId
+		@param resourceGroupId
 		@param domainName
 		@return ApiDomainsGetDomainRequest
 	*/
-	DomainsGetDomain(ctx context.Context, teamId int, domainName string) ApiDomainsGetDomainRequest
+	DomainsGetDomain(ctx context.Context, resourceGroupId int, domainName string) ApiDomainsGetDomainRequest
 
 	// DomainsGetDomainExecute executes the request
 	//  @return DomainsGetDomain200Response
@@ -67,24 +67,155 @@ type DomainsAPI interface {
 		DomainsListDomains listDomains
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-		@param teamId
+		@param resourceGroupId
 		@return ApiDomainsListDomainsRequest
 	*/
-	DomainsListDomains(ctx context.Context, teamId int) ApiDomainsListDomainsRequest
+	DomainsListDomains(ctx context.Context, resourceGroupId int) ApiDomainsListDomainsRequest
 
 	// DomainsListDomainsExecute executes the request
 	//  @return []DomainsGetDomain200Response
 	DomainsListDomainsExecute(r ApiDomainsListDomainsRequest) ([]DomainsGetDomain200Response, *http.Response, error)
 
 	/*
-		DomainsUpdateDomain updateDomain
+		DomainsTeamTeamIdDomainDomainNameDelete deleteDomain
+
+		Deprecated: use DELETE /domains/resource-group/{resourceGroupId}/domain/{domainName}.
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param teamId
 		@param domainName
+		@return ApiDomainsTeamTeamIdDomainDomainNameDeleteRequest
+
+		Deprecated
+	*/
+	DomainsTeamTeamIdDomainDomainNameDelete(ctx context.Context, teamId int, domainName string) ApiDomainsTeamTeamIdDomainDomainNameDeleteRequest
+
+	// DomainsTeamTeamIdDomainDomainNameDeleteExecute executes the request
+	// Deprecated
+	DomainsTeamTeamIdDomainDomainNameDeleteExecute(r ApiDomainsTeamTeamIdDomainDomainNameDeleteRequest) (*http.Response, error)
+
+	/*
+		DomainsTeamTeamIdDomainDomainNameGet getDomain
+
+		Deprecated: use GET /domains/resource-group/{resourceGroupId}/domain/{domainName}.
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@param teamId
+		@param domainName
+		@return ApiDomainsTeamTeamIdDomainDomainNameGetRequest
+
+		Deprecated
+	*/
+	DomainsTeamTeamIdDomainDomainNameGet(ctx context.Context, teamId int, domainName string) ApiDomainsTeamTeamIdDomainDomainNameGetRequest
+
+	// DomainsTeamTeamIdDomainDomainNameGetExecute executes the request
+	//  @return DomainsGetDomain200Response
+	// Deprecated
+	DomainsTeamTeamIdDomainDomainNameGetExecute(r ApiDomainsTeamTeamIdDomainDomainNameGetRequest) (*DomainsGetDomain200Response, *http.Response, error)
+
+	/*
+		DomainsTeamTeamIdDomainDomainNamePatch updateDomain
+
+		Deprecated: use PATCH /domains/resource-group/{resourceGroupId}/domain/{domainName}.
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@param teamId
+		@param domainName
+		@return ApiDomainsTeamTeamIdDomainDomainNamePatchRequest
+
+		Deprecated
+	*/
+	DomainsTeamTeamIdDomainDomainNamePatch(ctx context.Context, teamId int, domainName string) ApiDomainsTeamTeamIdDomainDomainNamePatchRequest
+
+	// DomainsTeamTeamIdDomainDomainNamePatchExecute executes the request
+	//  @return DomainsGetDomain200Response
+	// Deprecated
+	DomainsTeamTeamIdDomainDomainNamePatchExecute(r ApiDomainsTeamTeamIdDomainDomainNamePatchRequest) (*DomainsGetDomain200Response, *http.Response, error)
+
+	/*
+		DomainsTeamTeamIdDomainDomainNamePost createDomain
+
+		Deprecated: use POST /domains/resource-group/{resourceGroupId}/domain/{domainName}.
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@param teamId
+		@param domainName
+		@return ApiDomainsTeamTeamIdDomainDomainNamePostRequest
+
+		Deprecated
+	*/
+	DomainsTeamTeamIdDomainDomainNamePost(ctx context.Context, teamId int, domainName string) ApiDomainsTeamTeamIdDomainDomainNamePostRequest
+
+	// DomainsTeamTeamIdDomainDomainNamePostExecute executes the request
+	//  @return DomainsGetDomain200Response
+	// Deprecated
+	DomainsTeamTeamIdDomainDomainNamePostExecute(r ApiDomainsTeamTeamIdDomainDomainNamePostRequest) (*DomainsGetDomain200Response, *http.Response, error)
+
+	/*
+		DomainsTeamTeamIdDomainDomainNameVerifyPost verifyDomain
+
+		Deprecated: use POST /domains/resource-group/{resourceGroupId}/domain/{domainName}/verify.
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@param teamId
+		@param domainName
+		@return ApiDomainsTeamTeamIdDomainDomainNameVerifyPostRequest
+
+		Deprecated
+	*/
+	DomainsTeamTeamIdDomainDomainNameVerifyPost(ctx context.Context, teamId int, domainName string) ApiDomainsTeamTeamIdDomainDomainNameVerifyPostRequest
+
+	// DomainsTeamTeamIdDomainDomainNameVerifyPostExecute executes the request
+	//  @return DomainsGetDomain200ResponseDomainVerificationStatus
+	// Deprecated
+	DomainsTeamTeamIdDomainDomainNameVerifyPostExecute(r ApiDomainsTeamTeamIdDomainDomainNameVerifyPostRequest) (*DomainsGetDomain200ResponseDomainVerificationStatus, *http.Response, error)
+
+	/*
+		DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPut updateWorkspaceConnections
+
+		Deprecated: use PUT /domains/resource-group/{resourceGroupId}/domain/{domainName}/workspace-connections.
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@param teamId
+		@param domainName
+		@return ApiDomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutRequest
+
+		Deprecated
+	*/
+	DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPut(ctx context.Context, teamId int, domainName string) ApiDomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutRequest
+
+	// DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutExecute executes the request
+	//  @return DomainsGetDomain200Response
+	// Deprecated
+	DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutExecute(r ApiDomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutRequest) (*DomainsGetDomain200Response, *http.Response, error)
+
+	/*
+		DomainsTeamTeamIdGet listDomains
+
+		Deprecated: use GET /domains/resource-group/{resourceGroupId}.
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@param teamId
+		@return ApiDomainsTeamTeamIdGetRequest
+
+		Deprecated
+	*/
+	DomainsTeamTeamIdGet(ctx context.Context, teamId int) ApiDomainsTeamTeamIdGetRequest
+
+	// DomainsTeamTeamIdGetExecute executes the request
+	//  @return []DomainsGetDomain200Response
+	// Deprecated
+	DomainsTeamTeamIdGetExecute(r ApiDomainsTeamTeamIdGetRequest) ([]DomainsGetDomain200Response, *http.Response, error)
+
+	/*
+		DomainsUpdateDomain updateDomain
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@param resourceGroupId
+		@param domainName
 		@return ApiDomainsUpdateDomainRequest
 	*/
-	DomainsUpdateDomain(ctx context.Context, teamId int, domainName string) ApiDomainsUpdateDomainRequest
+	DomainsUpdateDomain(ctx context.Context, resourceGroupId int, domainName string) ApiDomainsUpdateDomainRequest
 
 	// DomainsUpdateDomainExecute executes the request
 	//  @return DomainsGetDomain200Response
@@ -94,11 +225,11 @@ type DomainsAPI interface {
 		DomainsUpdateWorkspaceConnections updateWorkspaceConnections
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-		@param teamId
+		@param resourceGroupId
 		@param domainName
 		@return ApiDomainsUpdateWorkspaceConnectionsRequest
 	*/
-	DomainsUpdateWorkspaceConnections(ctx context.Context, teamId int, domainName string) ApiDomainsUpdateWorkspaceConnectionsRequest
+	DomainsUpdateWorkspaceConnections(ctx context.Context, resourceGroupId int, domainName string) ApiDomainsUpdateWorkspaceConnectionsRequest
 
 	// DomainsUpdateWorkspaceConnectionsExecute executes the request
 	//  @return DomainsGetDomain200Response
@@ -108,11 +239,11 @@ type DomainsAPI interface {
 		DomainsVerifyDomain verifyDomain
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-		@param teamId
+		@param resourceGroupId
 		@param domainName
 		@return ApiDomainsVerifyDomainRequest
 	*/
-	DomainsVerifyDomain(ctx context.Context, teamId int, domainName string) ApiDomainsVerifyDomainRequest
+	DomainsVerifyDomain(ctx context.Context, resourceGroupId int, domainName string) ApiDomainsVerifyDomainRequest
 
 	// DomainsVerifyDomainExecute executes the request
 	//  @return DomainsGetDomain200ResponseDomainVerificationStatus
@@ -123,10 +254,10 @@ type DomainsAPI interface {
 type DomainsAPIService service
 
 type ApiDomainsCreateDomainRequest struct {
-	ctx        context.Context
-	ApiService DomainsAPI
-	teamId     int
-	domainName string
+	ctx             context.Context
+	ApiService      DomainsAPI
+	resourceGroupId int
+	domainName      string
 }
 
 func (r ApiDomainsCreateDomainRequest) Execute() (*DomainsGetDomain200Response, *http.Response, error) {
@@ -137,16 +268,16 @@ func (r ApiDomainsCreateDomainRequest) Execute() (*DomainsGetDomain200Response, 
 DomainsCreateDomain createDomain
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param teamId
+	@param resourceGroupId
 	@param domainName
 	@return ApiDomainsCreateDomainRequest
 */
-func (a *DomainsAPIService) DomainsCreateDomain(ctx context.Context, teamId int, domainName string) ApiDomainsCreateDomainRequest {
+func (a *DomainsAPIService) DomainsCreateDomain(ctx context.Context, resourceGroupId int, domainName string) ApiDomainsCreateDomainRequest {
 	return ApiDomainsCreateDomainRequest{
-		ApiService: a,
-		ctx:        ctx,
-		teamId:     teamId,
-		domainName: domainName,
+		ApiService:      a,
+		ctx:             ctx,
+		resourceGroupId: resourceGroupId,
+		domainName:      domainName,
 	}
 }
 
@@ -166,15 +297,15 @@ func (a *DomainsAPIService) DomainsCreateDomainExecute(r ApiDomainsCreateDomainR
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/domains/team/{teamId}/domain/{domainName}"
-	localVarPath = strings.Replace(localVarPath, "{"+"teamId"+"}", url.PathEscape(parameterValueToString(r.teamId, "teamId")), -1)
+	localVarPath := localBasePath + "/domains/resource-group/{resourceGroupId}/domain/{domainName}"
+	localVarPath = strings.Replace(localVarPath, "{"+"resourceGroupId"+"}", url.PathEscape(parameterValueToString(r.resourceGroupId, "resourceGroupId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"domainName"+"}", url.PathEscape(parameterValueToString(r.domainName, "domainName")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.teamId < 0 {
-		return localVarReturnValue, nil, reportError("teamId must be greater than 0")
+	if r.resourceGroupId < 0 {
+		return localVarReturnValue, nil, reportError("resourceGroupId must be greater than 0")
 	}
 
 	// to determine the Content-Type header
@@ -253,10 +384,10 @@ func (a *DomainsAPIService) DomainsCreateDomainExecute(r ApiDomainsCreateDomainR
 }
 
 type ApiDomainsDeleteDomainRequest struct {
-	ctx        context.Context
-	ApiService DomainsAPI
-	teamId     int
-	domainName string
+	ctx             context.Context
+	ApiService      DomainsAPI
+	resourceGroupId int
+	domainName      string
 }
 
 func (r ApiDomainsDeleteDomainRequest) Execute() (*http.Response, error) {
@@ -267,16 +398,16 @@ func (r ApiDomainsDeleteDomainRequest) Execute() (*http.Response, error) {
 DomainsDeleteDomain deleteDomain
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param teamId
+	@param resourceGroupId
 	@param domainName
 	@return ApiDomainsDeleteDomainRequest
 */
-func (a *DomainsAPIService) DomainsDeleteDomain(ctx context.Context, teamId int, domainName string) ApiDomainsDeleteDomainRequest {
+func (a *DomainsAPIService) DomainsDeleteDomain(ctx context.Context, resourceGroupId int, domainName string) ApiDomainsDeleteDomainRequest {
 	return ApiDomainsDeleteDomainRequest{
-		ApiService: a,
-		ctx:        ctx,
-		teamId:     teamId,
-		domainName: domainName,
+		ApiService:      a,
+		ctx:             ctx,
+		resourceGroupId: resourceGroupId,
+		domainName:      domainName,
 	}
 }
 
@@ -289,6 +420,407 @@ func (a *DomainsAPIService) DomainsDeleteDomainExecute(r ApiDomainsDeleteDomainR
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DomainsAPIService.DomainsDeleteDomain")
+	if err != nil {
+		return nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/domains/resource-group/{resourceGroupId}/domain/{domainName}"
+	localVarPath = strings.Replace(localVarPath, "{"+"resourceGroupId"+"}", url.PathEscape(parameterValueToString(r.resourceGroupId, "resourceGroupId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"domainName"+"}", url.PathEscape(parameterValueToString(r.domainName, "domainName")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.resourceGroupId < 0 {
+		return nil, reportError("resourceGroupId must be greater than 0")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ClustersCreateOrganization400Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ClustersListAllOrganizations401Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ClustersAddOrgMapping404Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarHTTPResponse, newErr
+	}
+
+	return localVarHTTPResponse, nil
+}
+
+type ApiDomainsGetDomainRequest struct {
+	ctx             context.Context
+	ApiService      DomainsAPI
+	resourceGroupId int
+	domainName      string
+}
+
+func (r ApiDomainsGetDomainRequest) Execute() (*DomainsGetDomain200Response, *http.Response, error) {
+	return r.ApiService.DomainsGetDomainExecute(r)
+}
+
+/*
+DomainsGetDomain getDomain
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param resourceGroupId
+	@param domainName
+	@return ApiDomainsGetDomainRequest
+*/
+func (a *DomainsAPIService) DomainsGetDomain(ctx context.Context, resourceGroupId int, domainName string) ApiDomainsGetDomainRequest {
+	return ApiDomainsGetDomainRequest{
+		ApiService:      a,
+		ctx:             ctx,
+		resourceGroupId: resourceGroupId,
+		domainName:      domainName,
+	}
+}
+
+// Execute executes the request
+//
+//	@return DomainsGetDomain200Response
+func (a *DomainsAPIService) DomainsGetDomainExecute(r ApiDomainsGetDomainRequest) (*DomainsGetDomain200Response, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *DomainsGetDomain200Response
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DomainsAPIService.DomainsGetDomain")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/domains/resource-group/{resourceGroupId}/domain/{domainName}"
+	localVarPath = strings.Replace(localVarPath, "{"+"resourceGroupId"+"}", url.PathEscape(parameterValueToString(r.resourceGroupId, "resourceGroupId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"domainName"+"}", url.PathEscape(parameterValueToString(r.domainName, "domainName")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.resourceGroupId < 0 {
+		return localVarReturnValue, nil, reportError("resourceGroupId must be greater than 0")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ClustersCreateOrganization400Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ClustersListAllOrganizations401Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ClustersAddOrgMapping404Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiDomainsListDomainsRequest struct {
+	ctx             context.Context
+	ApiService      DomainsAPI
+	resourceGroupId int
+}
+
+func (r ApiDomainsListDomainsRequest) Execute() ([]DomainsGetDomain200Response, *http.Response, error) {
+	return r.ApiService.DomainsListDomainsExecute(r)
+}
+
+/*
+DomainsListDomains listDomains
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param resourceGroupId
+	@return ApiDomainsListDomainsRequest
+*/
+func (a *DomainsAPIService) DomainsListDomains(ctx context.Context, resourceGroupId int) ApiDomainsListDomainsRequest {
+	return ApiDomainsListDomainsRequest{
+		ApiService:      a,
+		ctx:             ctx,
+		resourceGroupId: resourceGroupId,
+	}
+}
+
+// Execute executes the request
+//
+//	@return []DomainsGetDomain200Response
+func (a *DomainsAPIService) DomainsListDomainsExecute(r ApiDomainsListDomainsRequest) ([]DomainsGetDomain200Response, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue []DomainsGetDomain200Response
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DomainsAPIService.DomainsListDomains")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/domains/resource-group/{resourceGroupId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"resourceGroupId"+"}", url.PathEscape(parameterValueToString(r.resourceGroupId, "resourceGroupId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.resourceGroupId < 0 {
+		return localVarReturnValue, nil, reportError("resourceGroupId must be greater than 0")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ClustersCreateOrganization400Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ClustersListAllOrganizations401Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiDomainsTeamTeamIdDomainDomainNameDeleteRequest struct {
+	ctx        context.Context
+	ApiService DomainsAPI
+	teamId     int
+	domainName string
+}
+
+func (r ApiDomainsTeamTeamIdDomainDomainNameDeleteRequest) Execute() (*http.Response, error) {
+	return r.ApiService.DomainsTeamTeamIdDomainDomainNameDeleteExecute(r)
+}
+
+/*
+DomainsTeamTeamIdDomainDomainNameDelete deleteDomain
+
+Deprecated: use DELETE /domains/resource-group/{resourceGroupId}/domain/{domainName}.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param teamId
+	@param domainName
+	@return ApiDomainsTeamTeamIdDomainDomainNameDeleteRequest
+
+Deprecated
+*/
+func (a *DomainsAPIService) DomainsTeamTeamIdDomainDomainNameDelete(ctx context.Context, teamId int, domainName string) ApiDomainsTeamTeamIdDomainDomainNameDeleteRequest {
+	return ApiDomainsTeamTeamIdDomainDomainNameDeleteRequest{
+		ApiService: a,
+		ctx:        ctx,
+		teamId:     teamId,
+		domainName: domainName,
+	}
+}
+
+// Execute executes the request
+// Deprecated
+func (a *DomainsAPIService) DomainsTeamTeamIdDomainDomainNameDeleteExecute(r ApiDomainsTeamTeamIdDomainDomainNameDeleteRequest) (*http.Response, error) {
+	var (
+		localVarHTTPMethod = http.MethodDelete
+		localVarPostBody   interface{}
+		formFiles          []formFile
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DomainsAPIService.DomainsTeamTeamIdDomainDomainNameDelete")
 	if err != nil {
 		return nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -366,7 +898,7 @@ func (a *DomainsAPIService) DomainsDeleteDomainExecute(r ApiDomainsDeleteDomainR
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v DomainsGetDomain404Response
+			var v ClustersAddOrgMapping404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -381,27 +913,31 @@ func (a *DomainsAPIService) DomainsDeleteDomainExecute(r ApiDomainsDeleteDomainR
 	return localVarHTTPResponse, nil
 }
 
-type ApiDomainsGetDomainRequest struct {
+type ApiDomainsTeamTeamIdDomainDomainNameGetRequest struct {
 	ctx        context.Context
 	ApiService DomainsAPI
 	teamId     int
 	domainName string
 }
 
-func (r ApiDomainsGetDomainRequest) Execute() (*DomainsGetDomain200Response, *http.Response, error) {
-	return r.ApiService.DomainsGetDomainExecute(r)
+func (r ApiDomainsTeamTeamIdDomainDomainNameGetRequest) Execute() (*DomainsGetDomain200Response, *http.Response, error) {
+	return r.ApiService.DomainsTeamTeamIdDomainDomainNameGetExecute(r)
 }
 
 /*
-DomainsGetDomain getDomain
+DomainsTeamTeamIdDomainDomainNameGet getDomain
+
+Deprecated: use GET /domains/resource-group/{resourceGroupId}/domain/{domainName}.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param teamId
 	@param domainName
-	@return ApiDomainsGetDomainRequest
+	@return ApiDomainsTeamTeamIdDomainDomainNameGetRequest
+
+Deprecated
 */
-func (a *DomainsAPIService) DomainsGetDomain(ctx context.Context, teamId int, domainName string) ApiDomainsGetDomainRequest {
-	return ApiDomainsGetDomainRequest{
+func (a *DomainsAPIService) DomainsTeamTeamIdDomainDomainNameGet(ctx context.Context, teamId int, domainName string) ApiDomainsTeamTeamIdDomainDomainNameGetRequest {
+	return ApiDomainsTeamTeamIdDomainDomainNameGetRequest{
 		ApiService: a,
 		ctx:        ctx,
 		teamId:     teamId,
@@ -412,7 +948,9 @@ func (a *DomainsAPIService) DomainsGetDomain(ctx context.Context, teamId int, do
 // Execute executes the request
 //
 //	@return DomainsGetDomain200Response
-func (a *DomainsAPIService) DomainsGetDomainExecute(r ApiDomainsGetDomainRequest) (*DomainsGetDomain200Response, *http.Response, error) {
+//
+// Deprecated
+func (a *DomainsAPIService) DomainsTeamTeamIdDomainDomainNameGetExecute(r ApiDomainsTeamTeamIdDomainDomainNameGetRequest) (*DomainsGetDomain200Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
@@ -420,7 +958,7 @@ func (a *DomainsAPIService) DomainsGetDomainExecute(r ApiDomainsGetDomainRequest
 		localVarReturnValue *DomainsGetDomain200Response
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DomainsAPIService.DomainsGetDomain")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DomainsAPIService.DomainsTeamTeamIdDomainDomainNameGet")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -498,7 +1036,7 @@ func (a *DomainsAPIService) DomainsGetDomainExecute(r ApiDomainsGetDomainRequest
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v DomainsGetDomain404Response
+			var v ClustersAddOrgMapping404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -522,25 +1060,633 @@ func (a *DomainsAPIService) DomainsGetDomainExecute(r ApiDomainsGetDomainRequest
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiDomainsListDomainsRequest struct {
+type ApiDomainsTeamTeamIdDomainDomainNamePatchRequest struct {
+	ctx                        context.Context
+	ApiService                 DomainsAPI
+	teamId                     int
+	domainName                 string
+	domainsUpdateDomainRequest *DomainsUpdateDomainRequest
+}
+
+func (r ApiDomainsTeamTeamIdDomainDomainNamePatchRequest) DomainsUpdateDomainRequest(domainsUpdateDomainRequest DomainsUpdateDomainRequest) ApiDomainsTeamTeamIdDomainDomainNamePatchRequest {
+	r.domainsUpdateDomainRequest = &domainsUpdateDomainRequest
+	return r
+}
+
+func (r ApiDomainsTeamTeamIdDomainDomainNamePatchRequest) Execute() (*DomainsGetDomain200Response, *http.Response, error) {
+	return r.ApiService.DomainsTeamTeamIdDomainDomainNamePatchExecute(r)
+}
+
+/*
+DomainsTeamTeamIdDomainDomainNamePatch updateDomain
+
+Deprecated: use PATCH /domains/resource-group/{resourceGroupId}/domain/{domainName}.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param teamId
+	@param domainName
+	@return ApiDomainsTeamTeamIdDomainDomainNamePatchRequest
+
+Deprecated
+*/
+func (a *DomainsAPIService) DomainsTeamTeamIdDomainDomainNamePatch(ctx context.Context, teamId int, domainName string) ApiDomainsTeamTeamIdDomainDomainNamePatchRequest {
+	return ApiDomainsTeamTeamIdDomainDomainNamePatchRequest{
+		ApiService: a,
+		ctx:        ctx,
+		teamId:     teamId,
+		domainName: domainName,
+	}
+}
+
+// Execute executes the request
+//
+//	@return DomainsGetDomain200Response
+//
+// Deprecated
+func (a *DomainsAPIService) DomainsTeamTeamIdDomainDomainNamePatchExecute(r ApiDomainsTeamTeamIdDomainDomainNamePatchRequest) (*DomainsGetDomain200Response, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPatch
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *DomainsGetDomain200Response
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DomainsAPIService.DomainsTeamTeamIdDomainDomainNamePatch")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/domains/team/{teamId}/domain/{domainName}"
+	localVarPath = strings.Replace(localVarPath, "{"+"teamId"+"}", url.PathEscape(parameterValueToString(r.teamId, "teamId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"domainName"+"}", url.PathEscape(parameterValueToString(r.domainName, "domainName")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.teamId < 0 {
+		return localVarReturnValue, nil, reportError("teamId must be greater than 0")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.domainsUpdateDomainRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ClustersCreateOrganization400Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ClustersListAllOrganizations401Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ClustersAddOrgMapping404Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 409 {
+			var v ClustersAddOrgMapping409Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiDomainsTeamTeamIdDomainDomainNamePostRequest struct {
+	ctx        context.Context
+	ApiService DomainsAPI
+	teamId     int
+	domainName string
+}
+
+func (r ApiDomainsTeamTeamIdDomainDomainNamePostRequest) Execute() (*DomainsGetDomain200Response, *http.Response, error) {
+	return r.ApiService.DomainsTeamTeamIdDomainDomainNamePostExecute(r)
+}
+
+/*
+DomainsTeamTeamIdDomainDomainNamePost createDomain
+
+Deprecated: use POST /domains/resource-group/{resourceGroupId}/domain/{domainName}.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param teamId
+	@param domainName
+	@return ApiDomainsTeamTeamIdDomainDomainNamePostRequest
+
+Deprecated
+*/
+func (a *DomainsAPIService) DomainsTeamTeamIdDomainDomainNamePost(ctx context.Context, teamId int, domainName string) ApiDomainsTeamTeamIdDomainDomainNamePostRequest {
+	return ApiDomainsTeamTeamIdDomainDomainNamePostRequest{
+		ApiService: a,
+		ctx:        ctx,
+		teamId:     teamId,
+		domainName: domainName,
+	}
+}
+
+// Execute executes the request
+//
+//	@return DomainsGetDomain200Response
+//
+// Deprecated
+func (a *DomainsAPIService) DomainsTeamTeamIdDomainDomainNamePostExecute(r ApiDomainsTeamTeamIdDomainDomainNamePostRequest) (*DomainsGetDomain200Response, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *DomainsGetDomain200Response
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DomainsAPIService.DomainsTeamTeamIdDomainDomainNamePost")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/domains/team/{teamId}/domain/{domainName}"
+	localVarPath = strings.Replace(localVarPath, "{"+"teamId"+"}", url.PathEscape(parameterValueToString(r.teamId, "teamId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"domainName"+"}", url.PathEscape(parameterValueToString(r.domainName, "domainName")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.teamId < 0 {
+		return localVarReturnValue, nil, reportError("teamId must be greater than 0")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ClustersCreateOrganization400Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ClustersListAllOrganizations401Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiDomainsTeamTeamIdDomainDomainNameVerifyPostRequest struct {
+	ctx        context.Context
+	ApiService DomainsAPI
+	teamId     int
+	domainName string
+}
+
+func (r ApiDomainsTeamTeamIdDomainDomainNameVerifyPostRequest) Execute() (*DomainsGetDomain200ResponseDomainVerificationStatus, *http.Response, error) {
+	return r.ApiService.DomainsTeamTeamIdDomainDomainNameVerifyPostExecute(r)
+}
+
+/*
+DomainsTeamTeamIdDomainDomainNameVerifyPost verifyDomain
+
+Deprecated: use POST /domains/resource-group/{resourceGroupId}/domain/{domainName}/verify.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param teamId
+	@param domainName
+	@return ApiDomainsTeamTeamIdDomainDomainNameVerifyPostRequest
+
+Deprecated
+*/
+func (a *DomainsAPIService) DomainsTeamTeamIdDomainDomainNameVerifyPost(ctx context.Context, teamId int, domainName string) ApiDomainsTeamTeamIdDomainDomainNameVerifyPostRequest {
+	return ApiDomainsTeamTeamIdDomainDomainNameVerifyPostRequest{
+		ApiService: a,
+		ctx:        ctx,
+		teamId:     teamId,
+		domainName: domainName,
+	}
+}
+
+// Execute executes the request
+//
+//	@return DomainsGetDomain200ResponseDomainVerificationStatus
+//
+// Deprecated
+func (a *DomainsAPIService) DomainsTeamTeamIdDomainDomainNameVerifyPostExecute(r ApiDomainsTeamTeamIdDomainDomainNameVerifyPostRequest) (*DomainsGetDomain200ResponseDomainVerificationStatus, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *DomainsGetDomain200ResponseDomainVerificationStatus
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DomainsAPIService.DomainsTeamTeamIdDomainDomainNameVerifyPost")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/domains/team/{teamId}/domain/{domainName}/verify"
+	localVarPath = strings.Replace(localVarPath, "{"+"teamId"+"}", url.PathEscape(parameterValueToString(r.teamId, "teamId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"domainName"+"}", url.PathEscape(parameterValueToString(r.domainName, "domainName")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.teamId < 0 {
+		return localVarReturnValue, nil, reportError("teamId must be greater than 0")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ClustersCreateOrganization400Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ClustersListAllOrganizations401Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ClustersAddOrgMapping404Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiDomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutRequest struct {
+	ctx         context.Context
+	ApiService  DomainsAPI
+	teamId      int
+	domainName  string
+	requestBody *map[string][]int
+}
+
+func (r ApiDomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutRequest) RequestBody(requestBody map[string][]int) ApiDomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutRequest {
+	r.requestBody = &requestBody
+	return r
+}
+
+func (r ApiDomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutRequest) Execute() (*DomainsGetDomain200Response, *http.Response, error) {
+	return r.ApiService.DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutExecute(r)
+}
+
+/*
+DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPut updateWorkspaceConnections
+
+Deprecated: use PUT /domains/resource-group/{resourceGroupId}/domain/{domainName}/workspace-connections.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param teamId
+	@param domainName
+	@return ApiDomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutRequest
+
+Deprecated
+*/
+func (a *DomainsAPIService) DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPut(ctx context.Context, teamId int, domainName string) ApiDomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutRequest {
+	return ApiDomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutRequest{
+		ApiService: a,
+		ctx:        ctx,
+		teamId:     teamId,
+		domainName: domainName,
+	}
+}
+
+// Execute executes the request
+//
+//	@return DomainsGetDomain200Response
+//
+// Deprecated
+func (a *DomainsAPIService) DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutExecute(r ApiDomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPutRequest) (*DomainsGetDomain200Response, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *DomainsGetDomain200Response
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DomainsAPIService.DomainsTeamTeamIdDomainDomainNameWorkspaceConnectionsPut")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/domains/team/{teamId}/domain/{domainName}/workspace-connections"
+	localVarPath = strings.Replace(localVarPath, "{"+"teamId"+"}", url.PathEscape(parameterValueToString(r.teamId, "teamId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"domainName"+"}", url.PathEscape(parameterValueToString(r.domainName, "domainName")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.teamId < 0 {
+		return localVarReturnValue, nil, reportError("teamId must be greater than 0")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.requestBody
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ClustersCreateOrganization400Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ClustersListAllOrganizations401Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ClustersAddOrgMapping404Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiDomainsTeamTeamIdGetRequest struct {
 	ctx        context.Context
 	ApiService DomainsAPI
 	teamId     int
 }
 
-func (r ApiDomainsListDomainsRequest) Execute() ([]DomainsGetDomain200Response, *http.Response, error) {
-	return r.ApiService.DomainsListDomainsExecute(r)
+func (r ApiDomainsTeamTeamIdGetRequest) Execute() ([]DomainsGetDomain200Response, *http.Response, error) {
+	return r.ApiService.DomainsTeamTeamIdGetExecute(r)
 }
 
 /*
-DomainsListDomains listDomains
+DomainsTeamTeamIdGet listDomains
+
+Deprecated: use GET /domains/resource-group/{resourceGroupId}.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param teamId
-	@return ApiDomainsListDomainsRequest
+	@return ApiDomainsTeamTeamIdGetRequest
+
+Deprecated
 */
-func (a *DomainsAPIService) DomainsListDomains(ctx context.Context, teamId int) ApiDomainsListDomainsRequest {
-	return ApiDomainsListDomainsRequest{
+func (a *DomainsAPIService) DomainsTeamTeamIdGet(ctx context.Context, teamId int) ApiDomainsTeamTeamIdGetRequest {
+	return ApiDomainsTeamTeamIdGetRequest{
 		ApiService: a,
 		ctx:        ctx,
 		teamId:     teamId,
@@ -550,7 +1696,9 @@ func (a *DomainsAPIService) DomainsListDomains(ctx context.Context, teamId int) 
 // Execute executes the request
 //
 //	@return []DomainsGetDomain200Response
-func (a *DomainsAPIService) DomainsListDomainsExecute(r ApiDomainsListDomainsRequest) ([]DomainsGetDomain200Response, *http.Response, error) {
+//
+// Deprecated
+func (a *DomainsAPIService) DomainsTeamTeamIdGetExecute(r ApiDomainsTeamTeamIdGetRequest) ([]DomainsGetDomain200Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
@@ -558,7 +1706,7 @@ func (a *DomainsAPIService) DomainsListDomainsExecute(r ApiDomainsListDomainsReq
 		localVarReturnValue []DomainsGetDomain200Response
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DomainsAPIService.DomainsListDomains")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DomainsAPIService.DomainsTeamTeamIdGet")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -651,7 +1799,7 @@ func (a *DomainsAPIService) DomainsListDomainsExecute(r ApiDomainsListDomainsReq
 type ApiDomainsUpdateDomainRequest struct {
 	ctx                        context.Context
 	ApiService                 DomainsAPI
-	teamId                     int
+	resourceGroupId            int
 	domainName                 string
 	domainsUpdateDomainRequest *DomainsUpdateDomainRequest
 }
@@ -669,16 +1817,16 @@ func (r ApiDomainsUpdateDomainRequest) Execute() (*DomainsGetDomain200Response, 
 DomainsUpdateDomain updateDomain
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param teamId
+	@param resourceGroupId
 	@param domainName
 	@return ApiDomainsUpdateDomainRequest
 */
-func (a *DomainsAPIService) DomainsUpdateDomain(ctx context.Context, teamId int, domainName string) ApiDomainsUpdateDomainRequest {
+func (a *DomainsAPIService) DomainsUpdateDomain(ctx context.Context, resourceGroupId int, domainName string) ApiDomainsUpdateDomainRequest {
 	return ApiDomainsUpdateDomainRequest{
-		ApiService: a,
-		ctx:        ctx,
-		teamId:     teamId,
-		domainName: domainName,
+		ApiService:      a,
+		ctx:             ctx,
+		resourceGroupId: resourceGroupId,
+		domainName:      domainName,
 	}
 }
 
@@ -698,15 +1846,15 @@ func (a *DomainsAPIService) DomainsUpdateDomainExecute(r ApiDomainsUpdateDomainR
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/domains/team/{teamId}/domain/{domainName}"
-	localVarPath = strings.Replace(localVarPath, "{"+"teamId"+"}", url.PathEscape(parameterValueToString(r.teamId, "teamId")), -1)
+	localVarPath := localBasePath + "/domains/resource-group/{resourceGroupId}/domain/{domainName}"
+	localVarPath = strings.Replace(localVarPath, "{"+"resourceGroupId"+"}", url.PathEscape(parameterValueToString(r.resourceGroupId, "resourceGroupId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"domainName"+"}", url.PathEscape(parameterValueToString(r.domainName, "domainName")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.teamId < 0 {
-		return localVarReturnValue, nil, reportError("teamId must be greater than 0")
+	if r.resourceGroupId < 0 {
+		return localVarReturnValue, nil, reportError("resourceGroupId must be greater than 0")
 	}
 
 	// to determine the Content-Type header
@@ -773,7 +1921,7 @@ func (a *DomainsAPIService) DomainsUpdateDomainExecute(r ApiDomainsUpdateDomainR
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v DomainsGetDomain404Response
+			var v ClustersAddOrgMapping404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -784,7 +1932,7 @@ func (a *DomainsAPIService) DomainsUpdateDomainExecute(r ApiDomainsUpdateDomainR
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 409 {
-			var v DomainsUpdateDomain409Response
+			var v ClustersAddOrgMapping409Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -809,11 +1957,11 @@ func (a *DomainsAPIService) DomainsUpdateDomainExecute(r ApiDomainsUpdateDomainR
 }
 
 type ApiDomainsUpdateWorkspaceConnectionsRequest struct {
-	ctx         context.Context
-	ApiService  DomainsAPI
-	teamId      int
-	domainName  string
-	requestBody *map[string][]int
+	ctx             context.Context
+	ApiService      DomainsAPI
+	resourceGroupId int
+	domainName      string
+	requestBody     *map[string][]int
 }
 
 func (r ApiDomainsUpdateWorkspaceConnectionsRequest) RequestBody(requestBody map[string][]int) ApiDomainsUpdateWorkspaceConnectionsRequest {
@@ -829,16 +1977,16 @@ func (r ApiDomainsUpdateWorkspaceConnectionsRequest) Execute() (*DomainsGetDomai
 DomainsUpdateWorkspaceConnections updateWorkspaceConnections
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param teamId
+	@param resourceGroupId
 	@param domainName
 	@return ApiDomainsUpdateWorkspaceConnectionsRequest
 */
-func (a *DomainsAPIService) DomainsUpdateWorkspaceConnections(ctx context.Context, teamId int, domainName string) ApiDomainsUpdateWorkspaceConnectionsRequest {
+func (a *DomainsAPIService) DomainsUpdateWorkspaceConnections(ctx context.Context, resourceGroupId int, domainName string) ApiDomainsUpdateWorkspaceConnectionsRequest {
 	return ApiDomainsUpdateWorkspaceConnectionsRequest{
-		ApiService: a,
-		ctx:        ctx,
-		teamId:     teamId,
-		domainName: domainName,
+		ApiService:      a,
+		ctx:             ctx,
+		resourceGroupId: resourceGroupId,
+		domainName:      domainName,
 	}
 }
 
@@ -858,15 +2006,15 @@ func (a *DomainsAPIService) DomainsUpdateWorkspaceConnectionsExecute(r ApiDomain
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/domains/team/{teamId}/domain/{domainName}/workspace-connections"
-	localVarPath = strings.Replace(localVarPath, "{"+"teamId"+"}", url.PathEscape(parameterValueToString(r.teamId, "teamId")), -1)
+	localVarPath := localBasePath + "/domains/resource-group/{resourceGroupId}/domain/{domainName}/workspace-connections"
+	localVarPath = strings.Replace(localVarPath, "{"+"resourceGroupId"+"}", url.PathEscape(parameterValueToString(r.resourceGroupId, "resourceGroupId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"domainName"+"}", url.PathEscape(parameterValueToString(r.domainName, "domainName")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.teamId < 0 {
-		return localVarReturnValue, nil, reportError("teamId must be greater than 0")
+	if r.resourceGroupId < 0 {
+		return localVarReturnValue, nil, reportError("resourceGroupId must be greater than 0")
 	}
 
 	// to determine the Content-Type header
@@ -933,7 +2081,7 @@ func (a *DomainsAPIService) DomainsUpdateWorkspaceConnectionsExecute(r ApiDomain
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v DomainsGetDomain404Response
+			var v ClustersAddOrgMapping404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -958,10 +2106,10 @@ func (a *DomainsAPIService) DomainsUpdateWorkspaceConnectionsExecute(r ApiDomain
 }
 
 type ApiDomainsVerifyDomainRequest struct {
-	ctx        context.Context
-	ApiService DomainsAPI
-	teamId     int
-	domainName string
+	ctx             context.Context
+	ApiService      DomainsAPI
+	resourceGroupId int
+	domainName      string
 }
 
 func (r ApiDomainsVerifyDomainRequest) Execute() (*DomainsGetDomain200ResponseDomainVerificationStatus, *http.Response, error) {
@@ -972,16 +2120,16 @@ func (r ApiDomainsVerifyDomainRequest) Execute() (*DomainsGetDomain200ResponseDo
 DomainsVerifyDomain verifyDomain
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param teamId
+	@param resourceGroupId
 	@param domainName
 	@return ApiDomainsVerifyDomainRequest
 */
-func (a *DomainsAPIService) DomainsVerifyDomain(ctx context.Context, teamId int, domainName string) ApiDomainsVerifyDomainRequest {
+func (a *DomainsAPIService) DomainsVerifyDomain(ctx context.Context, resourceGroupId int, domainName string) ApiDomainsVerifyDomainRequest {
 	return ApiDomainsVerifyDomainRequest{
-		ApiService: a,
-		ctx:        ctx,
-		teamId:     teamId,
-		domainName: domainName,
+		ApiService:      a,
+		ctx:             ctx,
+		resourceGroupId: resourceGroupId,
+		domainName:      domainName,
 	}
 }
 
@@ -1001,15 +2149,15 @@ func (a *DomainsAPIService) DomainsVerifyDomainExecute(r ApiDomainsVerifyDomainR
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/domains/team/{teamId}/domain/{domainName}/verify"
-	localVarPath = strings.Replace(localVarPath, "{"+"teamId"+"}", url.PathEscape(parameterValueToString(r.teamId, "teamId")), -1)
+	localVarPath := localBasePath + "/domains/resource-group/{resourceGroupId}/domain/{domainName}/verify"
+	localVarPath = strings.Replace(localVarPath, "{"+"resourceGroupId"+"}", url.PathEscape(parameterValueToString(r.resourceGroupId, "resourceGroupId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"domainName"+"}", url.PathEscape(parameterValueToString(r.domainName, "domainName")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.teamId < 0 {
-		return localVarReturnValue, nil, reportError("teamId must be greater than 0")
+	if r.resourceGroupId < 0 {
+		return localVarReturnValue, nil, reportError("resourceGroupId must be greater than 0")
 	}
 
 	// to determine the Content-Type header
@@ -1074,7 +2222,7 @@ func (a *DomainsAPIService) DomainsVerifyDomainExecute(r ApiDomainsVerifyDomainR
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v DomainsGetDomain404Response
+			var v ClustersAddOrgMapping404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()

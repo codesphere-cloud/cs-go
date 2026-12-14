@@ -11,7 +11,7 @@ import (
 )
 
 type ListWorkspacesArgs struct {
-	TeamId int `json:"teamId" jsonschema:"ID of the team to list workspaces for"`
+	TeamId int `json:"teamId" jsonschema:"ID of the resource group to list workspaces for"`
 }
 
 type GetWorkspaceArgs struct {
@@ -32,7 +32,7 @@ type WorkspaceStatusArgs struct {
 }
 
 type CreateWorkspaceInput struct {
-	TeamId        int     `json:"teamId" jsonschema:"ID of the team to create the workspace in"`
+	TeamId        int     `json:"teamId" jsonschema:"ID of the resource group to create the workspace in"`
 	Name          string  `json:"name" jsonschema:"Name of the workspace"`
 	PlanId        int     `json:"planId" jsonschema:"Plan ID for the workspace (e.g. 1 for basic)"`
 	IsPrivateRepo bool    `json:"isPrivateRepo" jsonschema:"Whether the repository is private"`
@@ -108,7 +108,7 @@ type GetLogsOfServerArgs struct {
 func RegisterWorkspaceTools(server *mcp.Server, client *api.Client) {
 	mcp.AddTool(server, &mcp.Tool{
 		Name:        "list_workspaces",
-		Description: "List all workspaces for a given team",
+		Description: "List all workspaces for a given resource group",
 	}, func(ctx context.Context, req *mcp.CallToolRequest, args ListWorkspacesArgs) (*mcp.CallToolResult, any, error) {
 		workspaces, err := client.ListWorkspaces(args.TeamId)
 		if err != nil {
@@ -166,14 +166,14 @@ func RegisterWorkspaceTools(server *mcp.Server, client *api.Client) {
 		Description: "Create a new workspace",
 	}, func(ctx context.Context, req *mcp.CallToolRequest, args CreateWorkspaceInput) (*mcp.CallToolResult, any, error) {
 		apiArgs := api.CreateWorkspaceArgs{
-			TeamId:        args.TeamId,
-			Name:          args.Name,
-			PlanId:        args.PlanId,
-			IsPrivateRepo: args.IsPrivateRepo,
-			Replicas:      args.Replicas,
-			BaseImage:     args.BaseImage,
-			GitUrl:        args.GitUrl,
-			InitialBranch: args.InitialBranch,
+			ResourceGroupId: args.TeamId,
+			Name:            args.Name,
+			PlanId:          args.PlanId,
+			IsPrivateRepo:   args.IsPrivateRepo,
+			Replicas:        args.Replicas,
+			BaseImage:       args.BaseImage,
+			GitUrl:          args.GitUrl,
+			InitialBranch:   args.InitialBranch,
 		}
 		workspace, err := client.CreateWorkspace(apiArgs)
 		if err != nil {
