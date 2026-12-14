@@ -16,6 +16,7 @@ import (
 type ListOrgCmd struct {
 	cmd           *cobra.Command
 	Opts          *ListOptions
+	All           bool
 	ClientFactory func(shared.RootOptions) (shared.Client, error)
 }
 
@@ -28,12 +29,14 @@ func AddListOrgCmd(p *cobra.Command, opts *ListOptions,
 			Short:   "List organizations",
 			Long:    `List organizations available in Codesphere`,
 			Example: io.FormatExampleCommands("list org", []io.Example{
-				{Desc: "List all organizations"},
+				{Desc: "List organizations you are a member of"},
+				{Cmd: "-A", Desc: "List all organizations on the cluster (requires cluster admin)"},
 			}),
 		},
 		Opts:          opts,
 		ClientFactory: func(opts shared.RootOptions) (shared.Client, error) { return opts.NewClient() },
 	}
+	l.cmd.Flags().BoolVarP(&l.All, "all", "A", false, "List all organizations on the cluster (requires cluster admin)")
 	l.cmd.RunE = l.RunE
 	shared.AddCmd(p, l.cmd)
 }
@@ -45,15 +48,15 @@ func (l *ListOrgCmd) RunE(_ *cobra.Command, args []string) (err error) {
 	}
 
 	_, err = l.ListOrganizations(client)
-	if err != nil {
-		return fmt.Errorf("failed to list organizations: %w", err)
-	}
-
-	return nil
+	return err
 }
 
 func (l *ListOrgCmd) ListOrganizations(client shared.Client) ([]api.Organization, error) {
-	orgs, err := client.ListOrganizations()
+	listOrgs := client.ListOrganizations
+	if l.All {
+		listOrgs = client.ListAllOrganizations
+	}
+	orgs, err := listOrgs()
 	if err != nil {
 		return nil, fmt.Errorf("failed to list organizations: %w", err)
 	}
