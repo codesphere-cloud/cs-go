@@ -25,6 +25,9 @@ type Client interface {
 	ListAllOrganizations() ([]api.Organization, error)
 	DeleteOrganization(orgId string) error
 	AddClusterAdmin(email string) error
+	ListIdpMappings() ([]api.IdpMapping, error)
+	AddIdpMapping(claimKey, claimValue, orgId string) error
+	DeleteIdpMapping(claimKey, claimValue string) error
 	GetWorkspace(workspaceId int) (api.Workspace, error)
 	WorkspaceStatus(workspaceId int) (*api.WorkspaceStatus, error)
 	WaitForWorkspaceRunning(workspace *api.Workspace, timeout time.Duration) error

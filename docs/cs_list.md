@@ -34,6 +34,7 @@ $ cs list workspaces
 
 * [cs](cs.md)	 - The Codesphere CLI
 * [cs list baseimages](cs_list_baseimages.md)	 - List baseimages
+* [cs list idp-mappings](cs_list_idp-mappings.md)	 - List IdP organization mappings
 * [cs list landscape-logs](cs_list_landscape-logs.md)	 - Retrieve run logs from services
 * [cs list organization](cs_list_organization.md)	 - List organizations
 * [cs list organization-members](cs_list_organization-members.md)	 - List organization members

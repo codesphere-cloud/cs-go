@@ -68,4 +68,37 @@ var _ = Describe("Clusters", func() {
 
 		Expect(client.AddClusterAdmin("admin@example.com")).To(Succeed())
 	})
+
+	It("lists IdP mappings", func() {
+		expected := []api.IdpMapping{{ClaimKey: "groups", ClaimValue: "dev", OrganizationId: orgId}}
+		clustersApiMock.EXPECT().ClustersListOrgMappings(mock.Anything).
+			Return(openapi_client.ApiClustersListOrgMappingsRequest{ApiService: clustersApiMock})
+		clustersApiMock.EXPECT().ClustersListOrgMappingsExecute(mock.Anything).Return(expected, nil, nil)
+
+		mappings, err := client.ListIdpMappings()
+		Expect(err).NotTo(HaveOccurred())
+		Expect(mappings).To(Equal(expected))
+	})
+
+	It("sends claim and organization when adding an IdP mapping", func() {
+		clustersApiMock.EXPECT().ClustersAddOrgMapping(mock.Anything).
+			Return(openapi_client.ApiClustersAddOrgMappingRequest{ApiService: clustersApiMock})
+		clustersApiMock.EXPECT().ClustersAddOrgMappingExecute(mock.MatchedBy(func(r openapi_client.ApiClustersAddOrgMappingRequest) bool {
+			body, ok := requestBody[openapi_client.ClustersAddOrgMappingRequest](r, "clustersAddOrgMappingRequest")
+			return ok && body.ClaimKey == "groups" && body.ClaimValue == "dev" && body.OrganizationId == orgId
+		})).Return(nil, nil)
+
+		Expect(client.AddIdpMapping("groups", "dev", orgId)).To(Succeed())
+	})
+
+	It("sends the claim when deleting an IdP mapping", func() {
+		clustersApiMock.EXPECT().ClustersDeleteOrgMapping(mock.Anything).
+			Return(openapi_client.ApiClustersDeleteOrgMappingRequest{ApiService: clustersApiMock})
+		clustersApiMock.EXPECT().ClustersDeleteOrgMappingExecute(mock.MatchedBy(func(r openapi_client.ApiClustersDeleteOrgMappingRequest) bool {
+			body, ok := requestBody[openapi_client.ClustersDeleteOrgMappingRequest](r, "clustersDeleteOrgMappingRequest")
+			return ok && body.ClaimKey == "groups" && body.ClaimValue == "dev"
+		})).Return(nil, nil)
+
+		Expect(client.DeleteIdpMapping("groups", "dev")).To(Succeed())
+	})
 })
