@@ -13,13 +13,17 @@ cs list organization [flags]
 ### Examples
 
 ```
-# List all organizations
+# List organizations you are a member of
 $ cs list org 
+
+# List all organizations on the cluster (requires cluster admin)
+$ cs list org -A
 ```
 
 ### Options
 
 ```
+  -A, --all    List all organizations on the cluster (requires cluster admin)
   -h, --help   help for organization
 ```
 

@@ -22,6 +22,9 @@ type Client interface {
 	ListBaseimages() ([]api.Baseimage, error)
 	ListOrganizations() ([]api.Organization, error)
 	CreateOrganization(name string, adminEmail string) (*api.Organization, error)
+	ListAllOrganizations() ([]api.Organization, error)
+	DeleteOrganization(orgId string) error
+	AddClusterAdmin(email string) error
 	GetWorkspace(workspaceId int) (api.Workspace, error)
 	WorkspaceStatus(workspaceId int) (*api.WorkspaceStatus, error)
 	WaitForWorkspaceRunning(workspace *api.Workspace, timeout time.Duration) error
