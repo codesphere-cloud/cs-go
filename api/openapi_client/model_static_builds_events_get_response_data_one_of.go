@@ -133,6 +133,9 @@ func (o *StaticBuildsEventsGetResponseDataOneOf) UnmarshalJSON(data []byte) (err
 		}
 	}
 
+	if allProperties["kind"] != "progress" {
+		return fmt.Errorf("expected kind to be %v", "progress")
+	}
 	varStaticBuildsEventsGetResponseDataOneOf := _StaticBuildsEventsGetResponseDataOneOf{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))

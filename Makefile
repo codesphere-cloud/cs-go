@@ -40,6 +40,7 @@ endif
 	rm -rf ${OPENAPI_DIR}
 	openapi-generator generate -g go -o ${OPENAPI_DIR} -i https://cloud.codesphere.com/api/docs \
 	    --additional-properties=generateInterfaces=true,isGoSubmodule=true,withGoMod=false,packageName=openapi_client,disallowAdditionalPropertiesIfNotSet=false \
+	    --openapi-normalizer SIMPLIFY_BOOLEAN_ENUM=false \
 	    --type-mappings=integer=int \
 	    --template-dir openapi-template \
 	    --skip-validate-spec # TODO: remove once the Codesphere openapi spec is fixed

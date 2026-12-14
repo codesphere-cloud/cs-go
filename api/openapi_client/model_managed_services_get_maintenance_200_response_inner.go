@@ -133,6 +133,9 @@ func (o *ManagedServicesGetMaintenance200ResponseInner) UnmarshalJSON(data []byt
 		}
 	}
 
+	if allProperties["status"] != "pending" {
+		return fmt.Errorf("expected status to be %v", "pending")
+	}
 	varManagedServicesGetMaintenance200ResponseInner := _ManagedServicesGetMaintenance200ResponseInner{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))

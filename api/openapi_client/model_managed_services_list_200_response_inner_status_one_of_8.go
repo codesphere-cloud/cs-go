@@ -105,6 +105,9 @@ func (o *ManagedServicesList200ResponseInnerStatusOneOf8) UnmarshalJSON(data []b
 		}
 	}
 
+	if allProperties["state"] != "unknown" {
+		return fmt.Errorf("expected state to be %v", "unknown")
+	}
 	varManagedServicesList200ResponseInnerStatusOneOf8 := _ManagedServicesList200ResponseInnerStatusOneOf8{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))

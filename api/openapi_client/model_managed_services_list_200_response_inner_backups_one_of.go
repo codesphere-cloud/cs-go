@@ -217,6 +217,9 @@ func (o *ManagedServicesList200ResponseInnerBackupsOneOf) UnmarshalJSON(data []b
 		}
 	}
 
+	if allProperties["enabled"] != true {
+		return fmt.Errorf("expected enabled to be %v", true)
+	}
 	varManagedServicesList200ResponseInnerBackupsOneOf := _ManagedServicesList200ResponseInnerBackupsOneOf{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))

@@ -105,6 +105,9 @@ func (o *ManagedServicesUpsertProviderRequestAnyOfScopeOneOf) UnmarshalJSON(data
 		}
 	}
 
+	if allProperties["type"] != "global" {
+		return fmt.Errorf("expected type to be %v", "global")
+	}
 	varManagedServicesUpsertProviderRequestAnyOfScopeOneOf := _ManagedServicesUpsertProviderRequestAnyOfScopeOneOf{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))

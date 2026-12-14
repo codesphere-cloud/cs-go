@@ -134,6 +134,9 @@ func (o *ManagedServicesList200ResponseInnerStatusOneOf4) UnmarshalJSON(data []b
 		}
 	}
 
+	if allProperties["state"] != "deleted" {
+		return fmt.Errorf("expected state to be %v", "deleted")
+	}
 	varManagedServicesList200ResponseInnerStatusOneOf4 := _ManagedServicesList200ResponseInnerStatusOneOf4{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))

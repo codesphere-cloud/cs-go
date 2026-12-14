@@ -105,6 +105,9 @@ func (o *ManagedServicesList200ResponseInnerStatusOneOf1ConditionsMaintenance) U
 		}
 	}
 
+	if allProperties["status"] != "pending" {
+		return fmt.Errorf("expected status to be %v", "pending")
+	}
 	varManagedServicesList200ResponseInnerStatusOneOf1ConditionsMaintenance := _ManagedServicesList200ResponseInnerStatusOneOf1ConditionsMaintenance{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))

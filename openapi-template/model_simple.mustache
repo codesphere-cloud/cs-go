@@ -415,6 +415,31 @@ func (o *{{{classname}}}) UnmarshalJSON(data []byte) (err error) {
 		}
 	}
 
+{{! A required single-value enum distinguishes otherwise overlapping oneOf branches. }}
+{{#requiredVars}}
+{{^isContainer}}
+{{^isNullable}}
+{{#allowableValues}}
+{{#enumVars}}
+{{#-first}}
+{{#-last}}
+{{#isString}}
+	if allProperties["{{baseName}}"] != {{{value}}} {
+		return fmt.Errorf("expected {{baseName}} to be %v", {{{value}}})
+	}
+{{/isString}}
+{{#isBoolean}}
+	if allProperties["{{baseName}}"] != {{{value}}} {
+		return fmt.Errorf("expected {{baseName}} to be %v", {{{value}}})
+	}
+{{/isBoolean}}
+{{/-last}}
+{{/-first}}
+{{/enumVars}}
+{{/allowableValues}}
+{{/isNullable}}
+{{/isContainer}}
+{{/requiredVars}}
 	{{#useDefaultValuesForRequiredVars}}
 	if defaultValueApplied {
 		data, err = json.Marshal(allProperties)

@@ -54,7 +54,7 @@ func (l *ListWorkspacesCmd) RunE(_ *cobra.Command, args []string) (err error) {
 		return io.PrintYAML(workspaces)
 	}
 	t := io.GetTableWriter()
-	t.AppendHeader(table.Row{"Team ID", "ID", "Name", "Repository", "Dev Domain"})
+	t.AppendHeader(table.Row{"Resource Group ID", "ID", "Name", "Repository", "Dev Domain"})
 	for _, w := range workspaces {
 		gitUrl := ""
 		if w.GitUrl.IsSet() && w.GitUrl.Get() != nil {

@@ -133,6 +133,9 @@ func (o *ManagedServicesUpsertProviderRequestAnyOfScopeOneOf2) UnmarshalJSON(dat
 		}
 	}
 
+	if allProperties["type"] != "organization" {
+		return fmt.Errorf("expected type to be %v", "organization")
+	}
 	varManagedServicesUpsertProviderRequestAnyOfScopeOneOf2 := _ManagedServicesUpsertProviderRequestAnyOfScopeOneOf2{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))

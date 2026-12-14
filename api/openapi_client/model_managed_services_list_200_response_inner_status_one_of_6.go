@@ -141,6 +141,9 @@ func (o *ManagedServicesList200ResponseInnerStatusOneOf6) UnmarshalJSON(data []b
 		}
 	}
 
+	if allProperties["state"] != "unpausing" {
+		return fmt.Errorf("expected state to be %v", "unpausing")
+	}
 	varManagedServicesList200ResponseInnerStatusOneOf6 := _ManagedServicesList200ResponseInnerStatusOneOf6{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))

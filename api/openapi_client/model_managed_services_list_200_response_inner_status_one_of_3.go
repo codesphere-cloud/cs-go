@@ -177,6 +177,9 @@ func (o *ManagedServicesList200ResponseInnerStatusOneOf3) UnmarshalJSON(data []b
 		}
 	}
 
+	if allProperties["state"] != "synchronized" {
+		return fmt.Errorf("expected state to be %v", "synchronized")
+	}
 	varManagedServicesList200ResponseInnerStatusOneOf3 := _ManagedServicesList200ResponseInnerStatusOneOf3{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))

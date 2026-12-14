@@ -105,6 +105,9 @@ func (o *ManagedServicesCreateRequestBackupsOneOf1) UnmarshalJSON(data []byte) (
 		}
 	}
 
+	if allProperties["enabled"] != false {
+		return fmt.Errorf("expected enabled to be %v", false)
+	}
 	varManagedServicesCreateRequestBackupsOneOf1 := _ManagedServicesCreateRequestBackupsOneOf1{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))

@@ -9,17 +9,19 @@ import (
 	openapi "github.com/codesphere-cloud/cs-go/api/openapi_client"
 )
 
-type OpenAPITeam = openapi.ResourceGroupsGetResourceGroup200Response
+type OpenAPIResourceGroup = openapi.ResourceGroupsGetResourceGroup200Response
+type OpenAPITeam = OpenAPIResourceGroup
 type OpenAPIListTeam = openapi.ResourceGroupsListResourceGroups200ResponseInner
 type OpenAPIOrgTeam = openapi.OrganizationsListOrgResourceGroups200ResponseInner
 type OpenAPITeamMember = openapi.ResourceGroupsListMembers200ResponseInner
 
 type DataCenter = openapi.MetadataGetDatacenters200ResponseInner
 
-// ResourceGroup is a Codesphere resource group.
-type ResourceGroup = Team
+// Team is the legacy name for a resource group.
+type Team = ResourceGroup
 
-type Team struct {
+// ResourceGroup is a Codesphere resource group.
+type ResourceGroup struct {
 	Id                  int     `json:"id"`
 	DefaultDataCenterId int     `json:"defaultDataCenterId"`
 	Name                string  `json:"name"`
@@ -57,8 +59,15 @@ type TeamMember struct {
 	DeletedAt *time.Time `json:"deletedAt,omitempty"`
 }
 
+// ConvertToTeam converts a resource group response using the legacy SDK name.
+//
+// Deprecated: Use [ConvertToResourceGroup].
 func ConvertToTeam(t *OpenAPITeam) *Team {
-	return &Team{
+	return ConvertToResourceGroup(t)
+}
+
+func ConvertToResourceGroup(t *OpenAPIResourceGroup) *ResourceGroup {
+	return &ResourceGroup{
 		Id:                  t.Id,
 		DefaultDataCenterId: t.DefaultDataCenterId,
 		Name:                t.Name,
@@ -67,7 +76,7 @@ func ConvertToTeam(t *OpenAPITeam) *Team {
 		AvatarUrl:           nullableStringToPtr(t.AvatarUrl),
 		IsFirst:             t.IsFirst,
 		OrganizationId:      t.OrganizationId,
-		Role:                nil, // GetTeam API does not return role
+		Role:                nil, // The get endpoint does not return a role.
 	}
 }
 

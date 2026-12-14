@@ -20,7 +20,7 @@ var _ = Describe("GenerateWorkspacePath", func() {
 		mockBrowser *cmd.MockBrowser
 		o           *cmd.OpenWorkspaceCmd
 		wsId        int
-		teamId      int
+		groupId     int
 	)
 
 	JustBeforeEach(func() {
@@ -28,7 +28,7 @@ var _ = Describe("GenerateWorkspacePath", func() {
 		mockBrowser = cmd.NewMockBrowser(GinkgoT())
 		mockEnv = cmd.NewMockEnv(GinkgoT())
 		wsId = 42
-		teamId = 21
+		groupId = 21
 		o = &cmd.OpenWorkspaceCmd{
 			Opts: &cmd.GlobalOptions{
 				Env:         mockEnv,
@@ -40,9 +40,9 @@ var _ = Describe("GenerateWorkspacePath", func() {
 	It("queries the workspace and opens the IDE path", func() {
 		mockClient.EXPECT().GetWorkspace(wsId).Return(api.Workspace{
 			Id:              wsId,
-			ResourceGroupId: teamId,
+			ResourceGroupId: groupId,
 		}, nil)
-		mockBrowser.EXPECT().OpenIde(fmt.Sprintf("teams/%d/workspaces/%d", teamId, wsId)).Return(nil)
+		mockBrowser.EXPECT().OpenIde(fmt.Sprintf("resource-groups/%d/workspaces/%d", groupId, wsId)).Return(nil)
 		err := o.OpenWorkspace(mockBrowser, mockClient, wsId)
 		Expect(err).ToNot(HaveOccurred())
 

@@ -105,6 +105,9 @@ func (o *ManagedServicesList200ResponseInnerStatusOneOf9) UnmarshalJSON(data []b
 		}
 	}
 
+	if allProperties["state"] != "invalid provider" {
+		return fmt.Errorf("expected state to be %v", "invalid provider")
+	}
 	varManagedServicesList200ResponseInnerStatusOneOf9 := _ManagedServicesList200ResponseInnerStatusOneOf9{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
