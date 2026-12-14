@@ -216,6 +216,63 @@ func (_c *MockClient_AddOrganizationMember_Call) RunAndReturn(run func(orgId str
 	return _c
 }
 
+// AddRoleMapping provides a mock function for the type MockClient
+func (_mock *MockClient) AddRoleMapping(orgId string, mapping api.RoleMappingArgs) error {
+	ret := _mock.Called(orgId, mapping)
+
+	if len(ret) == 0 {
+		panic("no return value specified for AddRoleMapping")
+	}
+
+	var r0 error
+	if returnFunc, ok := ret.Get(0).(func(string, api.RoleMappingArgs) error); ok {
+		r0 = returnFunc(orgId, mapping)
+	} else {
+		r0 = ret.Error(0)
+	}
+	return r0
+}
+
+// MockClient_AddRoleMapping_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'AddRoleMapping'
+type MockClient_AddRoleMapping_Call struct {
+	*mock.Call
+}
+
+// AddRoleMapping is a helper method to define mock.On call
+//   - orgId string
+//   - mapping api.RoleMappingArgs
+func (_e *MockClient_Expecter) AddRoleMapping(orgId any, mapping any) *MockClient_AddRoleMapping_Call {
+	return &MockClient_AddRoleMapping_Call{Call: _e.mock.On("AddRoleMapping", orgId, mapping)}
+}
+
+func (_c *MockClient_AddRoleMapping_Call) Run(run func(orgId string, mapping api.RoleMappingArgs)) *MockClient_AddRoleMapping_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 string
+		if args[0] != nil {
+			arg0 = args[0].(string)
+		}
+		var arg1 api.RoleMappingArgs
+		if args[1] != nil {
+			arg1 = args[1].(api.RoleMappingArgs)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockClient_AddRoleMapping_Call) Return(err error) *MockClient_AddRoleMapping_Call {
+	_c.Call.Return(err)
+	return _c
+}
+
+func (_c *MockClient_AddRoleMapping_Call) RunAndReturn(run func(orgId string, mapping api.RoleMappingArgs) error) *MockClient_AddRoleMapping_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // AddTeamMember provides a mock function for the type MockClient
 func (_mock *MockClient) AddTeamMember(teamId int, email string, role int) error {
 	ret := _mock.Called(teamId, email, role)
@@ -588,6 +645,63 @@ func (_c *MockClient_DeleteOrganization_Call) Return(err error) *MockClient_Dele
 }
 
 func (_c *MockClient_DeleteOrganization_Call) RunAndReturn(run func(orgId string) error) *MockClient_DeleteOrganization_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// DeleteRoleMapping provides a mock function for the type MockClient
+func (_mock *MockClient) DeleteRoleMapping(orgId string, mapping api.RoleMappingArgs) error {
+	ret := _mock.Called(orgId, mapping)
+
+	if len(ret) == 0 {
+		panic("no return value specified for DeleteRoleMapping")
+	}
+
+	var r0 error
+	if returnFunc, ok := ret.Get(0).(func(string, api.RoleMappingArgs) error); ok {
+		r0 = returnFunc(orgId, mapping)
+	} else {
+		r0 = ret.Error(0)
+	}
+	return r0
+}
+
+// MockClient_DeleteRoleMapping_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DeleteRoleMapping'
+type MockClient_DeleteRoleMapping_Call struct {
+	*mock.Call
+}
+
+// DeleteRoleMapping is a helper method to define mock.On call
+//   - orgId string
+//   - mapping api.RoleMappingArgs
+func (_e *MockClient_Expecter) DeleteRoleMapping(orgId any, mapping any) *MockClient_DeleteRoleMapping_Call {
+	return &MockClient_DeleteRoleMapping_Call{Call: _e.mock.On("DeleteRoleMapping", orgId, mapping)}
+}
+
+func (_c *MockClient_DeleteRoleMapping_Call) Run(run func(orgId string, mapping api.RoleMappingArgs)) *MockClient_DeleteRoleMapping_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 string
+		if args[0] != nil {
+			arg0 = args[0].(string)
+		}
+		var arg1 api.RoleMappingArgs
+		if args[1] != nil {
+			arg1 = args[1].(api.RoleMappingArgs)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockClient_DeleteRoleMapping_Call) Return(err error) *MockClient_DeleteRoleMapping_Call {
+	_c.Call.Return(err)
+	return _c
+}
+
+func (_c *MockClient_DeleteRoleMapping_Call) RunAndReturn(run func(orgId string, mapping api.RoleMappingArgs) error) *MockClient_DeleteRoleMapping_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -1423,6 +1537,68 @@ func (_c *MockClient_ListOrganizations_Call) Return(organizations []api.Organiza
 }
 
 func (_c *MockClient_ListOrganizations_Call) RunAndReturn(run func() ([]api.Organization, error)) *MockClient_ListOrganizations_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ListRoleMappings provides a mock function for the type MockClient
+func (_mock *MockClient) ListRoleMappings(orgId string) ([]api.RoleMapping, error) {
+	ret := _mock.Called(orgId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ListRoleMappings")
+	}
+
+	var r0 []api.RoleMapping
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(string) ([]api.RoleMapping, error)); ok {
+		return returnFunc(orgId)
+	}
+	if returnFunc, ok := ret.Get(0).(func(string) []api.RoleMapping); ok {
+		r0 = returnFunc(orgId)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]api.RoleMapping)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(string) error); ok {
+		r1 = returnFunc(orgId)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockClient_ListRoleMappings_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ListRoleMappings'
+type MockClient_ListRoleMappings_Call struct {
+	*mock.Call
+}
+
+// ListRoleMappings is a helper method to define mock.On call
+//   - orgId string
+func (_e *MockClient_Expecter) ListRoleMappings(orgId any) *MockClient_ListRoleMappings_Call {
+	return &MockClient_ListRoleMappings_Call{Call: _e.mock.On("ListRoleMappings", orgId)}
+}
+
+func (_c *MockClient_ListRoleMappings_Call) Run(run func(orgId string)) *MockClient_ListRoleMappings_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 string
+		if args[0] != nil {
+			arg0 = args[0].(string)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockClient_ListRoleMappings_Call) Return(roleMappings []api.RoleMapping, err error) *MockClient_ListRoleMappings_Call {
+	_c.Call.Return(roleMappings, err)
+	return _c
+}
+
+func (_c *MockClient_ListRoleMappings_Call) RunAndReturn(run func(orgId string) ([]api.RoleMapping, error)) *MockClient_ListRoleMappings_Call {
 	_c.Call.Return(run)
 	return _c
 }

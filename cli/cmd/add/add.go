@@ -27,4 +27,5 @@ func AddAddCmd(rootCmd *cobra.Command, opts shared.RootOptions) {
 	AddAddSSHKeyCmd(add.cmd, opts)
 	AddAddClusterAdminCmd(add.cmd, opts)
 	AddAddIdpMappingCmd(add.cmd, opts)
+	AddAddRoleMappingCmd(add.cmd, opts)
 }
