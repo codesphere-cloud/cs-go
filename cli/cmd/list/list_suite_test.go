@@ -22,9 +22,14 @@ func captureStdout(run func()) []byte {
 	oldStdout := os.Stdout
 	r, w, _ := os.Pipe()
 	os.Stdout = w
-	run()
-	_ = w.Close()
-	os.Stdout = oldStdout
+	defer func() {
+		os.Stdout = oldStdout
+		_ = r.Close()
+	}()
+	func() {
+		defer func() { _ = w.Close() }()
+		run()
+	}()
 	var buf bytes.Buffer
 	_, _ = io.Copy(&buf, r)
 	return buf.Bytes()
