@@ -6,6 +6,7 @@ Add OIDC role mapping
 
 Grant users with a matching OIDC claim a role on a resource of an organization.
 
+An existing mapping of the same claim on the same resource is replaced, e.g. --relation member downgrades an admin mapping.
 Select the organization using --org or CS_ORG_ID.
 
 ```

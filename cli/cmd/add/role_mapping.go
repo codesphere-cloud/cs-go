@@ -30,6 +30,7 @@ func AddAddRoleMappingCmd(parent *cobra.Command, opts shared.RootOptions) {
 			Short: "Add OIDC role mapping",
 			Long: io.Long(`Grant users with a matching OIDC claim a role on a resource of an organization.
 
+				An existing mapping of the same claim on the same resource is replaced, e.g. --relation member downgrades an admin mapping.
 				Select the organization using --org or CS_ORG_ID.`),
 			Example: io.FormatExampleCommands("add role-mapping", []io.Example{
 				{Cmd: "--org <orgId> --claim-key groups --claim-value developers --resource-type resource_group --resource-id 42 --relation member", Desc: "Make users in the developers group members of resource group 42"},

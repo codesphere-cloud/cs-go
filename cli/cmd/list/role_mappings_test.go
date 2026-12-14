@@ -4,6 +4,7 @@
 package list_test
 
 import (
+	"encoding/json"
 	"errors"
 
 	. "github.com/onsi/ginkgo/v2"
@@ -50,6 +51,17 @@ var _ = Describe("ListRoleMappings", func() {
 	It("preserves API failures", func() {
 		client.EXPECT().ListRoleMappings(orgId).Return(nil, errors.New("forbidden")).Once()
 		Expect(l.RunE(nil, nil)).To(MatchError("failed to list role mappings: forbidden"))
+	})
+	It("prints JSON", func() {
+		l.Opts.OutputFormat = shared.OutputFormatJSON
+		client.EXPECT().ListRoleMappings(orgId).Return(expected, nil).Once()
+		out := captureStdout(func() {
+			_, err := l.ListRoleMappings(client, orgId)
+			Expect(err).NotTo(HaveOccurred())
+		})
+		var actual []api.RoleMapping
+		Expect(json.Unmarshal(out, &actual)).To(Succeed())
+		Expect(actual).To(Equal(expected))
 	})
 	It("prints YAML", func() {
 		l.Opts.OutputFormat = shared.OutputFormatYAML
