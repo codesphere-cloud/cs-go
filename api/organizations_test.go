@@ -176,3 +176,61 @@ var _ = Describe("Organizations", func() {
 		})
 	})
 })
+
+var _ = Describe("Role mappings", func() {
+	const orgId = "8316ee2f-87f8-424e-b925-7382dc50d662"
+	var (
+		organizationsApiMock *openapi_client.MockOrganizationsAPI
+		client               *api.Client
+		mapping              api.RoleMappingArgs
+	)
+
+	BeforeEach(func(ctx SpecContext) {
+		organizationsApiMock = openapi_client.NewMockOrganizationsAPI(GinkgoT())
+		apis := openapi_client.APIClient{OrganizationsAPI: organizationsApiMock}
+		client = api.NewClientWithCustomDeps(ctx, api.Configuration{}, &apis, mockTime())
+		mapping = api.RoleMappingArgs{ClaimKey: "groups", ClaimValue: "dev", ResourceType: "resource_group", ResourceId: "42", Relation: "member"}
+	})
+
+	It("lists role mappings of an organization", func() {
+		expected := []api.RoleMapping{{ClaimKey: "groups", ClaimValue: "dev", ResourceType: "resource_group", ResourceId: "42", Relation: "member", OrganizationId: orgId}}
+		organizationsApiMock.EXPECT().OrganizationsListRoleMappings(mock.Anything, orgId).
+			Return(openapi_client.ApiOrganizationsListRoleMappingsRequest{ApiService: organizationsApiMock})
+		organizationsApiMock.EXPECT().OrganizationsListRoleMappingsExecute(mock.Anything).Return(expected, nil, nil)
+
+		mappings, err := client.ListRoleMappings(orgId)
+		Expect(err).NotTo(HaveOccurred())
+		Expect(mappings).To(Equal(expected))
+	})
+
+	It("sends the mapping when adding a role mapping", func() {
+		organizationsApiMock.EXPECT().OrganizationsAddRoleMapping(mock.Anything, orgId).
+			Return(openapi_client.ApiOrganizationsAddRoleMappingRequest{ApiService: organizationsApiMock})
+		organizationsApiMock.EXPECT().OrganizationsAddRoleMappingExecute(mock.MatchedBy(func(r openapi_client.ApiOrganizationsAddRoleMappingRequest) bool {
+			body, ok := requestBody[api.RoleMappingArgs](r, "organizationsAddRoleMappingRequest")
+			return ok && body == mapping
+		})).Return(nil, nil)
+
+		Expect(client.AddRoleMapping(orgId, mapping)).To(Succeed())
+	})
+
+	It("sends the mapping when deleting a role mapping", func() {
+		organizationsApiMock.EXPECT().OrganizationsDeleteRoleMapping(mock.Anything, orgId).
+			Return(openapi_client.ApiOrganizationsDeleteRoleMappingRequest{ApiService: organizationsApiMock})
+		organizationsApiMock.EXPECT().OrganizationsDeleteRoleMappingExecute(mock.MatchedBy(func(r openapi_client.ApiOrganizationsDeleteRoleMappingRequest) bool {
+			body, ok := requestBody[api.RoleMappingArgs](r, "organizationsAddRoleMappingRequest")
+			return ok && body == mapping
+		})).Return(nil, nil)
+
+		Expect(client.DeleteRoleMapping(orgId, mapping)).To(Succeed())
+	})
+
+	It("formats errors when deleting a role mapping fails", func() {
+		organizationsApiMock.EXPECT().OrganizationsDeleteRoleMapping(mock.Anything, orgId).
+			Return(openapi_client.ApiOrganizationsDeleteRoleMappingRequest{ApiService: organizationsApiMock})
+		organizationsApiMock.EXPECT().OrganizationsDeleteRoleMappingExecute(mock.Anything).
+			Return(&http.Response{StatusCode: 404}, errors.New("not found"))
+
+		Expect(client.DeleteRoleMapping(orgId, mapping)).To(MatchError(ContainSubstring("not found")))
+	})
+})

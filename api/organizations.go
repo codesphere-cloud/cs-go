@@ -50,3 +50,21 @@ func (c *Client) ChangeOrganizationMemberRole(orgId string, userId int, role str
 	r, err := c.api.OrganizationsAPI.OrganizationsChangeOrgRole(c.ctx, orgId, userId).OrganizationsChangeOrgRoleRequest(*req).Execute()
 	return cserrors.FormatAPIError(r, err)
 }
+
+func (c *Client) ListRoleMappings(orgId string) ([]RoleMapping, error) {
+	mappings, r, err := c.api.OrganizationsAPI.OrganizationsListRoleMappings(c.ctx, orgId).Execute()
+	if err != nil {
+		return nil, cserrors.FormatAPIError(r, err)
+	}
+	return mappings, nil
+}
+
+func (c *Client) AddRoleMapping(orgId string, mapping RoleMappingArgs) error {
+	r, err := c.api.OrganizationsAPI.OrganizationsAddRoleMapping(c.ctx, orgId).OrganizationsAddRoleMappingRequest(mapping).Execute()
+	return cserrors.FormatAPIError(r, err)
+}
+
+func (c *Client) DeleteRoleMapping(orgId string, mapping RoleMappingArgs) error {
+	r, err := c.api.OrganizationsAPI.OrganizationsDeleteRoleMapping(c.ctx, orgId).OrganizationsAddRoleMappingRequest(mapping).Execute()
+	return cserrors.FormatAPIError(r, err)
+}

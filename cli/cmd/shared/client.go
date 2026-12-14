@@ -28,6 +28,9 @@ type Client interface {
 	ListIdpMappings() ([]api.IdpMapping, error)
 	AddIdpMapping(claimKey, claimValue, orgId string) error
 	DeleteIdpMapping(claimKey, claimValue string) error
+	ListRoleMappings(orgId string) ([]api.RoleMapping, error)
+	AddRoleMapping(orgId string, mapping api.RoleMappingArgs) error
+	DeleteRoleMapping(orgId string, mapping api.RoleMappingArgs) error
 	GetWorkspace(workspaceId int) (api.Workspace, error)
 	WorkspaceStatus(workspaceId int) (*api.WorkspaceStatus, error)
 	WaitForWorkspaceRunning(workspace *api.Workspace, timeout time.Duration) error

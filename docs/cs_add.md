@@ -29,5 +29,6 @@ Add resources to existing Codesphere resources, e.g. team members.
 * [cs add idp-mapping](cs_add_idp-mapping.md)	 - Add IdP organization mapping
 * [cs add organization-member](cs_add_organization-member.md)	 - Add organization member
 * [cs add resource-group-member](cs_add_resource-group-member.md)	 - Add resource group member
+* [cs add role-mapping](cs_add_role-mapping.md)	 - Add OIDC role mapping
 * [cs add ssh-key](cs_add_ssh-key.md)	 - Add a public SSH key to your account
 

@@ -18,7 +18,7 @@ func findCmd(args ...string) *cobra.Command {
 	return c
 }
 
-var _ = Describe("Cluster and IdP mapping commands", func() {
+var _ = Describe("Cluster and role mapping commands", func() {
 	It("registers delete organization with a --yes flag", func() {
 		c := findCmd("delete", "organization")
 		Expect(c.Short).To(Equal("Delete organization"))
@@ -46,5 +46,18 @@ var _ = Describe("Cluster and IdP mapping commands", func() {
 		Expect(c.Short).To(Equal("Delete IdP organization mapping"))
 		Expect(c.Flags().Lookup("claim-key")).NotTo(BeNil())
 		Expect(c.Flags().Lookup("claim-value")).NotTo(BeNil())
+	})
+	It("registers list role-mappings", func() {
+		Expect(findCmd("list", "role-mappings").Short).To(Equal("List OIDC role mappings"))
+	})
+	It("registers add role-mapping with mapping flags", func() {
+		c := findCmd("add", "role-mapping")
+		Expect(c.Short).To(Equal("Add OIDC role mapping"))
+		Expect(c.Flags().Lookup("relation")).NotTo(BeNil())
+	})
+	It("registers delete role-mapping with mapping flags", func() {
+		c := findCmd("delete", "role-mapping")
+		Expect(c.Short).To(Equal("Delete OIDC role mapping"))
+		Expect(c.Flags().Lookup("relation")).NotTo(BeNil())
 	})
 })
