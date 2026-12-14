@@ -43,6 +43,10 @@ var _ = Describe("ListRoleMappings", func() {
 		client.EXPECT().ListRoleMappings(orgId).Return(expected, nil).Once()
 		Expect(l.RunE(nil, nil)).To(Succeed())
 	})
+	It("reports client creation failures", func() {
+		l.ClientFactory = func(shared.RootOptions) (cmd.Client, error) { return nil, errors.New("no token") }
+		Expect(l.RunE(nil, nil)).To(MatchError("failed to create Codesphere client: no token"))
+	})
 	It("requires an organization", func() {
 		opts.OrgId = ""
 		env.EXPECT().GetOrgId().Return("").Once()

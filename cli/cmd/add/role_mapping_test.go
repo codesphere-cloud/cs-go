@@ -48,4 +48,8 @@ var _ = Describe("AddRoleMapping", func() {
 		client.EXPECT().AddRoleMapping(orgId, mapping).Return(errors.New("forbidden")).Once()
 		Expect(c.RunE(nil, nil)).To(MatchError("failed to add role mapping: forbidden"))
 	})
+	It("reports client creation failures", func() {
+		c.ClientFactory = func(shared.RootOptions) (cmd.Client, error) { return nil, errors.New("no token") }
+		Expect(c.RunE(nil, nil)).To(MatchError("failed to create Codesphere client: no token"))
+	})
 })
