@@ -17,6 +17,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"strings"
 )
 
 type ClustersAPI interface {
@@ -33,6 +34,19 @@ type ClustersAPI interface {
 	ClustersAddClusterAdminExecute(r ApiClustersAddClusterAdminRequest) (*http.Response, error)
 
 	/*
+		ClustersAddOrgMapping addOrgMapping
+
+		Bind an IdP claim key/value pair to an organization. Re-binding an already mapped pair is rejected: you have to delete and re add a mapping to change it
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@return ApiClustersAddOrgMappingRequest
+	*/
+	ClustersAddOrgMapping(ctx context.Context) ApiClustersAddOrgMappingRequest
+
+	// ClustersAddOrgMappingExecute executes the request
+	ClustersAddOrgMappingExecute(r ApiClustersAddOrgMappingRequest) (*http.Response, error)
+
+	/*
 		ClustersCreateOrganization createOrganization
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -45,6 +59,33 @@ type ClustersAPI interface {
 	ClustersCreateOrganizationExecute(r ApiClustersCreateOrganizationRequest) (*ClustersListAllOrganizations200ResponseInner, *http.Response, error)
 
 	/*
+		ClustersDeleteOrgMapping deleteOrgMapping
+
+		Remove the binding for an IdP claim key/value pair.
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@return ApiClustersDeleteOrgMappingRequest
+	*/
+	ClustersDeleteOrgMapping(ctx context.Context) ApiClustersDeleteOrgMappingRequest
+
+	// ClustersDeleteOrgMappingExecute executes the request
+	ClustersDeleteOrgMappingExecute(r ApiClustersDeleteOrgMappingRequest) (*http.Response, error)
+
+	/*
+		ClustersDeleteOrganization deleteOrganization
+
+		Delete an organization that has no resource group left, together with its members, IdP org mappings and role mappings
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@param organizationId
+		@return ApiClustersDeleteOrganizationRequest
+	*/
+	ClustersDeleteOrganization(ctx context.Context, organizationId string) ApiClustersDeleteOrganizationRequest
+
+	// ClustersDeleteOrganizationExecute executes the request
+	ClustersDeleteOrganizationExecute(r ApiClustersDeleteOrganizationRequest) (*http.Response, error)
+
+	/*
 		ClustersListAllOrganizations listAllOrganizations
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -55,6 +96,20 @@ type ClustersAPI interface {
 	// ClustersListAllOrganizationsExecute executes the request
 	//  @return []ClustersListAllOrganizations200ResponseInner
 	ClustersListAllOrganizationsExecute(r ApiClustersListAllOrganizationsRequest) ([]ClustersListAllOrganizations200ResponseInner, *http.Response, error)
+
+	/*
+		ClustersListOrgMappings listOrgMappings
+
+		List every IdP claim to organization binding, newest first
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@return ApiClustersListOrgMappingsRequest
+	*/
+	ClustersListOrgMappings(ctx context.Context) ApiClustersListOrgMappingsRequest
+
+	// ClustersListOrgMappingsExecute executes the request
+	//  @return []ClustersListOrgMappings200ResponseInner
+	ClustersListOrgMappingsExecute(r ApiClustersListOrgMappingsRequest) ([]ClustersListOrgMappings200ResponseInner, *http.Response, error)
 }
 
 // ClustersAPIService ClustersAPI service
@@ -161,6 +216,145 @@ func (a *ClustersAPIService) ClustersAddClusterAdminExecute(r ApiClustersAddClus
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
 			var v ClustersListAllOrganizations401Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarHTTPResponse, newErr
+	}
+
+	return localVarHTTPResponse, nil
+}
+
+type ApiClustersAddOrgMappingRequest struct {
+	ctx                          context.Context
+	ApiService                   ClustersAPI
+	clustersAddOrgMappingRequest *ClustersAddOrgMappingRequest
+}
+
+func (r ApiClustersAddOrgMappingRequest) ClustersAddOrgMappingRequest(clustersAddOrgMappingRequest ClustersAddOrgMappingRequest) ApiClustersAddOrgMappingRequest {
+	r.clustersAddOrgMappingRequest = &clustersAddOrgMappingRequest
+	return r
+}
+
+func (r ApiClustersAddOrgMappingRequest) Execute() (*http.Response, error) {
+	return r.ApiService.ClustersAddOrgMappingExecute(r)
+}
+
+/*
+ClustersAddOrgMapping addOrgMapping
+
+Bind an IdP claim key/value pair to an organization. Re-binding an already mapped pair is rejected: you have to delete and re add a mapping to change it
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiClustersAddOrgMappingRequest
+*/
+func (a *ClustersAPIService) ClustersAddOrgMapping(ctx context.Context) ApiClustersAddOrgMappingRequest {
+	return ApiClustersAddOrgMappingRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+func (a *ClustersAPIService) ClustersAddOrgMappingExecute(r ApiClustersAddOrgMappingRequest) (*http.Response, error) {
+	var (
+		localVarHTTPMethod = http.MethodPost
+		localVarPostBody   interface{}
+		formFiles          []formFile
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClustersAPIService.ClustersAddOrgMapping")
+	if err != nil {
+		return nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/clusters/organizations/idp-mappings"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.clustersAddOrgMappingRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ClustersCreateOrganization400Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ClustersListAllOrganizations401Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ClustersAddOrgMapping404Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 409 {
+			var v ClustersAddOrgMapping409Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -302,6 +496,258 @@ func (a *ClustersAPIService) ClustersCreateOrganizationExecute(r ApiClustersCrea
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiClustersDeleteOrgMappingRequest struct {
+	ctx                             context.Context
+	ApiService                      ClustersAPI
+	clustersDeleteOrgMappingRequest *ClustersDeleteOrgMappingRequest
+}
+
+func (r ApiClustersDeleteOrgMappingRequest) ClustersDeleteOrgMappingRequest(clustersDeleteOrgMappingRequest ClustersDeleteOrgMappingRequest) ApiClustersDeleteOrgMappingRequest {
+	r.clustersDeleteOrgMappingRequest = &clustersDeleteOrgMappingRequest
+	return r
+}
+
+func (r ApiClustersDeleteOrgMappingRequest) Execute() (*http.Response, error) {
+	return r.ApiService.ClustersDeleteOrgMappingExecute(r)
+}
+
+/*
+ClustersDeleteOrgMapping deleteOrgMapping
+
+Remove the binding for an IdP claim key/value pair.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiClustersDeleteOrgMappingRequest
+*/
+func (a *ClustersAPIService) ClustersDeleteOrgMapping(ctx context.Context) ApiClustersDeleteOrgMappingRequest {
+	return ApiClustersDeleteOrgMappingRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+func (a *ClustersAPIService) ClustersDeleteOrgMappingExecute(r ApiClustersDeleteOrgMappingRequest) (*http.Response, error) {
+	var (
+		localVarHTTPMethod = http.MethodDelete
+		localVarPostBody   interface{}
+		formFiles          []formFile
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClustersAPIService.ClustersDeleteOrgMapping")
+	if err != nil {
+		return nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/clusters/organizations/idp-mappings"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.clustersDeleteOrgMappingRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ClustersCreateOrganization400Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ClustersListAllOrganizations401Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarHTTPResponse, newErr
+	}
+
+	return localVarHTTPResponse, nil
+}
+
+type ApiClustersDeleteOrganizationRequest struct {
+	ctx            context.Context
+	ApiService     ClustersAPI
+	organizationId string
+}
+
+func (r ApiClustersDeleteOrganizationRequest) Execute() (*http.Response, error) {
+	return r.ApiService.ClustersDeleteOrganizationExecute(r)
+}
+
+/*
+ClustersDeleteOrganization deleteOrganization
+
+Delete an organization that has no resource group left, together with its members, IdP org mappings and role mappings
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param organizationId
+	@return ApiClustersDeleteOrganizationRequest
+*/
+func (a *ClustersAPIService) ClustersDeleteOrganization(ctx context.Context, organizationId string) ApiClustersDeleteOrganizationRequest {
+	return ApiClustersDeleteOrganizationRequest{
+		ApiService:     a,
+		ctx:            ctx,
+		organizationId: organizationId,
+	}
+}
+
+// Execute executes the request
+func (a *ClustersAPIService) ClustersDeleteOrganizationExecute(r ApiClustersDeleteOrganizationRequest) (*http.Response, error) {
+	var (
+		localVarHTTPMethod = http.MethodDelete
+		localVarPostBody   interface{}
+		formFiles          []formFile
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClustersAPIService.ClustersDeleteOrganization")
+	if err != nil {
+		return nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/clusters/organizations/{organizationId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"organizationId"+"}", url.PathEscape(parameterValueToString(r.organizationId, "organizationId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ClustersCreateOrganization400Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ClustersListAllOrganizations401Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ClustersAddOrgMapping404Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 409 {
+			var v ClustersAddOrgMapping409Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarHTTPResponse, newErr
+	}
+
+	return localVarHTTPResponse, nil
+}
+
 type ApiClustersListAllOrganizationsRequest struct {
 	ctx        context.Context
 	ApiService ClustersAPI
@@ -341,6 +787,116 @@ func (a *ClustersAPIService) ClustersListAllOrganizationsExecute(r ApiClustersLi
 	}
 
 	localVarPath := localBasePath + "/clusters/organizations"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ClustersListAllOrganizations401Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiClustersListOrgMappingsRequest struct {
+	ctx        context.Context
+	ApiService ClustersAPI
+}
+
+func (r ApiClustersListOrgMappingsRequest) Execute() ([]ClustersListOrgMappings200ResponseInner, *http.Response, error) {
+	return r.ApiService.ClustersListOrgMappingsExecute(r)
+}
+
+/*
+ClustersListOrgMappings listOrgMappings
+
+List every IdP claim to organization binding, newest first
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiClustersListOrgMappingsRequest
+*/
+func (a *ClustersAPIService) ClustersListOrgMappings(ctx context.Context) ApiClustersListOrgMappingsRequest {
+	return ApiClustersListOrgMappingsRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return []ClustersListOrgMappings200ResponseInner
+func (a *ClustersAPIService) ClustersListOrgMappingsExecute(r ApiClustersListOrgMappingsRequest) ([]ClustersListOrgMappings200ResponseInner, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue []ClustersListOrgMappings200ResponseInner
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClustersAPIService.ClustersListOrgMappings")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/clusters/organizations/idp-mappings"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}

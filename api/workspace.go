@@ -187,7 +187,7 @@ type DeployWorkspaceArgs struct {
 // Returns [TimedOut] error if the timeout is reached
 func (client Client) DeployWorkspace(args DeployWorkspaceArgs) (*Workspace, error) {
 	createArgs := CreateWorkspaceArgs{
-		TeamId:            args.TeamId,
+		ResourceGroupId:   args.TeamId,
 		Name:              args.Name,
 		PlanId:            args.PlanId,
 		IsPrivateRepo:     args.IsPrivateRepo,

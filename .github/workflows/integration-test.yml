@@ -52,6 +52,7 @@ jobs:
     env:
       CS_TOKEN: ${{ secrets.CS_TOKEN }}
       CS_API: ${{ secrets.CS_API }}
+      CS_RESOURCE_GROUP_ID: ${{ secrets.CS_RESOURCE_GROUP_ID }}
       CS_TEAM_ID: ${{ secrets.CS_TEAM_ID }}
     steps:
       - name: Download artifacts

@@ -5,15 +5,21 @@ package util
 
 import (
 	"os"
+	"strconv"
 
+	"github.com/codesphere-cloud/cs-go/pkg/cs"
 	ginkgo "github.com/onsi/ginkgo/v2"
 )
 
 func FailIfMissingEnvVars() (teamId, token string) {
-	teamId = os.Getenv("CS_TEAM_ID")
-	if teamId == "" {
-		ginkgo.Fail("CS_TEAM_ID environment variable not set")
+	id, err := cs.NewEnv().GetTeamId()
+	if err != nil {
+		ginkgo.Fail(err.Error())
 	}
+	if id < 0 {
+		ginkgo.Fail("Set CS_RESOURCE_GROUP_ID or CS_TEAM_ID to a non-negative resource group ID")
+	}
+	teamId = strconv.Itoa(id)
 
 	token = os.Getenv("CS_TOKEN")
 	if token == "" {

@@ -37,10 +37,10 @@ var _ = Describe("Curl", func() {
 		token = "test-api-token"
 		devDomain = "42-3000.dev.5.codesphere.com"
 		workspace = api.Workspace{
-			Id:        wsId,
-			TeamId:    teamId,
-			Name:      "test-workspace",
-			DevDomain: &devDomain,
+			Id:              wsId,
+			ResourceGroupId: teamId,
+			Name:            "test-workspace",
+			DevDomain:       &devDomain,
 		}
 		c = &cmd.CurlCmd{
 			Opts: cmd.CurlOptions{
@@ -125,10 +125,10 @@ var _ = Describe("Curl", func() {
 
 		It("should return error if workspace has no dev domain", func() {
 			workspace := api.Workspace{
-				Id:        wsId,
-				TeamId:    teamId,
-				Name:      "test-workspace",
-				DevDomain: nil,
+				Id:              wsId,
+				ResourceGroupId: teamId,
+				Name:            "test-workspace",
+				DevDomain:       nil,
 			}
 
 			mockClient.EXPECT().GetWorkspace(wsId).Return(workspace, nil)

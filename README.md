@@ -142,7 +142,7 @@ Integration tests verify the CLI works correctly against live Codesphere environ
 
 **Prerequisites:**
 - `CS_TOKEN` - Your Codesphere API token
-- `CS_TEAM_ID` - Your team ID
+- `CS_RESOURCE_GROUP_ID` - Your resource group ID. `CS_TEAM_ID` also works as a fallback.
 - `CS_ORG_ID` - Your Organization ID
 
 Run integration tests:

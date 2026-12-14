@@ -9,13 +9,19 @@ import (
 	openapi "github.com/codesphere-cloud/cs-go/api/openapi_client"
 )
 
-type OpenAPITeam = openapi.TeamsGetTeam200Response
-type OpenAPIListTeam = openapi.TeamsListTeams200ResponseInner
-type OpenAPIOrgTeam = openapi.OrganizationsListOrgTeams200ResponseInner
-type OpenAPITeamMember = openapi.TeamsListMembers200ResponseInner
+type OpenAPIResourceGroup = openapi.ResourceGroupsGetResourceGroup200Response
+type OpenAPITeam = OpenAPIResourceGroup
+type OpenAPIListTeam = openapi.ResourceGroupsListResourceGroups200ResponseInner
+type OpenAPIOrgTeam = openapi.OrganizationsListOrgResourceGroups200ResponseInner
+type OpenAPITeamMember = openapi.ResourceGroupsListMembers200ResponseInner
 
 type DataCenter = openapi.MetadataGetDatacenters200ResponseInner
-type Team struct {
+
+// Team is the legacy name for a resource group.
+type Team = ResourceGroup
+
+// ResourceGroup is a Codesphere resource group.
+type ResourceGroup struct {
 	Id                  int     `json:"id"`
 	DefaultDataCenterId int     `json:"defaultDataCenterId"`
 	Name                string  `json:"name"`
@@ -53,8 +59,15 @@ type TeamMember struct {
 	DeletedAt *time.Time `json:"deletedAt,omitempty"`
 }
 
+// ConvertToTeam converts a resource group response using the legacy SDK name.
+//
+// Deprecated: Use [ConvertToResourceGroup].
 func ConvertToTeam(t *OpenAPITeam) *Team {
-	return &Team{
+	return ConvertToResourceGroup(t)
+}
+
+func ConvertToResourceGroup(t *OpenAPIResourceGroup) *ResourceGroup {
+	return &ResourceGroup{
 		Id:                  t.Id,
 		DefaultDataCenterId: t.DefaultDataCenterId,
 		Name:                t.Name,
@@ -63,7 +76,7 @@ func ConvertToTeam(t *OpenAPITeam) *Team {
 		AvatarUrl:           nullableStringToPtr(t.AvatarUrl),
 		IsFirst:             t.IsFirst,
 		OrganizationId:      t.OrganizationId,
-		Role:                nil, // GetTeam API does not return role
+		Role:                nil, // The get endpoint does not return a role.
 	}
 }
 
@@ -107,7 +120,7 @@ func nullableStringToPtr(ns openapi.NullableString) *string {
 func ConvertToTeamMember(t OpenAPITeamMember) TeamMember {
 	return TeamMember{
 		UserId:    t.UserId,
-		TeamId:    t.TeamId,
+		TeamId:    t.ResourceGroupId,
 		Role:      t.Role,
 		Pending:   t.Pending,
 		CreatedAt: t.CreatedAt,

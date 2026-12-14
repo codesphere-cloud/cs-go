@@ -133,6 +133,9 @@ func (o *WorkspacesServerLogsGetResponse) UnmarshalJSON(data []byte) (err error)
 		}
 	}
 
+	if allProperties["event"] != "data" {
+		return fmt.Errorf("expected event to be %v", "data")
+	}
 	varWorkspacesServerLogsGetResponse := _WorkspacesServerLogsGetResponse{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
