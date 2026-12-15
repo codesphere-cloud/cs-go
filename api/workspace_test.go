@@ -75,6 +75,64 @@ var _ = Describe("Workspace", func() {
 		})
 	})
 
+	Context("ListPreviewComments", func() {
+		var expectedThreads []api.PreviewCommentThread
+
+		// The path query parameter of a list request, or nil if it is not set.
+		pathOf := func(request openapi_client.ApiWorkspacesListFrontendCommentsRequest) *string {
+			path := reflect.ValueOf(request).FieldByName("path")
+			if path.IsNil() {
+				return nil
+			}
+			value := path.Elem().String()
+			return &value
+		}
+
+		BeforeEach(func() {
+			expectedThreads = []api.PreviewCommentThread{
+				{Id: "8316ee2f-87f8-424e-b925-7382dc50d662", UserId: 7, Content: "Make this bigger"},
+			}
+			wsApiMock.EXPECT().WorkspacesListFrontendComments(mock.Anything, 42).
+				Return(openapi_client.ApiWorkspacesListFrontendCommentsRequest{ApiService: wsApiMock})
+		})
+
+		It("lists all preview comments without a path filter", func() {
+			wsApiMock.EXPECT().WorkspacesListFrontendCommentsExecute(
+				mock.MatchedBy(func(r openapi_client.ApiWorkspacesListFrontendCommentsRequest) bool {
+					return pathOf(r) == nil
+				}),
+			).Return(expectedThreads, nil, nil)
+
+			threads, err := client.ListPreviewComments(42, "")
+
+			Expect(err).NotTo(HaveOccurred())
+			Expect(threads).To(Equal(expectedThreads))
+		})
+
+		It("passes the path filter to the API", func() {
+			wsApiMock.EXPECT().WorkspacesListFrontendCommentsExecute(
+				mock.MatchedBy(func(r openapi_client.ApiWorkspacesListFrontendCommentsRequest) bool {
+					path := pathOf(r)
+					return path != nil && *path == "/pricing"
+				}),
+			).Return(expectedThreads, nil, nil)
+
+			threads, err := client.ListPreviewComments(42, "/pricing")
+
+			Expect(err).NotTo(HaveOccurred())
+			Expect(threads).To(Equal(expectedThreads))
+		})
+
+		It("returns the API error", func() {
+			wsApiMock.EXPECT().WorkspacesListFrontendCommentsExecute(mock.Anything).
+				Return(nil, nil, fmt.Errorf("api error"))
+
+			_, err := client.ListPreviewComments(42, "")
+
+			Expect(err).To(MatchError(ContainSubstring("api error")))
+		})
+	})
+
 	Context("WaitForWorkspaceRunning", func() {
 
 		BeforeEach(func() {

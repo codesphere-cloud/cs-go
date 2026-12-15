@@ -38,6 +38,7 @@ $ cs list workspaces
 * [cs list organization](cs_list_organization.md)	 - List organizations
 * [cs list organization-members](cs_list_organization-members.md)	 - List organization members
 * [cs list plans](cs_list_plans.md)	 - List available plans
+* [cs list preview-comments](cs_list_preview-comments.md)	 - List preview comments of a workspace
 * [cs list resource-group-members](cs_list_resource-group-members.md)	 - List resource group members
 * [cs list resource-groups](cs_list_resource-groups.md)	 - List resource groups
 * [cs list ssh-keys](cs_list_ssh-keys.md)	 - List the public SSH keys on your account

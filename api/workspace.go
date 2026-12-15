@@ -17,6 +17,17 @@ func (c *Client) ListWorkspaces(teamId int) ([]Workspace, error) {
 	return workspaces, errors.FormatAPIError(r, err)
 }
 
+// ListPreviewComments lists the comment threads on the deployed frontend of a workspace.
+// If path is not empty, only the threads on that page are listed.
+func (c *Client) ListPreviewComments(workspaceId int, path string) ([]PreviewCommentThread, error) {
+	req := c.api.WorkspacesAPI.WorkspacesListFrontendComments(c.ctx, workspaceId)
+	if path != "" {
+		req = req.Path(path)
+	}
+	threads, r, err := req.Execute()
+	return threads, errors.FormatAPIError(r, err)
+}
+
 func (c *Client) GetWorkspace(workspaceId int) (Workspace, error) {
 	workspace, r, err := c.api.WorkspacesAPI.WorkspacesGetWorkspace(c.ctx, workspaceId).Execute()
 
