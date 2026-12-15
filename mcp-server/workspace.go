@@ -90,7 +90,7 @@ type ScaleWorkspaceArgs struct {
 
 type WakeUpWorkspaceArgs struct {
 	WorkspaceId    int  `json:"workspaceId" jsonschema:"ID of the workspace to wake up"`
-	TimeoutSeconds *int `json:"timeoutSeconds,omitempty" jsonschema:"Seconds to wait for the workspace to run (default 120)"`
+	TimeoutSeconds *int `json:"timeoutSeconds,omitempty" jsonschema:"Seconds to wait for the workspace to run, 1 to 3600 (default 120)"`
 }
 
 type WakeUpWorkspaceResult struct {
@@ -102,6 +102,10 @@ type WakeUpWorkspaceResult struct {
 // sets no timeout.
 const DefaultWakeUpTimeout = 120 * time.Second
 
+// MaxWakeUpTimeoutSeconds is the longest wait wake_up_workspace accepts. It
+// also keeps the conversion to time.Duration far from overflowing.
+const MaxWakeUpTimeoutSeconds = 3600
+
 const wakeUpWorkspaceDescription = "Wake up an on-demand workspace that is asleep and wait until it is running. " +
 	"Call this when workspace_status reports isRunning: false, or when exec_command fails with " +
 	"\"Workspace is not running\". It uses the start endpoint instead of scaling the workspace " +
@@ -111,8 +115,8 @@ const wakeUpWorkspaceDescription = "Wake up an on-demand workspace that is aslee
 func WakeUpWorkspace(client cs.Client, args WakeUpWorkspaceArgs) (*WakeUpWorkspaceResult, error) {
 	timeout := DefaultWakeUpTimeout
 	if args.TimeoutSeconds != nil {
-		if *args.TimeoutSeconds <= 0 {
-			return nil, fmt.Errorf("timeoutSeconds must be positive, got %d", *args.TimeoutSeconds)
+		if *args.TimeoutSeconds < 1 || *args.TimeoutSeconds > MaxWakeUpTimeoutSeconds {
+			return nil, fmt.Errorf("timeoutSeconds must be between 1 and %d, got %d", MaxWakeUpTimeoutSeconds, *args.TimeoutSeconds)
 		}
 		timeout = time.Duration(*args.TimeoutSeconds) * time.Second
 	}

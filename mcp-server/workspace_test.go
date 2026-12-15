@@ -5,6 +5,7 @@ package mcpserver_test
 
 import (
 	"errors"
+	"math"
 	"time"
 
 	. "github.com/onsi/ginkgo/v2"
@@ -93,7 +94,37 @@ var _ = Describe("wake_up_workspace", func() {
 		result, err := mcpserver.WakeUpWorkspace(client, mcpserver.WakeUpWorkspaceArgs{WorkspaceId: 42, TimeoutSeconds: &timeoutSeconds})
 
 		Expect(result).To(BeNil())
-		Expect(err).To(MatchError("timeoutSeconds must be positive, got 0"))
+		Expect(err).To(MatchError("timeoutSeconds must be between 1 and 3600, got 0"))
+	})
+
+	It("rejects a timeoutSeconds above the maximum", func() {
+		timeoutSeconds := mcpserver.MaxWakeUpTimeoutSeconds + 1
+
+		result, err := mcpserver.WakeUpWorkspace(client, mcpserver.WakeUpWorkspaceArgs{WorkspaceId: 42, TimeoutSeconds: &timeoutSeconds})
+
+		Expect(result).To(BeNil())
+		Expect(err).To(MatchError("timeoutSeconds must be between 1 and 3600, got 3601"))
+	})
+
+	It("rejects a timeoutSeconds that would overflow a duration", func() {
+		timeoutSeconds := math.MaxInt
+
+		result, err := mcpserver.WakeUpWorkspace(client, mcpserver.WakeUpWorkspaceArgs{WorkspaceId: 42, TimeoutSeconds: &timeoutSeconds})
+
+		Expect(result).To(BeNil())
+		Expect(err).To(MatchError(ContainSubstring("timeoutSeconds must be between 1 and 3600")))
+	})
+
+	It("accepts the maximum timeoutSeconds", func() {
+		timeoutSeconds := mcpserver.MaxWakeUpTimeoutSeconds
+		client.EXPECT().GetWorkspace(42).Return(api.Workspace{Id: 42}, nil)
+		client.EXPECT().WorkspaceStatus(42).Return(&api.WorkspaceStatus{IsRunning: false}, nil)
+		client.EXPECT().StartWorkspace(42).Return(nil)
+		client.EXPECT().WaitForWorkspaceRunning(mock.Anything, time.Hour).Return(nil).Once()
+
+		_, err := mcpserver.WakeUpWorkspace(client, mcpserver.WakeUpWorkspaceArgs{WorkspaceId: 42, TimeoutSeconds: &timeoutSeconds})
+
+		Expect(err).NotTo(HaveOccurred())
 	})
 })
 
