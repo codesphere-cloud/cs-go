@@ -156,6 +156,35 @@ var _ = Describe("Workspace", func() {
 			Expect(err).To(BeAssignableToTypeOf(&errors.TimedOutError{}))
 		})
 
+		It("does not sleep past the timeout", func() {
+			currentTime := time.Unix(1746190963, 0)
+			var sleeps []time.Duration
+			timeMock := api.NewMockTime(GinkgoT())
+			timeMock.EXPECT().Now().RunAndReturn(func() time.Time { return currentTime })
+			timeMock.EXPECT().Sleep(mock.Anything).Run(func(delay time.Duration) {
+				sleeps = append(sleeps, delay)
+				currentTime = currentTime.Add(delay)
+			})
+			client = api.NewClientWithCustomDeps(context.TODO(), api.Configuration{}, &openapi_client.APIClient{WorkspacesAPI: wsApiMock}, timeMock)
+			mockWorkspaceStatus(wsApiMock, ws.Id, false, false)
+
+			err := client.WaitForWorkspaceRunning(&ws, 1*time.Second)
+
+			Expect(err).To(BeAssignableToTypeOf(&errors.TimedOutError{}))
+			Expect(sleeps).To(Equal([]time.Duration{1 * time.Second}))
+		})
+
+		It("returns the last status error once the timeout has passed", func() {
+			wsApiMock.EXPECT().WorkspacesGetWorkspaceStatus(mock.Anything, ws.Id).
+				Return(openapi_client.ApiWorkspacesGetWorkspaceStatusRequest{ApiService: wsApiMock})
+			wsApiMock.EXPECT().WorkspacesGetWorkspaceStatusExecute(mock.Anything).
+				Return(nil, nil, fmt.Errorf("status unavailable")).Times(2)
+
+			err := client.WaitForWorkspaceRunning(&ws, 1*time.Second)
+
+			Expect(err).To(MatchError(ContainSubstring("status unavailable")))
+		})
+
 		It("Success on retry", func() {
 			mockWorkspaceStatus(wsApiMock, ws.Id, false, true)
 			err := client.WaitForWorkspaceRunning(&ws, 1*time.Second)

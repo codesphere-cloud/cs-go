@@ -164,21 +164,20 @@ func (client *Client) WaitForWorkspaceRunning(workspace *Workspace, timeout time
 	maxWaitTime := client.time.Now().Add(timeout)
 	for {
 		status, err := client.WorkspaceStatus(workspace.Id)
-
-		if err != nil {
-			if client.time.Now().After(maxWaitTime) {
-				return err
-			}
-			client.time.Sleep(delay)
-			continue
-		}
-		if status.IsRunning {
+		if err == nil && status.IsRunning {
 			return nil
 		}
-		if client.time.Now().After(maxWaitTime) {
+
+		// Never sleep past the deadline, so a short timeout is not
+		// stretched to the full polling delay.
+		remaining := maxWaitTime.Sub(client.time.Now())
+		if remaining <= 0 {
+			if err != nil {
+				return err
+			}
 			break
 		}
-		client.time.Sleep(delay)
+		client.time.Sleep(min(delay, remaining))
 	}
 
 	return errors.TimedOut(

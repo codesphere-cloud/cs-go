@@ -66,11 +66,10 @@ func AddWakeUpCmd(rootCmd *cobra.Command, opts *GlobalOptions) {
 }
 
 func (c *WakeUpCmd) WakeUpWorkspace(client Client, wsId int) error {
-	result, err := cs.WakeUpWorkspace(client, wsId, c.Opts.Timeout)
+	workspace, err := cs.WakeUpWorkspace(client, wsId, c.Opts.Timeout)
 	if err != nil {
 		return err
 	}
-	workspace := result.Workspace
 
 	if c.Opts.SyncLandscape {
 		log.Printf("Deploying landscape for workspace %d...\n", wsId)

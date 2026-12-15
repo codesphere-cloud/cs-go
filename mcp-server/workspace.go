@@ -121,7 +121,7 @@ func WakeUpWorkspace(client cs.Client, args WakeUpWorkspaceArgs) (*WakeUpWorkspa
 		timeout = time.Duration(*args.TimeoutSeconds) * time.Second
 	}
 
-	result, err := cs.WakeUpWorkspace(client, args.WorkspaceId, timeout)
+	result, err := cs.WakeUpWorkspaceWithResult(client, args.WorkspaceId, timeout)
 	if err != nil {
 		var timedOut *apierrors.TimedOutError
 		if errors.As(err, &timedOut) {

@@ -27,10 +27,22 @@ type WakeUpResult struct {
 	AlreadyRunning bool
 }
 
-// WakeUpWorkspace makes sure a workspace is running. If it is stopped, it
-// starts the workspace through the start endpoint and waits up to timeout for
-// it to run. It does not scale the workspace.
-func WakeUpWorkspace(client Client, wsId int, timeout time.Duration) (*WakeUpResult, error) {
+// WakeUpWorkspace returns the workspace after making sure it is running. If it
+// is stopped, it starts the workspace through the start endpoint and waits up
+// to timeout for it to run. It does not scale the workspace.
+//
+// Use WakeUpWorkspaceWithResult to also learn whether it was already running.
+func WakeUpWorkspace(client Client, wsId int, timeout time.Duration) (*api.Workspace, error) {
+	result, err := WakeUpWorkspaceWithResult(client, wsId, timeout)
+	if err != nil {
+		return nil, err
+	}
+	return result.Workspace, nil
+}
+
+// WakeUpWorkspaceWithResult works like WakeUpWorkspace and also reports
+// whether the workspace was already running before the call.
+func WakeUpWorkspaceWithResult(client Client, wsId int, timeout time.Duration) (*WakeUpResult, error) {
 	workspace, err := client.GetWorkspace(wsId)
 	if err != nil {
 		return nil, fmt.Errorf("failed to get workspace: %w", err)

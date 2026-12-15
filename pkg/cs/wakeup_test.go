@@ -14,7 +14,7 @@ import (
 	"github.com/stretchr/testify/mock"
 )
 
-var _ = Describe("WakeUpWorkspace", func() {
+var _ = Describe("WakeUpWorkspaceWithResult", func() {
 	var client *cs.MockClient
 
 	BeforeEach(func() {
@@ -26,7 +26,7 @@ var _ = Describe("WakeUpWorkspace", func() {
 		client.EXPECT().GetWorkspace(42).Return(workspace, nil)
 		client.EXPECT().WorkspaceStatus(42).Return(&api.WorkspaceStatus{IsRunning: true}, nil)
 
-		result, err := cs.WakeUpWorkspace(client, 42, time.Minute)
+		result, err := cs.WakeUpWorkspaceWithResult(client, 42, time.Minute)
 
 		Expect(err).NotTo(HaveOccurred())
 		Expect(result.Workspace).To(Equal(&workspace))
@@ -46,7 +46,7 @@ var _ = Describe("WakeUpWorkspace", func() {
 			Expect(value).To(Equal(&workspace))
 		}).Return(nil).Once()
 
-		result, err := cs.WakeUpWorkspace(client, 42, time.Minute)
+		result, err := cs.WakeUpWorkspaceWithResult(client, 42, time.Minute)
 
 		Expect(err).NotTo(HaveOccurred())
 		Expect(result.Workspace).To(Equal(&workspace))
@@ -60,7 +60,7 @@ var _ = Describe("WakeUpWorkspace", func() {
 		client.EXPECT().WorkspaceStatus(42).Return(&api.WorkspaceStatus{IsRunning: false}, nil)
 		client.EXPECT().StartWorkspace(42).Return(startErr).Once()
 
-		result, err := cs.WakeUpWorkspace(client, 42, time.Minute)
+		result, err := cs.WakeUpWorkspaceWithResult(client, 42, time.Minute)
 
 		Expect(result).To(BeNil())
 		Expect(err).To(MatchError(ContainSubstring("failed to start workspace")))
@@ -74,7 +74,7 @@ var _ = Describe("WakeUpWorkspace", func() {
 		client.EXPECT().WorkspaceStatus(42).Return(&api.WorkspaceStatus{IsRunning: false}, nil)
 		client.EXPECT().StartWorkspace(42).Return(startErr).Once()
 
-		result, err := cs.WakeUpWorkspace(client, 42, time.Minute)
+		result, err := cs.WakeUpWorkspaceWithResult(client, 42, time.Minute)
 
 		Expect(result).To(BeNil())
 		Expect(errors.Is(err, startErr)).To(BeTrue())
@@ -87,7 +87,7 @@ var _ = Describe("WakeUpWorkspace", func() {
 		client.EXPECT().WorkspaceStatus(42).Return(&api.WorkspaceStatus{IsRunning: false}, nil)
 		client.EXPECT().StartWorkspace(42).Return(startErr).Once()
 
-		result, err := cs.WakeUpWorkspace(client, 42, time.Minute)
+		result, err := cs.WakeUpWorkspaceWithResult(client, 42, time.Minute)
 
 		Expect(result).To(BeNil())
 		Expect(errors.Is(err, startErr)).To(BeTrue())
@@ -97,7 +97,7 @@ var _ = Describe("WakeUpWorkspace", func() {
 		getErr := errors.New("not found")
 		client.EXPECT().GetWorkspace(42).Return(api.Workspace{}, getErr)
 
-		result, err := cs.WakeUpWorkspace(client, 42, time.Minute)
+		result, err := cs.WakeUpWorkspaceWithResult(client, 42, time.Minute)
 
 		Expect(result).To(BeNil())
 		Expect(err).To(MatchError(ContainSubstring("failed to get workspace")))
@@ -110,7 +110,7 @@ var _ = Describe("WakeUpWorkspace", func() {
 		client.EXPECT().GetWorkspace(42).Return(workspace, nil)
 		client.EXPECT().WorkspaceStatus(42).Return(nil, statusErr)
 
-		result, err := cs.WakeUpWorkspace(client, 42, time.Minute)
+		result, err := cs.WakeUpWorkspaceWithResult(client, 42, time.Minute)
 
 		Expect(result).To(BeNil())
 		Expect(err).To(MatchError(ContainSubstring("failed to get workspace status")))
@@ -125,10 +125,55 @@ var _ = Describe("WakeUpWorkspace", func() {
 		client.EXPECT().StartWorkspace(42).Return(nil)
 		client.EXPECT().WaitForWorkspaceRunning(mock.Anything, time.Minute).Return(waitErr)
 
-		result, err := cs.WakeUpWorkspace(client, 42, time.Minute)
+		result, err := cs.WakeUpWorkspaceWithResult(client, 42, time.Minute)
 
 		Expect(result).To(BeNil())
 		Expect(err).To(MatchError(ContainSubstring("workspace did not become running")))
 		Expect(errors.Is(err, waitErr)).To(BeTrue())
+	})
+})
+
+var _ = Describe("WakeUpWorkspace", func() {
+	var client *cs.MockClient
+
+	BeforeEach(func() {
+		client = cs.NewMockClient(GinkgoT())
+	})
+
+	It("returns an already running workspace", func() {
+		workspace := api.Workspace{Id: 42, Name: "running"}
+		client.EXPECT().GetWorkspace(42).Return(workspace, nil)
+		client.EXPECT().WorkspaceStatus(42).Return(&api.WorkspaceStatus{IsRunning: true}, nil)
+
+		result, err := cs.WakeUpWorkspace(client, 42, time.Minute)
+
+		Expect(err).NotTo(HaveOccurred())
+		Expect(result).To(Equal(&workspace))
+	})
+
+	It("returns the workspace after starting it", func() {
+		workspace := api.Workspace{Id: 42, Name: "stopped"}
+		client.EXPECT().GetWorkspace(42).Return(workspace, nil)
+		client.EXPECT().WorkspaceStatus(42).Return(&api.WorkspaceStatus{IsRunning: false}, nil)
+		client.EXPECT().StartWorkspace(42).Return(nil).Once()
+		client.EXPECT().WaitForWorkspaceRunning(mock.Anything, time.Minute).Return(nil).Once()
+
+		result, err := cs.WakeUpWorkspace(client, 42, time.Minute)
+
+		Expect(err).NotTo(HaveOccurred())
+		Expect(result).To(Equal(&workspace))
+	})
+
+	It("returns the error of a failed start", func() {
+		startErr := errors.New("start failed")
+		client.EXPECT().GetWorkspace(42).Return(api.Workspace{Id: 42}, nil)
+		client.EXPECT().WorkspaceStatus(42).Return(&api.WorkspaceStatus{IsRunning: false}, nil)
+		client.EXPECT().StartWorkspace(42).Return(startErr)
+
+		result, err := cs.WakeUpWorkspace(client, 42, time.Minute)
+
+		Expect(result).To(BeNil())
+		Expect(err).To(MatchError(ContainSubstring("failed to start workspace")))
+		Expect(errors.Is(err, startErr)).To(BeTrue())
 	})
 })
