@@ -4,7 +4,7 @@ Wake up an on-demand workspace
 
 ### Synopsis
 
-Wake up an on-demand workspace by scaling it to 1 replica via the API. Optionally syncs the landscape to start services.
+Wake up an on-demand workspace through the start endpoint of the API and wait until it is running. Optionally syncs the landscape to start services.
 
 ```
 cs wake-up [flags]

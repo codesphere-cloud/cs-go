@@ -6,6 +6,7 @@ package api_test
 import (
 	"context"
 	"fmt"
+	"net/http"
 	"reflect"
 	"time"
 
@@ -155,6 +156,35 @@ var _ = Describe("Workspace", func() {
 			Expect(err).To(BeAssignableToTypeOf(&errors.TimedOutError{}))
 		})
 
+		It("does not sleep past the timeout", func() {
+			currentTime := time.Unix(1746190963, 0)
+			var sleeps []time.Duration
+			timeMock := api.NewMockTime(GinkgoT())
+			timeMock.EXPECT().Now().RunAndReturn(func() time.Time { return currentTime })
+			timeMock.EXPECT().Sleep(mock.Anything).Run(func(delay time.Duration) {
+				sleeps = append(sleeps, delay)
+				currentTime = currentTime.Add(delay)
+			})
+			client = api.NewClientWithCustomDeps(context.TODO(), api.Configuration{}, &openapi_client.APIClient{WorkspacesAPI: wsApiMock}, timeMock)
+			mockWorkspaceStatus(wsApiMock, ws.Id, false, false)
+
+			err := client.WaitForWorkspaceRunning(&ws, 1*time.Second)
+
+			Expect(err).To(BeAssignableToTypeOf(&errors.TimedOutError{}))
+			Expect(sleeps).To(Equal([]time.Duration{1 * time.Second}))
+		})
+
+		It("returns the last status error once the timeout has passed", func() {
+			wsApiMock.EXPECT().WorkspacesGetWorkspaceStatus(mock.Anything, ws.Id).
+				Return(openapi_client.ApiWorkspacesGetWorkspaceStatusRequest{ApiService: wsApiMock})
+			wsApiMock.EXPECT().WorkspacesGetWorkspaceStatusExecute(mock.Anything).
+				Return(nil, nil, fmt.Errorf("status unavailable")).Times(2)
+
+			err := client.WaitForWorkspaceRunning(&ws, 1*time.Second)
+
+			Expect(err).To(MatchError(ContainSubstring("status unavailable")))
+		})
+
 		It("Success on retry", func() {
 			mockWorkspaceStatus(wsApiMock, ws.Id, false, true)
 			err := client.WaitForWorkspaceRunning(&ws, 1*time.Second)
@@ -162,6 +192,28 @@ var _ = Describe("Workspace", func() {
 			Expect(err).NotTo(HaveOccurred())
 		})
 	})
+	Context("StartWorkspace", func() {
+		It("calls the start endpoint for the workspace", func() {
+			wsApiMock.EXPECT().WorkspacesStartWorkspace(mock.Anything, 42).
+				Return(openapi_client.ApiWorkspacesStartWorkspaceRequest{ApiService: wsApiMock}).Once()
+			wsApiMock.EXPECT().WorkspacesStartWorkspaceExecute(mock.Anything).Return(nil, nil).Once()
+
+			Expect(client.StartWorkspace(42)).To(Succeed())
+		})
+
+		It("returns the API error of the start endpoint", func() {
+			wsApiMock.EXPECT().WorkspacesStartWorkspace(mock.Anything, 42).
+				Return(openapi_client.ApiWorkspacesStartWorkspaceRequest{ApiService: wsApiMock}).Once()
+			wsApiMock.EXPECT().WorkspacesStartWorkspaceExecute(mock.Anything).
+				Return(&http.Response{StatusCode: http.StatusInternalServerError}, fmt.Errorf("internal error")).Once()
+
+			err := client.StartWorkspace(42)
+
+			Expect(err).To(MatchError(ContainSubstring("unexpected error 500")))
+			Expect(err).To(MatchError(ContainSubstring("internal error")))
+		})
+	})
+
 	Context("GitPull", func() {
 		// Whether the body of a pull request states both options, with the given
 		// values. An option that the body leaves out does not count as false.
