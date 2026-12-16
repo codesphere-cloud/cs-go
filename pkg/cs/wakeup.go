@@ -29,7 +29,7 @@ type WakeUpResult struct {
 
 // WakeUpWorkspace returns the workspace after making sure it is running. If it
 // is stopped, it starts the workspace through the start endpoint and waits up
-// to timeout for it to run. It does not scale the workspace.
+// to timeout for it to run.
 //
 // Use WakeUpWorkspaceWithResult to also learn whether it was already running.
 func WakeUpWorkspace(client Client, wsId int, timeout time.Duration) (*api.Workspace, error) {
