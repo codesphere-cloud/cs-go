@@ -17,7 +17,7 @@ require (
 	github.com/stretchr/testify v1.12.1
 	go.yaml.in/yaml/v2 v2.4.5
 	go.yaml.in/yaml/v3 v3.0.6
-	golang.org/x/crypto v0.61.0
+	golang.org/x/crypto v0.62.0
 	gopkg.in/validator.v2 v2.0.1
 	k8s.io/api v0.37.4
 	k8s.io/apimachinery v0.37.4
