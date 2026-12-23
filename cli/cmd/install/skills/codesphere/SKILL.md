@@ -54,7 +54,7 @@ Codesphere is a cloud IDE/PaaS. A **workspace** runs a `ci.yml` pipeline (`prepa
 |---|---|---|
 | `postgres` | `references/provider-postgresql.md` | Database (GA) |
 | `babelfish` | `references/provider-babelfish.md` | Database, SQL Server/TDS-compatible (preview) |
-| `ferretdb` | `references/provider-documentdb.md` | Database, MongoDB-compatible (preview) |
+| `documentdb` | `references/provider-documentdb.md` | Database, MongoDB-compatible (preview) |
 | `valkey` | `references/provider-valkey.md` | Key-Value Store (closed testing) |
 | `rabbitmq` | `references/provider-rabbitmq.md` | Message Queue (closed testing) |
 | `opensearch` | `references/provider-opensearch.md` | Search & Analytics (closed testing) |
