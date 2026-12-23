@@ -17,6 +17,14 @@ type Prompt interface {
 	InputPrompt(prompt string) string
 }
 
+func confirmByName(prompt Prompt, what string, name string) error {
+	log.Printf("Please confirm deletion of %s by entering its name:\n", what)
+	if prompt.InputPrompt("Confirmation delete") != name {
+		return errors.New("confirmation failed")
+	}
+	return nil
+}
+
 type DeleteWorkspaceCmd struct {
 	cmd           *cobra.Command
 	Opts          DeleteWorkspaceOpts
@@ -69,11 +77,9 @@ func (c *DeleteWorkspaceCmd) DeleteWorkspace(client shared.Client, wsId int) err
 	}
 
 	if !*c.Opts.Confirmed {
-		log.Printf("Please confirm deletion of workspace '%s', ID %d, in resource group %d by entering its name:\n", workspace.Name, workspace.Id, workspace.ResourceGroupId)
-		confirmation := c.Prompt.InputPrompt("Confirmation delete")
-
-		if confirmation != workspace.Name {
-			return errors.New("confirmation failed")
+		what := fmt.Sprintf("workspace '%s', ID %d, in resource group %d", workspace.Name, workspace.Id, workspace.ResourceGroupId)
+		if err := confirmByName(c.Prompt, what, workspace.Name); err != nil {
+			return err
 		}
 	}
 
