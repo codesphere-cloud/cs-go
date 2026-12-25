@@ -9,7 +9,7 @@
 
 Managed Services let a Codesphere team provision backing infrastructure (databases, message queues, object storage, Kubernetes clusters, ...) declaratively, either through the UI, the public API, or as part of a Landscape (`ci.yml`). Three elements work together in a continuous reconciliation loop: desired state is described via UI/API, Codesphere stores it, and a reconciler polls backends to match reality to that state.
 
-Read this reference before generating any `ci.yml` snippet or API call that touches managed services, and before pointing a user at a specific provider (`postgres`, `babelfish`, `ferretdb`, `virtual-k8s`, `s3`, `opensearch`, `rabbitmq`, `valkey`). Provider-specific details live in the sibling files in this folder.
+Read this reference before generating any `ci.yml` snippet or API call that touches managed services, and before pointing a user at a specific provider (`postgres`, `babelfish`, `documentdb`, `virtual-k8s`, `s3`, `opensearch`, `rabbitmq`, `valkey`). Provider-specific details live in the sibling files in this folder.
 
 ## Core Concepts
 
@@ -153,7 +153,7 @@ curl -X POST "https://<instance>/api/managed-services/providers" \
 
 ## Common Pitfalls
 
-- Assuming MySQL or MongoDB (native wire protocol) exist as first-party providers because they were common in older docs — the current equivalents are Babelfish (SQL Server/TDS) and DocumentDB (MongoDB-compatible via FerretDB); there is no dedicated `mysql` entry in the core catalog.
+- Assuming MySQL or MongoDB (native wire protocol) exist as first-party providers because they were common in older docs — the current equivalents are Babelfish (SQL Server/TDS) and DocumentDB (MongoDB-compatible); there is no dedicated `mysql` entry in the core catalog.
 - Hardcoding provider names/versions/plans instead of calling `GET /api/managed-services/providers` first — the catalog differs between cloud and self-hosted installations and changes over time.
 - Assuming a provider supports `pause` or `backups` without checking `capabilities` — not all providers do.
 - Forgetting that `DELETE` is a soft delete with a retention window, then being surprised the record still shows up — but also forgetting the _hard_ delete afterwards is irreversible.
