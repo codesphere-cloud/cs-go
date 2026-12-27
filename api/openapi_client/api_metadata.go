@@ -34,6 +34,20 @@ type MetadataAPI interface {
 	MetadataGetDatacentersExecute(r ApiMetadataGetDatacentersRequest) ([]MetadataGetDatacenters200ResponseInner, *http.Response, error)
 
 	/*
+		MetadataGetGitProviders getGitProviders
+
+		Lists the git providers Codesphere can clone from. A workspace can only be created for a repository that is hosted by one of them.
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@return ApiMetadataGetGitProvidersRequest
+	*/
+	MetadataGetGitProviders(ctx context.Context) ApiMetadataGetGitProvidersRequest
+
+	// MetadataGetGitProvidersExecute executes the request
+	//  @return []MetadataGetGitProviders200ResponseInner
+	MetadataGetGitProvidersExecute(r ApiMetadataGetGitProvidersRequest) ([]MetadataGetGitProviders200ResponseInner, *http.Response, error)
+
+	/*
 		MetadataGetWorkspaceBaseImages getWorkspaceBaseImages
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -100,6 +114,116 @@ func (a *MetadataAPIService) MetadataGetDatacentersExecute(r ApiMetadataGetDatac
 	}
 
 	localVarPath := localBasePath + "/metadata/datacenters"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ClustersListAllOrganizations401Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiMetadataGetGitProvidersRequest struct {
+	ctx        context.Context
+	ApiService MetadataAPI
+}
+
+func (r ApiMetadataGetGitProvidersRequest) Execute() ([]MetadataGetGitProviders200ResponseInner, *http.Response, error) {
+	return r.ApiService.MetadataGetGitProvidersExecute(r)
+}
+
+/*
+MetadataGetGitProviders getGitProviders
+
+Lists the git providers Codesphere can clone from. A workspace can only be created for a repository that is hosted by one of them.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiMetadataGetGitProvidersRequest
+*/
+func (a *MetadataAPIService) MetadataGetGitProviders(ctx context.Context) ApiMetadataGetGitProvidersRequest {
+	return ApiMetadataGetGitProvidersRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return []MetadataGetGitProviders200ResponseInner
+func (a *MetadataAPIService) MetadataGetGitProvidersExecute(r ApiMetadataGetGitProvidersRequest) ([]MetadataGetGitProviders200ResponseInner, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue []MetadataGetGitProviders200ResponseInner
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "MetadataAPIService.MetadataGetGitProviders")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/metadata/git-providers"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}

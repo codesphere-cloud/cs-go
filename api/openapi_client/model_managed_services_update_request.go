@@ -20,14 +20,14 @@ var _ MappedNullable = &ManagedServicesUpdateRequest{}
 
 // ManagedServicesUpdateRequest struct for ManagedServicesUpdateRequest
 type ManagedServicesUpdateRequest struct {
-	Backups *ManagedServicesUpdateRequestBackups     `json:"backups,omitempty"`
-	Config  map[string]interface{}                   `json:"config,omitempty"`
-	Secrets map[string]interface{}                   `json:"secrets,omitempty"`
-	Name    *string                                  `json:"name,omitempty"`
-	Pause   *bool                                    `json:"pause,omitempty"`
-	Plan    *ManagedServicesList200ResponseInnerPlan `json:"plan,omitempty"`
+	Pause  *bool                                    `json:"pause,omitempty"`
+	Name   *string                                  `json:"name,omitempty" validate:"regexp=^(?!\\\\s)[a-zA-Z0-9\\\\-_\\\\s]{0,126}[a-zA-Z0-9\\\\-_]$"`
+	Config map[string]interface{}                   `json:"config,omitempty"`
+	Plan   *ManagedServicesList200ResponseInnerPlan `json:"plan,omitempty"`
 	// A semantic version number
-	Version *string `json:"version,omitempty"`
+	Version *string                              `json:"version,omitempty"`
+	Backups *ManagedServicesUpdateRequestBackups `json:"backups,omitempty"`
+	Secrets map[string]interface{}               `json:"secrets,omitempty"`
 }
 
 // NewManagedServicesUpdateRequest instantiates a new ManagedServicesUpdateRequest object
@@ -47,100 +47,36 @@ func NewManagedServicesUpdateRequestWithDefaults() *ManagedServicesUpdateRequest
 	return &this
 }
 
-// GetBackups returns the Backups field value if set, zero value otherwise.
-func (o *ManagedServicesUpdateRequest) GetBackups() ManagedServicesUpdateRequestBackups {
-	if o == nil || IsNil(o.Backups) {
-		var ret ManagedServicesUpdateRequestBackups
+// GetPause returns the Pause field value if set, zero value otherwise.
+func (o *ManagedServicesUpdateRequest) GetPause() bool {
+	if o == nil || IsNil(o.Pause) {
+		var ret bool
 		return ret
 	}
-	return *o.Backups
+	return *o.Pause
 }
 
-// GetBackupsOk returns a tuple with the Backups field value if set, nil otherwise
+// GetPauseOk returns a tuple with the Pause field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ManagedServicesUpdateRequest) GetBackupsOk() (*ManagedServicesUpdateRequestBackups, bool) {
-	if o == nil || IsNil(o.Backups) {
+func (o *ManagedServicesUpdateRequest) GetPauseOk() (*bool, bool) {
+	if o == nil || IsNil(o.Pause) {
 		return nil, false
 	}
-	return o.Backups, true
+	return o.Pause, true
 }
 
-// HasBackups returns a boolean if a field has been set.
-func (o *ManagedServicesUpdateRequest) HasBackups() bool {
-	if o != nil && !IsNil(o.Backups) {
+// HasPause returns a boolean if a field has been set.
+func (o *ManagedServicesUpdateRequest) HasPause() bool {
+	if o != nil && !IsNil(o.Pause) {
 		return true
 	}
 
 	return false
 }
 
-// SetBackups gets a reference to the given ManagedServicesUpdateRequestBackups and assigns it to the Backups field.
-func (o *ManagedServicesUpdateRequest) SetBackups(v ManagedServicesUpdateRequestBackups) {
-	o.Backups = &v
-}
-
-// GetConfig returns the Config field value if set, zero value otherwise.
-func (o *ManagedServicesUpdateRequest) GetConfig() map[string]interface{} {
-	if o == nil || IsNil(o.Config) {
-		var ret map[string]interface{}
-		return ret
-	}
-	return o.Config
-}
-
-// GetConfigOk returns a tuple with the Config field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ManagedServicesUpdateRequest) GetConfigOk() (map[string]interface{}, bool) {
-	if o == nil || IsNil(o.Config) {
-		return map[string]interface{}{}, false
-	}
-	return o.Config, true
-}
-
-// HasConfig returns a boolean if a field has been set.
-func (o *ManagedServicesUpdateRequest) HasConfig() bool {
-	if o != nil && !IsNil(o.Config) {
-		return true
-	}
-
-	return false
-}
-
-// SetConfig gets a reference to the given map[string]interface{} and assigns it to the Config field.
-func (o *ManagedServicesUpdateRequest) SetConfig(v map[string]interface{}) {
-	o.Config = v
-}
-
-// GetSecrets returns the Secrets field value if set, zero value otherwise.
-func (o *ManagedServicesUpdateRequest) GetSecrets() map[string]interface{} {
-	if o == nil || IsNil(o.Secrets) {
-		var ret map[string]interface{}
-		return ret
-	}
-	return o.Secrets
-}
-
-// GetSecretsOk returns a tuple with the Secrets field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ManagedServicesUpdateRequest) GetSecretsOk() (map[string]interface{}, bool) {
-	if o == nil || IsNil(o.Secrets) {
-		return map[string]interface{}{}, false
-	}
-	return o.Secrets, true
-}
-
-// HasSecrets returns a boolean if a field has been set.
-func (o *ManagedServicesUpdateRequest) HasSecrets() bool {
-	if o != nil && !IsNil(o.Secrets) {
-		return true
-	}
-
-	return false
-}
-
-// SetSecrets gets a reference to the given map[string]interface{} and assigns it to the Secrets field.
-func (o *ManagedServicesUpdateRequest) SetSecrets(v map[string]interface{}) {
-	o.Secrets = v
+// SetPause gets a reference to the given bool and assigns it to the Pause field.
+func (o *ManagedServicesUpdateRequest) SetPause(v bool) {
+	o.Pause = &v
 }
 
 // GetName returns the Name field value if set, zero value otherwise.
@@ -175,36 +111,36 @@ func (o *ManagedServicesUpdateRequest) SetName(v string) {
 	o.Name = &v
 }
 
-// GetPause returns the Pause field value if set, zero value otherwise.
-func (o *ManagedServicesUpdateRequest) GetPause() bool {
-	if o == nil || IsNil(o.Pause) {
-		var ret bool
+// GetConfig returns the Config field value if set, zero value otherwise.
+func (o *ManagedServicesUpdateRequest) GetConfig() map[string]interface{} {
+	if o == nil || IsNil(o.Config) {
+		var ret map[string]interface{}
 		return ret
 	}
-	return *o.Pause
+	return o.Config
 }
 
-// GetPauseOk returns a tuple with the Pause field value if set, nil otherwise
+// GetConfigOk returns a tuple with the Config field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ManagedServicesUpdateRequest) GetPauseOk() (*bool, bool) {
-	if o == nil || IsNil(o.Pause) {
-		return nil, false
+func (o *ManagedServicesUpdateRequest) GetConfigOk() (map[string]interface{}, bool) {
+	if o == nil || IsNil(o.Config) {
+		return map[string]interface{}{}, false
 	}
-	return o.Pause, true
+	return o.Config, true
 }
 
-// HasPause returns a boolean if a field has been set.
-func (o *ManagedServicesUpdateRequest) HasPause() bool {
-	if o != nil && !IsNil(o.Pause) {
+// HasConfig returns a boolean if a field has been set.
+func (o *ManagedServicesUpdateRequest) HasConfig() bool {
+	if o != nil && !IsNil(o.Config) {
 		return true
 	}
 
 	return false
 }
 
-// SetPause gets a reference to the given bool and assigns it to the Pause field.
-func (o *ManagedServicesUpdateRequest) SetPause(v bool) {
-	o.Pause = &v
+// SetConfig gets a reference to the given map[string]interface{} and assigns it to the Config field.
+func (o *ManagedServicesUpdateRequest) SetConfig(v map[string]interface{}) {
+	o.Config = v
 }
 
 // GetPlan returns the Plan field value if set, zero value otherwise.
@@ -271,6 +207,70 @@ func (o *ManagedServicesUpdateRequest) SetVersion(v string) {
 	o.Version = &v
 }
 
+// GetBackups returns the Backups field value if set, zero value otherwise.
+func (o *ManagedServicesUpdateRequest) GetBackups() ManagedServicesUpdateRequestBackups {
+	if o == nil || IsNil(o.Backups) {
+		var ret ManagedServicesUpdateRequestBackups
+		return ret
+	}
+	return *o.Backups
+}
+
+// GetBackupsOk returns a tuple with the Backups field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesUpdateRequest) GetBackupsOk() (*ManagedServicesUpdateRequestBackups, bool) {
+	if o == nil || IsNil(o.Backups) {
+		return nil, false
+	}
+	return o.Backups, true
+}
+
+// HasBackups returns a boolean if a field has been set.
+func (o *ManagedServicesUpdateRequest) HasBackups() bool {
+	if o != nil && !IsNil(o.Backups) {
+		return true
+	}
+
+	return false
+}
+
+// SetBackups gets a reference to the given ManagedServicesUpdateRequestBackups and assigns it to the Backups field.
+func (o *ManagedServicesUpdateRequest) SetBackups(v ManagedServicesUpdateRequestBackups) {
+	o.Backups = &v
+}
+
+// GetSecrets returns the Secrets field value if set, zero value otherwise.
+func (o *ManagedServicesUpdateRequest) GetSecrets() map[string]interface{} {
+	if o == nil || IsNil(o.Secrets) {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Secrets
+}
+
+// GetSecretsOk returns a tuple with the Secrets field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesUpdateRequest) GetSecretsOk() (map[string]interface{}, bool) {
+	if o == nil || IsNil(o.Secrets) {
+		return map[string]interface{}{}, false
+	}
+	return o.Secrets, true
+}
+
+// HasSecrets returns a boolean if a field has been set.
+func (o *ManagedServicesUpdateRequest) HasSecrets() bool {
+	if o != nil && !IsNil(o.Secrets) {
+		return true
+	}
+
+	return false
+}
+
+// SetSecrets gets a reference to the given map[string]interface{} and assigns it to the Secrets field.
+func (o *ManagedServicesUpdateRequest) SetSecrets(v map[string]interface{}) {
+	o.Secrets = v
+}
+
 func (o ManagedServicesUpdateRequest) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -281,26 +281,26 @@ func (o ManagedServicesUpdateRequest) MarshalJSON() ([]byte, error) {
 
 func (o ManagedServicesUpdateRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Backups) {
-		toSerialize["backups"] = o.Backups
-	}
-	if !IsNil(o.Config) {
-		toSerialize["config"] = o.Config
-	}
-	if !IsNil(o.Secrets) {
-		toSerialize["secrets"] = o.Secrets
+	if !IsNil(o.Pause) {
+		toSerialize["pause"] = o.Pause
 	}
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}
-	if !IsNil(o.Pause) {
-		toSerialize["pause"] = o.Pause
+	if !IsNil(o.Config) {
+		toSerialize["config"] = o.Config
 	}
 	if !IsNil(o.Plan) {
 		toSerialize["plan"] = o.Plan
 	}
 	if !IsNil(o.Version) {
 		toSerialize["version"] = o.Version
+	}
+	if !IsNil(o.Backups) {
+		toSerialize["backups"] = o.Backups
+	}
+	if !IsNil(o.Secrets) {
+		toSerialize["secrets"] = o.Secrets
 	}
 	return toSerialize, nil
 }

@@ -14,57 +14,160 @@ package openapi_client
 import (
 	"encoding/json"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
-// ManagedServicesUpsertProviderRequestAnyOfScope struct for ManagedServicesUpsertProviderRequestAnyOfScope
+// ManagedServicesUpsertProviderRequestAnyOfScope - struct for ManagedServicesUpsertProviderRequestAnyOfScope
 type ManagedServicesUpsertProviderRequestAnyOfScope struct {
-	ManagedServicesUpsertProviderRequestAnyOfScopeAnyOf  *ManagedServicesUpsertProviderRequestAnyOfScopeAnyOf
-	ManagedServicesUpsertProviderRequestAnyOfScopeAnyOf1 *ManagedServicesUpsertProviderRequestAnyOfScopeAnyOf1
+	ManagedServicesUpsertProviderRequestAnyOfScopeOneOf  *ManagedServicesUpsertProviderRequestAnyOfScopeOneOf
+	ManagedServicesUpsertProviderRequestAnyOfScopeOneOf1 *ManagedServicesUpsertProviderRequestAnyOfScopeOneOf1
+	ManagedServicesUpsertProviderRequestAnyOfScopeOneOf2 *ManagedServicesUpsertProviderRequestAnyOfScopeOneOf2
 }
 
-// Unmarshal JSON data into any of the pointers in the struct
+// ManagedServicesUpsertProviderRequestAnyOfScopeOneOfAsManagedServicesUpsertProviderRequestAnyOfScope is a convenience function that returns ManagedServicesUpsertProviderRequestAnyOfScopeOneOf wrapped in ManagedServicesUpsertProviderRequestAnyOfScope
+func ManagedServicesUpsertProviderRequestAnyOfScopeOneOfAsManagedServicesUpsertProviderRequestAnyOfScope(v *ManagedServicesUpsertProviderRequestAnyOfScopeOneOf) ManagedServicesUpsertProviderRequestAnyOfScope {
+	return ManagedServicesUpsertProviderRequestAnyOfScope{
+		ManagedServicesUpsertProviderRequestAnyOfScopeOneOf: v,
+	}
+}
+
+// ManagedServicesUpsertProviderRequestAnyOfScopeOneOf1AsManagedServicesUpsertProviderRequestAnyOfScope is a convenience function that returns ManagedServicesUpsertProviderRequestAnyOfScopeOneOf1 wrapped in ManagedServicesUpsertProviderRequestAnyOfScope
+func ManagedServicesUpsertProviderRequestAnyOfScopeOneOf1AsManagedServicesUpsertProviderRequestAnyOfScope(v *ManagedServicesUpsertProviderRequestAnyOfScopeOneOf1) ManagedServicesUpsertProviderRequestAnyOfScope {
+	return ManagedServicesUpsertProviderRequestAnyOfScope{
+		ManagedServicesUpsertProviderRequestAnyOfScopeOneOf1: v,
+	}
+}
+
+// ManagedServicesUpsertProviderRequestAnyOfScopeOneOf2AsManagedServicesUpsertProviderRequestAnyOfScope is a convenience function that returns ManagedServicesUpsertProviderRequestAnyOfScopeOneOf2 wrapped in ManagedServicesUpsertProviderRequestAnyOfScope
+func ManagedServicesUpsertProviderRequestAnyOfScopeOneOf2AsManagedServicesUpsertProviderRequestAnyOfScope(v *ManagedServicesUpsertProviderRequestAnyOfScopeOneOf2) ManagedServicesUpsertProviderRequestAnyOfScope {
+	return ManagedServicesUpsertProviderRequestAnyOfScope{
+		ManagedServicesUpsertProviderRequestAnyOfScopeOneOf2: v,
+	}
+}
+
+// Unmarshal JSON data into one of the pointers in the struct
 func (dst *ManagedServicesUpsertProviderRequestAnyOfScope) UnmarshalJSON(data []byte) error {
 	var err error
-	// try to unmarshal JSON data into ManagedServicesUpsertProviderRequestAnyOfScopeAnyOf
-	err = json.Unmarshal(data, &dst.ManagedServicesUpsertProviderRequestAnyOfScopeAnyOf)
+	match := 0
+	// try to unmarshal data into ManagedServicesUpsertProviderRequestAnyOfScopeOneOf
+	err = newStrictDecoder(data).Decode(&dst.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf)
 	if err == nil {
-		jsonManagedServicesUpsertProviderRequestAnyOfScopeAnyOf, _ := json.Marshal(dst.ManagedServicesUpsertProviderRequestAnyOfScopeAnyOf)
-		if string(jsonManagedServicesUpsertProviderRequestAnyOfScopeAnyOf) == "{}" { // empty struct
-			dst.ManagedServicesUpsertProviderRequestAnyOfScopeAnyOf = nil
+		jsonManagedServicesUpsertProviderRequestAnyOfScopeOneOf, _ := json.Marshal(dst.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf)
+		if string(jsonManagedServicesUpsertProviderRequestAnyOfScopeOneOf) == "{}" { // empty struct
+			dst.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf = nil
 		} else {
-			return nil // data stored in dst.ManagedServicesUpsertProviderRequestAnyOfScopeAnyOf, return on the first match
+			if err = validator.Validate(dst.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf); err != nil {
+				dst.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf = nil
+			} else {
+				match++
+			}
 		}
 	} else {
-		dst.ManagedServicesUpsertProviderRequestAnyOfScopeAnyOf = nil
+		dst.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf = nil
 	}
 
-	// try to unmarshal JSON data into ManagedServicesUpsertProviderRequestAnyOfScopeAnyOf1
-	err = json.Unmarshal(data, &dst.ManagedServicesUpsertProviderRequestAnyOfScopeAnyOf1)
+	// try to unmarshal data into ManagedServicesUpsertProviderRequestAnyOfScopeOneOf1
+	err = newStrictDecoder(data).Decode(&dst.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf1)
 	if err == nil {
-		jsonManagedServicesUpsertProviderRequestAnyOfScopeAnyOf1, _ := json.Marshal(dst.ManagedServicesUpsertProviderRequestAnyOfScopeAnyOf1)
-		if string(jsonManagedServicesUpsertProviderRequestAnyOfScopeAnyOf1) == "{}" { // empty struct
-			dst.ManagedServicesUpsertProviderRequestAnyOfScopeAnyOf1 = nil
+		jsonManagedServicesUpsertProviderRequestAnyOfScopeOneOf1, _ := json.Marshal(dst.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf1)
+		if string(jsonManagedServicesUpsertProviderRequestAnyOfScopeOneOf1) == "{}" { // empty struct
+			dst.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf1 = nil
 		} else {
-			return nil // data stored in dst.ManagedServicesUpsertProviderRequestAnyOfScopeAnyOf1, return on the first match
+			if err = validator.Validate(dst.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf1); err != nil {
+				dst.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf1 = nil
+			} else {
+				match++
+			}
 		}
 	} else {
-		dst.ManagedServicesUpsertProviderRequestAnyOfScopeAnyOf1 = nil
+		dst.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf1 = nil
 	}
 
-	return fmt.Errorf("data failed to match schemas in anyOf(ManagedServicesUpsertProviderRequestAnyOfScope)")
+	// try to unmarshal data into ManagedServicesUpsertProviderRequestAnyOfScopeOneOf2
+	err = newStrictDecoder(data).Decode(&dst.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf2)
+	if err == nil {
+		jsonManagedServicesUpsertProviderRequestAnyOfScopeOneOf2, _ := json.Marshal(dst.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf2)
+		if string(jsonManagedServicesUpsertProviderRequestAnyOfScopeOneOf2) == "{}" { // empty struct
+			dst.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf2 = nil
+		} else {
+			if err = validator.Validate(dst.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf2); err != nil {
+				dst.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf2 = nil
+			} else {
+				match++
+			}
+		}
+	} else {
+		dst.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf2 = nil
+	}
+
+	if match > 1 { // more than 1 match
+		// reset to nil
+		dst.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf = nil
+		dst.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf1 = nil
+		dst.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf2 = nil
+
+		return fmt.Errorf("data matches more than one schema in oneOf(ManagedServicesUpsertProviderRequestAnyOfScope)")
+	} else if match == 1 {
+		return nil // exactly one match
+	} else { // no match
+		return fmt.Errorf("data failed to match schemas in oneOf(ManagedServicesUpsertProviderRequestAnyOfScope)")
+	}
 }
 
 // Marshal data from the first non-nil pointers in the struct to JSON
 func (src ManagedServicesUpsertProviderRequestAnyOfScope) MarshalJSON() ([]byte, error) {
-	if src.ManagedServicesUpsertProviderRequestAnyOfScopeAnyOf != nil {
-		return json.Marshal(&src.ManagedServicesUpsertProviderRequestAnyOfScopeAnyOf)
+	if src.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf != nil {
+		return json.Marshal(&src.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf)
 	}
 
-	if src.ManagedServicesUpsertProviderRequestAnyOfScopeAnyOf1 != nil {
-		return json.Marshal(&src.ManagedServicesUpsertProviderRequestAnyOfScopeAnyOf1)
+	if src.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf1 != nil {
+		return json.Marshal(&src.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf1)
 	}
 
-	return nil, nil // no data in anyOf schemas
+	if src.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf2 != nil {
+		return json.Marshal(&src.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf2)
+	}
+
+	return nil, nil // no data in oneOf schemas
+}
+
+// Get the actual instance
+func (obj *ManagedServicesUpsertProviderRequestAnyOfScope) GetActualInstance() interface{} {
+	if obj == nil {
+		return nil
+	}
+	if obj.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf != nil {
+		return obj.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf
+	}
+
+	if obj.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf1 != nil {
+		return obj.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf1
+	}
+
+	if obj.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf2 != nil {
+		return obj.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf2
+	}
+
+	// all schemas are nil
+	return nil
+}
+
+// Get the actual instance value
+func (obj ManagedServicesUpsertProviderRequestAnyOfScope) GetActualInstanceValue() interface{} {
+	if obj.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf != nil {
+		return *obj.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf
+	}
+
+	if obj.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf1 != nil {
+		return *obj.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf1
+	}
+
+	if obj.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf2 != nil {
+		return *obj.ManagedServicesUpsertProviderRequestAnyOfScopeOneOf2
+	}
+
+	// all schemas are nil
+	return nil
 }
 
 type NullableManagedServicesUpsertProviderRequestAnyOfScope struct {

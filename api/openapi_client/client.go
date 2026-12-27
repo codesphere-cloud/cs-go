@@ -51,6 +51,8 @@ type APIClient struct {
 
 	ClustersAPI ClustersAPI
 
+	ContainerRegistriesAPI ContainerRegistriesAPI
+
 	DomainsAPI DomainsAPI
 
 	ManagedServicesAPI ManagedServicesAPI
@@ -59,7 +61,11 @@ type APIClient struct {
 
 	OrganizationsAPI OrganizationsAPI
 
+	ResourceGroupsAPI ResourceGroupsAPI
+
 	SshAPI SshAPI
+
+	StaticBuildsAPI StaticBuildsAPI
 
 	TeamsAPI TeamsAPI
 
@@ -87,11 +93,14 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 
 	// API Services
 	c.ClustersAPI = (*ClustersAPIService)(&c.common)
+	c.ContainerRegistriesAPI = (*ContainerRegistriesAPIService)(&c.common)
 	c.DomainsAPI = (*DomainsAPIService)(&c.common)
 	c.ManagedServicesAPI = (*ManagedServicesAPIService)(&c.common)
 	c.MetadataAPI = (*MetadataAPIService)(&c.common)
 	c.OrganizationsAPI = (*OrganizationsAPIService)(&c.common)
+	c.ResourceGroupsAPI = (*ResourceGroupsAPIService)(&c.common)
 	c.SshAPI = (*SshAPIService)(&c.common)
+	c.StaticBuildsAPI = (*StaticBuildsAPIService)(&c.common)
 	c.TeamsAPI = (*TeamsAPIService)(&c.common)
 	c.UsageAPI = (*UsageAPIService)(&c.common)
 	c.VaultAPI = (*VaultAPIService)(&c.common)

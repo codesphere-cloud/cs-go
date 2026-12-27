@@ -93,14 +93,13 @@ func RegisterManagedServiceTools(server *mcp.Server, client *api.Client) {
 		Annotations: &mcp.ToolAnnotations{DestructiveHint: new(false)},
 	}, func(ctx context.Context, req *mcp.CallToolRequest, args CreateManagedServiceArgs) (*mcp.CallToolResult, any, error) {
 		create := api.CreateManagedServiceRequest{
-			// The generated client still names the field teamId, which the backend accepts as a legacy alias.
-			TeamId:   args.ResourceGroupId,
-			Name:     args.Name,
-			Provider: api.NewManagedServiceProviderRef(args.ProviderName, args.ProviderSchemaVersion),
-			Plan:     args.Plan.toAPI(),
-			Config:   args.Config,
-			Secrets:  args.Secrets,
-			Version:  args.Version,
+			ResourceGroupId: args.ResourceGroupId,
+			Name:            args.Name,
+			Provider:        api.NewManagedServiceProviderRef(args.ProviderName, args.ProviderSchemaVersion),
+			Plan:            new(args.Plan.toAPI()),
+			Config:          args.Config,
+			Secrets:         args.Secrets,
+			Version:         args.Version,
 		}
 		svc, err := client.CreateManagedService(create)
 		if err != nil {
@@ -122,8 +121,7 @@ func RegisterManagedServiceTools(server *mcp.Server, client *api.Client) {
 			Version: args.Version,
 		}
 		if args.Plan != nil {
-			plan := args.Plan.toAPI()
-			update.Plan = &plan
+			update.Plan = new(args.Plan.toAPI())
 		}
 		svc, err := client.UpdateManagedService(args.ServiceId, update)
 		if err != nil {

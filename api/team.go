@@ -16,7 +16,7 @@ import (
 // Returns [NotFound] if no team with the given Id could be found
 // Returns [Duplicated] if no team with the given Id could be found
 func (client *Client) TeamIdByName(name string, orgId string) (Team, error) {
-	teams, err := client.ListTeams(orgId)
+	teams, err := client.ListResourceGroups(orgId)
 	if err != nil {
 		return Team{}, err
 	}
@@ -39,85 +39,103 @@ func (client *Client) TeamIdByName(name string, orgId string) (Team, error) {
 	return matchingTeams[0], nil
 }
 
+// ListTeams lists resource groups.
+//
+// Deprecated: Use [Client.ListResourceGroups].
 func (c *Client) ListTeams(orgId string) ([]Team, error) {
+	return c.ListResourceGroups(orgId)
+}
+
+// ListResourceGroups lists resource groups, optionally scoped to an organization.
+func (c *Client) ListResourceGroups(orgId string) ([]ResourceGroup, error) {
 	if orgId != "" {
-		teams, r, err := c.api.OrganizationsAPI.OrganizationsListOrgTeams(c.ctx, orgId).Execute()
+		teams, r, err := c.api.OrganizationsAPI.OrganizationsListOrgResourceGroups(c.ctx, orgId).Execute()
 		if err != nil {
 			return nil, cserrors.FormatAPIError(r, err)
 		}
 
-		res := make([]Team, len(teams))
+		res := make([]ResourceGroup, len(teams))
 		for i, t := range teams {
 			res[i] = *ConvertOrgTeamToTeam(t, orgId)
 		}
 		return res, nil
 	}
 
-	apiTeams, r, err := c.api.TeamsAPI.TeamsListTeams(c.ctx).Execute()
+	apiTeams, r, err := c.api.ResourceGroupsAPI.ResourceGroupsListResourceGroups(c.ctx).Execute()
 	if err != nil {
 		return nil, cserrors.FormatAPIError(r, err)
 	}
-	res := make([]Team, len(apiTeams))
+	res := make([]ResourceGroup, len(apiTeams))
 	for i, t := range apiTeams {
 		res[i] = *ConvertFromListTeams(t)
 	}
 	return res, nil
 }
 
+// GetTeam fetches a resource group.
+//
+// Deprecated: Use [Client.GetResourceGroup].
 func (c *Client) GetTeam(teamId int) (*Team, error) {
-	team, r, err := c.api.TeamsAPI.TeamsGetTeam(c.ctx, teamId).Execute()
+	return c.GetResourceGroup(teamId)
+}
+
+// GetResourceGroup fetches a resource group by ID.
+func (c *Client) GetResourceGroup(resourceGroupId int) (*ResourceGroup, error) {
+	group, r, err := c.api.ResourceGroupsAPI.ResourceGroupsGetResourceGroup(c.ctx, resourceGroupId).Execute()
 	if err != nil {
 		return nil, cserrors.FormatAPIError(r, err)
 	}
-	if team == nil {
-		return nil, cserrors.NotFound("team not found")
+	if group == nil {
+		return nil, cserrors.NotFound("resource group not found")
 	}
-	return ConvertToTeam(team), nil
+	return ConvertToResourceGroup(group), nil
 }
 
+// CreateTeam creates a resource group.
+//
+// Deprecated: Use [Client.CreateResourceGroup].
 func (c *Client) CreateTeam(orgId string, name string, dc int) (*Team, error) {
-	if orgId == "" {
-		return c.createTeam(name, dc)
-	}
-	return c.createOrgTeam(orgId, name, dc)
-
+	return c.CreateResourceGroup(orgId, name, dc)
 }
 
-func (c *Client) createTeam(name string, dc int) (*Team, error) {
-	team, r, err := c.api.TeamsAPI.TeamsCreateTeam(c.ctx).
-		TeamsCreateTeamRequest(openapi_client.TeamsCreateTeamRequest{
-			Name: name,
-			Dc:   dc,
-		}).
-		Execute()
+// CreateResourceGroup creates a resource group, optionally in an organization.
+func (c *Client) CreateResourceGroup(orgId string, name string, dc int) (*ResourceGroup, error) {
+	body := openapi_client.ResourceGroupsCreateResourceGroupRequest{Name: name, Dc: dc}
+	if orgId != "" {
+		body.OrganizationId = &orgId
+	}
+	group, r, err := c.api.ResourceGroupsAPI.ResourceGroupsCreateResourceGroup(c.ctx).
+		ResourceGroupsCreateResourceGroupRequest(body).Execute()
 	if err != nil {
 		return nil, cserrors.FormatAPIError(r, err)
 	}
-	return ConvertToTeam(team), nil
+	return ConvertToResourceGroup(group), nil
 }
 
-func (c *Client) createOrgTeam(orgId string, name string, dc int) (*Team, error) {
-	team, r, err := c.api.TeamsAPI.TeamsCreateTeam(c.ctx).
-		TeamsCreateTeamRequest(openapi_client.TeamsCreateTeamRequest{
-			Name:           name,
-			Dc:             dc,
-			OrganizationId: &orgId,
-		}).
-		Execute()
-	if err != nil {
-		return nil, cserrors.FormatAPIError(r, err)
-	}
-	return ConvertToTeam(team), nil
-}
-
+// DeleteTeam deletes a resource group.
+//
+// Deprecated: Use [Client.DeleteResourceGroup].
 func (c *Client) DeleteTeam(teamId int) error {
-	r, err := c.api.TeamsAPI.TeamsDeleteTeam(c.ctx, teamId).Execute()
+	return c.DeleteResourceGroup(teamId)
+}
+
+// DeleteResourceGroup deletes a resource group by ID.
+func (c *Client) DeleteResourceGroup(resourceGroupId int) error {
+	r, err := c.api.ResourceGroupsAPI.ResourceGroupsDeleteResourceGroup(c.ctx, resourceGroupId).Execute()
 	return cserrors.FormatAPIError(r, err)
 }
 
+// AddTeamMember invites a member to a resource group.
+//
+// Deprecated: Use [Client.AddResourceGroupMember].
 func (c *Client) AddTeamMember(teamId int, email string, role int) error {
-	r, err := c.api.TeamsAPI.TeamsInviteMember(c.ctx, teamId).
-		TeamsInviteMemberRequest(openapi_client.TeamsInviteMemberRequest{
+	return c.AddResourceGroupMember(teamId, email, role)
+}
+
+// AddResourceGroupMember invites a member to a resource group.
+func (c *Client) AddResourceGroupMember(resourceGroupId int, email string, role int) error {
+	r, err := c.api.ResourceGroupsAPI.ResourceGroupsInviteMember(c.ctx, resourceGroupId).
+		ResourceGroupsInviteMemberRequest(openapi_client.ResourceGroupsInviteMemberRequest{
 			UserEmail: email,
 			Role:      role,
 		}).Execute()
@@ -127,16 +145,32 @@ func (c *Client) AddTeamMember(teamId int, email string, role int) error {
 	return nil
 }
 
+// RemoveTeamMember removes a member from a resource group.
+//
+// Deprecated: Use [Client.RemoveResourceGroupMember].
 func (c *Client) RemoveTeamMember(teamId int, userId int) error {
-	r, err := c.api.TeamsAPI.TeamsRemoveMember(c.ctx, teamId, userId).Execute()
+	return c.RemoveResourceGroupMember(teamId, userId)
+}
+
+// RemoveResourceGroupMember removes a member from a resource group.
+func (c *Client) RemoveResourceGroupMember(resourceGroupId int, userId int) error {
+	r, err := c.api.ResourceGroupsAPI.ResourceGroupsRemoveMember(c.ctx, resourceGroupId, userId).Execute()
 	if err != nil {
 		return cserrors.FormatAPIError(r, err)
 	}
 	return nil
 }
 
+// ListTeamMembers lists the members of a resource group.
+//
+// Deprecated: Use [Client.ListResourceGroupMembers].
 func (c *Client) ListTeamMembers(teamId int) ([]TeamMember, error) {
-	members, r, err := c.api.TeamsAPI.TeamsListMembers(c.ctx, teamId).Execute()
+	return c.ListResourceGroupMembers(teamId)
+}
+
+// ListResourceGroupMembers lists the members of a resource group.
+func (c *Client) ListResourceGroupMembers(resourceGroupId int) ([]TeamMember, error) {
+	members, r, err := c.api.ResourceGroupsAPI.ResourceGroupsListMembers(c.ctx, resourceGroupId).Execute()
 	if err != nil {
 		return nil, cserrors.FormatAPIError(r, err)
 	}

@@ -7,10 +7,9 @@ import (
 	cserrors "github.com/codesphere-cloud/cs-go/api/errors"
 )
 
-// ListManagedServices lists managed services of a resource group. The generated client still sends
-// the legacy team query parameter, which the backend accepts as an alias for resourceGroup.
+// ListManagedServices lists managed services of a resource group.
 func (c *Client) ListManagedServices(resourceGroupId int, includeDeleted bool) ([]ManagedService, error) {
-	req := c.api.ManagedServicesAPI.ManagedServicesList(c.ctx).Team(resourceGroupId).IncludeDeleted(includeDeleted)
+	req := c.api.ManagedServicesAPI.ManagedServicesList(c.ctx).ResourceGroup(resourceGroupId).IncludeDeleted(includeDeleted)
 	services, r, err := req.Execute()
 	if err != nil {
 		return nil, cserrors.FormatAPIError(r, err)
@@ -72,8 +71,7 @@ func (c *Client) ScheduleManagedServiceBackup(id string) (*ManagedServiceBackup,
 	return backup, nil
 }
 
-// NewManagedServiceProviderRef builds the provider reference for a create request. The backend
-// requires schemaVersion; the deprecated version alias is no longer accepted.
+// NewManagedServiceProviderRef builds the provider reference for a create request.
 func NewManagedServiceProviderRef(name, schemaVersion string) ManagedServiceProviderRef {
-	return ManagedServiceProviderRef{Name: name, SchemaVersion: &schemaVersion}
+	return ManagedServiceProviderRef{Name: name, SchemaVersion: schemaVersion}
 }

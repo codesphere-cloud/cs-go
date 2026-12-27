@@ -24,7 +24,7 @@ var _ = Describe("List Command Tests", Label("list"), func() {
 			output := intutil.RunCommand("list", "workspaces", "-t", teamId)
 			log.Printf("List workspaces output length: %d\n", len(output))
 
-			Expect(output).To(ContainSubstring("TEAM ID"))
+			Expect(output).To(ContainSubstring("RESOURCE GROUP ID"))
 			Expect(output).To(ContainSubstring("ID"))
 			Expect(output).To(ContainSubstring("NAME"))
 		})

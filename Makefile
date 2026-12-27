@@ -11,10 +11,10 @@ lint: install-build-deps
 
 test:
 	# -count=1 to disable caching test results
-	go test ./api/... ./cli/... ./mcp-server/... ./pkg/... -count=1
+	go test ./api/... ./cli/... ./pkg/... ./mcp-server/... -count=1
 
 coverage:
-	go test ./api/... ./cli/... ./mcp-server/... ./pkg/... -count=1 -coverprofile=coverage.out
+	go test ./api/... ./cli/... ./pkg/... ./mcp-server/... -count=1 -coverprofile=coverage.out
 	go tool cover -func=coverage.out
 
 coverage-html: coverage
@@ -40,6 +40,7 @@ endif
 	rm -rf ${OPENAPI_DIR}
 	openapi-generator generate -g go -o ${OPENAPI_DIR} -i https://cloud.codesphere.com/api/docs \
 	    --additional-properties=generateInterfaces=true,isGoSubmodule=true,withGoMod=false,packageName=openapi_client,disallowAdditionalPropertiesIfNotSet=false \
+	    --openapi-normalizer SIMPLIFY_BOOLEAN_ENUM=false \
 	    --type-mappings=integer=int \
 	    --template-dir openapi-template \
 	    --skip-validate-spec # TODO: remove once the Codesphere openapi spec is fixed

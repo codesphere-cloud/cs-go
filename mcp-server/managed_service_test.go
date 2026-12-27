@@ -69,7 +69,7 @@ var _ = Describe("ManagedServiceTools", func() {
 				HaveKeyWithValue("id", "id-1"),
 				HaveKeyWithValue("id", "id-2"),
 			)))
-			Expect(requestField(req, "team").Elem().Int()).To(BeEquivalentTo(42))
+			Expect(requestField(req, "resourceGroup").Elem().Int()).To(BeEquivalentTo(42))
 			Expect(requestField(req, "includeDeleted").IsNil()).To(BeFalse(), "includeDeleted must always be set")
 			Expect(requestField(req, "includeDeleted").Elem().Bool()).To(BeFalse())
 		})
@@ -85,7 +85,7 @@ var _ = Describe("ManagedServiceTools", func() {
 			Expect(requestField(req, "includeDeleted").Elem().Bool()).To(BeTrue())
 		})
 
-		It("returns an empty items list when the team has no managed services", func() {
+		It("returns an empty items list when the resource group has no managed services", func() {
 			msApiMock.EXPECT().ManagedServicesListExecute(mock.Anything).Return(nil, nil, nil)
 
 			res := callTool("list_managed_services", map[string]any{"resourceGroupId": 42})
@@ -122,8 +122,8 @@ var _ = Describe("ManagedServiceTools", func() {
 		It("lists the available providers", func() {
 			providers := []api.ManagedServiceProvider{{
 				ManagedServicesListProviders200ResponseInnerAnyOf: &openapi_client.ManagedServicesListProviders200ResponseInnerAnyOf{
-					Name:    "postgres",
-					Version: "v1",
+					Name:          "postgres",
+					SchemaVersion: "v1",
 				},
 			}}
 			msApiMock.EXPECT().ManagedServicesListProviders(mock.Anything).
@@ -163,11 +163,10 @@ var _ = Describe("ManagedServiceTools", func() {
 			Expect(res.IsError).To(BeFalse())
 			Expect(res.StructuredContent).To(HaveKeyWithValue("id", "id-1"))
 			body := requestField(req, "managedServicesCreateRequest")
-			Expect(requestField(body, "TeamId").Int()).To(BeEquivalentTo(7))
+			Expect(requestField(body, "ResourceGroupId").Int()).To(BeEquivalentTo(7))
 			Expect(requestField(body, "Name").String()).To(Equal("db1"))
 			Expect(requestField(body, "Provider", "Name").String()).To(Equal("postgres"))
-			Expect(requestField(body, "Provider", "SchemaVersion").Elem().String()).To(Equal("v1"))
-			Expect(requestField(body, "Provider", "Version").IsNil()).To(BeTrue())
+			Expect(requestField(body, "Provider", "SchemaVersion").String()).To(Equal("v1"))
 			Expect(requestField(body, "Plan", "Id").Int()).To(BeEquivalentTo(2))
 			Expect(requestField(body, "Plan", "Parameters").MapIndex(reflect.ValueOf("storage")).Int()).To(BeEquivalentTo(10))
 			Expect(requestField(body, "Config").MapIndex(reflect.ValueOf("database")).Elem().String()).To(Equal("app"))
@@ -287,7 +286,7 @@ var _ = Describe("ManagedServiceTools", func() {
 	})
 
 	// The tool arguments are a new public interface, so they use resource group naming instead of
-	// the legacy team naming, even though the generated client still sends team on the wire.
+	// the legacy team naming.
 	Context("resource group naming", func() {
 		var schemas map[string]any
 
@@ -357,20 +356,20 @@ var _ = Describe("ManagedServiceTools", func() {
 })
 
 // managedService builds a managed service the way the API returns it. Status and backups are
-// anyOf types that only serialize when one of their variants is set.
+// oneOf types that only serialize when one of their variants is set.
 func managedService(id, name string) *api.ManagedService {
 	return &api.ManagedService{
 		Id:       id,
 		Name:     name,
-		Provider: openapi_client.ManagedServicesList200ResponseInnerProvider{Name: "postgres", Version: "v1", SchemaVersion: "v1"},
+		Provider: openapi_client.ManagedServicesList200ResponseInnerProvider{Name: "postgres", SchemaVersion: "v1"},
 		Backups: openapi_client.ManagedServicesList200ResponseInnerBackups{
-			ManagedServicesList200ResponseInnerBackupsAnyOf1: &openapi_client.ManagedServicesList200ResponseInnerBackupsAnyOf1{
+			ManagedServicesList200ResponseInnerBackupsOneOf1: &openapi_client.ManagedServicesList200ResponseInnerBackupsOneOf1{
 				Entries: []api.ManagedServiceBackup{},
 			},
 		},
-		Plan: api.ManagedServicePlan{Id: 2, Parameters: map[string]int{"storage": 10}},
+		Plan: &api.ManagedServicePlan{Id: 2, Parameters: map[string]int{"storage": 10}},
 		Status: openapi_client.ManagedServicesList200ResponseInnerStatus{
-			ManagedServicesList200ResponseInnerStatusAnyOf: &openapi_client.ManagedServicesList200ResponseInnerStatusAnyOf{State: "running"},
+			ManagedServicesList200ResponseInnerStatusOneOf3: &openapi_client.ManagedServicesList200ResponseInnerStatusOneOf3{State: "synchronized"},
 		},
 	}
 }

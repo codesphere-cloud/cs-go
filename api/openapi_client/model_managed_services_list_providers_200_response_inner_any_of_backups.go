@@ -22,10 +22,7 @@ var _ MappedNullable = &ManagedServicesListProviders200ResponseInnerAnyOfBackups
 
 // ManagedServicesListProviders200ResponseInnerAnyOfBackups struct for ManagedServicesListProviders200ResponseInnerAnyOfBackups
 type ManagedServicesListProviders200ResponseInnerAnyOfBackups struct {
-	// JSON Schema
-	ConfigSchema map[string]interface{} `json:"configSchema"`
-	// JSON Schema
-	SecretsSchema map[string]interface{} `json:"secretsSchema"`
+	StoreTypes []string `json:"storeTypes"`
 }
 
 type _ManagedServicesListProviders200ResponseInnerAnyOfBackups ManagedServicesListProviders200ResponseInnerAnyOfBackups
@@ -34,10 +31,9 @@ type _ManagedServicesListProviders200ResponseInnerAnyOfBackups ManagedServicesLi
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewManagedServicesListProviders200ResponseInnerAnyOfBackups(configSchema map[string]interface{}, secretsSchema map[string]interface{}) *ManagedServicesListProviders200ResponseInnerAnyOfBackups {
+func NewManagedServicesListProviders200ResponseInnerAnyOfBackups(storeTypes []string) *ManagedServicesListProviders200ResponseInnerAnyOfBackups {
 	this := ManagedServicesListProviders200ResponseInnerAnyOfBackups{}
-	this.ConfigSchema = configSchema
-	this.SecretsSchema = secretsSchema
+	this.StoreTypes = storeTypes
 	return &this
 }
 
@@ -49,52 +45,28 @@ func NewManagedServicesListProviders200ResponseInnerAnyOfBackupsWithDefaults() *
 	return &this
 }
 
-// GetConfigSchema returns the ConfigSchema field value
-func (o *ManagedServicesListProviders200ResponseInnerAnyOfBackups) GetConfigSchema() map[string]interface{} {
+// GetStoreTypes returns the StoreTypes field value
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfBackups) GetStoreTypes() []string {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret []string
 		return ret
 	}
 
-	return o.ConfigSchema
+	return o.StoreTypes
 }
 
-// GetConfigSchemaOk returns a tuple with the ConfigSchema field value
+// GetStoreTypesOk returns a tuple with the StoreTypes field value
 // and a boolean to check if the value has been set.
-func (o *ManagedServicesListProviders200ResponseInnerAnyOfBackups) GetConfigSchemaOk() (map[string]interface{}, bool) {
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfBackups) GetStoreTypesOk() ([]string, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.ConfigSchema, true
+	return o.StoreTypes, true
 }
 
-// SetConfigSchema sets field value
-func (o *ManagedServicesListProviders200ResponseInnerAnyOfBackups) SetConfigSchema(v map[string]interface{}) {
-	o.ConfigSchema = v
-}
-
-// GetSecretsSchema returns the SecretsSchema field value
-func (o *ManagedServicesListProviders200ResponseInnerAnyOfBackups) GetSecretsSchema() map[string]interface{} {
-	if o == nil {
-		var ret map[string]interface{}
-		return ret
-	}
-
-	return o.SecretsSchema
-}
-
-// GetSecretsSchemaOk returns a tuple with the SecretsSchema field value
-// and a boolean to check if the value has been set.
-func (o *ManagedServicesListProviders200ResponseInnerAnyOfBackups) GetSecretsSchemaOk() (map[string]interface{}, bool) {
-	if o == nil {
-		return map[string]interface{}{}, false
-	}
-	return o.SecretsSchema, true
-}
-
-// SetSecretsSchema sets field value
-func (o *ManagedServicesListProviders200ResponseInnerAnyOfBackups) SetSecretsSchema(v map[string]interface{}) {
-	o.SecretsSchema = v
+// SetStoreTypes sets field value
+func (o *ManagedServicesListProviders200ResponseInnerAnyOfBackups) SetStoreTypes(v []string) {
+	o.StoreTypes = v
 }
 
 func (o ManagedServicesListProviders200ResponseInnerAnyOfBackups) MarshalJSON() ([]byte, error) {
@@ -107,8 +79,7 @@ func (o ManagedServicesListProviders200ResponseInnerAnyOfBackups) MarshalJSON() 
 
 func (o ManagedServicesListProviders200ResponseInnerAnyOfBackups) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["configSchema"] = o.ConfigSchema
-	toSerialize["secretsSchema"] = o.SecretsSchema
+	toSerialize["storeTypes"] = o.StoreTypes
 	return toSerialize, nil
 }
 
@@ -117,8 +88,7 @@ func (o *ManagedServicesListProviders200ResponseInnerAnyOfBackups) UnmarshalJSON
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"configSchema",
-		"secretsSchema",
+		"storeTypes",
 	}
 
 	allProperties := make(map[string]interface{})

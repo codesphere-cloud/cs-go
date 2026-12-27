@@ -70,7 +70,7 @@ func (c *CreateWorkspaceCmd) RunE(_ *cobra.Command, args []string) error {
 	log.Println("Workspace created:")
 	log.Printf("\nID: %d\n", ws.Id)
 	log.Printf("Name: %s\n", ws.Name)
-	log.Printf("Team ID: %d\n", ws.TeamId)
+	log.Printf("Resource Group ID: %d\n", ws.ResourceGroupId)
 	log.Printf("Git Repository: %s\n", giturl)
 	log.Printf("Branch: %s\n", branch)
 	log.Printf("To open it in the Codesphere IDE run '%s open workspace -w %d'", os.Args[0], ws.Id)

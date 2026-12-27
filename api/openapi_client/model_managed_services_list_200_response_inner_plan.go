@@ -22,8 +22,9 @@ var _ MappedNullable = &ManagedServicesList200ResponseInnerPlan{}
 
 // ManagedServicesList200ResponseInnerPlan struct for ManagedServicesList200ResponseInnerPlan
 type ManagedServicesList200ResponseInnerPlan struct {
-	Id         int            `json:"id"`
-	Parameters map[string]int `json:"parameters"`
+	Id          int                                                                 `json:"id"`
+	Parameters  map[string]int                                                      `json:"parameters"`
+	AutoScaling *map[string]ManagedServicesList200ResponseInnerPlanAutoScalingValue `json:"autoScaling,omitempty"`
 }
 
 type _ManagedServicesList200ResponseInnerPlan ManagedServicesList200ResponseInnerPlan
@@ -95,6 +96,38 @@ func (o *ManagedServicesList200ResponseInnerPlan) SetParameters(v map[string]int
 	o.Parameters = v
 }
 
+// GetAutoScaling returns the AutoScaling field value if set, zero value otherwise.
+func (o *ManagedServicesList200ResponseInnerPlan) GetAutoScaling() map[string]ManagedServicesList200ResponseInnerPlanAutoScalingValue {
+	if o == nil || IsNil(o.AutoScaling) {
+		var ret map[string]ManagedServicesList200ResponseInnerPlanAutoScalingValue
+		return ret
+	}
+	return *o.AutoScaling
+}
+
+// GetAutoScalingOk returns a tuple with the AutoScaling field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesList200ResponseInnerPlan) GetAutoScalingOk() (*map[string]ManagedServicesList200ResponseInnerPlanAutoScalingValue, bool) {
+	if o == nil || IsNil(o.AutoScaling) {
+		return nil, false
+	}
+	return o.AutoScaling, true
+}
+
+// HasAutoScaling returns a boolean if a field has been set.
+func (o *ManagedServicesList200ResponseInnerPlan) HasAutoScaling() bool {
+	if o != nil && !IsNil(o.AutoScaling) {
+		return true
+	}
+
+	return false
+}
+
+// SetAutoScaling gets a reference to the given map[string]ManagedServicesList200ResponseInnerPlanAutoScalingValue and assigns it to the AutoScaling field.
+func (o *ManagedServicesList200ResponseInnerPlan) SetAutoScaling(v map[string]ManagedServicesList200ResponseInnerPlanAutoScalingValue) {
+	o.AutoScaling = &v
+}
+
 func (o ManagedServicesList200ResponseInnerPlan) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -107,6 +140,9 @@ func (o ManagedServicesList200ResponseInnerPlan) ToMap() (map[string]interface{}
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
 	toSerialize["parameters"] = o.Parameters
+	if !IsNil(o.AutoScaling) {
+		toSerialize["autoScaling"] = o.AutoScaling
+	}
 	return toSerialize, nil
 }
 

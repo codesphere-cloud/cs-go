@@ -23,9 +23,11 @@ type Client interface {
 	ListOrganizations() ([]api.Organization, error)
 	CreateOrganization(name string, adminEmail string) (*api.Organization, error)
 	GetWorkspace(workspaceId int) (api.Workspace, error)
+	ListPreviewComments(workspaceId int, path string) ([]api.PreviewCommentThread, error)
 	WorkspaceStatus(workspaceId int) (*api.WorkspaceStatus, error)
 	WaitForWorkspaceRunning(workspace *api.Workspace, timeout time.Duration) error
 	ScaleWorkspace(wsId int, replicas int) error
+	StartWorkspace(wsId int) error
 	ScaleLandscapeServices(wsId int, services map[string]int) error
 	SetEnvVarOnWorkspace(workspaceId int, vars map[string]string) error
 	ExecCommand(workspaceId int, command string, workdir string, env map[string]string) (string, string, error)

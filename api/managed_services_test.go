@@ -47,7 +47,7 @@ var _ = Describe("ManagedServices", func() {
 
 			Expect(err).NotTo(HaveOccurred())
 			Expect(services).To(Equal(expected))
-			Expect(requestField(req, "team").Elem().Int()).To(BeEquivalentTo(42))
+			Expect(requestField(req, "resourceGroup").Elem().Int()).To(BeEquivalentTo(42))
 		})
 
 		// The generated client rejects list requests without includeDeleted before sending them.
@@ -147,18 +147,18 @@ var _ = Describe("ManagedServices", func() {
 				Run(func(r openapi_client.ApiManagedServicesCreateRequest) { req = r }).
 				Return(expected, nil, nil)
 
-			svc, err := client.CreateManagedService(api.CreateManagedServiceRequest{Name: "db1", TeamId: 1})
+			svc, err := client.CreateManagedService(api.CreateManagedServiceRequest{Name: "db1", ResourceGroupId: 1})
 
 			Expect(err).NotTo(HaveOccurred())
 			Expect(svc).To(Equal(expected))
 			Expect(requestField(req, "managedServicesCreateRequest", "Name").String()).To(Equal("db1"))
-			Expect(requestField(req, "managedServicesCreateRequest", "TeamId").Int()).To(BeEquivalentTo(1))
+			Expect(requestField(req, "managedServicesCreateRequest", "ResourceGroupId").Int()).To(BeEquivalentTo(1))
 		})
 
 		It("returns an error when creating a managed service fails", func() {
 			msApiMock.EXPECT().ManagedServicesCreateExecute(mock.Anything).Return(nil, nil, errors.New("boom"))
 
-			_, err := client.CreateManagedService(api.CreateManagedServiceRequest{Name: "db1", TeamId: 1})
+			_, err := client.CreateManagedService(api.CreateManagedServiceRequest{Name: "db1", ResourceGroupId: 1})
 
 			Expect(err).To(MatchError(ContainSubstring("boom")))
 		})
@@ -243,14 +243,7 @@ var _ = Describe("ManagedServices", func() {
 			ref := api.NewManagedServiceProviderRef("postgres", "v1")
 
 			Expect(ref.Name).To(Equal("postgres"))
-			Expect(ref.SchemaVersion).To(HaveValue(Equal("v1")))
-		})
-
-		// The backend dropped the deprecated provider.version alias for schemaVersion.
-		It("does not set the deprecated version alias", func() {
-			ref := api.NewManagedServiceProviderRef("postgres", "v1")
-
-			Expect(ref.Version).To(BeNil())
+			Expect(ref.SchemaVersion).To(Equal("v1"))
 		})
 	})
 
@@ -267,7 +260,7 @@ var _ = Describe("ManagedServices", func() {
 				"plan": {"id": 2, "parameters": {"storage": 10}},
 				"createdAt": "2026-11-30T10:00:00Z",
 				"config": {"database": "app"},
-				"status": {"state": "running"}
+				"status": {"state": "synchronized"}
 			}`
 			var svc api.ManagedService
 

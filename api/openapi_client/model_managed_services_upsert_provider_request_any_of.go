@@ -22,26 +22,27 @@ var _ MappedNullable = &ManagedServicesUpsertProviderRequestAnyOf{}
 
 // ManagedServicesUpsertProviderRequestAnyOf struct for ManagedServicesUpsertProviderRequestAnyOf
 type ManagedServicesUpsertProviderRequestAnyOf struct {
+	Name         string                                                         `json:"name" validate:"regexp=^[a-z0-9-_]+$"`
 	Author       string                                                         `json:"author"`
 	Backups      *ManagedServicesListProviders200ResponseInnerAnyOfBackups      `json:"backups,omitempty"`
 	Capabilities *ManagedServicesListProviders200ResponseInnerAnyOfCapabilities `json:"capabilities,omitempty"`
 	Category     string                                                         `json:"category"`
-	Description  string                                                         `json:"description"`
-	DisplayName  string                                                         `json:"displayName"`
-	IconUrl      string                                                         `json:"iconUrl"`
 	// JSON Schema
 	ConfigSchema map[string]interface{} `json:"configSchema"`
 	// JSON Schema
 	DetailsSchema map[string]interface{} `json:"detailsSchema"`
 	// JSON Schema
-	SecretsSchema map[string]interface{}                                                     `json:"secretsSchema"`
-	Plans         []ManagedServicesListProviders200ResponseInnerAnyOfPlansInner              `json:"plans"`
-	Versions      *map[string]ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue `json:"versions,omitempty"`
-	Name          string                                                                     `json:"name" validate:"regexp=^[a-z0-9-_]+$"`
-	Version       *string                                                                    `json:"version,omitempty" validate:"regexp=^v[0-9][0-9a-z]*$"`
-	SchemaVersion *string                                                                    `json:"schemaVersion,omitempty" validate:"regexp=^v[0-9][0-9a-z]*$"`
-	Backend       ManagedServicesListProviders200ResponseInnerAnyOfBackend                   `json:"backend"`
-	Scope         *ManagedServicesUpsertProviderRequestAnyOfScope                            `json:"scope,omitempty"`
+	SecretsSchema      map[string]interface{}                                                               `json:"secretsSchema"`
+	Description        string                                                                               `json:"description"`
+	DisplayName        string                                                                               `json:"displayName"`
+	IconUrl            string                                                                               `json:"iconUrl"`
+	Labels             *map[string]string                                                                   `json:"labels,omitempty"`
+	Plans              []ManagedServicesListProviders200ResponseInnerAnyOfPlansInner                        `json:"plans,omitempty"`
+	ResourceParameters *map[string]ManagedServicesListProviders200ResponseInnerAnyOfResourceParametersValue `json:"resourceParameters,omitempty"`
+	Backend            ManagedServicesListProviders200ResponseInnerAnyOfBackend                             `json:"backend"`
+	SchemaVersion      string                                                                               `json:"schemaVersion" validate:"regexp=^v[0-9][0-9a-z]*$"`
+	Versions           *map[string]ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue           `json:"versions,omitempty"`
+	Scope              *ManagedServicesUpsertProviderRequestAnyOfScope                                      `json:"scope,omitempty"`
 }
 
 type _ManagedServicesUpsertProviderRequestAnyOf ManagedServicesUpsertProviderRequestAnyOf
@@ -50,19 +51,19 @@ type _ManagedServicesUpsertProviderRequestAnyOf ManagedServicesUpsertProviderReq
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewManagedServicesUpsertProviderRequestAnyOf(author string, category string, description string, displayName string, iconUrl string, configSchema map[string]interface{}, detailsSchema map[string]interface{}, secretsSchema map[string]interface{}, plans []ManagedServicesListProviders200ResponseInnerAnyOfPlansInner, name string, backend ManagedServicesListProviders200ResponseInnerAnyOfBackend) *ManagedServicesUpsertProviderRequestAnyOf {
+func NewManagedServicesUpsertProviderRequestAnyOf(name string, author string, category string, configSchema map[string]interface{}, detailsSchema map[string]interface{}, secretsSchema map[string]interface{}, description string, displayName string, iconUrl string, backend ManagedServicesListProviders200ResponseInnerAnyOfBackend, schemaVersion string) *ManagedServicesUpsertProviderRequestAnyOf {
 	this := ManagedServicesUpsertProviderRequestAnyOf{}
+	this.Name = name
 	this.Author = author
 	this.Category = category
-	this.Description = description
-	this.DisplayName = displayName
-	this.IconUrl = iconUrl
 	this.ConfigSchema = configSchema
 	this.DetailsSchema = detailsSchema
 	this.SecretsSchema = secretsSchema
-	this.Plans = plans
-	this.Name = name
+	this.Description = description
+	this.DisplayName = displayName
+	this.IconUrl = iconUrl
 	this.Backend = backend
+	this.SchemaVersion = schemaVersion
 	return &this
 }
 
@@ -72,6 +73,30 @@ func NewManagedServicesUpsertProviderRequestAnyOf(author string, category string
 func NewManagedServicesUpsertProviderRequestAnyOfWithDefaults() *ManagedServicesUpsertProviderRequestAnyOf {
 	this := ManagedServicesUpsertProviderRequestAnyOf{}
 	return &this
+}
+
+// GetName returns the Name field value
+func (o *ManagedServicesUpsertProviderRequestAnyOf) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesUpsertProviderRequestAnyOf) GetNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *ManagedServicesUpsertProviderRequestAnyOf) SetName(v string) {
+	o.Name = v
 }
 
 // GetAuthor returns the Author field value
@@ -186,78 +211,6 @@ func (o *ManagedServicesUpsertProviderRequestAnyOf) SetCategory(v string) {
 	o.Category = v
 }
 
-// GetDescription returns the Description field value
-func (o *ManagedServicesUpsertProviderRequestAnyOf) GetDescription() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Description
-}
-
-// GetDescriptionOk returns a tuple with the Description field value
-// and a boolean to check if the value has been set.
-func (o *ManagedServicesUpsertProviderRequestAnyOf) GetDescriptionOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Description, true
-}
-
-// SetDescription sets field value
-func (o *ManagedServicesUpsertProviderRequestAnyOf) SetDescription(v string) {
-	o.Description = v
-}
-
-// GetDisplayName returns the DisplayName field value
-func (o *ManagedServicesUpsertProviderRequestAnyOf) GetDisplayName() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.DisplayName
-}
-
-// GetDisplayNameOk returns a tuple with the DisplayName field value
-// and a boolean to check if the value has been set.
-func (o *ManagedServicesUpsertProviderRequestAnyOf) GetDisplayNameOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.DisplayName, true
-}
-
-// SetDisplayName sets field value
-func (o *ManagedServicesUpsertProviderRequestAnyOf) SetDisplayName(v string) {
-	o.DisplayName = v
-}
-
-// GetIconUrl returns the IconUrl field value
-func (o *ManagedServicesUpsertProviderRequestAnyOf) GetIconUrl() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.IconUrl
-}
-
-// GetIconUrlOk returns a tuple with the IconUrl field value
-// and a boolean to check if the value has been set.
-func (o *ManagedServicesUpsertProviderRequestAnyOf) GetIconUrlOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.IconUrl, true
-}
-
-// SetIconUrl sets field value
-func (o *ManagedServicesUpsertProviderRequestAnyOf) SetIconUrl(v string) {
-	o.IconUrl = v
-}
-
 // GetConfigSchema returns the ConfigSchema field value
 func (o *ManagedServicesUpsertProviderRequestAnyOf) GetConfigSchema() map[string]interface{} {
 	if o == nil {
@@ -330,28 +283,220 @@ func (o *ManagedServicesUpsertProviderRequestAnyOf) SetSecretsSchema(v map[strin
 	o.SecretsSchema = v
 }
 
-// GetPlans returns the Plans field value
-func (o *ManagedServicesUpsertProviderRequestAnyOf) GetPlans() []ManagedServicesListProviders200ResponseInnerAnyOfPlansInner {
+// GetDescription returns the Description field value
+func (o *ManagedServicesUpsertProviderRequestAnyOf) GetDescription() string {
 	if o == nil {
-		var ret []ManagedServicesListProviders200ResponseInnerAnyOfPlansInner
+		var ret string
 		return ret
 	}
 
+	return o.Description
+}
+
+// GetDescriptionOk returns a tuple with the Description field value
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesUpsertProviderRequestAnyOf) GetDescriptionOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Description, true
+}
+
+// SetDescription sets field value
+func (o *ManagedServicesUpsertProviderRequestAnyOf) SetDescription(v string) {
+	o.Description = v
+}
+
+// GetDisplayName returns the DisplayName field value
+func (o *ManagedServicesUpsertProviderRequestAnyOf) GetDisplayName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.DisplayName
+}
+
+// GetDisplayNameOk returns a tuple with the DisplayName field value
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesUpsertProviderRequestAnyOf) GetDisplayNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.DisplayName, true
+}
+
+// SetDisplayName sets field value
+func (o *ManagedServicesUpsertProviderRequestAnyOf) SetDisplayName(v string) {
+	o.DisplayName = v
+}
+
+// GetIconUrl returns the IconUrl field value
+func (o *ManagedServicesUpsertProviderRequestAnyOf) GetIconUrl() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.IconUrl
+}
+
+// GetIconUrlOk returns a tuple with the IconUrl field value
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesUpsertProviderRequestAnyOf) GetIconUrlOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.IconUrl, true
+}
+
+// SetIconUrl sets field value
+func (o *ManagedServicesUpsertProviderRequestAnyOf) SetIconUrl(v string) {
+	o.IconUrl = v
+}
+
+// GetLabels returns the Labels field value if set, zero value otherwise.
+func (o *ManagedServicesUpsertProviderRequestAnyOf) GetLabels() map[string]string {
+	if o == nil || IsNil(o.Labels) {
+		var ret map[string]string
+		return ret
+	}
+	return *o.Labels
+}
+
+// GetLabelsOk returns a tuple with the Labels field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesUpsertProviderRequestAnyOf) GetLabelsOk() (*map[string]string, bool) {
+	if o == nil || IsNil(o.Labels) {
+		return nil, false
+	}
+	return o.Labels, true
+}
+
+// HasLabels returns a boolean if a field has been set.
+func (o *ManagedServicesUpsertProviderRequestAnyOf) HasLabels() bool {
+	if o != nil && !IsNil(o.Labels) {
+		return true
+	}
+
+	return false
+}
+
+// SetLabels gets a reference to the given map[string]string and assigns it to the Labels field.
+func (o *ManagedServicesUpsertProviderRequestAnyOf) SetLabels(v map[string]string) {
+	o.Labels = &v
+}
+
+// GetPlans returns the Plans field value if set, zero value otherwise.
+func (o *ManagedServicesUpsertProviderRequestAnyOf) GetPlans() []ManagedServicesListProviders200ResponseInnerAnyOfPlansInner {
+	if o == nil || IsNil(o.Plans) {
+		var ret []ManagedServicesListProviders200ResponseInnerAnyOfPlansInner
+		return ret
+	}
 	return o.Plans
 }
 
-// GetPlansOk returns a tuple with the Plans field value
+// GetPlansOk returns a tuple with the Plans field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *ManagedServicesUpsertProviderRequestAnyOf) GetPlansOk() ([]ManagedServicesListProviders200ResponseInnerAnyOfPlansInner, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Plans) {
 		return nil, false
 	}
 	return o.Plans, true
 }
 
-// SetPlans sets field value
+// HasPlans returns a boolean if a field has been set.
+func (o *ManagedServicesUpsertProviderRequestAnyOf) HasPlans() bool {
+	if o != nil && !IsNil(o.Plans) {
+		return true
+	}
+
+	return false
+}
+
+// SetPlans gets a reference to the given []ManagedServicesListProviders200ResponseInnerAnyOfPlansInner and assigns it to the Plans field.
 func (o *ManagedServicesUpsertProviderRequestAnyOf) SetPlans(v []ManagedServicesListProviders200ResponseInnerAnyOfPlansInner) {
 	o.Plans = v
+}
+
+// GetResourceParameters returns the ResourceParameters field value if set, zero value otherwise.
+func (o *ManagedServicesUpsertProviderRequestAnyOf) GetResourceParameters() map[string]ManagedServicesListProviders200ResponseInnerAnyOfResourceParametersValue {
+	if o == nil || IsNil(o.ResourceParameters) {
+		var ret map[string]ManagedServicesListProviders200ResponseInnerAnyOfResourceParametersValue
+		return ret
+	}
+	return *o.ResourceParameters
+}
+
+// GetResourceParametersOk returns a tuple with the ResourceParameters field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesUpsertProviderRequestAnyOf) GetResourceParametersOk() (*map[string]ManagedServicesListProviders200ResponseInnerAnyOfResourceParametersValue, bool) {
+	if o == nil || IsNil(o.ResourceParameters) {
+		return nil, false
+	}
+	return o.ResourceParameters, true
+}
+
+// HasResourceParameters returns a boolean if a field has been set.
+func (o *ManagedServicesUpsertProviderRequestAnyOf) HasResourceParameters() bool {
+	if o != nil && !IsNil(o.ResourceParameters) {
+		return true
+	}
+
+	return false
+}
+
+// SetResourceParameters gets a reference to the given map[string]ManagedServicesListProviders200ResponseInnerAnyOfResourceParametersValue and assigns it to the ResourceParameters field.
+func (o *ManagedServicesUpsertProviderRequestAnyOf) SetResourceParameters(v map[string]ManagedServicesListProviders200ResponseInnerAnyOfResourceParametersValue) {
+	o.ResourceParameters = &v
+}
+
+// GetBackend returns the Backend field value
+func (o *ManagedServicesUpsertProviderRequestAnyOf) GetBackend() ManagedServicesListProviders200ResponseInnerAnyOfBackend {
+	if o == nil {
+		var ret ManagedServicesListProviders200ResponseInnerAnyOfBackend
+		return ret
+	}
+
+	return o.Backend
+}
+
+// GetBackendOk returns a tuple with the Backend field value
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesUpsertProviderRequestAnyOf) GetBackendOk() (*ManagedServicesListProviders200ResponseInnerAnyOfBackend, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Backend, true
+}
+
+// SetBackend sets field value
+func (o *ManagedServicesUpsertProviderRequestAnyOf) SetBackend(v ManagedServicesListProviders200ResponseInnerAnyOfBackend) {
+	o.Backend = v
+}
+
+// GetSchemaVersion returns the SchemaVersion field value
+func (o *ManagedServicesUpsertProviderRequestAnyOf) GetSchemaVersion() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.SchemaVersion
+}
+
+// GetSchemaVersionOk returns a tuple with the SchemaVersion field value
+// and a boolean to check if the value has been set.
+func (o *ManagedServicesUpsertProviderRequestAnyOf) GetSchemaVersionOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.SchemaVersion, true
+}
+
+// SetSchemaVersion sets field value
+func (o *ManagedServicesUpsertProviderRequestAnyOf) SetSchemaVersion(v string) {
+	o.SchemaVersion = v
 }
 
 // GetVersions returns the Versions field value if set, zero value otherwise.
@@ -384,118 +529,6 @@ func (o *ManagedServicesUpsertProviderRequestAnyOf) HasVersions() bool {
 // SetVersions gets a reference to the given map[string]ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue and assigns it to the Versions field.
 func (o *ManagedServicesUpsertProviderRequestAnyOf) SetVersions(v map[string]ManagedServicesListProviders200ResponseInnerAnyOfVersionsValue) {
 	o.Versions = &v
-}
-
-// GetName returns the Name field value
-func (o *ManagedServicesUpsertProviderRequestAnyOf) GetName() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Name
-}
-
-// GetNameOk returns a tuple with the Name field value
-// and a boolean to check if the value has been set.
-func (o *ManagedServicesUpsertProviderRequestAnyOf) GetNameOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Name, true
-}
-
-// SetName sets field value
-func (o *ManagedServicesUpsertProviderRequestAnyOf) SetName(v string) {
-	o.Name = v
-}
-
-// GetVersion returns the Version field value if set, zero value otherwise.
-func (o *ManagedServicesUpsertProviderRequestAnyOf) GetVersion() string {
-	if o == nil || IsNil(o.Version) {
-		var ret string
-		return ret
-	}
-	return *o.Version
-}
-
-// GetVersionOk returns a tuple with the Version field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ManagedServicesUpsertProviderRequestAnyOf) GetVersionOk() (*string, bool) {
-	if o == nil || IsNil(o.Version) {
-		return nil, false
-	}
-	return o.Version, true
-}
-
-// HasVersion returns a boolean if a field has been set.
-func (o *ManagedServicesUpsertProviderRequestAnyOf) HasVersion() bool {
-	if o != nil && !IsNil(o.Version) {
-		return true
-	}
-
-	return false
-}
-
-// SetVersion gets a reference to the given string and assigns it to the Version field.
-func (o *ManagedServicesUpsertProviderRequestAnyOf) SetVersion(v string) {
-	o.Version = &v
-}
-
-// GetSchemaVersion returns the SchemaVersion field value if set, zero value otherwise.
-func (o *ManagedServicesUpsertProviderRequestAnyOf) GetSchemaVersion() string {
-	if o == nil || IsNil(o.SchemaVersion) {
-		var ret string
-		return ret
-	}
-	return *o.SchemaVersion
-}
-
-// GetSchemaVersionOk returns a tuple with the SchemaVersion field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ManagedServicesUpsertProviderRequestAnyOf) GetSchemaVersionOk() (*string, bool) {
-	if o == nil || IsNil(o.SchemaVersion) {
-		return nil, false
-	}
-	return o.SchemaVersion, true
-}
-
-// HasSchemaVersion returns a boolean if a field has been set.
-func (o *ManagedServicesUpsertProviderRequestAnyOf) HasSchemaVersion() bool {
-	if o != nil && !IsNil(o.SchemaVersion) {
-		return true
-	}
-
-	return false
-}
-
-// SetSchemaVersion gets a reference to the given string and assigns it to the SchemaVersion field.
-func (o *ManagedServicesUpsertProviderRequestAnyOf) SetSchemaVersion(v string) {
-	o.SchemaVersion = &v
-}
-
-// GetBackend returns the Backend field value
-func (o *ManagedServicesUpsertProviderRequestAnyOf) GetBackend() ManagedServicesListProviders200ResponseInnerAnyOfBackend {
-	if o == nil {
-		var ret ManagedServicesListProviders200ResponseInnerAnyOfBackend
-		return ret
-	}
-
-	return o.Backend
-}
-
-// GetBackendOk returns a tuple with the Backend field value
-// and a boolean to check if the value has been set.
-func (o *ManagedServicesUpsertProviderRequestAnyOf) GetBackendOk() (*ManagedServicesListProviders200ResponseInnerAnyOfBackend, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Backend, true
-}
-
-// SetBackend sets field value
-func (o *ManagedServicesUpsertProviderRequestAnyOf) SetBackend(v ManagedServicesListProviders200ResponseInnerAnyOfBackend) {
-	o.Backend = v
 }
 
 // GetScope returns the Scope field value if set, zero value otherwise.
@@ -540,6 +573,7 @@ func (o ManagedServicesUpsertProviderRequestAnyOf) MarshalJSON() ([]byte, error)
 
 func (o ManagedServicesUpsertProviderRequestAnyOf) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	toSerialize["name"] = o.Name
 	toSerialize["author"] = o.Author
 	if !IsNil(o.Backups) {
 		toSerialize["backups"] = o.Backups
@@ -548,24 +582,26 @@ func (o ManagedServicesUpsertProviderRequestAnyOf) ToMap() (map[string]interface
 		toSerialize["capabilities"] = o.Capabilities
 	}
 	toSerialize["category"] = o.Category
-	toSerialize["description"] = o.Description
-	toSerialize["displayName"] = o.DisplayName
-	toSerialize["iconUrl"] = o.IconUrl
 	toSerialize["configSchema"] = o.ConfigSchema
 	toSerialize["detailsSchema"] = o.DetailsSchema
 	toSerialize["secretsSchema"] = o.SecretsSchema
-	toSerialize["plans"] = o.Plans
+	toSerialize["description"] = o.Description
+	toSerialize["displayName"] = o.DisplayName
+	toSerialize["iconUrl"] = o.IconUrl
+	if !IsNil(o.Labels) {
+		toSerialize["labels"] = o.Labels
+	}
+	if !IsNil(o.Plans) {
+		toSerialize["plans"] = o.Plans
+	}
+	if !IsNil(o.ResourceParameters) {
+		toSerialize["resourceParameters"] = o.ResourceParameters
+	}
+	toSerialize["backend"] = o.Backend
+	toSerialize["schemaVersion"] = o.SchemaVersion
 	if !IsNil(o.Versions) {
 		toSerialize["versions"] = o.Versions
 	}
-	toSerialize["name"] = o.Name
-	if !IsNil(o.Version) {
-		toSerialize["version"] = o.Version
-	}
-	if !IsNil(o.SchemaVersion) {
-		toSerialize["schemaVersion"] = o.SchemaVersion
-	}
-	toSerialize["backend"] = o.Backend
 	if !IsNil(o.Scope) {
 		toSerialize["scope"] = o.Scope
 	}
@@ -577,17 +613,17 @@ func (o *ManagedServicesUpsertProviderRequestAnyOf) UnmarshalJSON(data []byte) (
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
+		"name",
 		"author",
 		"category",
-		"description",
-		"displayName",
-		"iconUrl",
 		"configSchema",
 		"detailsSchema",
 		"secretsSchema",
-		"plans",
-		"name",
+		"description",
+		"displayName",
+		"iconUrl",
 		"backend",
+		"schemaVersion",
 	}
 
 	allProperties := make(map[string]interface{})

@@ -1095,6 +1095,74 @@ func (_c *MockClient_ListOrganizations_Call) RunAndReturn(run func() ([]api.Orga
 	return _c
 }
 
+// ListPreviewComments provides a mock function for the type MockClient
+func (_mock *MockClient) ListPreviewComments(workspaceId int, path string) ([]api.PreviewCommentThread, error) {
+	ret := _mock.Called(workspaceId, path)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ListPreviewComments")
+	}
+
+	var r0 []api.PreviewCommentThread
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(int, string) ([]api.PreviewCommentThread, error)); ok {
+		return returnFunc(workspaceId, path)
+	}
+	if returnFunc, ok := ret.Get(0).(func(int, string) []api.PreviewCommentThread); ok {
+		r0 = returnFunc(workspaceId, path)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]api.PreviewCommentThread)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(int, string) error); ok {
+		r1 = returnFunc(workspaceId, path)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockClient_ListPreviewComments_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ListPreviewComments'
+type MockClient_ListPreviewComments_Call struct {
+	*mock.Call
+}
+
+// ListPreviewComments is a helper method to define mock.On call
+//   - workspaceId int
+//   - path string
+func (_e *MockClient_Expecter) ListPreviewComments(workspaceId any, path any) *MockClient_ListPreviewComments_Call {
+	return &MockClient_ListPreviewComments_Call{Call: _e.mock.On("ListPreviewComments", workspaceId, path)}
+}
+
+func (_c *MockClient_ListPreviewComments_Call) Run(run func(workspaceId int, path string)) *MockClient_ListPreviewComments_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 int
+		if args[0] != nil {
+			arg0 = args[0].(int)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockClient_ListPreviewComments_Call) Return(previewCommentThreads []api.PreviewCommentThread, err error) *MockClient_ListPreviewComments_Call {
+	_c.Call.Return(previewCommentThreads, err)
+	return _c
+}
+
+func (_c *MockClient_ListPreviewComments_Call) RunAndReturn(run func(workspaceId int, path string) ([]api.PreviewCommentThread, error)) *MockClient_ListPreviewComments_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // ListSSHPublicKeys provides a mock function for the type MockClient
 func (_mock *MockClient) ListSSHPublicKeys() ([]api.SSHPublicKey, error) {
 	ret := _mock.Called()
@@ -1735,6 +1803,57 @@ func (_c *MockClient_StartPipelineStage_Call) Return(err error) *MockClient_Star
 }
 
 func (_c *MockClient_StartPipelineStage_Call) RunAndReturn(run func(wsId int, profile string, stage string) error) *MockClient_StartPipelineStage_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// StartWorkspace provides a mock function for the type MockClient
+func (_mock *MockClient) StartWorkspace(wsId int) error {
+	ret := _mock.Called(wsId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for StartWorkspace")
+	}
+
+	var r0 error
+	if returnFunc, ok := ret.Get(0).(func(int) error); ok {
+		r0 = returnFunc(wsId)
+	} else {
+		r0 = ret.Error(0)
+	}
+	return r0
+}
+
+// MockClient_StartWorkspace_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'StartWorkspace'
+type MockClient_StartWorkspace_Call struct {
+	*mock.Call
+}
+
+// StartWorkspace is a helper method to define mock.On call
+//   - wsId int
+func (_e *MockClient_Expecter) StartWorkspace(wsId any) *MockClient_StartWorkspace_Call {
+	return &MockClient_StartWorkspace_Call{Call: _e.mock.On("StartWorkspace", wsId)}
+}
+
+func (_c *MockClient_StartWorkspace_Call) Run(run func(wsId int)) *MockClient_StartWorkspace_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 int
+		if args[0] != nil {
+			arg0 = args[0].(int)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockClient_StartWorkspace_Call) Return(err error) *MockClient_StartWorkspace_Call {
+	_c.Call.Return(err)
+	return _c
+}
+
+func (_c *MockClient_StartWorkspace_Call) RunAndReturn(run func(wsId int) error) *MockClient_StartWorkspace_Call {
 	_c.Call.Return(run)
 	return _c
 }

@@ -23,7 +23,7 @@ var _ MappedNullable = &WorkspacesGetWorkspace200Response{}
 
 // WorkspacesGetWorkspace200Response struct for WorkspacesGetWorkspace200Response
 type WorkspacesGetWorkspace200Response struct {
-	TeamId            int            `json:"teamId"`
+	ResourceGroupId   int            `json:"resourceGroupId"`
 	Name              string         `json:"name"`
 	PlanId            int            `json:"planId"`
 	IsPrivateRepo     bool           `json:"isPrivateRepo"`
@@ -42,6 +42,8 @@ type WorkspacesGetWorkspace200Response struct {
 	PersistentLogs    bool           `json:"persistentLogs"`
 	DevDomain         *string        `json:"devDomain,omitempty"`
 	CreatedAt         time.Time      `json:"createdAt"`
+	// The OCI reference of a Static Build artifact to initialize the workspace from. At least one of a tag and a digest is required.
+	StaticBuildArtifact *string `json:"staticBuildArtifact,omitempty"`
 }
 
 type _WorkspacesGetWorkspace200Response WorkspacesGetWorkspace200Response
@@ -50,9 +52,9 @@ type _WorkspacesGetWorkspace200Response WorkspacesGetWorkspace200Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWorkspacesGetWorkspace200Response(teamId int, name string, planId int, isPrivateRepo bool, replicas int, id int, dataCenterId int, userId int, gitUrl NullableString, initialBranch NullableString, sourceWorkspaceId NullableInt, welcomeMessage NullableString, vpnConfig NullableString, restricted bool, collectTraces bool, persistentLogs bool, createdAt time.Time) *WorkspacesGetWorkspace200Response {
+func NewWorkspacesGetWorkspace200Response(resourceGroupId int, name string, planId int, isPrivateRepo bool, replicas int, id int, dataCenterId int, userId int, gitUrl NullableString, initialBranch NullableString, sourceWorkspaceId NullableInt, welcomeMessage NullableString, vpnConfig NullableString, restricted bool, collectTraces bool, persistentLogs bool, createdAt time.Time) *WorkspacesGetWorkspace200Response {
 	this := WorkspacesGetWorkspace200Response{}
-	this.TeamId = teamId
+	this.ResourceGroupId = resourceGroupId
 	this.Name = name
 	this.PlanId = planId
 	this.IsPrivateRepo = isPrivateRepo
@@ -80,28 +82,28 @@ func NewWorkspacesGetWorkspace200ResponseWithDefaults() *WorkspacesGetWorkspace2
 	return &this
 }
 
-// GetTeamId returns the TeamId field value
-func (o *WorkspacesGetWorkspace200Response) GetTeamId() int {
+// GetResourceGroupId returns the ResourceGroupId field value
+func (o *WorkspacesGetWorkspace200Response) GetResourceGroupId() int {
 	if o == nil {
 		var ret int
 		return ret
 	}
 
-	return o.TeamId
+	return o.ResourceGroupId
 }
 
-// GetTeamIdOk returns a tuple with the TeamId field value
+// GetResourceGroupIdOk returns a tuple with the ResourceGroupId field value
 // and a boolean to check if the value has been set.
-func (o *WorkspacesGetWorkspace200Response) GetTeamIdOk() (*int, bool) {
+func (o *WorkspacesGetWorkspace200Response) GetResourceGroupIdOk() (*int, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.TeamId, true
+	return &o.ResourceGroupId, true
 }
 
-// SetTeamId sets field value
-func (o *WorkspacesGetWorkspace200Response) SetTeamId(v int) {
-	o.TeamId = v
+// SetResourceGroupId sets field value
+func (o *WorkspacesGetWorkspace200Response) SetResourceGroupId(v int) {
+	o.ResourceGroupId = v
 }
 
 // GetName returns the Name field value
@@ -562,6 +564,38 @@ func (o *WorkspacesGetWorkspace200Response) SetCreatedAt(v time.Time) {
 	o.CreatedAt = v
 }
 
+// GetStaticBuildArtifact returns the StaticBuildArtifact field value if set, zero value otherwise.
+func (o *WorkspacesGetWorkspace200Response) GetStaticBuildArtifact() string {
+	if o == nil || IsNil(o.StaticBuildArtifact) {
+		var ret string
+		return ret
+	}
+	return *o.StaticBuildArtifact
+}
+
+// GetStaticBuildArtifactOk returns a tuple with the StaticBuildArtifact field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkspacesGetWorkspace200Response) GetStaticBuildArtifactOk() (*string, bool) {
+	if o == nil || IsNil(o.StaticBuildArtifact) {
+		return nil, false
+	}
+	return o.StaticBuildArtifact, true
+}
+
+// HasStaticBuildArtifact returns a boolean if a field has been set.
+func (o *WorkspacesGetWorkspace200Response) HasStaticBuildArtifact() bool {
+	if o != nil && !IsNil(o.StaticBuildArtifact) {
+		return true
+	}
+
+	return false
+}
+
+// SetStaticBuildArtifact gets a reference to the given string and assigns it to the StaticBuildArtifact field.
+func (o *WorkspacesGetWorkspace200Response) SetStaticBuildArtifact(v string) {
+	o.StaticBuildArtifact = &v
+}
+
 func (o WorkspacesGetWorkspace200Response) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -572,7 +606,7 @@ func (o WorkspacesGetWorkspace200Response) MarshalJSON() ([]byte, error) {
 
 func (o WorkspacesGetWorkspace200Response) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["teamId"] = o.TeamId
+	toSerialize["resourceGroupId"] = o.ResourceGroupId
 	toSerialize["name"] = o.Name
 	toSerialize["planId"] = o.PlanId
 	toSerialize["isPrivateRepo"] = o.IsPrivateRepo
@@ -595,6 +629,9 @@ func (o WorkspacesGetWorkspace200Response) ToMap() (map[string]interface{}, erro
 		toSerialize["devDomain"] = o.DevDomain
 	}
 	toSerialize["createdAt"] = o.CreatedAt
+	if !IsNil(o.StaticBuildArtifact) {
+		toSerialize["staticBuildArtifact"] = o.StaticBuildArtifact
+	}
 	return toSerialize, nil
 }
 
@@ -603,7 +640,7 @@ func (o *WorkspacesGetWorkspace200Response) UnmarshalJSON(data []byte) (err erro
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"teamId",
+		"resourceGroupId",
 		"name",
 		"planId",
 		"isPrivateRepo",

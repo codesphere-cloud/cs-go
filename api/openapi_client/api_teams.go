@@ -23,194 +23,218 @@ import (
 type TeamsAPI interface {
 
 	/*
-		TeamsChangeRole changeRole
+		TeamsGet listResourceGroups
 
-		Change the role of a team member
+		Deprecated: use GET /resource-groups.
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@return ApiTeamsGetRequest
+
+		Deprecated
+	*/
+	TeamsGet(ctx context.Context) ApiTeamsGetRequest
+
+	// TeamsGetExecute executes the request
+	//  @return []ResourceGroupsListResourceGroups200ResponseInner
+	// Deprecated
+	TeamsGetExecute(r ApiTeamsGetRequest) ([]ResourceGroupsListResourceGroups200ResponseInner, *http.Response, error)
+
+	/*
+		TeamsPost createResourceGroup
+
+		Deprecated: use POST /resource-groups.
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@return ApiTeamsPostRequest
+
+		Deprecated
+	*/
+	TeamsPost(ctx context.Context) ApiTeamsPostRequest
+
+	// TeamsPostExecute executes the request
+	//  @return ResourceGroupsGetResourceGroup200Response
+	// Deprecated
+	TeamsPostExecute(r ApiTeamsPostRequest) (*ResourceGroupsGetResourceGroup200Response, *http.Response, error)
+
+	/*
+		TeamsTeamIdDelete deleteResourceGroup
+
+		Deprecated: use DELETE /resource-groups/{resourceGroupId}.
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@param teamId
+		@return ApiTeamsTeamIdDeleteRequest
+
+		Deprecated
+	*/
+	TeamsTeamIdDelete(ctx context.Context, teamId int) ApiTeamsTeamIdDeleteRequest
+
+	// TeamsTeamIdDeleteExecute executes the request
+	// Deprecated
+	TeamsTeamIdDeleteExecute(r ApiTeamsTeamIdDeleteRequest) (*http.Response, error)
+
+	/*
+		TeamsTeamIdGet getResourceGroup
+
+		Deprecated: use GET /resource-groups/{resourceGroupId}.
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@param teamId
+		@return ApiTeamsTeamIdGetRequest
+
+		Deprecated
+	*/
+	TeamsTeamIdGet(ctx context.Context, teamId int) ApiTeamsTeamIdGetRequest
+
+	// TeamsTeamIdGetExecute executes the request
+	//  @return ResourceGroupsGetResourceGroup200Response
+	// Deprecated
+	TeamsTeamIdGetExecute(r ApiTeamsTeamIdGetRequest) (*ResourceGroupsGetResourceGroup200Response, *http.Response, error)
+
+	/*
+		TeamsTeamIdMembersGet listMembers
+
+		Deprecated: use GET /resource-groups/{resourceGroupId}/members. List all members associated with a resource group
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@param teamId
+		@return ApiTeamsTeamIdMembersGetRequest
+
+		Deprecated
+	*/
+	TeamsTeamIdMembersGet(ctx context.Context, teamId int) ApiTeamsTeamIdMembersGetRequest
+
+	// TeamsTeamIdMembersGetExecute executes the request
+	//  @return []ResourceGroupsListMembers200ResponseInner
+	// Deprecated
+	TeamsTeamIdMembersGetExecute(r ApiTeamsTeamIdMembersGetRequest) ([]ResourceGroupsListMembers200ResponseInner, *http.Response, error)
+
+	/*
+		TeamsTeamIdMembersPost inviteMember
+
+		Deprecated: use POST /resource-groups/{resourceGroupId}/members. Invite a user to a resource group by email
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@param teamId
+		@return ApiTeamsTeamIdMembersPostRequest
+
+		Deprecated
+	*/
+	TeamsTeamIdMembersPost(ctx context.Context, teamId int) ApiTeamsTeamIdMembersPostRequest
+
+	// TeamsTeamIdMembersPostExecute executes the request
+	// Deprecated
+	TeamsTeamIdMembersPostExecute(r ApiTeamsTeamIdMembersPostRequest) (*http.Response, error)
+
+	/*
+		TeamsTeamIdMembersUserIdDelete removeMember
+
+		Deprecated: use DELETE /resource-groups/{resourceGroupId}/members/{userId}. Remove a member from a resource group
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param teamId
 		@param userId
-		@return ApiTeamsChangeRoleRequest
-	*/
-	TeamsChangeRole(ctx context.Context, teamId int, userId int) ApiTeamsChangeRoleRequest
+		@return ApiTeamsTeamIdMembersUserIdDeleteRequest
 
-	// TeamsChangeRoleExecute executes the request
-	TeamsChangeRoleExecute(r ApiTeamsChangeRoleRequest) (*http.Response, error)
+		Deprecated
+	*/
+	TeamsTeamIdMembersUserIdDelete(ctx context.Context, teamId int, userId int) ApiTeamsTeamIdMembersUserIdDeleteRequest
+
+	// TeamsTeamIdMembersUserIdDeleteExecute executes the request
+	// Deprecated
+	TeamsTeamIdMembersUserIdDeleteExecute(r ApiTeamsTeamIdMembersUserIdDeleteRequest) (*http.Response, error)
 
 	/*
-		TeamsCreateTeam createTeam
+		TeamsTeamIdMembersUserIdRolePut changeRole
 
-		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-		@return ApiTeamsCreateTeamRequest
-	*/
-	TeamsCreateTeam(ctx context.Context) ApiTeamsCreateTeamRequest
-
-	// TeamsCreateTeamExecute executes the request
-	//  @return TeamsGetTeam200Response
-	TeamsCreateTeamExecute(r ApiTeamsCreateTeamRequest) (*TeamsGetTeam200Response, *http.Response, error)
-
-	/*
-		TeamsDeleteTeam deleteTeam
-
-		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-		@param teamId
-		@return ApiTeamsDeleteTeamRequest
-	*/
-	TeamsDeleteTeam(ctx context.Context, teamId int) ApiTeamsDeleteTeamRequest
-
-	// TeamsDeleteTeamExecute executes the request
-	TeamsDeleteTeamExecute(r ApiTeamsDeleteTeamRequest) (*http.Response, error)
-
-	/*
-		TeamsGetTeam getTeam
-
-		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-		@param teamId
-		@return ApiTeamsGetTeamRequest
-	*/
-	TeamsGetTeam(ctx context.Context, teamId int) ApiTeamsGetTeamRequest
-
-	// TeamsGetTeamExecute executes the request
-	//  @return TeamsGetTeam200Response
-	TeamsGetTeamExecute(r ApiTeamsGetTeamRequest) (*TeamsGetTeam200Response, *http.Response, error)
-
-	/*
-		TeamsInviteMember inviteMember
-
-		Invite a user to a team by email
-
-		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-		@param teamId
-		@return ApiTeamsInviteMemberRequest
-	*/
-	TeamsInviteMember(ctx context.Context, teamId int) ApiTeamsInviteMemberRequest
-
-	// TeamsInviteMemberExecute executes the request
-	TeamsInviteMemberExecute(r ApiTeamsInviteMemberRequest) (*http.Response, error)
-
-	/*
-		TeamsListMembers listMembers
-
-		List all members associated with a team
-
-		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-		@param teamId
-		@return ApiTeamsListMembersRequest
-	*/
-	TeamsListMembers(ctx context.Context, teamId int) ApiTeamsListMembersRequest
-
-	// TeamsListMembersExecute executes the request
-	//  @return []TeamsListMembers200ResponseInner
-	TeamsListMembersExecute(r ApiTeamsListMembersRequest) ([]TeamsListMembers200ResponseInner, *http.Response, error)
-
-	/*
-		TeamsListTeams listTeams
-
-		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-		@return ApiTeamsListTeamsRequest
-	*/
-	TeamsListTeams(ctx context.Context) ApiTeamsListTeamsRequest
-
-	// TeamsListTeamsExecute executes the request
-	//  @return []TeamsListTeams200ResponseInner
-	TeamsListTeamsExecute(r ApiTeamsListTeamsRequest) ([]TeamsListTeams200ResponseInner, *http.Response, error)
-
-	/*
-		TeamsMigrateTeamToOrg migrateTeamToOrg
-
-		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-		@param teamId
-		@return ApiTeamsMigrateTeamToOrgRequest
-	*/
-	TeamsMigrateTeamToOrg(ctx context.Context, teamId int) ApiTeamsMigrateTeamToOrgRequest
-
-	// TeamsMigrateTeamToOrgExecute executes the request
-	TeamsMigrateTeamToOrgExecute(r ApiTeamsMigrateTeamToOrgRequest) (*http.Response, error)
-
-	/*
-		TeamsRemoveMember removeMember
-
-		Remove a member from a team
+		Deprecated: use PUT /resource-groups/{resourceGroupId}/members/{userId}/role. Change the role of a resource group member
 
 		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 		@param teamId
 		@param userId
-		@return ApiTeamsRemoveMemberRequest
-	*/
-	TeamsRemoveMember(ctx context.Context, teamId int, userId int) ApiTeamsRemoveMemberRequest
+		@return ApiTeamsTeamIdMembersUserIdRolePutRequest
 
-	// TeamsRemoveMemberExecute executes the request
-	TeamsRemoveMemberExecute(r ApiTeamsRemoveMemberRequest) (*http.Response, error)
+		Deprecated
+	*/
+	TeamsTeamIdMembersUserIdRolePut(ctx context.Context, teamId int, userId int) ApiTeamsTeamIdMembersUserIdRolePutRequest
+
+	// TeamsTeamIdMembersUserIdRolePutExecute executes the request
+	// Deprecated
+	TeamsTeamIdMembersUserIdRolePutExecute(r ApiTeamsTeamIdMembersUserIdRolePutRequest) (*http.Response, error)
+
+	/*
+		TeamsTeamIdMigratePost migrateResourceGroupToOrg
+
+		Deprecated: use POST /resource-groups/{resourceGroupId}/migrate.
+
+		@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+		@param teamId
+		@return ApiTeamsTeamIdMigratePostRequest
+
+		Deprecated
+	*/
+	TeamsTeamIdMigratePost(ctx context.Context, teamId int) ApiTeamsTeamIdMigratePostRequest
+
+	// TeamsTeamIdMigratePostExecute executes the request
+	// Deprecated
+	TeamsTeamIdMigratePostExecute(r ApiTeamsTeamIdMigratePostRequest) (*http.Response, error)
 }
 
 // TeamsAPIService TeamsAPI service
 type TeamsAPIService service
 
-type ApiTeamsChangeRoleRequest struct {
-	ctx                    context.Context
-	ApiService             TeamsAPI
-	teamId                 int
-	userId                 int
-	teamsChangeRoleRequest *TeamsChangeRoleRequest
+type ApiTeamsGetRequest struct {
+	ctx        context.Context
+	ApiService TeamsAPI
 }
 
-func (r ApiTeamsChangeRoleRequest) TeamsChangeRoleRequest(teamsChangeRoleRequest TeamsChangeRoleRequest) ApiTeamsChangeRoleRequest {
-	r.teamsChangeRoleRequest = &teamsChangeRoleRequest
-	return r
-}
-
-func (r ApiTeamsChangeRoleRequest) Execute() (*http.Response, error) {
-	return r.ApiService.TeamsChangeRoleExecute(r)
+func (r ApiTeamsGetRequest) Execute() ([]ResourceGroupsListResourceGroups200ResponseInner, *http.Response, error) {
+	return r.ApiService.TeamsGetExecute(r)
 }
 
 /*
-TeamsChangeRole changeRole
+TeamsGet listResourceGroups
 
-Change the role of a team member
+Deprecated: use GET /resource-groups.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param teamId
-	@param userId
-	@return ApiTeamsChangeRoleRequest
+	@return ApiTeamsGetRequest
+
+Deprecated
 */
-func (a *TeamsAPIService) TeamsChangeRole(ctx context.Context, teamId int, userId int) ApiTeamsChangeRoleRequest {
-	return ApiTeamsChangeRoleRequest{
+func (a *TeamsAPIService) TeamsGet(ctx context.Context) ApiTeamsGetRequest {
+	return ApiTeamsGetRequest{
 		ApiService: a,
 		ctx:        ctx,
-		teamId:     teamId,
-		userId:     userId,
 	}
 }
 
 // Execute executes the request
-func (a *TeamsAPIService) TeamsChangeRoleExecute(r ApiTeamsChangeRoleRequest) (*http.Response, error) {
+//
+//	@return []ResourceGroupsListResourceGroups200ResponseInner
+//
+// Deprecated
+func (a *TeamsAPIService) TeamsGetExecute(r ApiTeamsGetRequest) ([]ResourceGroupsListResourceGroups200ResponseInner, *http.Response, error) {
 	var (
-		localVarHTTPMethod = http.MethodPut
-		localVarPostBody   interface{}
-		formFiles          []formFile
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue []ResourceGroupsListResourceGroups200ResponseInner
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TeamsAPIService.TeamsChangeRole")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TeamsAPIService.TeamsGet")
 	if err != nil {
-		return nil, &GenericOpenAPIError{error: err.Error()}
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/teams/{teamId}/members/{userId}/role"
-	localVarPath = strings.Replace(localVarPath, "{"+"teamId"+"}", url.PathEscape(parameterValueToString(r.teamId, "teamId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"userId"+"}", url.PathEscape(parameterValueToString(r.userId, "userId")), -1)
+	localVarPath := localBasePath + "/teams"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.teamId < 0 {
-		return nil, reportError("teamId must be greater than 0")
-	}
-	if r.userId < 0 {
-		return nil, reportError("userId must be greater than 0")
-	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
+	localVarHTTPContentTypes := []string{}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -226,23 +250,21 @@ func (a *TeamsAPIService) TeamsChangeRoleExecute(r ApiTeamsChangeRoleRequest) (*
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	// body params
-	localVarPostBody = r.teamsChangeRoleRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
-		return nil, err
+		return localVarReturnValue, nil, err
 	}
 
 	localVarHTTPResponse, err := a.client.callAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
-		return localVarHTTPResponse, err
+		return localVarReturnValue, localVarHTTPResponse, err
 	}
 
 	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
 	localVarHTTPResponse.Body.Close()
 	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
 	if err != nil {
-		return localVarHTTPResponse, err
+		return localVarReturnValue, localVarHTTPResponse, err
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
@@ -250,78 +272,58 @@ func (a *TeamsAPIService) TeamsChangeRoleExecute(r ApiTeamsChangeRoleRequest) (*
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 400 {
-			var v ClustersCreateOrganization400Response
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-			return localVarHTTPResponse, newErr
-		}
 		if localVarHTTPResponse.StatusCode == 401 {
 			var v ClustersListAllOrganizations401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
-				return localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-			return localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 404 {
-			var v DomainsGetDomain404Response
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-			return localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 409 {
-			var v DomainsUpdateDomain409Response
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarHTTPResponse, newErr
+				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
 			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 			newErr.model = v
 		}
-		return localVarHTTPResponse, newErr
+		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
 
-	return localVarHTTPResponse, nil
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiTeamsCreateTeamRequest struct {
-	ctx                    context.Context
-	ApiService             TeamsAPI
-	teamsCreateTeamRequest *TeamsCreateTeamRequest
+type ApiTeamsPostRequest struct {
+	ctx                                      context.Context
+	ApiService                               TeamsAPI
+	resourceGroupsCreateResourceGroupRequest *ResourceGroupsCreateResourceGroupRequest
 }
 
-func (r ApiTeamsCreateTeamRequest) TeamsCreateTeamRequest(teamsCreateTeamRequest TeamsCreateTeamRequest) ApiTeamsCreateTeamRequest {
-	r.teamsCreateTeamRequest = &teamsCreateTeamRequest
+func (r ApiTeamsPostRequest) ResourceGroupsCreateResourceGroupRequest(resourceGroupsCreateResourceGroupRequest ResourceGroupsCreateResourceGroupRequest) ApiTeamsPostRequest {
+	r.resourceGroupsCreateResourceGroupRequest = &resourceGroupsCreateResourceGroupRequest
 	return r
 }
 
-func (r ApiTeamsCreateTeamRequest) Execute() (*TeamsGetTeam200Response, *http.Response, error) {
-	return r.ApiService.TeamsCreateTeamExecute(r)
+func (r ApiTeamsPostRequest) Execute() (*ResourceGroupsGetResourceGroup200Response, *http.Response, error) {
+	return r.ApiService.TeamsPostExecute(r)
 }
 
 /*
-TeamsCreateTeam createTeam
+TeamsPost createResourceGroup
+
+Deprecated: use POST /resource-groups.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return ApiTeamsCreateTeamRequest
+	@return ApiTeamsPostRequest
+
+Deprecated
 */
-func (a *TeamsAPIService) TeamsCreateTeam(ctx context.Context) ApiTeamsCreateTeamRequest {
-	return ApiTeamsCreateTeamRequest{
+func (a *TeamsAPIService) TeamsPost(ctx context.Context) ApiTeamsPostRequest {
+	return ApiTeamsPostRequest{
 		ApiService: a,
 		ctx:        ctx,
 	}
@@ -329,16 +331,18 @@ func (a *TeamsAPIService) TeamsCreateTeam(ctx context.Context) ApiTeamsCreateTea
 
 // Execute executes the request
 //
-//	@return TeamsGetTeam200Response
-func (a *TeamsAPIService) TeamsCreateTeamExecute(r ApiTeamsCreateTeamRequest) (*TeamsGetTeam200Response, *http.Response, error) {
+//	@return ResourceGroupsGetResourceGroup200Response
+//
+// Deprecated
+func (a *TeamsAPIService) TeamsPostExecute(r ApiTeamsPostRequest) (*ResourceGroupsGetResourceGroup200Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *TeamsGetTeam200Response
+		localVarReturnValue *ResourceGroupsGetResourceGroup200Response
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TeamsAPIService.TeamsCreateTeam")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TeamsAPIService.TeamsPost")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -367,7 +371,7 @@ func (a *TeamsAPIService) TeamsCreateTeamExecute(r ApiTeamsCreateTeamRequest) (*
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.teamsCreateTeamRequest
+	localVarPostBody = r.resourceGroupsCreateResourceGroupRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -426,25 +430,29 @@ func (a *TeamsAPIService) TeamsCreateTeamExecute(r ApiTeamsCreateTeamRequest) (*
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiTeamsDeleteTeamRequest struct {
+type ApiTeamsTeamIdDeleteRequest struct {
 	ctx        context.Context
 	ApiService TeamsAPI
 	teamId     int
 }
 
-func (r ApiTeamsDeleteTeamRequest) Execute() (*http.Response, error) {
-	return r.ApiService.TeamsDeleteTeamExecute(r)
+func (r ApiTeamsTeamIdDeleteRequest) Execute() (*http.Response, error) {
+	return r.ApiService.TeamsTeamIdDeleteExecute(r)
 }
 
 /*
-TeamsDeleteTeam deleteTeam
+TeamsTeamIdDelete deleteResourceGroup
+
+Deprecated: use DELETE /resource-groups/{resourceGroupId}.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param teamId
-	@return ApiTeamsDeleteTeamRequest
+	@return ApiTeamsTeamIdDeleteRequest
+
+Deprecated
 */
-func (a *TeamsAPIService) TeamsDeleteTeam(ctx context.Context, teamId int) ApiTeamsDeleteTeamRequest {
-	return ApiTeamsDeleteTeamRequest{
+func (a *TeamsAPIService) TeamsTeamIdDelete(ctx context.Context, teamId int) ApiTeamsTeamIdDeleteRequest {
+	return ApiTeamsTeamIdDeleteRequest{
 		ApiService: a,
 		ctx:        ctx,
 		teamId:     teamId,
@@ -452,14 +460,15 @@ func (a *TeamsAPIService) TeamsDeleteTeam(ctx context.Context, teamId int) ApiTe
 }
 
 // Execute executes the request
-func (a *TeamsAPIService) TeamsDeleteTeamExecute(r ApiTeamsDeleteTeamRequest) (*http.Response, error) {
+// Deprecated
+func (a *TeamsAPIService) TeamsTeamIdDeleteExecute(r ApiTeamsTeamIdDeleteRequest) (*http.Response, error) {
 	var (
 		localVarHTTPMethod = http.MethodDelete
 		localVarPostBody   interface{}
 		formFiles          []formFile
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TeamsAPIService.TeamsDeleteTeam")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TeamsAPIService.TeamsTeamIdDelete")
 	if err != nil {
 		return nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -536,7 +545,7 @@ func (a *TeamsAPIService) TeamsDeleteTeamExecute(r ApiTeamsDeleteTeamRequest) (*
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v DomainsGetDomain404Response
+			var v ClustersAddOrgMapping404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -551,25 +560,29 @@ func (a *TeamsAPIService) TeamsDeleteTeamExecute(r ApiTeamsDeleteTeamRequest) (*
 	return localVarHTTPResponse, nil
 }
 
-type ApiTeamsGetTeamRequest struct {
+type ApiTeamsTeamIdGetRequest struct {
 	ctx        context.Context
 	ApiService TeamsAPI
 	teamId     int
 }
 
-func (r ApiTeamsGetTeamRequest) Execute() (*TeamsGetTeam200Response, *http.Response, error) {
-	return r.ApiService.TeamsGetTeamExecute(r)
+func (r ApiTeamsTeamIdGetRequest) Execute() (*ResourceGroupsGetResourceGroup200Response, *http.Response, error) {
+	return r.ApiService.TeamsTeamIdGetExecute(r)
 }
 
 /*
-TeamsGetTeam getTeam
+TeamsTeamIdGet getResourceGroup
+
+Deprecated: use GET /resource-groups/{resourceGroupId}.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param teamId
-	@return ApiTeamsGetTeamRequest
+	@return ApiTeamsTeamIdGetRequest
+
+Deprecated
 */
-func (a *TeamsAPIService) TeamsGetTeam(ctx context.Context, teamId int) ApiTeamsGetTeamRequest {
-	return ApiTeamsGetTeamRequest{
+func (a *TeamsAPIService) TeamsTeamIdGet(ctx context.Context, teamId int) ApiTeamsTeamIdGetRequest {
+	return ApiTeamsTeamIdGetRequest{
 		ApiService: a,
 		ctx:        ctx,
 		teamId:     teamId,
@@ -578,16 +591,18 @@ func (a *TeamsAPIService) TeamsGetTeam(ctx context.Context, teamId int) ApiTeams
 
 // Execute executes the request
 //
-//	@return TeamsGetTeam200Response
-func (a *TeamsAPIService) TeamsGetTeamExecute(r ApiTeamsGetTeamRequest) (*TeamsGetTeam200Response, *http.Response, error) {
+//	@return ResourceGroupsGetResourceGroup200Response
+//
+// Deprecated
+func (a *TeamsAPIService) TeamsTeamIdGetExecute(r ApiTeamsTeamIdGetRequest) (*ResourceGroupsGetResourceGroup200Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *TeamsGetTeam200Response
+		localVarReturnValue *ResourceGroupsGetResourceGroup200Response
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TeamsAPIService.TeamsGetTeam")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TeamsAPIService.TeamsTeamIdGet")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -664,7 +679,7 @@ func (a *TeamsAPIService) TeamsGetTeamExecute(r ApiTeamsGetTeamRequest) (*TeamsG
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v DomainsGetDomain404Response
+			var v ClustersAddOrgMapping404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -688,33 +703,29 @@ func (a *TeamsAPIService) TeamsGetTeamExecute(r ApiTeamsGetTeamRequest) (*TeamsG
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiTeamsInviteMemberRequest struct {
-	ctx                      context.Context
-	ApiService               TeamsAPI
-	teamId                   int
-	teamsInviteMemberRequest *TeamsInviteMemberRequest
+type ApiTeamsTeamIdMembersGetRequest struct {
+	ctx        context.Context
+	ApiService TeamsAPI
+	teamId     int
 }
 
-func (r ApiTeamsInviteMemberRequest) TeamsInviteMemberRequest(teamsInviteMemberRequest TeamsInviteMemberRequest) ApiTeamsInviteMemberRequest {
-	r.teamsInviteMemberRequest = &teamsInviteMemberRequest
-	return r
-}
-
-func (r ApiTeamsInviteMemberRequest) Execute() (*http.Response, error) {
-	return r.ApiService.TeamsInviteMemberExecute(r)
+func (r ApiTeamsTeamIdMembersGetRequest) Execute() ([]ResourceGroupsListMembers200ResponseInner, *http.Response, error) {
+	return r.ApiService.TeamsTeamIdMembersGetExecute(r)
 }
 
 /*
-TeamsInviteMember inviteMember
+TeamsTeamIdMembersGet listMembers
 
-Invite a user to a team by email
+Deprecated: use GET /resource-groups/{resourceGroupId}/members. List all members associated with a resource group
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param teamId
-	@return ApiTeamsInviteMemberRequest
+	@return ApiTeamsTeamIdMembersGetRequest
+
+Deprecated
 */
-func (a *TeamsAPIService) TeamsInviteMember(ctx context.Context, teamId int) ApiTeamsInviteMemberRequest {
-	return ApiTeamsInviteMemberRequest{
+func (a *TeamsAPIService) TeamsTeamIdMembersGet(ctx context.Context, teamId int) ApiTeamsTeamIdMembersGetRequest {
+	return ApiTeamsTeamIdMembersGetRequest{
 		ApiService: a,
 		ctx:        ctx,
 		teamId:     teamId,
@@ -722,14 +733,175 @@ func (a *TeamsAPIService) TeamsInviteMember(ctx context.Context, teamId int) Api
 }
 
 // Execute executes the request
-func (a *TeamsAPIService) TeamsInviteMemberExecute(r ApiTeamsInviteMemberRequest) (*http.Response, error) {
+//
+//	@return []ResourceGroupsListMembers200ResponseInner
+//
+// Deprecated
+func (a *TeamsAPIService) TeamsTeamIdMembersGetExecute(r ApiTeamsTeamIdMembersGetRequest) ([]ResourceGroupsListMembers200ResponseInner, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue []ResourceGroupsListMembers200ResponseInner
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TeamsAPIService.TeamsTeamIdMembersGet")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/teams/{teamId}/members"
+	localVarPath = strings.Replace(localVarPath, "{"+"teamId"+"}", url.PathEscape(parameterValueToString(r.teamId, "teamId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.teamId < 0 {
+		return localVarReturnValue, nil, reportError("teamId must be greater than 0")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ClustersCreateOrganization400Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ClustersListAllOrganizations401Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ClustersAddOrgMapping404Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v ResourceGroupsListMembers500Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiTeamsTeamIdMembersPostRequest struct {
+	ctx                               context.Context
+	ApiService                        TeamsAPI
+	teamId                            int
+	resourceGroupsInviteMemberRequest *ResourceGroupsInviteMemberRequest
+}
+
+func (r ApiTeamsTeamIdMembersPostRequest) ResourceGroupsInviteMemberRequest(resourceGroupsInviteMemberRequest ResourceGroupsInviteMemberRequest) ApiTeamsTeamIdMembersPostRequest {
+	r.resourceGroupsInviteMemberRequest = &resourceGroupsInviteMemberRequest
+	return r
+}
+
+func (r ApiTeamsTeamIdMembersPostRequest) Execute() (*http.Response, error) {
+	return r.ApiService.TeamsTeamIdMembersPostExecute(r)
+}
+
+/*
+TeamsTeamIdMembersPost inviteMember
+
+Deprecated: use POST /resource-groups/{resourceGroupId}/members. Invite a user to a resource group by email
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param teamId
+	@return ApiTeamsTeamIdMembersPostRequest
+
+Deprecated
+*/
+func (a *TeamsAPIService) TeamsTeamIdMembersPost(ctx context.Context, teamId int) ApiTeamsTeamIdMembersPostRequest {
+	return ApiTeamsTeamIdMembersPostRequest{
+		ApiService: a,
+		ctx:        ctx,
+		teamId:     teamId,
+	}
+}
+
+// Execute executes the request
+// Deprecated
+func (a *TeamsAPIService) TeamsTeamIdMembersPostExecute(r ApiTeamsTeamIdMembersPostRequest) (*http.Response, error) {
 	var (
 		localVarHTTPMethod = http.MethodPost
 		localVarPostBody   interface{}
 		formFiles          []formFile
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TeamsAPIService.TeamsInviteMember")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TeamsAPIService.TeamsTeamIdMembersPost")
 	if err != nil {
 		return nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -762,7 +934,7 @@ func (a *TeamsAPIService) TeamsInviteMemberExecute(r ApiTeamsInviteMemberRequest
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.teamsInviteMemberRequest
+	localVarPostBody = r.resourceGroupsInviteMemberRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return nil, err
@@ -808,7 +980,7 @@ func (a *TeamsAPIService) TeamsInviteMemberExecute(r ApiTeamsInviteMemberRequest
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 402 {
-			var v TeamsInviteMember402Response
+			var v ResourceGroupsInviteMember402Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -819,7 +991,7 @@ func (a *TeamsAPIService) TeamsInviteMemberExecute(r ApiTeamsInviteMemberRequest
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v DomainsGetDomain404Response
+			var v ClustersAddOrgMapping404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -830,7 +1002,7 @@ func (a *TeamsAPIService) TeamsInviteMemberExecute(r ApiTeamsInviteMemberRequest
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 409 {
-			var v DomainsUpdateDomain409Response
+			var v ClustersAddOrgMapping409Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -845,310 +1017,55 @@ func (a *TeamsAPIService) TeamsInviteMemberExecute(r ApiTeamsInviteMemberRequest
 	return localVarHTTPResponse, nil
 }
 
-type ApiTeamsListMembersRequest struct {
+type ApiTeamsTeamIdMembersUserIdDeleteRequest struct {
 	ctx        context.Context
 	ApiService TeamsAPI
 	teamId     int
+	userId     int
 }
 
-func (r ApiTeamsListMembersRequest) Execute() ([]TeamsListMembers200ResponseInner, *http.Response, error) {
-	return r.ApiService.TeamsListMembersExecute(r)
+func (r ApiTeamsTeamIdMembersUserIdDeleteRequest) Execute() (*http.Response, error) {
+	return r.ApiService.TeamsTeamIdMembersUserIdDeleteExecute(r)
 }
 
 /*
-TeamsListMembers listMembers
+TeamsTeamIdMembersUserIdDelete removeMember
 
-List all members associated with a team
+Deprecated: use DELETE /resource-groups/{resourceGroupId}/members/{userId}. Remove a member from a resource group
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param teamId
-	@return ApiTeamsListMembersRequest
+	@param userId
+	@return ApiTeamsTeamIdMembersUserIdDeleteRequest
+
+Deprecated
 */
-func (a *TeamsAPIService) TeamsListMembers(ctx context.Context, teamId int) ApiTeamsListMembersRequest {
-	return ApiTeamsListMembersRequest{
+func (a *TeamsAPIService) TeamsTeamIdMembersUserIdDelete(ctx context.Context, teamId int, userId int) ApiTeamsTeamIdMembersUserIdDeleteRequest {
+	return ApiTeamsTeamIdMembersUserIdDeleteRequest{
 		ApiService: a,
 		ctx:        ctx,
 		teamId:     teamId,
+		userId:     userId,
 	}
 }
 
 // Execute executes the request
-//
-//	@return []TeamsListMembers200ResponseInner
-func (a *TeamsAPIService) TeamsListMembersExecute(r ApiTeamsListMembersRequest) ([]TeamsListMembers200ResponseInner, *http.Response, error) {
+// Deprecated
+func (a *TeamsAPIService) TeamsTeamIdMembersUserIdDeleteExecute(r ApiTeamsTeamIdMembersUserIdDeleteRequest) (*http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodGet
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue []TeamsListMembers200ResponseInner
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TeamsAPIService.TeamsListMembers")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/teams/{teamId}/members"
-	localVarPath = strings.Replace(localVarPath, "{"+"teamId"+"}", url.PathEscape(parameterValueToString(r.teamId, "teamId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.teamId < 0 {
-		return localVarReturnValue, nil, reportError("teamId must be greater than 0")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode == 400 {
-			var v ClustersCreateOrganization400Response
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 401 {
-			var v ClustersListAllOrganizations401Response
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 404 {
-			var v DomainsGetDomain404Response
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 500 {
-			var v TeamsListMembers500Response
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type ApiTeamsListTeamsRequest struct {
-	ctx        context.Context
-	ApiService TeamsAPI
-}
-
-func (r ApiTeamsListTeamsRequest) Execute() ([]TeamsListTeams200ResponseInner, *http.Response, error) {
-	return r.ApiService.TeamsListTeamsExecute(r)
-}
-
-/*
-TeamsListTeams listTeams
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return ApiTeamsListTeamsRequest
-*/
-func (a *TeamsAPIService) TeamsListTeams(ctx context.Context) ApiTeamsListTeamsRequest {
-	return ApiTeamsListTeamsRequest{
-		ApiService: a,
-		ctx:        ctx,
-	}
-}
-
-// Execute executes the request
-//
-//	@return []TeamsListTeams200ResponseInner
-func (a *TeamsAPIService) TeamsListTeamsExecute(r ApiTeamsListTeamsRequest) ([]TeamsListTeams200ResponseInner, *http.Response, error) {
-	var (
-		localVarHTTPMethod  = http.MethodGet
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue []TeamsListTeams200ResponseInner
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TeamsAPIService.TeamsListTeams")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/teams"
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		if localVarHTTPResponse.StatusCode == 401 {
-			var v ClustersListAllOrganizations401Response
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type ApiTeamsMigrateTeamToOrgRequest struct {
-	ctx                          context.Context
-	ApiService                   TeamsAPI
-	teamId                       int
-	teamsMigrateTeamToOrgRequest *TeamsMigrateTeamToOrgRequest
-}
-
-func (r ApiTeamsMigrateTeamToOrgRequest) TeamsMigrateTeamToOrgRequest(teamsMigrateTeamToOrgRequest TeamsMigrateTeamToOrgRequest) ApiTeamsMigrateTeamToOrgRequest {
-	r.teamsMigrateTeamToOrgRequest = &teamsMigrateTeamToOrgRequest
-	return r
-}
-
-func (r ApiTeamsMigrateTeamToOrgRequest) Execute() (*http.Response, error) {
-	return r.ApiService.TeamsMigrateTeamToOrgExecute(r)
-}
-
-/*
-TeamsMigrateTeamToOrg migrateTeamToOrg
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param teamId
-	@return ApiTeamsMigrateTeamToOrgRequest
-*/
-func (a *TeamsAPIService) TeamsMigrateTeamToOrg(ctx context.Context, teamId int) ApiTeamsMigrateTeamToOrgRequest {
-	return ApiTeamsMigrateTeamToOrgRequest{
-		ApiService: a,
-		ctx:        ctx,
-		teamId:     teamId,
-	}
-}
-
-// Execute executes the request
-func (a *TeamsAPIService) TeamsMigrateTeamToOrgExecute(r ApiTeamsMigrateTeamToOrgRequest) (*http.Response, error) {
-	var (
-		localVarHTTPMethod = http.MethodPost
+		localVarHTTPMethod = http.MethodDelete
 		localVarPostBody   interface{}
 		formFiles          []formFile
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TeamsAPIService.TeamsMigrateTeamToOrg")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TeamsAPIService.TeamsTeamIdMembersUserIdDelete")
 	if err != nil {
 		return nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/teams/{teamId}/migrate"
+	localVarPath := localBasePath + "/teams/{teamId}/members/{userId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"teamId"+"}", url.PathEscape(parameterValueToString(r.teamId, "teamId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"userId"+"}", url.PathEscape(parameterValueToString(r.userId, "userId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -1156,9 +1073,12 @@ func (a *TeamsAPIService) TeamsMigrateTeamToOrgExecute(r ApiTeamsMigrateTeamToOr
 	if r.teamId < 0 {
 		return nil, reportError("teamId must be greater than 0")
 	}
+	if r.userId < 0 {
+		return nil, reportError("userId must be greater than 0")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
+	localVarHTTPContentTypes := []string{}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1174,8 +1094,6 @@ func (a *TeamsAPIService) TeamsMigrateTeamToOrgExecute(r ApiTeamsMigrateTeamToOr
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	// body params
-	localVarPostBody = r.teamsMigrateTeamToOrgRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return nil, err
@@ -1218,6 +1136,17 @@ func (a *TeamsAPIService) TeamsMigrateTeamToOrgExecute(r ApiTeamsMigrateTeamToOr
 			}
 			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 			newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 409 {
+			var v ClustersAddOrgMapping409Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarHTTPResponse, newErr
 	}
@@ -1225,29 +1154,37 @@ func (a *TeamsAPIService) TeamsMigrateTeamToOrgExecute(r ApiTeamsMigrateTeamToOr
 	return localVarHTTPResponse, nil
 }
 
-type ApiTeamsRemoveMemberRequest struct {
-	ctx        context.Context
-	ApiService TeamsAPI
-	teamId     int
-	userId     int
+type ApiTeamsTeamIdMembersUserIdRolePutRequest struct {
+	ctx                             context.Context
+	ApiService                      TeamsAPI
+	teamId                          int
+	userId                          int
+	resourceGroupsChangeRoleRequest *ResourceGroupsChangeRoleRequest
 }
 
-func (r ApiTeamsRemoveMemberRequest) Execute() (*http.Response, error) {
-	return r.ApiService.TeamsRemoveMemberExecute(r)
+func (r ApiTeamsTeamIdMembersUserIdRolePutRequest) ResourceGroupsChangeRoleRequest(resourceGroupsChangeRoleRequest ResourceGroupsChangeRoleRequest) ApiTeamsTeamIdMembersUserIdRolePutRequest {
+	r.resourceGroupsChangeRoleRequest = &resourceGroupsChangeRoleRequest
+	return r
+}
+
+func (r ApiTeamsTeamIdMembersUserIdRolePutRequest) Execute() (*http.Response, error) {
+	return r.ApiService.TeamsTeamIdMembersUserIdRolePutExecute(r)
 }
 
 /*
-TeamsRemoveMember removeMember
+TeamsTeamIdMembersUserIdRolePut changeRole
 
-Remove a member from a team
+Deprecated: use PUT /resource-groups/{resourceGroupId}/members/{userId}/role. Change the role of a resource group member
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param teamId
 	@param userId
-	@return ApiTeamsRemoveMemberRequest
+	@return ApiTeamsTeamIdMembersUserIdRolePutRequest
+
+Deprecated
 */
-func (a *TeamsAPIService) TeamsRemoveMember(ctx context.Context, teamId int, userId int) ApiTeamsRemoveMemberRequest {
-	return ApiTeamsRemoveMemberRequest{
+func (a *TeamsAPIService) TeamsTeamIdMembersUserIdRolePut(ctx context.Context, teamId int, userId int) ApiTeamsTeamIdMembersUserIdRolePutRequest {
+	return ApiTeamsTeamIdMembersUserIdRolePutRequest{
 		ApiService: a,
 		ctx:        ctx,
 		teamId:     teamId,
@@ -1256,19 +1193,20 @@ func (a *TeamsAPIService) TeamsRemoveMember(ctx context.Context, teamId int, use
 }
 
 // Execute executes the request
-func (a *TeamsAPIService) TeamsRemoveMemberExecute(r ApiTeamsRemoveMemberRequest) (*http.Response, error) {
+// Deprecated
+func (a *TeamsAPIService) TeamsTeamIdMembersUserIdRolePutExecute(r ApiTeamsTeamIdMembersUserIdRolePutRequest) (*http.Response, error) {
 	var (
-		localVarHTTPMethod = http.MethodDelete
+		localVarHTTPMethod = http.MethodPut
 		localVarPostBody   interface{}
 		formFiles          []formFile
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TeamsAPIService.TeamsRemoveMember")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TeamsAPIService.TeamsTeamIdMembersUserIdRolePut")
 	if err != nil {
 		return nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/teams/{teamId}/members/{userId}"
+	localVarPath := localBasePath + "/teams/{teamId}/members/{userId}/role"
 	localVarPath = strings.Replace(localVarPath, "{"+"teamId"+"}", url.PathEscape(parameterValueToString(r.teamId, "teamId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"userId"+"}", url.PathEscape(parameterValueToString(r.userId, "userId")), -1)
 
@@ -1283,7 +1221,7 @@ func (a *TeamsAPIService) TeamsRemoveMemberExecute(r ApiTeamsRemoveMemberRequest
 	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1299,6 +1237,157 @@ func (a *TeamsAPIService) TeamsRemoveMemberExecute(r ApiTeamsRemoveMemberRequest
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.resourceGroupsChangeRoleRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ClustersCreateOrganization400Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ClustersListAllOrganizations401Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ClustersAddOrgMapping404Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 409 {
+			var v ClustersAddOrgMapping409Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarHTTPResponse, newErr
+	}
+
+	return localVarHTTPResponse, nil
+}
+
+type ApiTeamsTeamIdMigratePostRequest struct {
+	ctx                                            context.Context
+	ApiService                                     TeamsAPI
+	teamId                                         int
+	resourceGroupsMigrateResourceGroupToOrgRequest *ResourceGroupsMigrateResourceGroupToOrgRequest
+}
+
+func (r ApiTeamsTeamIdMigratePostRequest) ResourceGroupsMigrateResourceGroupToOrgRequest(resourceGroupsMigrateResourceGroupToOrgRequest ResourceGroupsMigrateResourceGroupToOrgRequest) ApiTeamsTeamIdMigratePostRequest {
+	r.resourceGroupsMigrateResourceGroupToOrgRequest = &resourceGroupsMigrateResourceGroupToOrgRequest
+	return r
+}
+
+func (r ApiTeamsTeamIdMigratePostRequest) Execute() (*http.Response, error) {
+	return r.ApiService.TeamsTeamIdMigratePostExecute(r)
+}
+
+/*
+TeamsTeamIdMigratePost migrateResourceGroupToOrg
+
+Deprecated: use POST /resource-groups/{resourceGroupId}/migrate.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param teamId
+	@return ApiTeamsTeamIdMigratePostRequest
+
+Deprecated
+*/
+func (a *TeamsAPIService) TeamsTeamIdMigratePost(ctx context.Context, teamId int) ApiTeamsTeamIdMigratePostRequest {
+	return ApiTeamsTeamIdMigratePostRequest{
+		ApiService: a,
+		ctx:        ctx,
+		teamId:     teamId,
+	}
+}
+
+// Execute executes the request
+// Deprecated
+func (a *TeamsAPIService) TeamsTeamIdMigratePostExecute(r ApiTeamsTeamIdMigratePostRequest) (*http.Response, error) {
+	var (
+		localVarHTTPMethod = http.MethodPost
+		localVarPostBody   interface{}
+		formFiles          []formFile
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TeamsAPIService.TeamsTeamIdMigratePost")
+	if err != nil {
+		return nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/teams/{teamId}/migrate"
+	localVarPath = strings.Replace(localVarPath, "{"+"teamId"+"}", url.PathEscape(parameterValueToString(r.teamId, "teamId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.teamId < 0 {
+		return nil, reportError("teamId must be greater than 0")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.resourceGroupsMigrateResourceGroupToOrgRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return nil, err
