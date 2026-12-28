@@ -1,69 +1,75 @@
 # Codesphere DocumentDB (Managed Service) Reference
 
-> **Last updated:** 2026-07-28 · **Source:** https://docs.codesphere.com/managed-services/providers/documentdb
+> **Last updated:** 2026-12-23 · **Source:** https://docs.codesphere.com/managed-services/providers/documentdb
 
 > The documentation changes regularly. If you are facing issues, please refer to the official documentation:
 > <https://docs.codesphere.com/managed-services/providers/documentdb>
 
 ## Overview
 
-A MongoDB-compatible document database powered by PostgreSQL, the DocumentDB extension, and a FerretDB proxy. For document-oriented applications that want MongoDB protocol compatibility inside Codesphere. **Preview** — not enabled by default, must be turned on by the operator; schema/plans/behavior may still change.
+A MongoDB-compatible document database built on [DocumentDB](https://documentdb.io/), the open-source document engine for PostgreSQL. Applications connect with any MongoDB driver over TLS. **Preview** — schema/plans/behavior may still change.
 
-| Property                 | Value                                                |
-| ------------------------ | ---------------------------------------------------- |
-| Provider name            | `ferretdb`                                           |
-| Category                 | `Database`                                           |
-| Scope                    | `global`                                             |
-| Team singleton           | `false`                                              |
-| Pause support            | `true`                                               |
-| Backups / PITR           | `true` / `true` (PostgreSQL-format, not `mongodump`) |
-| High availability        | Not available — single instance only                 |
-| Automatic upgrades       | Never                                                |
-| Automatic storage growth | Never — bump `storage` plan parameter manually       |
+| Property               | Value                                                |
+| ---------------------- | ---------------------------------------------------- |
+| Provider name          | `documentdb`                                         |
+| Version                | `v1beta1`                                            |
+| Category               | `Database`                                           |
+| Scope                  | `global`                                             |
+| Team singleton         | `false`                                              |
+| Pause support          | `true`                                               |
+| Backups / PITR         | `true` / `true` (PostgreSQL-format, not `mongodump`) |
+| High availability      | Yes, with `instances: 3`                             |
+| Updates                | One maintenance item for DocumentDB and PostgreSQL   |
+| Storage autoscaling    | Supported; storage can only grow                     |
 
 ## Core Concepts
 
-- **Two-component architecture**: (1) PostgreSQL + the open-source [DocumentDB extension](https://github.com/documentdb/documentdb) — BSON storage/processing inside PostgreSQL, on a CloudNativePG-managed server; (2) a stateless [FerretDB](https://www.ferretdb.io/) proxy speaking the MongoDB wire protocol (MongoDB 5.0+ driver compatible) in front of it.
-- **Two endpoints**: `dsn` (FerretDB/MongoDB protocol, port `27017`) for application traffic; `postgresDSN` for direct PostgreSQL access (migrations, maintenance, advanced extensions).
-- **`ready` covers both components**: only `true` once both FerretDB and PostgreSQL are up.
-- **No write buffering**: the proxy does not queue requests — if PostgreSQL is unavailable, reads/writes fail immediately rather than being retried.
-- **Partial MongoDB compatibility**: FerretDB supports most but not all commands — e.g. change streams and multi-document transactions are **not** available. See the [FerretDB compatibility docs](https://docs.ferretdb.io/migration/compatibility/).
-- **Pinned versions**: `version` config pins PostgreSQL major + DocumentDB extension + FerretDB versions together, e.g. `17-0.107.0-ferretdb-2.7.0`.
+- **One endpoint**: the Mongo endpoint on port `27017` is the only way in. There is no PostgreSQL hostname or SQL access, and no read-only endpoint for replicas.
+- **TLS is always on**: the client has to trust the cluster's internal CA. Codesphere base images trust it system-wide; custom images get it at `/etc/codesphere/ca-certificates/ca.pem`.
+- **Plans size the whole instance**: CPU and memory of a plan cover PostgreSQL and the gateway together. With `instances: 3`, each instance gets the full plan, so it costs three times as much.
+- **Partial MongoDB compatibility**: most, but not all, MongoDB commands and operators are supported. Change streams are **not** available. See the [DocumentDB reference](https://documentdb.io/docs/reference/).
+- **Versions are managed by Codesphere**: there is no `version` config field.
 
 ## API / Syntax
 
 ### Config Schema
 
-| Name      | Type   | Required | Description                                                                                                       |
-| --------- | ------ | -------- | ----------------------------------------------------------------------------------------------------------------- |
-| `version` | string | No       | Combined Postgres/DocumentDB/FerretDB stack version. Default and only allowed value: `17-0.107.0-ferretdb-2.7.0`. |
+| Name       | Type   | Required | Description                                                          |
+| ---------- | ------ | -------- | -------------------------------------------------------------------- |
+| `userName` | string | No       | Name of the admin user. Default: `admin`. Immutable after creation. |
+
+`userName` must start with a lowercase letter or `_`, contain only lowercase letters, digits and `_`, and be at most 63 characters long. It must not start with `documentdb`, `pg`, `citus` or `internal_role`, and can't be `postgres` or `streaming_replica`.
 
 ### Secrets Schema
 
-| Name                | Type   | Required | Description                           |
-| ------------------- | ------ | -------- | ------------------------------------- |
-| `superuserPassword` | string | Yes      | Password for the administrative user. |
+| Name           | Type   | Required | Description                                                                              |
+| -------------- | ------ | -------- | ---------------------------------------------------------------------------------------- |
+| `userPassword` | string | No       | Password of the admin user, at least 16 characters. Generated if empty. Can be rotated. |
 
 ### Details / Output Schema
 
-| Name               | Type    | Availability       | Description                                              |
-| ------------------ | ------- | ------------------ | -------------------------------------------------------- |
-| `hostname`         | string  | after provisioning | Internal hostname of the MongoDB-compatible endpoint.    |
-| `port`             | integer | after provisioning | MongoDB-compatible port (`27017`).                       |
-| `dsn`              | string  | after provisioning | MongoDB connection string for the admin user.            |
-| `postgresHostname` | string  | after provisioning | Internal hostname of the underlying PostgreSQL instance. |
-| `postgresDSN`      | string  | after provisioning | PostgreSQL connection string for direct access.          |
-| `ready`            | boolean | after provisioning | True once both FerretDB and PostgreSQL are ready.        |
+| Name            | Type    | Availability       | Description                                                                                             |
+| --------------- | ------- | ------------------ | ------------------------------------------------------------------------------------------------------- |
+| `hostname`      | string  | after provisioning | Internal hostname of the Mongo endpoint.                                                                |
+| `port`          | integer | after provisioning | Mongo port (`27017`).                                                                                   |
+| `dsn`           | string  | after provisioning | Connection string without the password: `mongodb://<userName>@<hostname>:27017/?tls=true`.              |
+| `postgresImage` | string  | after provisioning | PostgreSQL image with the DocumentDB extension, as tag and digest.                                      |
+| `gatewayImage`  | string  | after provisioning | Gateway image, as tag and digest.                                                                       |
 
-### Plan: `Small` (`id: 0`)
+### Plans
 
-| Name             | Type    | Default | Min    | Max   | Static | Description                                        |
-| ---------------- | ------- | ------- | ------ | ----- | ------ | -------------------------------------------------- |
-| `cpu`            | number  | `1`     | -      | -     | Yes    | PostgreSQL CPU, priced as `cpu-tenths`.            |
-| `memory`         | integer | `512`   | -      | -     | Yes    | PostgreSQL memory (MiB), priced as `ram-mib`.      |
-| `storage`        | integer | `1024`  | `1024` | -     | No     | Persistent storage (MiB), priced as `storage-mib`. |
-| `ferretdbCpu`    | number  | `1`     | `1`    | `1`   | Yes    | FerretDB proxy CPU, priced as `cpu-tenths`.        |
-| `ferretdbMemory` | integer | `64`    | `64`   | `128` | Yes    | FerretDB proxy memory (MiB), priced as `ram-mib`.  |
+| Plan               | CPU    | Memory | Default storage |
+| ------------------ | ------ | ------ | --------------- |
+| `Small` (`id: 0`)  | 1 vCPU | 1 GiB  | 10 GiB          |
+| `Medium` (`id: 1`) | 2 vCPU | 4 GiB  | 50 GiB          |
+| `Large` (`id: 2`)  | 4 vCPU | 8 GiB  | 150 GiB         |
+
+| Name        | Type    | Min   | Static | Description                                                                 |
+| ----------- | ------- | ----- | ------ | --------------------------------------------------------------------------- |
+| `cpu`       | number  | -     | Yes    | Set by the plan, priced as `cpu-tenths`.                                    |
+| `memory`    | integer | -     | Yes    | Set by the plan (MiB), priced as `ram-mib`.                                 |
+| `storage`   | integer | `512` | No     | Persistent storage (MiB), priced as `storage-mib`. Can only grow.           |
+| `instances` | integer | -     | No     | `1` (single instance) or `3` (high availability).                           |
 
 ### Landscape Example
 
@@ -74,52 +80,44 @@ schemaVersion: v0.4
 run:
   docs-db:
     provider:
-      name: ferretdb
-      schemaVersion: v0
+      name: documentdb
+      schemaVersion: v1beta1
     plan:
       id: 0
       parameters:
-        storage: 2048
-        memory: 512
-        cpu: 1
-        ferretdbMemory: 64
-        ferretdbCpu: 1
+        storage: 10240
+        instances: 1
     config:
-      version: "17-0.107.0-ferretdb-2.7.0"
+      userName: admin
     secrets:
-      superuserPassword: "${{ vault.documentDbSuperuserPassword }}"
+      userPassword: "${{ vault.documentDbPassword }}"
 ```
 
 ### Constructing Hostnames
 
-- **Description:** Deterministic pattern: `ms-{providerName}-{providerVersion}-{teamId}-landscape-{workspaceId}-{serviceName}.ms-postgres`, lowercased, invalid chars → hyphens. For `ferretdb`/`v0`, service `db`, team `42`, workspace `100`: `ms-ferretdb-v0-42-landscape-100-db.ms-postgres`. The underlying `postgres`/`v1` endpoint follows the same pattern.
+- **Description:** Deterministic pattern: `ms-{providerName}-{providerVersion}-{teamId}-landscape-{workspaceId}-{serviceName}.rg-{teamId}`, lowercased, invalid chars → hyphens. For `documentdb`/`v1beta1`, service `db`, team `42`, workspace `100`: `ms-documentdb-v1beta1-42-landscape-100-db.rg-42`.
 - **Example (shell):**
 
 ```bash
-mongosh "mongodb://postgres:${DOCDB_PASSWORD}@ms-ferretdb-v0-$TEAM_ID-landscape-$WORKSPACE_ID-db.ms-postgres:27017/ferretdb?authSource=postgres"
+mongosh "mongodb://admin@ms-documentdb-v1beta1-$TEAM_ID-landscape-$WORKSPACE_ID-db.rg-$TEAM_ID:27017/?tls=true"
 ```
 
-- **Example (landscape template, direct PostgreSQL access):**
+- **Example (landscape template):**
 
 ```yaml
 env:
-  DOCDB_POSTGRES_HOST: ms-postgres-v1-${{ team.id }}-landscape-${{ workspace.id }}-db.ms-postgres
-  DOCDB_PASSWORD: "${{ vault.documentDbSuperuserPassword }}"
+  MONGO_URL: mongodb://admin:${{ vault.documentDbPassword }}@ms-documentdb-v1beta1-${{ team.id }}-landscape-${{ workspace.id }}-db.rg-${{ team.id }}:27017/?tls=true
 ```
 
 ### Connecting — Terminal (`mongosh`)
 
-- **Note:** No TLS encryption between client and the FerretDB proxy.
 - **Example:**
 
 ```bash
 # Install mongosh
 nix-env -iA nixpkgs.mongosh
-source ~/.nix-profile/etc/profile.d/nix.sh
-# Syntax
-mongosh "mongodb://<username>:<password>@<hostname>:27017/ferretdb?authSource=postgres"
-# Example
-db.myCollection.insertOne({ message: "Hello Codesphere!" })
+# Prompts for the password
+mongosh "mongodb://admin@<hostname>:27017/?tls=true"
 ```
 
 ### Connecting — Node.js (`mongodb` driver)
@@ -128,42 +126,47 @@ db.myCollection.insertOne({ message: "Hello Codesphere!" })
 
 ```javascript
 const { MongoClient } = require("mongodb");
-const client = new MongoClient(
-  "mongodb://postgres:secure-password@ms-ferretdb-v0-4005-my-server.ms-postgres:27017/ferretdb",
-);
+const client = new MongoClient(process.env.MONGO_URL);
 await client.connect();
-const db = client.db("ferretdb");
-const collection = db.collection("myCollection");
-const result = await collection.insertOne({ message: "Hello Codesphere!" });
+const result = await client
+  .db("app")
+  .collection("messages")
+  .insertOne({ message: "Hello Codesphere!" });
 console.log(result.insertedId);
 await client.close();
 ```
 
+### Connecting — Custom Images
+
+- **Note:** Node.js picks up the CA through `NODE_EXTRA_CA_CERTS`. Other drivers usually need `tlsCAFile=/etc/codesphere/ca-certificates/ca.pem`. The Java driver ignores `tlsCAFile`; import the CA into a trust store instead.
+
+### Further Users
+
+- **Description:** Create users with `createUser` in the `admin` database. Only two role sets are accepted: `readAnyDatabase`, or `readWriteAnyDatabase` together with `clusterAdmin`. Other built-in roles such as `root` or `readWrite` are rejected.
+
 ### Backups
 
-- **Description:** Data engine is PostgreSQL, so backups use the same CloudNativePG Barman Cloud plugin mechanism as the `postgres` provider (physical backups + WAL archiving, PITR-capable). They are **PostgreSQL backups, not MongoDB dumps** — restorable into a new DocumentDB service, but not interchangeable with `mongodump` archives. For native Mongo-format dumps, run `mongodump`/`mongorestore` manually against the service endpoint — this is not automated by Codesphere. Config/recovery payload shape is identical to [postgresql.md](./postgresql.md#patch-managed-servicesid--enable-backups).
+- **Description:** Physical PostgreSQL backups with point-in-time recovery to any S3-compatible store, same mechanism as the `postgres` provider. A restore always creates a **new** service with all databases. To export or copy a single database, run `mongodump`/`mongorestore` yourself from a workspace.
 
 ## Common Pitfalls
 
-- Relying on change streams or multi-document transactions — not supported by the FerretDB compatibility layer.
+- Using the provider name `ferretdb`: that provider was replaced by `documentdb` and is no longer available.
+- Relying on change streams — not supported.
+- Setting a `userPassword` with fewer than 16 characters — rejected.
+- Turning off certificate verification (e.g. `tlsAllowInvalidCertificates`) instead of passing the CA file.
+- Rotating the admin password with the Mongo `updateUser` command — Codesphere reverts it. Change the `userPassword` secret instead.
 - Expecting backups to be `mongodump`-compatible — they are PostgreSQL physical backups.
-- Expecting writes to queue during a PostgreSQL outage — they fail immediately, no buffering.
-- Using the `postgresDSN` for application traffic instead of the MongoDB-compatible `dsn` (or vice versa for migrations).
-- Assuming TLS is active on the client↔FerretDB hop when connecting via `mongosh` from a workspace terminal.
 
 ## Known Documentation Discrepancies
 
 > This section may be outdated. Please verify against the official documentation:
 > <https://docs.codesphere.com/managed-services/providers/documentdb>
 
-- `version` currently has exactly one allowed value (`17-0.107.0-ferretdb-2.7.0`); expect this list to grow as the preview matures — re-check before hardcoding.
-- FerretDB's MongoDB-compatibility surface changes across FerretDB releases; the "not available" list (change streams, multi-doc transactions) reflects FerretDB 2.7.0 at time of writing — verify against the linked FerretDB compatibility docs for the pinned version in use.
+- The provider is a preview feature and may not be enabled on every installation. Check `GET /managed-services/providers`.
 
 ## Further Reading
 
 - Official docs: <https://docs.codesphere.com/managed-services/providers/documentdb>
-- PostgreSQL provider reference (shared backup mechanism): [postgresql.md](./postgresql.md)
-- DocumentDB extension: <https://github.com/documentdb/documentdb>
-- FerretDB: <https://www.ferretdb.io/>
-- FerretDB compatibility matrix: <https://docs.ferretdb.io/migration/compatibility/>
+- PostgreSQL provider reference (shared backup mechanism): [provider-postgresql.md](./provider-postgresql.md)
+- DocumentDB: <https://documentdb.io/>
 - `mongodb` Node.js driver: <https://www.npmjs.com/package/mongodb>

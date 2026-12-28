@@ -71,15 +71,15 @@ License URL: https://github.com/cpuguy83/go-md2man/blob/v2.0.7/LICENSE.md
  
 ----------
 Module: github.com/creativeprojects/go-selfupdate
-Version: v1.7.1
+Version: v1.7.2
 License: MIT
-License URL: https://github.com/creativeprojects/go-selfupdate/blob/v1.7.1/LICENSE
+License URL: https://github.com/creativeprojects/go-selfupdate/blob/v1.7.2/LICENSE
  
 ----------
 Module: github.com/creativeprojects/go-selfupdate/update
-Version: v1.7.1
+Version: v1.7.2
 License: Apache-2.0
-License URL: https://github.com/creativeprojects/go-selfupdate/blob/v1.7.1/update/LICENSE
+License URL: https://github.com/creativeprojects/go-selfupdate/blob/v1.7.2/update/LICENSE
  
 ----------
 Module: github.com/cyphar/filepath-securejoin
@@ -119,9 +119,9 @@ License URL: https://github.com/go-git/go-billy/blob/v5.9.2/LICENSE
  
 ----------
 Module: github.com/go-git/go-git/v5
-Version: v5.19.4
+Version: v5.19.5
 License: Apache-2.0
-License URL: https://github.com/go-git/go-git/blob/v5.19.4/LICENSE
+License URL: https://github.com/go-git/go-git/blob/v5.19.5/LICENSE
  
 ----------
 Module: github.com/go-logr/logr
@@ -251,15 +251,15 @@ License URL: https://github.com/munnerz/goautoneg/blob/a7dc8b61c822/LICENSE
  
 ----------
 Module: github.com/onsi/ginkgo/v2
-Version: v2.36.0
+Version: v2.39.1
 License: MIT
-License URL: https://github.com/onsi/ginkgo/blob/v2.36.0/LICENSE
+License URL: https://github.com/onsi/ginkgo/blob/v2.39.1/LICENSE
  
 ----------
 Module: github.com/onsi/gomega
-Version: v1.45.0
+Version: v1.47.1
 License: MIT
-License URL: https://github.com/onsi/gomega/blob/v1.45.0/LICENSE
+License URL: https://github.com/onsi/gomega/blob/v1.47.1/LICENSE
  
 ----------
 Module: github.com/pjbgf/sha1cd
@@ -461,21 +461,21 @@ License URL: https://github.com/yaml/go-yaml/blob/v3.0.6/LICENSE
  
 ----------
 Module: golang.org/x/crypto
-Version: v0.61.0
+Version: v0.62.0
 License: BSD-3-Clause
-License URL: https://cs.opensource.google/go/x/crypto/+/v0.61.0:LICENSE
+License URL: https://cs.opensource.google/go/x/crypto/+/v0.62.0:LICENSE
  
 ----------
 Module: golang.org/x/mod/semver
-Version: v0.43.0
+Version: v0.44.0
 License: BSD-3-Clause
-License URL: https://cs.opensource.google/go/x/mod/+/v0.43.0:LICENSE
+License URL: https://cs.opensource.google/go/x/mod/+/v0.44.0:LICENSE
  
 ----------
 Module: golang.org/x/net
-Version: v0.64.0
+Version: v0.65.0
 License: BSD-3-Clause
-License URL: https://cs.opensource.google/go/x/net/+/v0.64.0:LICENSE
+License URL: https://cs.opensource.google/go/x/net/+/v0.65.0:LICENSE
  
 ----------
 Module: golang.org/x/oauth2
@@ -509,9 +509,9 @@ License URL: https://cs.opensource.google/go/x/time/+/v0.15.0:LICENSE
  
 ----------
 Module: golang.org/x/tools
-Version: v0.53.0
+Version: v0.54.0
 License: BSD-3-Clause
-License URL: https://cs.opensource.google/go/x/tools/+/v0.53.0:LICENSE
+License URL: https://cs.opensource.google/go/x/tools/+/v0.54.0:LICENSE
  
 ----------
 Module: google.golang.org/protobuf

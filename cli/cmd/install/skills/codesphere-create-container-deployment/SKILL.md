@@ -85,7 +85,7 @@ When both sources describe the same component, treat it as one component, not tw
 | Component runs | Possible replacement | Provider |
 |---|---|---|
 | PostgreSQL | `references/provider-postgresql.md` | `postgres` |
-| MongoDB-compatible | `references/provider-documentdb.md` | `ferretdb` |
+| MongoDB-compatible | `references/provider-documentdb.md` | `documentdb` |
 | Redis/Valkey | `references/provider-valkey.md` | `valkey` |
 | RabbitMQ | `references/provider-rabbitmq.md` | `rabbitmq` |
 | Elasticsearch/OpenSearch | `references/provider-opensearch.md` | `opensearch` |

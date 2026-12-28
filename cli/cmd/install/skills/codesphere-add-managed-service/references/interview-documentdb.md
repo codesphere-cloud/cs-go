@@ -1,51 +1,55 @@
-# DocumentDB (FerretDB) — Interview Guide
+# DocumentDB — Interview Guide
 
 > **Companion to:** `provider-documentdb.md`. If the two disagree, the schema file wins.
 
-> **Used by:** `codesphere-add-managed-service` Phase 3, when the target provider is `ferretdb` (the user will likely say "documentdb" or "mongo(db)" — the provider name itself is `ferretdb`, confirm that mapping in Phase 1, don't silently assume the user knows this).
+> **Used by:** `codesphere-add-managed-service` Phase 3, when the target provider is `documentdb` (the user will likely say "documentdb" or "mongo(db)"). If the user asks for `ferretdb`, tell them it was replaced by `documentdb` and continue with this guide.
 
 ## Purpose
 
-A two-component service (PostgreSQL + DocumentDB extension underneath, a FerretDB proxy in front speaking the MongoDB wire protocol) — the plan has two separate resource groups (Postgres side, FerretDB proxy side), which is the one thing genuinely unusual to walk a user through compared to a single-component provider.
+A MongoDB-compatible database built on PostgreSQL. The things worth walking a user through are storage, high availability, and the MongoDB compatibility gaps.
 
 ## Question flow
 
 ### 1. Service name
 Same as Postgres.
 
-### 2. Plan — two resource groups, not one
-Default silently: `cpu: 1` / `memory: 512` (Postgres side), `ferretdbCpu: 1` / `ferretdbMemory: 64` (proxy side). **Ask about `storage`** (default `1024`, and unlike Postgres this one has `min: 1024` too — no smaller option). Only mention the FerretDB-side resources exist at all if the user asks about performance/scaling — for the overwhelming majority of requests the proxy defaults are fine and don't need surfacing as a decision.
+### 2. Plan
+Default silently to `Small` (`id: 0`). **Ask about `storage`** (default `10240` MiB, can only grow later). Suggest a larger plan only if the user mentions load or data size.
 
-### 3. Stack version
-At time of writing `provider-documentdb.md` documents exactly **one** allowed value for `config.version` (the combined Postgres/DocumentDB/FerretDB stack version) — there is no real choice to offer here yet. Confirm against the live reference file in case that's changed, but don't manufacture a question out of a single-option field.
+### 3. High availability
+Default `instances: 1`. Mention `instances: 3` if the user describes a production setup: it survives the loss of an instance but costs three times as much, because every instance gets the full plan.
 
-### 4. Secrets
-One secret: `superuserPassword` for the administrative user. Suggest a vault key like `<serviceName>SuperuserPassword`.
+### 4. Admin user
+Default `userName: admin`. Mention that it can't be changed after creation only if the user wants a different name.
 
-### 5. Compatibility caveat — surface this proactively
-FerretDB does **not** support the full MongoDB command set — change streams and multi-document transactions are notably absent. If the user's request mentions either of those (or just generally "do I need to know anything"), mention this explicitly rather than letting them discover it later. This isn't a question to ask, it's a heads-up to volunteer.
+### 5. Secrets
+One secret: `userPassword` for the admin user, at least 16 characters. Suggest a vault key like `<serviceName>UserPassword`.
 
-### 6. Backups
-Same mechanism as Postgres underneath (physical PostgreSQL backups, not `mongodump`-compatible) — mention this distinction plainly if the user opts into backups, since someone coming from a MongoDB background might otherwise assume `mongodump`/`mongorestore` compatibility that doesn't exist here.
+### 6. Compatibility caveat — surface this proactively
+Change streams are not supported, and neither are some other MongoDB commands and operators. If the user's request depends on them (or they ask "do I need to know anything"), mention this explicitly rather than letting them discover it later. This isn't a question to ask, it's a heads-up to volunteer.
 
-### 7. Extensions / plugins
-**Not applicable** in the Postgres-extension sense — FerretDB's compatibility surface is fixed by its own version, not something the user configures per-instance.
+### 7. TLS
+Every connection uses TLS. Codesphere base images work as they are. If the consuming service uses a custom image, point to the CA file described in `provider-documentdb.md`.
+
+### 8. Backups
+Same mechanism as Postgres underneath (physical PostgreSQL backups, not `mongodump`-compatible) — mention this distinction plainly if the user opts into backups.
+
+### 9. Extensions / plugins
+**Not applicable** — there is no SQL access to the underlying PostgreSQL.
 
 ## What NOT to ask
 
-- Anything implying real MongoDB feature parity (change streams, transactions) — these aren't configurable options, they're just unsupported. Don't present them as a choice.
-- FerretDB-side resource tuning — not worth surfacing unless the user asks.
+- Anything implying full MongoDB feature parity (e.g. change streams) — these aren't configurable options, they're just unsupported. Don't present them as a choice.
+- The DocumentDB or PostgreSQL version — Codesphere manages it.
 - Extensions — not a concept for this provider.
 
 ## Defaults quick-reference
 
 | Field | Default | Ask explicitly? |
 |---|---|---|
-| `plan.parameters.cpu` (Postgres side) | `1` | No |
-| `plan.parameters.memory` (Postgres side) | `512` | No |
-| `plan.parameters.storage` | `1024` (min `1024`) | **Yes** |
-| `plan.parameters.ferretdbCpu` | `1` | No, unless performance concern signaled |
-| `plan.parameters.ferretdbMemory` | `64` | No, unless performance concern signaled |
-| `config.version` | current single documented value | No — only one option exists today |
+| `plan.id` | `0` (Small) | No, unless load or data size is mentioned |
+| `plan.parameters.storage` | `10240` | **Yes** |
+| `plan.parameters.instances` | `1` | No, mention `3` for production |
+| `config.userName` | `admin` | No |
 | Backups | disabled | **Yes** (opt-in; mention it's Postgres-format, not `mongodump`) |
 | MongoDB compatibility gaps | — | Proactively mention if relevant, not a question |
