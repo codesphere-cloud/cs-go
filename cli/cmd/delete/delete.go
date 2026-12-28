@@ -4,7 +4,7 @@
 package delete
 
 import (
-	shared "github.com/codesphere-cloud/cs-go/cli/cmd/shared"
+	shared "github.com/codesphere-cloud/cs-go/v2/cli/cmd/shared"
 	"github.com/spf13/cobra"
 )
 

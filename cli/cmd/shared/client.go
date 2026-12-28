@@ -4,7 +4,7 @@
 package shared
 
 import (
-	"github.com/codesphere-cloud/cs-go/api"
+	"github.com/codesphere-cloud/cs-go/v2/api"
 	"time"
 )
 

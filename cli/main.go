@@ -6,7 +6,7 @@ package main
 import (
 	"log"
 
-	"github.com/codesphere-cloud/cs-go/cli/cmd"
+	"github.com/codesphere-cloud/cs-go/v2/cli/cmd"
 )
 
 func main() {

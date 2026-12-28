@@ -7,9 +7,9 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/codesphere-cloud/cs-go/api"
-	shared "github.com/codesphere-cloud/cs-go/cli/cmd/shared"
-	"github.com/codesphere-cloud/cs-go/pkg/io"
+	"github.com/codesphere-cloud/cs-go/v2/api"
+	shared "github.com/codesphere-cloud/cs-go/v2/cli/cmd/shared"
+	"github.com/codesphere-cloud/cs-go/v2/pkg/io"
 	"github.com/jedib0t/go-pretty/v6/table"
 
 	"github.com/spf13/cobra"

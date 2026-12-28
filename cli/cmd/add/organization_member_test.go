@@ -5,9 +5,9 @@ package add_test
 
 import (
 	"errors"
-	"github.com/codesphere-cloud/cs-go/cli/cmd"
-	subject "github.com/codesphere-cloud/cs-go/cli/cmd/add"
-	"github.com/codesphere-cloud/cs-go/cli/cmd/shared"
+	"github.com/codesphere-cloud/cs-go/v2/cli/cmd"
+	subject "github.com/codesphere-cloud/cs-go/v2/cli/cmd/add"
+	"github.com/codesphere-cloud/cs-go/v2/cli/cmd/shared"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )

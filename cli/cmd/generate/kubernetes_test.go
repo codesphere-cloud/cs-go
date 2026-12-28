@@ -8,11 +8,11 @@ import (
 	. "github.com/onsi/gomega"
 	"github.com/stretchr/testify/mock"
 
-	"github.com/codesphere-cloud/cs-go/cli/cmd"
-	generatecmd "github.com/codesphere-cloud/cs-go/cli/cmd/generate"
-	"github.com/codesphere-cloud/cs-go/pkg/ci"
-	"github.com/codesphere-cloud/cs-go/pkg/cs"
-	"github.com/codesphere-cloud/cs-go/pkg/exporter"
+	"github.com/codesphere-cloud/cs-go/v2/cli/cmd"
+	generatecmd "github.com/codesphere-cloud/cs-go/v2/cli/cmd/generate"
+	"github.com/codesphere-cloud/cs-go/v2/pkg/ci"
+	"github.com/codesphere-cloud/cs-go/v2/pkg/cs"
+	"github.com/codesphere-cloud/cs-go/v2/pkg/exporter"
 )
 
 var _ = Describe("GenerateKubernetes", func() {

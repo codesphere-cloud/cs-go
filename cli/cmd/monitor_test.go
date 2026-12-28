@@ -11,9 +11,9 @@ import (
 	. "github.com/onsi/gomega"
 	"github.com/stretchr/testify/mock"
 
-	"github.com/codesphere-cloud/cs-go/api"
-	"github.com/codesphere-cloud/cs-go/cli/cmd"
-	csio "github.com/codesphere-cloud/cs-go/pkg/io"
+	"github.com/codesphere-cloud/cs-go/v2/api"
+	"github.com/codesphere-cloud/cs-go/v2/cli/cmd"
+	csio "github.com/codesphere-cloud/cs-go/v2/pkg/io"
 )
 
 var _ = Describe("Monitor", func() {

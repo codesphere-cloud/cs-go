@@ -6,8 +6,8 @@ package api_test
 import (
 	"reflect"
 
-	"github.com/codesphere-cloud/cs-go/api"
-	openapi "github.com/codesphere-cloud/cs-go/api/openapi_client"
+	"github.com/codesphere-cloud/cs-go/v2/api"
+	openapi "github.com/codesphere-cloud/cs-go/v2/api/openapi_client"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 	"github.com/stretchr/testify/mock"

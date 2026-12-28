@@ -11,9 +11,9 @@ import (
 	. "github.com/onsi/gomega"
 	"github.com/spf13/cobra"
 
-	"github.com/codesphere-cloud/cs-go/api"
-	"github.com/codesphere-cloud/cs-go/cli/cmd"
-	listcmd "github.com/codesphere-cloud/cs-go/cli/cmd/list"
+	"github.com/codesphere-cloud/cs-go/v2/api"
+	"github.com/codesphere-cloud/cs-go/v2/cli/cmd"
+	listcmd "github.com/codesphere-cloud/cs-go/v2/cli/cmd/list"
 )
 
 var _ = Describe("ListBaseimagesCmd", func() {

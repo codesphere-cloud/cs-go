@@ -4,8 +4,8 @@
 package api
 
 import (
-	cserrors "github.com/codesphere-cloud/cs-go/api/errors"
-	openapi "github.com/codesphere-cloud/cs-go/api/openapi_client"
+	cserrors "github.com/codesphere-cloud/cs-go/v2/api/errors"
+	openapi "github.com/codesphere-cloud/cs-go/v2/api/openapi_client"
 )
 
 func (c *Client) ListOrganizations() ([]Organization, error) {

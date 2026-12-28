@@ -4,7 +4,7 @@
 package shared_test
 
 import (
-	shared "github.com/codesphere-cloud/cs-go/cli/cmd/shared"
+	shared "github.com/codesphere-cloud/cs-go/v2/cli/cmd/shared"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 	"github.com/spf13/cobra"

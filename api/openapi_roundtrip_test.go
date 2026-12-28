@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"strings"
 
-	openapi "github.com/codesphere-cloud/cs-go/api/openapi_client"
+	openapi "github.com/codesphere-cloud/cs-go/v2/api/openapi_client"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )

@@ -5,7 +5,7 @@
 package cs
 
 import (
-	"github.com/codesphere-cloud/cs-go/api"
+	"github.com/codesphere-cloud/cs-go/v2/api"
 	mock "github.com/stretchr/testify/mock"
 	"time"
 )

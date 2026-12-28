@@ -11,10 +11,10 @@ import (
 	"net/url"
 	"path/filepath"
 
-	"github.com/codesphere-cloud/cs-go/pkg/ci"
-	"github.com/codesphere-cloud/cs-go/pkg/cs"
-	templates "github.com/codesphere-cloud/cs-go/tmpl/docker"
-	"github.com/codesphere-cloud/cs-go/tmpl/k8s"
+	"github.com/codesphere-cloud/cs-go/v2/pkg/ci"
+	"github.com/codesphere-cloud/cs-go/v2/pkg/cs"
+	templates "github.com/codesphere-cloud/cs-go/v2/tmpl/docker"
+	"github.com/codesphere-cloud/cs-go/v2/tmpl/k8s"
 )
 
 type Exporter interface {

@@ -6,7 +6,7 @@ package api
 import (
 	"fmt"
 
-	cserrors "github.com/codesphere-cloud/cs-go/api/errors"
+	cserrors "github.com/codesphere-cloud/cs-go/v2/api/errors"
 )
 
 // Fetches the workspace plan for a given name.

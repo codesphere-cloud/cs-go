@@ -6,8 +6,8 @@ package api
 import (
 	"time"
 
-	"github.com/codesphere-cloud/cs-go/api/errors"
-	"github.com/codesphere-cloud/cs-go/api/openapi_client"
+	"github.com/codesphere-cloud/cs-go/v2/api/errors"
+	"github.com/codesphere-cloud/cs-go/v2/api/openapi_client"
 )
 
 func (c *Client) GetLandscapeServiceEvents(teamId int, resourceId string, beginDate, endDate time.Time, limit, offset int) (*openapi_client.UsageGetLandscapeServiceEvents200Response, error) {

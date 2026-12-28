@@ -6,11 +6,11 @@ package cmd
 import (
 	"fmt"
 
-	addcmd "github.com/codesphere-cloud/cs-go/cli/cmd/add"
-	createcmd "github.com/codesphere-cloud/cs-go/cli/cmd/create"
-	deletecmd "github.com/codesphere-cloud/cs-go/cli/cmd/delete"
-	listcmd "github.com/codesphere-cloud/cs-go/cli/cmd/list"
-	shared "github.com/codesphere-cloud/cs-go/cli/cmd/shared"
+	addcmd "github.com/codesphere-cloud/cs-go/v2/cli/cmd/add"
+	createcmd "github.com/codesphere-cloud/cs-go/v2/cli/cmd/create"
+	deletecmd "github.com/codesphere-cloud/cs-go/v2/cli/cmd/delete"
+	listcmd "github.com/codesphere-cloud/cs-go/v2/cli/cmd/list"
+	shared "github.com/codesphere-cloud/cs-go/v2/cli/cmd/shared"
 	"github.com/spf13/cobra"
 )
 

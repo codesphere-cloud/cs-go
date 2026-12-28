@@ -14,36 +14,36 @@ require-template-schema-exists: true
 template: testify
 template-schema: "{{.Template}}.schema.json"
 packages:
-  github.com/codesphere-cloud/cs-go/cli/cmd:
+  github.com/codesphere-cloud/cs-go/v2/cli/cmd:
     config:
       all: true
     interfaces:
-  github.com/codesphere-cloud/cs-go/cli/cmd/delete:
+  github.com/codesphere-cloud/cs-go/v2/cli/cmd/delete:
     config:
       all: true
     interfaces:
-  github.com/codesphere-cloud/cs-go/pkg/exporter:
+  github.com/codesphere-cloud/cs-go/v2/pkg/exporter:
     config:
       all: true
     interfaces:
-  github.com/codesphere-cloud/cs-go/pkg/cs:
+  github.com/codesphere-cloud/cs-go/v2/pkg/cs:
     config:
       all: true
     interfaces:
-  github.com/codesphere-cloud/cs-go/api/openapi_client:
+  github.com/codesphere-cloud/cs-go/v2/api/openapi_client:
     config:
       include-auto-generated: true
       all: true
     interfaces:
-  github.com/codesphere-cloud/cs-go/api:
+  github.com/codesphere-cloud/cs-go/v2/api:
     config:
       all: true
     interfaces:
-  github.com/codesphere-cloud/cs-go/pkg/io:
+  github.com/codesphere-cloud/cs-go/v2/pkg/io:
     config:
       all: true
     interfaces:
-  github.com/codesphere-cloud/cs-go/pkg/git:
+  github.com/codesphere-cloud/cs-go/v2/pkg/git:
     config:
       all: true
     interfaces:

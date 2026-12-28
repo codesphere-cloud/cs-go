@@ -6,8 +6,8 @@ package api
 import (
 	"fmt"
 
-	cserrors "github.com/codesphere-cloud/cs-go/api/errors"
-	"github.com/codesphere-cloud/cs-go/api/openapi_client"
+	cserrors "github.com/codesphere-cloud/cs-go/v2/api/errors"
+	"github.com/codesphere-cloud/cs-go/v2/api/openapi_client"
 )
 
 // Fetches the team for a given team name.

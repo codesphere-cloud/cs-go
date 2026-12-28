@@ -10,9 +10,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/codesphere-cloud/cs-go/api"
-	apierrors "github.com/codesphere-cloud/cs-go/api/errors"
-	"github.com/codesphere-cloud/cs-go/pkg/cs"
+	"github.com/codesphere-cloud/cs-go/v2/api"
+	apierrors "github.com/codesphere-cloud/cs-go/v2/api/errors"
+	"github.com/codesphere-cloud/cs-go/v2/pkg/cs"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
 

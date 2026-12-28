@@ -6,7 +6,7 @@ package exporter
 
 import (
 	"context"
-	"github.com/codesphere-cloud/cs-go/pkg/ci"
+	"github.com/codesphere-cloud/cs-go/v2/pkg/ci"
 	mock "github.com/stretchr/testify/mock"
 )
 

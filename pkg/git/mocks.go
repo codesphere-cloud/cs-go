@@ -5,7 +5,7 @@
 package git
 
 import (
-	"github.com/codesphere-cloud/cs-go/pkg/cs"
+	"github.com/codesphere-cloud/cs-go/v2/pkg/cs"
 	"github.com/go-git/go-git/v5"
 	mock "github.com/stretchr/testify/mock"
 )

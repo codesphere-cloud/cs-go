@@ -14,7 +14,7 @@ import (
 	"strings"
 	"time"
 
-	io_pkg "github.com/codesphere-cloud/cs-go/pkg/io"
+	io_pkg "github.com/codesphere-cloud/cs-go/v2/pkg/io"
 	"github.com/spf13/cobra"
 )
 

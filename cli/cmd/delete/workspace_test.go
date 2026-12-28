@@ -9,9 +9,9 @@ import (
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 
-	"github.com/codesphere-cloud/cs-go/api"
-	"github.com/codesphere-cloud/cs-go/cli/cmd"
-	deletecmd "github.com/codesphere-cloud/cs-go/cli/cmd/delete"
+	"github.com/codesphere-cloud/cs-go/v2/api"
+	"github.com/codesphere-cloud/cs-go/v2/cli/cmd"
+	deletecmd "github.com/codesphere-cloud/cs-go/v2/cli/cmd/delete"
 )
 
 var _ = Describe("DeleteWorkspace", func() {

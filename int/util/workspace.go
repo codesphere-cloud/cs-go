@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/codesphere-cloud/cs-go/api"
+	"github.com/codesphere-cloud/cs-go/v2/api"
 	ginkgo "github.com/onsi/ginkgo/v2"
 	"github.com/onsi/gomega"
 )

@@ -7,8 +7,8 @@ import (
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 
-	"github.com/codesphere-cloud/cs-go/pkg/ci"
-	"github.com/codesphere-cloud/cs-go/tmpl/docker"
+	"github.com/codesphere-cloud/cs-go/v2/pkg/ci"
+	"github.com/codesphere-cloud/cs-go/v2/tmpl/docker"
 )
 
 var _ = Describe("CreateDockerfile", func() {

@@ -1,4 +1,4 @@
-module github.com/codesphere-cloud/cs-go
+module github.com/codesphere-cloud/cs-go/v2
 
 go 1.27.5
 

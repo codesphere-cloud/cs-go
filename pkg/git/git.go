@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/codesphere-cloud/cs-go/pkg/cs"
+	"github.com/codesphere-cloud/cs-go/v2/pkg/cs"
 	"github.com/go-git/go-git/v5"
 	//"github.com/go-git/go-git/v5/plumbing"
 )

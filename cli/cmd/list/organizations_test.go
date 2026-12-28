@@ -15,10 +15,10 @@ import (
 	"github.com/spf13/cobra"
 	"go.yaml.in/yaml/v2"
 
-	"github.com/codesphere-cloud/cs-go/api"
-	"github.com/codesphere-cloud/cs-go/cli/cmd"
-	listcmd "github.com/codesphere-cloud/cs-go/cli/cmd/list"
-	shared "github.com/codesphere-cloud/cs-go/cli/cmd/shared"
+	"github.com/codesphere-cloud/cs-go/v2/api"
+	"github.com/codesphere-cloud/cs-go/v2/cli/cmd"
+	listcmd "github.com/codesphere-cloud/cs-go/v2/cli/cmd/list"
+	shared "github.com/codesphere-cloud/cs-go/v2/cli/cmd/shared"
 )
 
 var _ = Describe("Organization", func() {

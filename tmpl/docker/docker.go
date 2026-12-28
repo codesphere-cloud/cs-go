@@ -12,7 +12,7 @@ import (
 	"strings"
 	"text/template"
 
-	"github.com/codesphere-cloud/cs-go/pkg/ci"
+	"github.com/codesphere-cloud/cs-go/v2/pkg/ci"
 )
 
 //go:embed docker_ubuntu.tmpl
