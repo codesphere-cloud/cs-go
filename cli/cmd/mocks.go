@@ -39,6 +39,57 @@ func (_m *MockClient) EXPECT() *MockClient_Expecter {
 	return &MockClient_Expecter{mock: &_m.Mock}
 }
 
+// AddClusterAdmin provides a mock function for the type MockClient
+func (_mock *MockClient) AddClusterAdmin(email string) error {
+	ret := _mock.Called(email)
+
+	if len(ret) == 0 {
+		panic("no return value specified for AddClusterAdmin")
+	}
+
+	var r0 error
+	if returnFunc, ok := ret.Get(0).(func(string) error); ok {
+		r0 = returnFunc(email)
+	} else {
+		r0 = ret.Error(0)
+	}
+	return r0
+}
+
+// MockClient_AddClusterAdmin_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'AddClusterAdmin'
+type MockClient_AddClusterAdmin_Call struct {
+	*mock.Call
+}
+
+// AddClusterAdmin is a helper method to define mock.On call
+//   - email string
+func (_e *MockClient_Expecter) AddClusterAdmin(email any) *MockClient_AddClusterAdmin_Call {
+	return &MockClient_AddClusterAdmin_Call{Call: _e.mock.On("AddClusterAdmin", email)}
+}
+
+func (_c *MockClient_AddClusterAdmin_Call) Run(run func(email string)) *MockClient_AddClusterAdmin_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 string
+		if args[0] != nil {
+			arg0 = args[0].(string)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockClient_AddClusterAdmin_Call) Return(err error) *MockClient_AddClusterAdmin_Call {
+	_c.Call.Return(err)
+	return _c
+}
+
+func (_c *MockClient_AddClusterAdmin_Call) RunAndReturn(run func(email string) error) *MockClient_AddClusterAdmin_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // AddOrganizationMember provides a mock function for the type MockClient
 func (_mock *MockClient) AddOrganizationMember(orgId string, email string, role string) error {
 	ret := _mock.Called(orgId, email, role)
@@ -366,6 +417,57 @@ func (_c *MockClient_CreateTeam_Call) Return(team *api.Team, err error) *MockCli
 }
 
 func (_c *MockClient_CreateTeam_Call) RunAndReturn(run func(orgId string, name string, dcId int) (*api.Team, error)) *MockClient_CreateTeam_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// DeleteOrganization provides a mock function for the type MockClient
+func (_mock *MockClient) DeleteOrganization(orgId string) error {
+	ret := _mock.Called(orgId)
+
+	if len(ret) == 0 {
+		panic("no return value specified for DeleteOrganization")
+	}
+
+	var r0 error
+	if returnFunc, ok := ret.Get(0).(func(string) error); ok {
+		r0 = returnFunc(orgId)
+	} else {
+		r0 = ret.Error(0)
+	}
+	return r0
+}
+
+// MockClient_DeleteOrganization_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'DeleteOrganization'
+type MockClient_DeleteOrganization_Call struct {
+	*mock.Call
+}
+
+// DeleteOrganization is a helper method to define mock.On call
+//   - orgId string
+func (_e *MockClient_Expecter) DeleteOrganization(orgId any) *MockClient_DeleteOrganization_Call {
+	return &MockClient_DeleteOrganization_Call{Call: _e.mock.On("DeleteOrganization", orgId)}
+}
+
+func (_c *MockClient_DeleteOrganization_Call) Run(run func(orgId string)) *MockClient_DeleteOrganization_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 string
+		if args[0] != nil {
+			arg0 = args[0].(string)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockClient_DeleteOrganization_Call) Return(err error) *MockClient_DeleteOrganization_Call {
+	_c.Call.Return(err)
+	return _c
+}
+
+func (_c *MockClient_DeleteOrganization_Call) RunAndReturn(run func(orgId string) error) *MockClient_DeleteOrganization_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -919,6 +1021,61 @@ func (_c *MockClient_GitPull_Call) Return(err error) *MockClient_GitPull_Call {
 }
 
 func (_c *MockClient_GitPull_Call) RunAndReturn(run func(wsId int, remote string, branch string, opts api.GitPullOptions) error) *MockClient_GitPull_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ListAllOrganizations provides a mock function for the type MockClient
+func (_mock *MockClient) ListAllOrganizations() ([]api.Organization, error) {
+	ret := _mock.Called()
+
+	if len(ret) == 0 {
+		panic("no return value specified for ListAllOrganizations")
+	}
+
+	var r0 []api.Organization
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func() ([]api.Organization, error)); ok {
+		return returnFunc()
+	}
+	if returnFunc, ok := ret.Get(0).(func() []api.Organization); ok {
+		r0 = returnFunc()
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]api.Organization)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func() error); ok {
+		r1 = returnFunc()
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockClient_ListAllOrganizations_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ListAllOrganizations'
+type MockClient_ListAllOrganizations_Call struct {
+	*mock.Call
+}
+
+// ListAllOrganizations is a helper method to define mock.On call
+func (_e *MockClient_Expecter) ListAllOrganizations() *MockClient_ListAllOrganizations_Call {
+	return &MockClient_ListAllOrganizations_Call{Call: _e.mock.On("ListAllOrganizations")}
+}
+
+func (_c *MockClient_ListAllOrganizations_Call) Run(run func()) *MockClient_ListAllOrganizations_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run()
+	})
+	return _c
+}
+
+func (_c *MockClient_ListAllOrganizations_Call) Return(organizations []api.Organization, err error) *MockClient_ListAllOrganizations_Call {
+	_c.Call.Return(organizations, err)
+	return _c
+}
+
+func (_c *MockClient_ListAllOrganizations_Call) RunAndReturn(run func() ([]api.Organization, error)) *MockClient_ListAllOrganizations_Call {
 	_c.Call.Return(run)
 	return _c
 }

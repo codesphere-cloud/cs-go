@@ -8,7 +8,6 @@ import (
 	"github.com/codesphere-cloud/cs-go/cli/cmd/shared"
 	"github.com/codesphere-cloud/cs-go/pkg/io"
 	"github.com/spf13/cobra"
-	"net/mail"
 )
 
 type AddOrganizationMemberCmd struct {
@@ -58,9 +57,8 @@ func (c *AddOrganizationMemberCmd) RunE(_ *cobra.Command, _ []string) error {
 }
 
 func (c *AddOrganizationMemberCmd) AddOrganizationMember(client shared.Client, orgId, email, role string) error {
-	address, err := mail.ParseAddress(email)
-	if err != nil || address.Address != email {
-		return fmt.Errorf("invalid email address")
+	if err := shared.ValidateEmail(email); err != nil {
+		return err
 	}
 	if err := shared.ValidateOrganizationRole(role); err != nil {
 		return err

@@ -3,7 +3,10 @@
 
 package shared
 
-import "fmt"
+import (
+	"fmt"
+	"net/mail"
+)
 
 // RequireOrganizationID resolves the flag/environment value and requires an organization scope.
 func RequireOrganizationID(opts RootOptions) (string, error) {
@@ -20,6 +23,15 @@ func RequireOrganizationID(opts RootOptions) (string, error) {
 func ValidateOrganizationRole(role string) error {
 	if role != "admin" && role != "member" {
 		return fmt.Errorf("invalid organization role %q: must be admin or member", role)
+	}
+	return nil
+}
+
+// ValidateEmail rejects display-name forms like "Name <user@example.com>" that mail.ParseAddress accepts.
+func ValidateEmail(email string) error {
+	address, err := mail.ParseAddress(email)
+	if err != nil || address.Address != email {
+		return fmt.Errorf("invalid email address")
 	}
 	return nil
 }
