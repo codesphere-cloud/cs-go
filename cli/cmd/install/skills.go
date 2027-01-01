@@ -14,9 +14,9 @@ import (
 	"strings"
 
 	"github.com/Masterminds/semver/v3"
-	shared "github.com/codesphere-cloud/cs-go/cli/cmd/shared"
-	"github.com/codesphere-cloud/cs-go/pkg/cs"
-	csio "github.com/codesphere-cloud/cs-go/pkg/io"
+	shared "github.com/codesphere-cloud/cs-go/v2/cli/cmd/shared"
+	"github.com/codesphere-cloud/cs-go/v2/pkg/cs"
+	csio "github.com/codesphere-cloud/cs-go/v2/pkg/io"
 	billyutil "github.com/go-git/go-billy/v5/util"
 	"github.com/spf13/cobra"
 )

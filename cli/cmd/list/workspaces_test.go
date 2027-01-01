@@ -4,9 +4,9 @@
 package list_test
 
 import (
-	"github.com/codesphere-cloud/cs-go/api"
-	"github.com/codesphere-cloud/cs-go/cli/cmd"
-	listcmd "github.com/codesphere-cloud/cs-go/cli/cmd/list"
+	"github.com/codesphere-cloud/cs-go/v2/api"
+	"github.com/codesphere-cloud/cs-go/v2/cli/cmd"
+	listcmd "github.com/codesphere-cloud/cs-go/v2/cli/cmd/list"
 
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"

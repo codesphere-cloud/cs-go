@@ -5,9 +5,9 @@ package update_test
 
 import (
 	"errors"
-	"github.com/codesphere-cloud/cs-go/cli/cmd"
-	"github.com/codesphere-cloud/cs-go/cli/cmd/shared"
-	subject "github.com/codesphere-cloud/cs-go/cli/cmd/update"
+	"github.com/codesphere-cloud/cs-go/v2/cli/cmd"
+	"github.com/codesphere-cloud/cs-go/v2/cli/cmd/shared"
+	subject "github.com/codesphere-cloud/cs-go/v2/cli/cmd/update"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )

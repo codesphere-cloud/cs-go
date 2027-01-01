@@ -9,9 +9,9 @@ import (
 	"io"
 	"strings"
 
-	"github.com/codesphere-cloud/cs-go/api"
-	"github.com/codesphere-cloud/cs-go/cli/cmd/shared"
-	csio "github.com/codesphere-cloud/cs-go/pkg/io"
+	"github.com/codesphere-cloud/cs-go/v2/api"
+	"github.com/codesphere-cloud/cs-go/v2/cli/cmd/shared"
+	csio "github.com/codesphere-cloud/cs-go/v2/pkg/io"
 	"github.com/spf13/cobra"
 )
 

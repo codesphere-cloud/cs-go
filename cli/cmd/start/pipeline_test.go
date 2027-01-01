@@ -10,9 +10,9 @@ import (
 	. "github.com/onsi/gomega"
 	"github.com/stretchr/testify/mock"
 
-	"github.com/codesphere-cloud/cs-go/api"
-	cmd "github.com/codesphere-cloud/cs-go/cli/cmd"
-	startcmd "github.com/codesphere-cloud/cs-go/cli/cmd/start"
+	"github.com/codesphere-cloud/cs-go/v2/api"
+	cmd "github.com/codesphere-cloud/cs-go/v2/cli/cmd"
+	startcmd "github.com/codesphere-cloud/cs-go/v2/cli/cmd/start"
 )
 
 var _ = Describe("StartPipeline", func() {

@@ -16,9 +16,9 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/codesphere-cloud/cs-go/cli/cmd"
-	listcmd "github.com/codesphere-cloud/cs-go/cli/cmd/list"
-	"github.com/codesphere-cloud/cs-go/pkg/cs"
+	"github.com/codesphere-cloud/cs-go/v2/cli/cmd"
+	listcmd "github.com/codesphere-cloud/cs-go/v2/cli/cmd/list"
+	"github.com/codesphere-cloud/cs-go/v2/pkg/cs"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )

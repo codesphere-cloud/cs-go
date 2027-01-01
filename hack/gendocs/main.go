@@ -6,7 +6,7 @@ package main
 import (
 	"log"
 
-	csgo "github.com/codesphere-cloud/cs-go/cli/cmd"
+	csgo "github.com/codesphere-cloud/cs-go/v2/cli/cmd"
 	"github.com/spf13/cobra/doc"
 )
 

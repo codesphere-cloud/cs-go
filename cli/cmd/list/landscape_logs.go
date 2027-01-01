@@ -15,10 +15,10 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/codesphere-cloud/cs-go/api/errors"
-	shared "github.com/codesphere-cloud/cs-go/cli/cmd/shared"
-	"github.com/codesphere-cloud/cs-go/pkg/cs"
-	csio "github.com/codesphere-cloud/cs-go/pkg/io"
+	"github.com/codesphere-cloud/cs-go/v2/api/errors"
+	shared "github.com/codesphere-cloud/cs-go/v2/cli/cmd/shared"
+	"github.com/codesphere-cloud/cs-go/v2/pkg/cs"
+	csio "github.com/codesphere-cloud/cs-go/v2/pkg/io"
 	"github.com/spf13/cobra"
 )
 

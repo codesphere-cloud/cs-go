@@ -4,9 +4,9 @@
 package cmd
 
 import (
-	shared "github.com/codesphere-cloud/cs-go/cli/cmd/shared"
-	mcpserver "github.com/codesphere-cloud/cs-go/mcp-server"
-	csio "github.com/codesphere-cloud/cs-go/pkg/io"
+	shared "github.com/codesphere-cloud/cs-go/v2/cli/cmd/shared"
+	mcpserver "github.com/codesphere-cloud/cs-go/v2/mcp-server"
+	csio "github.com/codesphere-cloud/cs-go/v2/pkg/io"
 	"github.com/spf13/cobra"
 )
 

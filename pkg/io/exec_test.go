@@ -12,7 +12,7 @@ import (
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 
-	csio "github.com/codesphere-cloud/cs-go/pkg/io"
+	csio "github.com/codesphere-cloud/cs-go/v2/pkg/io"
 )
 
 var _ = Describe("StreamOutput", func() {

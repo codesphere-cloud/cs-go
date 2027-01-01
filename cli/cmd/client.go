@@ -11,8 +11,8 @@ import (
 	"io"
 	"net/url"
 
-	"github.com/codesphere-cloud/cs-go/api"
-	"github.com/codesphere-cloud/cs-go/cli/cmd/shared"
+	"github.com/codesphere-cloud/cs-go/v2/api"
+	"github.com/codesphere-cloud/cs-go/v2/cli/cmd/shared"
 )
 
 // Client aliases the common contract so root and child commands use the same interface.

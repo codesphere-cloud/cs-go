@@ -8,7 +8,7 @@ import (
 	"log"
 	"time"
 
-	"github.com/codesphere-cloud/cs-go/api"
+	"github.com/codesphere-cloud/cs-go/v2/api"
 )
 
 // Client is the API contract needed to wake up a workspace.

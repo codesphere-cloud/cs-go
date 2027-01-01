@@ -7,7 +7,7 @@ import (
 	"os"
 	"strconv"
 
-	"github.com/codesphere-cloud/cs-go/pkg/cs"
+	"github.com/codesphere-cloud/cs-go/v2/pkg/cs"
 	ginkgo "github.com/onsi/ginkgo/v2"
 )
 

@@ -20,9 +20,9 @@ builds:
     binary: cs
     ldflags:
     - -s -w
-    - -X github.com/codesphere-cloud/cs-go/pkg/cs.version={{.Version}}
-    - -X github.com/codesphere-cloud/cs-go/pkg/cs.commit={{.Commit}}
-    - -X github.com/codesphere-cloud/cs-go/pkg/cs.date={{.Date}}
+    - -X github.com/codesphere-cloud/cs-go/v2/pkg/cs.version={{.Version}}
+    - -X github.com/codesphere-cloud/cs-go/v2/pkg/cs.commit={{.Commit}}
+    - -X github.com/codesphere-cloud/cs-go/v2/pkg/cs.date={{.Date}}
 
 changelog:
   sort: asc

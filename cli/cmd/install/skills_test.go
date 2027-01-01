@@ -12,7 +12,7 @@ import (
 	. "github.com/onsi/gomega"
 	"github.com/spf13/cobra"
 
-	installcmd "github.com/codesphere-cloud/cs-go/cli/cmd/install"
+	installcmd "github.com/codesphere-cloud/cs-go/v2/cli/cmd/install"
 )
 
 var _ = Describe("InstallSkillsCmd", func() {

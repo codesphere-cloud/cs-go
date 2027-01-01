@@ -8,8 +8,8 @@ import (
 	"fmt"
 	"log"
 
-	shared "github.com/codesphere-cloud/cs-go/cli/cmd/shared"
-	"github.com/codesphere-cloud/cs-go/pkg/io"
+	shared "github.com/codesphere-cloud/cs-go/v2/cli/cmd/shared"
+	"github.com/codesphere-cloud/cs-go/v2/pkg/io"
 	"github.com/spf13/cobra"
 )
 

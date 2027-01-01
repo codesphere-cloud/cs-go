@@ -6,7 +6,7 @@ package api
 import (
 	"time"
 
-	openapi "github.com/codesphere-cloud/cs-go/api/openapi_client"
+	openapi "github.com/codesphere-cloud/cs-go/v2/api/openapi_client"
 )
 
 type OpenAPIResourceGroup = openapi.ResourceGroupsGetResourceGroup200Response

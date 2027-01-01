@@ -21,9 +21,9 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/codesphere-cloud/cs-go/api"
-	shared "github.com/codesphere-cloud/cs-go/cli/cmd/shared"
-	csio "github.com/codesphere-cloud/cs-go/pkg/io"
+	"github.com/codesphere-cloud/cs-go/v2/api"
+	shared "github.com/codesphere-cloud/cs-go/v2/cli/cmd/shared"
+	csio "github.com/codesphere-cloud/cs-go/v2/pkg/io"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 	"github.com/spf13/cobra"

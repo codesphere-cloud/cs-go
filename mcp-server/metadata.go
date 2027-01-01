@@ -6,7 +6,7 @@ package mcpserver
 import (
 	"context"
 
-	"github.com/codesphere-cloud/cs-go/api"
+	"github.com/codesphere-cloud/cs-go/v2/api"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
 

@@ -13,8 +13,8 @@ import (
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 
-	"github.com/codesphere-cloud/cs-go/api/errors"
-	"github.com/codesphere-cloud/cs-go/api/openapi_client"
+	"github.com/codesphere-cloud/cs-go/v2/api/errors"
+	"github.com/codesphere-cloud/cs-go/v2/api/openapi_client"
 )
 
 func makeGenericOpenAPIError(body []byte, errStr string) error {

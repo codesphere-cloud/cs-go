@@ -11,8 +11,8 @@ import (
 	"log"
 	"strings"
 
-	shared "github.com/codesphere-cloud/cs-go/cli/cmd/shared"
-	"github.com/codesphere-cloud/cs-go/pkg/tmpl"
+	shared "github.com/codesphere-cloud/cs-go/v2/cli/cmd/shared"
+	"github.com/codesphere-cloud/cs-go/v2/pkg/tmpl"
 	"github.com/spf13/cobra"
 )
 

@@ -6,8 +6,8 @@ package cmd
 import (
 	"log"
 
-	shared "github.com/codesphere-cloud/cs-go/cli/cmd/shared"
-	"github.com/codesphere-cloud/cs-go/pkg/cs"
+	shared "github.com/codesphere-cloud/cs-go/v2/cli/cmd/shared"
+	"github.com/codesphere-cloud/cs-go/v2/pkg/cs"
 	"github.com/spf13/cobra"
 )
 

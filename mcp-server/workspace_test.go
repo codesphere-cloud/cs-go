@@ -12,10 +12,10 @@ import (
 	. "github.com/onsi/gomega"
 	"github.com/stretchr/testify/mock"
 
-	"github.com/codesphere-cloud/cs-go/api"
-	apierrors "github.com/codesphere-cloud/cs-go/api/errors"
-	mcpserver "github.com/codesphere-cloud/cs-go/mcp-server"
-	"github.com/codesphere-cloud/cs-go/pkg/cs"
+	"github.com/codesphere-cloud/cs-go/v2/api"
+	apierrors "github.com/codesphere-cloud/cs-go/v2/api/errors"
+	mcpserver "github.com/codesphere-cloud/cs-go/v2/mcp-server"
+	"github.com/codesphere-cloud/cs-go/v2/pkg/cs"
 )
 
 var _ = Describe("wake_up_workspace", func() {

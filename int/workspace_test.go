@@ -8,7 +8,7 @@ import (
 	"log"
 	"strings"
 
-	intutil "github.com/codesphere-cloud/cs-go/int/util"
+	intutil "github.com/codesphere-cloud/cs-go/v2/int/util"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )

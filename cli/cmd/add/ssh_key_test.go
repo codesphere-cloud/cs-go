@@ -7,8 +7,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/codesphere-cloud/cs-go/cli/cmd"
-	"github.com/codesphere-cloud/cs-go/cli/cmd/add"
+	"github.com/codesphere-cloud/cs-go/v2/cli/cmd"
+	"github.com/codesphere-cloud/cs-go/v2/cli/cmd/add"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )

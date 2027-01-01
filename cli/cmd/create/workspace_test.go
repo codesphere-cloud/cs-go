@@ -11,10 +11,10 @@ import (
 	. "github.com/onsi/gomega"
 	"github.com/spf13/cobra"
 
-	"github.com/codesphere-cloud/cs-go/api"
-	"github.com/codesphere-cloud/cs-go/cli/cmd"
-	createcmd "github.com/codesphere-cloud/cs-go/cli/cmd/create"
-	"github.com/codesphere-cloud/cs-go/pkg/cs"
+	"github.com/codesphere-cloud/cs-go/v2/api"
+	"github.com/codesphere-cloud/cs-go/v2/cli/cmd"
+	createcmd "github.com/codesphere-cloud/cs-go/v2/cli/cmd/create"
+	"github.com/codesphere-cloud/cs-go/v2/pkg/cs"
 )
 
 var _ = Describe("CreateWorkspace", func() {

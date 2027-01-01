@@ -8,8 +8,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/codesphere-cloud/cs-go/api/errors"
-	"github.com/codesphere-cloud/cs-go/api/openapi_client"
+	"github.com/codesphere-cloud/cs-go/v2/api/errors"
+	"github.com/codesphere-cloud/cs-go/v2/api/openapi_client"
 )
 
 type Client struct {

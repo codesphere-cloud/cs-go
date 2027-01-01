@@ -9,10 +9,10 @@ import (
 	"io"
 	"os"
 
-	"github.com/codesphere-cloud/cs-go/api"
-	"github.com/codesphere-cloud/cs-go/cli/cmd"
-	createcmd "github.com/codesphere-cloud/cs-go/cli/cmd/create"
-	shared "github.com/codesphere-cloud/cs-go/cli/cmd/shared"
+	"github.com/codesphere-cloud/cs-go/v2/api"
+	"github.com/codesphere-cloud/cs-go/v2/cli/cmd"
+	createcmd "github.com/codesphere-cloud/cs-go/v2/cli/cmd/create"
+	shared "github.com/codesphere-cloud/cs-go/v2/cli/cmd/shared"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )
