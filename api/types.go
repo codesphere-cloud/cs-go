@@ -148,3 +148,11 @@ func (r *RealTime) Now() time.Time {
 func (r *RealTime) Sleep(t time.Duration) {
 	time.Sleep(t)
 }
+
+type ManagedService = openapi.ManagedServicesList200ResponseInner
+type ManagedServiceProvider = openapi.ManagedServicesListProviders200ResponseInner
+type ManagedServiceBackup = openapi.ManagedServicesList200ResponseInnerBackupsOneOfEntriesInner
+type ManagedServicePlan = openapi.ManagedServicesList200ResponseInnerPlan
+type CreateManagedServiceRequest = openapi.ManagedServicesCreateRequest
+type ManagedServiceProviderRef = openapi.ManagedServicesList200ResponseInnerProvider
+type UpdateManagedServiceRequest = openapi.ManagedServicesUpdateRequest
